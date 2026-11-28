@@ -1,0 +1,103 @@
+{
+  "hello": {
+    "message": "hello",
+    "vars": {
+      "name": "TSE"
+    },
+    "expected": "Hello, TSE!"
+  },
+  "hello-missing-var": {
+    "message": "hello",
+    "vars": {},
+    "expected": "Hello, {name}!"
+  },
+  "greeting": {
+    "message": "greeting",
+    "vars": {
+      "version": "2.1"
+    },
+    "expected": "Welcome to Metanorma 2.1."
+  },
+  "ref-msg": {
+    "message": "ref-msg",
+    "vars": {
+      "name": "X",
+      "version": "1.0"
+    },
+    "expected": "See Hello, X! and Welcome to Metanorma 1.0.."
+  },
+  "multiline": {
+    "message": "multiline",
+    "vars": {
+      "thing": "boxes"
+    },
+    "expected": "This is line one with boxes.\nThis is line two with extra   spaces."
+  },
+  "selector-one": {
+    "message": "selector",
+    "vars": {
+      "count": "one"
+    },
+    "expected": "One item."
+  },
+  "selector-three": {
+    "message": "selector",
+    "vars": {
+      "count": 3
+    },
+    "expected": "Exactly three items."
+  },
+  "selector-other": {
+    "message": "selector",
+    "vars": {
+      "count": "9"
+    },
+    "expected": "9 items."
+  },
+  "nested-admin-one": {
+    "message": "nested-select",
+    "vars": {
+      "role": "admin",
+      "count": "one"
+    },
+    "expected": "One admin item."
+  },
+  "nested-admin-many": {
+    "message": "nested-select",
+    "vars": {
+      "role": "admin",
+      "count": "5"
+    },
+    "expected": "5 admin items."
+  },
+  "nested-user": {
+    "message": "nested-select",
+    "vars": {
+      "role": "user",
+      "count": "2"
+    },
+    "expected": "user view"
+  },
+  "escaped": {
+    "message": "escaped",
+    "vars": {
+      "name": "ignored"
+    },
+    "expected": "{ literal } and \\ backslash and { $name }"
+  },
+  "empty": {
+    "message": "empty",
+    "vars": {},
+    "expected": ""
+  },
+  "only-continuation": {
+    "message": "only-continuation",
+    "vars": {},
+    "expected": "line a\nline b"
+  },
+  "trailing-space": {
+    "message": "trailing-space",
+    "vars": {},
+    "expected": "ends here   "
+  }
+}

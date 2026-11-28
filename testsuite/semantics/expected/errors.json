@@ -1,0 +1,27 @@
+{
+  "unknown-message": {
+    "message": "unknown-message",
+    "vars": {},
+    "error": "ResolutionError"
+  },
+  "cycle-a": {
+    "message": "cycle-a",
+    "vars": {},
+    "error": "ResolutionError"
+  },
+  "cycle-b": {
+    "message": "cycle-b",
+    "vars": {},
+    "error": "ResolutionError"
+  },
+  "too-deep": {
+    "message": "deep1",
+    "vars": {},
+    "error": "ResolutionError"
+  },
+  "select-without-default": {
+    "message": "bad-select",
+    "vars": {},
+    "error": "ResolutionError"
+  }
+}

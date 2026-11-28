@@ -1,0 +1,353 @@
+{
+  "any_char.ftl": {
+    "upstream_entries": {
+      "valid": 3,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "astral.ftl": {
+    "upstream_entries": {
+      "valid": 10,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "call_expressions.ftl": {
+    "upstream_entries": {
+      "valid": 40,
+      "junk": 9
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "callee_expressions.ftl": {
+    "upstream_entries": {
+      "valid": 16,
+      "junk": 10
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "comments.ftl": {
+    "upstream_entries": {
+      "valid": 7,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "cr_err_literal.ftl": {
+    "upstream_entries": {
+      "valid": 0,
+      "junk": 1
+    },
+    "upstream": "invalid",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "cr_err_selector.ftl": {
+    "upstream_entries": {
+      "valid": 0,
+      "junk": 1
+    },
+    "upstream": "invalid",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "cr_multikey.ftl": {
+    "upstream_entries": {
+      "valid": 1,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "cr_multilinevalue.ftl": {
+    "upstream_entries": {
+      "valid": 1,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "crlf.ftl": {
+    "upstream_entries": {
+      "valid": 4,
+      "junk": 2
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "eof_comment.ftl": {
+    "upstream_entries": {
+      "valid": 2,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "eof_empty.ftl": {
+    "upstream_entries": {
+      "valid": 0,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "eof_id.ftl": {
+    "upstream_entries": {
+      "valid": 1,
+      "junk": 1
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "eof_id_equals.ftl": {
+    "upstream_entries": {
+      "valid": 1,
+      "junk": 1
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "eof_junk.ftl": {
+    "upstream_entries": {
+      "valid": 1,
+      "junk": 1
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "eof_value.ftl": {
+    "upstream_entries": {
+      "valid": 2,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "escaped_characters.ftl": {
+    "upstream_entries": {
+      "valid": 24,
+      "junk": 5
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "junk.ftl": {
+    "upstream_entries": {
+      "valid": 7,
+      "junk": 7
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "leading_dots.ftl": {
+    "upstream_entries": {
+      "valid": 20,
+      "junk": 6
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "literal_expressions.ftl": {
+    "upstream_entries": {
+      "valid": 3,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "member_expressions.ftl": {
+    "upstream_entries": {
+      "valid": 6,
+      "junk": 2
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "messages.ftl": {
+    "upstream_entries": {
+      "valid": 19,
+      "junk": 5
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "mixed_entries.ftl": {
+    "upstream_entries": {
+      "valid": 9,
+      "junk": 2
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "multiline_values.ftl": {
+    "upstream_entries": {
+      "valid": 13,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "numbers.ftl": {
+    "upstream_entries": {
+      "valid": 23,
+      "junk": 7
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "obsolete.ftl": {
+    "upstream_entries": {
+      "valid": 3,
+      "junk": 6
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "placeables.ftl": {
+    "upstream_entries": {
+      "valid": 7,
+      "junk": 4
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "reference_expressions.ftl": {
+    "upstream_entries": {
+      "valid": 10,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "select_expressions.ftl": {
+    "upstream_entries": {
+      "valid": 11,
+      "junk": 6
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "select_indent.ftl": {
+    "upstream_entries": {
+      "valid": 14,
+      "junk": 2
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "sparse_entries.ftl": {
+    "upstream_entries": {
+      "valid": 5,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "special_chars.ftl": {
+    "upstream_entries": {
+      "valid": 5,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "tab.ftl": {
+    "upstream_entries": {
+      "valid": 4,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "term_parameters.ftl": {
+    "upstream_entries": {
+      "valid": 5,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "terms.ftl": {
+    "upstream_entries": {
+      "valid": 9,
+      "junk": 5
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "variables.ftl": {
+    "upstream_entries": {
+      "valid": 8,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "variant_keys.ftl": {
+    "upstream_entries": {
+      "valid": 7,
+      "junk": 3
+    },
+    "upstream": "mixed",
+    "rhoella": "accept",
+    "status": "lenient"
+  },
+  "whitespace_in_value.ftl": {
+    "upstream_entries": {
+      "valid": 1,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  },
+  "zero_length.ftl": {
+    "upstream_entries": {
+      "valid": 0,
+      "junk": 0
+    },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  }
+}

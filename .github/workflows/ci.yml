@@ -1,0 +1,27 @@
+name: CI
+
+# SSOT contract: this repo vendors the rhoella testsuite at a pinned
+# ref of rhoella/rhoella (the arbiter). The diff gate fails loudly on
+# drift; the parity + conformance suites then run against the vendored
+# copy.
+env:
+  RHOELLA_REF: "70f13a529854bf55bc900e812cf12d5503020db2"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Clone the SSOT (rhoella/rhoella) at $RHOELLA_REF
+        run: |
+          git clone https://github.com/rhoella/rhoella.git ../rhoella
+          git -C ../rhoella checkout --detach "$RHOELLA_REF"
+      - name: Verify the vendored testsuite matches the SSOT
+        run: diff -r testsuite ../rhoella/testsuite
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test

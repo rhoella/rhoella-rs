@@ -7,17 +7,17 @@
   "cycle-a": {
     "message": "cycle-a",
     "vars": {},
-    "error": "ResolutionError"
+    "expected": "points to points back to {cycle-a}"
   },
   "cycle-b": {
     "message": "cycle-b",
     "vars": {},
-    "error": "ResolutionError"
+    "expected": "points back to points to {cycle-b}"
   },
   "self-cycle": {
     "message": "self-cycle",
     "vars": {},
-    "error": "ResolutionError"
+    "expected": "{self-cycle}"
   },
   "select-without-default": {
     "message": "bad-select",

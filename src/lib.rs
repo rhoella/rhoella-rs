@@ -21,21 +21,25 @@
 //! comment or an id line; an unindented, brace-balanced line ends the
 //! block and is junk outside any message; junk is consumed silently
 //! and parsing continues; entries whose joined pattern fails to parse
-//! are dropped — a lowercase callee with parentheses, a callable term
-//! attribute or a callable variable is Junk. String literals decode as
+//! are dropped — a lowercase callee with parentheses or a callable
+//! variable is Junk. Placeables nest, and string and number literals
+//! may be select selectors. String literals decode as
 //! UTF-16 code units — a surrogate pair may straddle two adjacent
-//! string literals, and lone surrogates decode to U+FFFD (Rust strings
-//! cannot hold lone surrogates, so the units approach mirrors the Ruby
-//! reference); adjacent text merges.
+//! string literals, and lone surrogates (and out-of-range \U escapes)
+//! decode to U+FFFD (Rust strings cannot hold lone surrogates, so the
+//! units approach mirrors the Ruby reference); adjacent text merges.
 //!
-//! Fluent semantics preserved: a missing variable renders as its own
-//! literal `{ $name }`; a reference to an unknown message or attribute
-//! renders as its literal `{ id }` / `{ id.attr }`; an unknown
-//! function renders as `{ FN(...) }` with its arguments un-evaluated;
-//! term call arguments bind as variables inside the term (resolved in
-//! the caller's variable context); resolution follows reference chains
-//! with a reference stack — a reference to an id already on the stack
-//! raises a cyclic-reference error, so deep acyclic chains resolve.
+//! Fluent semantics preserved (per the upstream resolution fixtures):
+//! a missing variable renders as {$name}; a reference to an unknown
+//! message or attribute renders as its own literal {id} / {id.attr};
+//! unknown functions render as {FN()} (name only, per upstream); term
+//! parameters bind WITHOUT the outer variables (only call arguments
+//! are visible inside a term); cyclic references fall back to their
+//! source form and resolution continues (attribute chains cycle on
+//! their own id.attr keys, so an attribute referencing its own
+//! message's value resolves); attributes-only messages have no value;
+//! and the number of placeable resolutions per format is bounded by a
+//! budget.
 
 use std::collections::HashMap;
 
@@ -79,14 +83,17 @@ pub enum Element {
     Text(String),
     /// A string literal, decoded (surrogates already reconciled).
     /// Patterns merge literals into `Text`; this variant only arises
-    /// as a call argument, where it renders quoted in function
-    /// sources and plain when bound as a term parameter.
+    /// as a call argument or a select selector.
     Str(String),
     Var(String),
     MessageRef(String),
     MessageAttr { id: String, attr: String },
     TermRef { id: String, args: Option<CallArgs> },
-    TermAttr { id: String, attr: String },
+    TermAttr {
+        id: String,
+        attr: String,
+        args: Option<CallArgs>,
+    },
     FuncRef { name: String, args: CallArgs },
     Select {
         selector: Box<Element>,
@@ -107,7 +114,7 @@ enum RawElement {
     MessageRef(String),
     MessageAttr(String, String),
     TermRef(String, Option<CallArgs>),
-    TermAttr(String, String),
+    TermAttr(String, String, Option<CallArgs>),
     FuncRef(String, CallArgs),
     Select {
         selector: Box<RawElement>,
@@ -119,7 +126,10 @@ enum RawElement {
 #[derive(Debug, Clone)]
 pub struct Message {
     pub id: String,
-    pub pattern: Vec<Element>,
+    /// `None` for an attributes-only message (upstream NoValue): a
+    /// reference to it renders the source form; direct formatting
+    /// raises.
+    pub pattern: Option<Vec<Element>>,
     pub attributes: HashMap<String, Vec<Element>>,
 }
 
@@ -280,7 +290,7 @@ fn finalize(raw: RawElement) -> Element {
         RawElement::MessageRef(id) => Element::MessageRef(id),
         RawElement::MessageAttr(id, attr) => Element::MessageAttr { id, attr },
         RawElement::TermRef(id, args) => Element::TermRef { id, args },
-        RawElement::TermAttr(id, attr) => Element::TermAttr { id, attr },
+        RawElement::TermAttr(id, attr, args) => Element::TermAttr { id, attr, args },
         RawElement::FuncRef(name, args) => Element::FuncRef { name, args },
         RawElement::Select {
             selector,
@@ -324,7 +334,8 @@ fn flush_run(run: &mut Vec<u32>, merged: &mut Vec<Element>) {
 }
 
 /// Fluent's UTF-16 semantics: pair a high surrogate with a following
-/// low surrogate; a lone surrogate decodes to U+FFFD.
+/// low surrogate; a lone surrogate or an out-of-range code point (a
+/// raw \U escape can exceed the Unicode range) decodes to U+FFFD.
 fn decode_units(units: &[u32]) -> String {
     let mut out = String::new();
     let mut i = 0;
@@ -349,15 +360,37 @@ fn decode_units(units: &[u32]) -> String {
 }
 
 /// Placeable := "{" Expression "}"
-fn parse_placeable(raw: &[u8], pos: &mut usize, _stop: bool) -> Result<RawElement, FluentError> {
+fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> Result<RawElement, FluentError> {
     *pos = skip_placeable_spaces(raw, *pos);
+    if *pos < raw.len() && raw[*pos] == b'{' {
+        // Placeables nest: { { "Foo" } }.
+        *pos += 1;
+        let inner = parse_placeable(raw, pos, stop)?;
+        *pos = skip_placeable_spaces(raw, *pos);
+        expect(raw, pos, b'}')?;
+        return Ok(inner);
+    }
     if *pos < raw.len() && raw[*pos] == b'"' {
-        let units = parse_string_literal(raw, pos, false)?;
+        // A string literal may be a select selector.
+        let units = parse_string_literal(raw, pos, true)?;
+        *pos = skip_placeable_spaces(raw, *pos);
+        if at(raw, *pos, b"->") {
+            *pos += 2;
+            return parse_select(raw, pos, RawElement::Units(units));
+        }
+        expect(raw, pos, b'}')?;
         return Ok(RawElement::Units(units));
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
-        if let Some((text, end)) = scan_number_closed(raw, *pos) {
-            *pos = end;
+        if let Some((text, len)) = scan_number_open(raw, *pos) {
+            // A number literal may be a select selector.
+            *pos += len;
+            *pos = skip_placeable_spaces(raw, *pos);
+            if at(raw, *pos, b"->") {
+                *pos += 2;
+                return parse_select(raw, pos, RawElement::Text(text));
+            }
+            expect(raw, pos, b'}')?;
             return Ok(RawElement::Text(text));
         }
     }
@@ -374,7 +407,7 @@ fn parse_placeable(raw: &[u8], pos: &mut usize, _stop: bool) -> Result<RawElemen
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_alphabetic() || raw[*pos] == b'-') {
         let name = ident(raw, pos)?;
-        return parse_reference(raw, pos, &name, _stop);
+        return parse_reference(raw, pos, &name, stop);
     }
     Err(FluentError::Parse(format!(
         "unsupported placeable near {}",
@@ -383,10 +416,12 @@ fn parse_placeable(raw: &[u8], pos: &mut usize, _stop: bool) -> Result<RawElemen
 }
 
 /// Reference expressions: message `{ id }`, member `{ id.attr }`,
-/// term `{ -term }` / `{ -term.attr }` (attributes only as
-/// selectors), functions `{ UPPERCASE(...) }` (uppercase callee and
-/// parentheses required; a lowercase/message/term-attr callee with
-/// parentheses, or a call on a variable, is Junk per the grammar).
+/// term `{ -term }` / `{ -term.attr }` (attributes only as selectors;
+/// term attributes may carry call arguments, upstream
+/// {-ship.gender(style: "chicago")}), functions `{ UPPERCASE(...) }`
+/// (uppercase callee and parentheses required; a lowercase/message
+/// callee with parentheses, or a call on a variable, is Junk per the
+/// grammar).
 fn parse_reference(
     raw: &[u8],
     pos: &mut usize,
@@ -401,9 +436,6 @@ fn parse_reference(
     *pos = skip_placeable_spaces(raw, *pos);
     let has_call = *pos < raw.len() && raw[*pos] == b'(';
     if name.starts_with('-') {
-        if has_call && attribute.is_some() {
-            return Err(FluentError::Parse("term attribute is not callable".into()));
-        }
         let args = if has_call {
             Some(parse_call_arguments(raw, pos)?)
         } else {
@@ -416,11 +448,11 @@ fn parse_reference(
             }
             *pos += 2;
             let attr = attribute.expect("checked above");
-            return parse_select(raw, pos, RawElement::TermAttr(name.to_string(), attr));
+            return parse_select(raw, pos, RawElement::TermAttr(name.to_string(), attr, args));
         }
         expect(raw, pos, b'}')?;
         return Ok(match attribute {
-            Some(attr) => RawElement::TermAttr(name.to_string(), attr),
+            Some(attr) => RawElement::TermAttr(name.to_string(), attr, args),
             None => RawElement::TermRef(name.to_string(), args),
         });
     }
@@ -545,24 +577,9 @@ fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> Result<Element, FluentEr
     )))
 }
 
-/// Number literal `-?[0-9]+(\.[0-9]+)?` closed by optional `[ \t\n]*`
-/// and a `}`. Anything else is not a number literal.
-fn scan_number_closed(raw: &[u8], start: usize) -> Option<(String, usize)> {
-    let (text, _) = scan_number_body(raw, start)?;
-    let mut close = start;
-    close += text.len();
-    while close < raw.len() && (raw[close] == b' ' || raw[close] == b'\t' || raw[close] == b'\n') {
-        close += 1;
-    }
-    if close < raw.len() && raw[close] == b'}' {
-        Some((text, close + 1))
-    } else {
-        None
-    }
-}
-
 /// Number literal `-?[0-9]+(\.[0-9]+)?` without the closing brace
-/// (argument-expression context).
+/// (placeable and argument-expression context; the placeable caller
+/// checks for `->` or `}` itself).
 fn scan_number_open(raw: &[u8], start: usize) -> Option<(String, usize)> {
     scan_number_body(raw, start)
 }
@@ -758,9 +775,13 @@ fn block_unbalanced(block: &Block) -> bool {
 
 /// A block closes into a Message when its joined patterns (value and
 /// every attribute section) parse; a pattern that fails to parse is
-/// Junk — the entry is dropped.
+/// Junk — the entry is dropped. An attributes-only message has no
+/// value (upstream NoValue).
 fn build(block: &Block) -> Option<Message> {
-    let pattern = parse_section(&block.value)?;
+    let mut pattern = Some(parse_section(&block.value)?);
+    if block.value.iter().all(|l| is_blank(l)) {
+        pattern = None;
+    }
     let mut attributes = HashMap::new();
     for (name, lines) in &block.attrs {
         attributes.insert(name.clone(), parse_section(lines)?);
@@ -970,17 +991,34 @@ impl Bundle {
             .get(id)
             .ok_or_else(|| FluentError::Resolution(format!("unknown message {id:?}")))?;
         let pattern = match attribute {
-            None => &message.pattern,
-            Some(attr) => message.attributes.get(attr).ok_or_else(|| {
-                FluentError::Resolution(format!("unknown attribute {attr:?} on {id:?}"))
-            })?,
+            None => message.pattern.as_ref(),
+            Some(attr) => match message.attributes.get(attr) {
+                Some(elements) => Some(elements),
+                None => {
+                    return Err(FluentError::Resolution(format!(
+                        "unknown attribute {attr:?} on {id:?}"
+                    )));
+                }
+            },
         };
+        let Some(pattern) = pattern else {
+            return Err(FluentError::Resolution(format!(
+                "message {id:?} has no value"
+            )));
+        };
+        // Direct attribute formatting starts a fresh resolution stack.
+        let stack = match attribute {
+            Some(_) => Vec::new(),
+            None => vec![id.to_string()],
+        };
+        let budget = Budget::new();
         let formatter = Formatter {
             messages: &self.messages,
             vars: vars.clone(),
+            budget: &budget,
         };
         let mut out = String::new();
-        formatter.format_pattern(pattern, &[id.to_string()], &mut out)?;
+        formatter.format_pattern(pattern, &stack, &mut out)?;
         Ok(out)
     }
 }
@@ -996,18 +1034,46 @@ pub fn format(
     let bytes = pattern.as_bytes();
     let mut pos = 0;
     let elements = parse_elements(bytes, &mut pos, false)?;
+    let budget = Budget::new();
     let formatter = Formatter {
         messages,
         vars: vars.clone(),
+        budget: &budget,
     };
     let mut out = String::new();
     formatter.format_pattern(&elements, &[], &mut out)?;
     Ok(out)
 }
 
+/// Bounds the number of placeable resolutions per top-level format —
+/// the fluent-rs TooManyPlaceables defense (bomb.yaml).
+pub struct Budget {
+    spent: std::cell::Cell<u32>,
+}
+
+impl Budget {
+    pub const LIMIT: u32 = 1000;
+
+    fn new() -> Self {
+        Budget {
+            spent: std::cell::Cell::new(0),
+        }
+    }
+
+    fn spend(&self) -> Result<(), FluentError> {
+        let spent = self.spent.get() + 1;
+        self.spent.set(spent);
+        if spent > Self::LIMIT {
+            return Err(FluentError::Resolution("too many placeables".into()));
+        }
+        Ok(())
+    }
+}
+
 struct Formatter<'a> {
     messages: &'a HashMap<String, Message>,
     vars: HashMap<String, String>,
+    budget: &'a Budget,
 }
 
 impl<'a> Formatter<'a> {
@@ -1021,12 +1087,17 @@ impl<'a> Formatter<'a> {
             match element {
                 Element::Text(text) => out.push_str(text),
                 Element::Str(text) => out.push_str(text),
-                Element::Var(name) => out.push_str(&self.var_string(name)),
+                Element::Var(name) => {
+                    self.budget.spend()?;
+                    out.push_str(&self.var_string(name));
+                }
                 Element::MessageRef(id) => self.format_ref(id, stack, out)?,
                 Element::MessageAttr { id, attr } => self.format_attr_ref(id, attr, stack, out)?,
                 Element::TermRef { id, args } => self.format_term(id, args.as_ref(), stack, out)?,
-                Element::TermAttr { id, attr } => self.format_term_attr(id, attr, stack, out)?,
-                Element::FuncRef { name, args } => self.format_function(name, args, out),
+                Element::TermAttr { id, attr, args } => {
+                    self.format_term_attr(id, attr, args.as_ref(), stack, out)?
+                }
+                Element::FuncRef { name, .. } => out.push_str(&format!("{{{name}()}}")),
                 Element::Select {
                     selector,
                     variants,
@@ -1037,33 +1108,44 @@ impl<'a> Formatter<'a> {
         Ok(())
     }
 
-    /// A missing variable renders as its own literal `{ $name }`.
+    /// A missing variable renders as its own literal {$name}.
     fn var_string(&self, name: &str) -> String {
         match self.vars.get(name) {
             Some(value) => value.clone(),
-            None => format!("{{ ${name} }}"),
+            None => format!("{{${name}}}"),
         }
     }
 
-    fn push_stack(stack: &[String], id: &str) -> Vec<String> {
+    fn push_stack(stack: &[String], key: &str) -> Vec<String> {
         let mut next = stack.to_vec();
-        next.push(id.to_string());
+        next.push(key.to_string());
         next
     }
 
+    /// A cyclic reference falls back to its source form and resolution
+    /// continues (it does not raise); an unknown message and a
+    /// valueless (NoValue) message fall back the same way.
     fn format_ref(&self, id: &str, stack: &[String], out: &mut String) -> Result<(), FluentError> {
-        if stack.iter().any(|known| known == id) {
-            return Err(FluentError::Resolution(format!(
-                "cyclic reference to {id:?}"
-            )));
-        }
+        self.budget.spend()?;
+        let literal = format!("{{{id}}}");
         let Some(entry) = self.messages.get(id) else {
-            out.push_str(&format!("{{ {id} }}"));
+            out.push_str(&literal);
             return Ok(());
         };
-        self.format_pattern(&entry.pattern, &Self::push_stack(stack, id), out)
+        if stack.iter().any(|known| known == id) {
+            out.push_str(&literal);
+            return Ok(());
+        }
+        let Some(pattern) = &entry.pattern else {
+            out.push_str(&literal);
+            return Ok(());
+        };
+        self.format_pattern(pattern, &Self::push_stack(stack, id), out)
     }
 
+    /// Attribute chains cycle on their own id.attr keys: an attribute
+    /// referencing its own message's VALUE resolves, only attr->attr
+    /// chains fall back.
     fn format_attr_ref(
         &self,
         id: &str,
@@ -1071,27 +1153,28 @@ impl<'a> Formatter<'a> {
         stack: &[String],
         out: &mut String,
     ) -> Result<(), FluentError> {
-        if stack.iter().any(|known| known == id) {
-            return Err(FluentError::Resolution(format!(
-                "cyclic reference to {id:?}"
-            )));
-        }
-        let literal = format!("{{ {id}.{attr} }}");
+        self.budget.spend()?;
+        let literal = format!("{{{id}.{attr}}}");
         let Some(entry) = self.messages.get(id) else {
             out.push_str(&literal);
             return Ok(());
         };
+        let cycle_key = format!("{id}.{attr}");
+        if stack.iter().any(|known| known == &cycle_key) {
+            out.push_str(&literal);
+            return Ok(());
+        }
         let Some(elements) = entry.attributes.get(attr) else {
             out.push_str(&literal);
             return Ok(());
         };
-        self.format_pattern(elements, &Self::push_stack(stack, id), out)
+        self.format_pattern(elements, &Self::push_stack(stack, &cycle_key), out)
     }
 
-    /// Term call arguments bind as variables inside the term: named
-    /// arguments are rendered in the caller's context (with the
-    /// caller's stack) and override outer variables only for this
-    /// resolution. Positional arguments parse but are ignored.
+    /// Term parameters bind WITHOUT the outer variables: upstream
+    /// semantics — externals are not inherited into term resolution,
+    /// only the call arguments are visible inside. Positional
+    /// arguments parse but are ignored.
     fn format_term(
         &self,
         id: &str,
@@ -1099,16 +1182,21 @@ impl<'a> Formatter<'a> {
         stack: &[String],
         out: &mut String,
     ) -> Result<(), FluentError> {
-        if stack.iter().any(|known| known == id) {
-            return Err(FluentError::Resolution(format!(
-                "cyclic reference to {id:?}"
-            )));
-        }
+        self.budget.spend()?;
+        let literal = format!("{{{id}}}");
         let Some(entry) = self.messages.get(id) else {
-            out.push_str(&format!("{{ {id} }}"));
+            out.push_str(&literal);
             return Ok(());
         };
-        let mut vars = self.vars.clone();
+        if stack.iter().any(|known| known == id) {
+            out.push_str(&literal);
+            return Ok(());
+        }
+        let Some(pattern) = &entry.pattern else {
+            out.push_str(&literal);
+            return Ok(());
+        };
+        let mut vars: HashMap<String, String> = HashMap::new();
         if let Some(args) = args {
             for (name, element) in &args.named {
                 let mut rendered = String::new();
@@ -1119,51 +1207,50 @@ impl<'a> Formatter<'a> {
         Formatter {
             messages: self.messages,
             vars,
+            budget: self.budget,
         }
-        .format_pattern(&entry.pattern, &Self::push_stack(stack, id), out)
+        .format_pattern(pattern, &Self::push_stack(stack, id), out)
     }
 
+    /// Term-attribute parameters bind without outer variables, like
+    /// term references (upstream: {-ship.gender(style: "chicago")}).
     fn format_term_attr(
         &self,
         id: &str,
         attr: &str,
+        args: Option<&CallArgs>,
         stack: &[String],
         out: &mut String,
     ) -> Result<(), FluentError> {
-        if stack.iter().any(|known| known == id) {
-            return Err(FluentError::Resolution(format!(
-                "cyclic reference to {id:?}"
-            )));
-        }
-        let literal = format!("{{ {id}.{attr} }}");
+        self.budget.spend()?;
+        let literal = format!("{{{id}.{attr}}}");
         let Some(entry) = self.messages.get(id) else {
             out.push_str(&literal);
             return Ok(());
         };
+        let cycle_key = format!("{id}.{attr}");
         let Some(elements) = entry.attributes.get(attr) else {
             out.push_str(&literal);
             return Ok(());
         };
-        self.format_pattern(elements, &Self::push_stack(stack, id), out)
-    }
-
-    /// A minimal engine registers no builtins: a function reference
-    /// renders its own source form, arguments un-evaluated.
-    fn format_function(&self, name: &str, args: &CallArgs, out: &mut String) {
-        let mut rendered: Vec<String> = args.positional.iter().map(|e| self.arg_source(e)).collect();
-        for (key, value) in &args.named {
-            rendered.push(format!("{key}: {}", self.arg_source(value)));
+        if stack.iter().any(|known| known == &cycle_key) {
+            out.push_str(&literal);
+            return Ok(());
         }
-        out.push_str(&format!("{{ {}({}) }}", name, rendered.join(", ")));
-    }
-
-    fn arg_source(&self, element: &Element) -> String {
-        match element {
-            Element::Var(name) => format!("${name}"),
-            Element::Text(text) => text.clone(),
-            Element::Str(text) => format!("\"{text}\""),
-            _ => "$?".to_string(),
+        let mut vars: HashMap<String, String> = HashMap::new();
+        if let Some(args) = args {
+            for (name, element) in &args.named {
+                let mut rendered = String::new();
+                self.render_arg(element, stack, &mut rendered)?;
+                vars.insert(name.clone(), rendered);
+            }
         }
+        Formatter {
+            messages: self.messages,
+            vars,
+            budget: self.budget,
+        }
+        .format_pattern(elements, &Self::push_stack(stack, &cycle_key), out)
     }
 
     fn format_select(
@@ -1192,6 +1279,7 @@ impl<'a> Formatter<'a> {
     ) -> Result<(), FluentError> {
         match element {
             Element::Var(name) => {
+                self.budget.spend()?;
                 out.push_str(&self.var_string(name));
                 Ok(())
             }
@@ -1200,9 +1288,17 @@ impl<'a> Formatter<'a> {
                 Ok(())
             }
             Element::MessageRef(id) => match self.messages.get(id) {
-                Some(entry) => self.format_pattern(&entry.pattern, &Self::push_stack(stack, id), out),
+                Some(entry) => match &entry.pattern {
+                    Some(pattern) => {
+                        self.format_pattern(pattern, &Self::push_stack(stack, id), out)
+                    }
+                    None => {
+                        out.push_str(&format!("{{{id}}}"));
+                        Ok(())
+                    }
+                },
                 None => {
-                    out.push_str(&format!("{{ {id} }}"));
+                    out.push_str(&format!("{{{id}}}"));
                     Ok(())
                 }
             },

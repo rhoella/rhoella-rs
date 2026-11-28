@@ -27,3 +27,28 @@ unicode-U-escape = {"\U01F602"}
 unicode-u-escape = {"A"}
 
 self-cycle = { self-cycle }
+
+term-shadow = { -brand-named }
+
+-brand-gender = ship
+  .gender = { $style ->
+   *[none] It
+    [chicago] She
+  }
+attr-args-placeable = { -brand-gender.gender(style: "chicago") }
+
+nested-placeable = { { "Foo" } }
+literal-string-selector = { "a" ->
+   [a] A
+  *[b] B
+}
+literal-number-selector = { 1 ->
+   [1] One
+  *[other] Other
+}
+null-value-message
+  .attr = the attribute
+null-value-ref = Before { null-value-message } After
+attr-self-value = Qux
+  .attr = { attr-self-value } Attribute
+attr-self-ref = See { attr-self-value.attr }.

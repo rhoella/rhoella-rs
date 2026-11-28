@@ -9,7 +9,7 @@
   "hello-missing-var": {
     "message": "hello",
     "vars": {},
-    "expected": "Hello, { $name }!"
+    "expected": "Hello, {$name}!"
   },
   "greeting": {
     "message": "greeting",
@@ -88,7 +88,7 @@
   "empty": {
     "message": "empty",
     "vars": {},
-    "expected": ""
+    "error": "ResolutionError"
   },
   "only-continuation": {
     "message": "only-continuation",
@@ -123,19 +123,19 @@
   "missing-attr-ref": {
     "message": "missing-attr-ref",
     "vars": {},
-    "expected": "See { brand-msg.absent } here."
+    "expected": "See {brand-msg.absent} here."
   },
   "func-unknown": {
     "message": "func-unknown",
     "vars": {
       "n": 3
     },
-    "expected": "N { NUMBER($n, min: 2) }"
+    "expected": "N {NUMBER()}"
   },
   "func-missing-var": {
     "message": "func-missing-var",
     "vars": {},
-    "expected": "{ FN($absent) }"
+    "expected": "{FN()}"
   },
   "unicode-U-escape": {
     "message": "unicode-U-escape",
@@ -151,5 +151,42 @@
     "message": "deep1",
     "vars": {},
     "expected": "123456too deep654321"
+  },
+  "term-shadow": {
+    "message": "term-shadow",
+    "vars": {
+      "name": "EXTERNAL"
+    },
+    "expected": "{$name} Metanorma"
+  },
+  "attr-args-placeable": {
+    "message": "attr-args-placeable",
+    "vars": {},
+    "expected": "She"
+  },
+  "nested-placeable": {
+    "message": "nested-placeable",
+    "vars": {},
+    "expected": "Foo"
+  },
+  "literal-string-selector": {
+    "message": "literal-string-selector",
+    "vars": {},
+    "expected": "A"
+  },
+  "literal-number-selector": {
+    "message": "literal-number-selector",
+    "vars": {},
+    "expected": "One"
+  },
+  "null-value-ref": {
+    "message": "null-value-ref",
+    "vars": {},
+    "expected": "Before {null-value-message} After"
+  },
+  "attr-self-ref": {
+    "message": "attr-self-ref",
+    "vars": {},
+    "expected": "See Qux Attribute."
   }
 }

@@ -16,6 +16,13 @@ const CORE_RESOURCES: &[(&str, &str)] = &[
     ("unicode-U-escape", "testsuite/semantics/resources/features.ftl"),
     ("unicode-u-escape", "testsuite/semantics/resources/features.ftl"),
     ("deep-chain", "testsuite/semantics/resources/depth.ftl"),
+    ("term-shadow", "testsuite/semantics/resources/features.ftl"),
+    ("attr-args-placeable", "testsuite/semantics/resources/features.ftl"),
+    ("nested-placeable", "testsuite/semantics/resources/features.ftl"),
+    ("literal-string-selector", "testsuite/semantics/resources/features.ftl"),
+    ("literal-number-selector", "testsuite/semantics/resources/features.ftl"),
+    ("null-value-ref", "testsuite/semantics/resources/features.ftl"),
+    ("attr-self-ref", "testsuite/semantics/resources/features.ftl"),
 ];
 
 // Mirrors tools/gen_vectors.rb ERROR_CASES.

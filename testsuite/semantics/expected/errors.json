@@ -14,8 +14,8 @@
     "vars": {},
     "error": "ResolutionError"
   },
-  "too-deep": {
-    "message": "deep1",
+  "self-cycle": {
+    "message": "self-cycle",
     "vars": {},
     "error": "ResolutionError"
   },

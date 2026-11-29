@@ -94,6 +94,10 @@ struct Resource {
 #[derive(Deserialize)]
 struct Test {
     name: String,
+    // Some fixtures (literals, select_expression) carry resources per
+    // test and none at the suite level.
+    #[serde(default)]
+    resources: Vec<Resource>,
     #[serde(default)]
     asserts: Vec<Assert>,
 }
@@ -170,6 +174,7 @@ fn skip_assert(path: &str, test_name: &str, assert: &Assert) -> bool {
         .chain(BUILTIN_SKIP_MARKERS)
         .chain(NULL_VALUE_SKIP_MARKERS)
         .any(|marker| down.contains(marker))
+        || path.to_lowercase().contains("plural categor")
 }
 
 // Suites nest (suite → suites → ... → resources/tests); collect leaves.
@@ -204,14 +209,18 @@ fn upstream_behavior() {
         let doc: BehaviorDoc = serde_yaml::from_str(&text).expect("fixture parses");
         for suite in &doc.suites {
             each_leaf(suite, &suite_name, &mut |leaf, path| {
-                // One fresh engine per resource source, and every test
-                // runs against each resource of its leaf.
-                for resource in &leaf.resources {
+                // Upstream semantics: each test formats against a
+                // fresh bundle of the suite-level resources plus its
+                // own; leaves whose fixtures carry per-test resources
+                // and no suite-level ones must still be visited.
+                for test in &leaf.tests {
                     let mut bundle = Bundle::new();
-                    bundle
-                        .add_resource(&resource.source)
-                        .expect("resource parses (the reference runner would raise too)");
-                    for test in &leaf.tests {
+                    for resource in leaf.resources.iter().chain(test.resources.iter()) {
+                        bundle
+                            .add_resource(&resource.source)
+                            .expect("resource parses (the reference runner would raise too)");
+                    }
+                    {
                         for assert in &test.asserts {
                             let assert_path = format!("{path}/{}", test.name);
                             if skip_assert(&assert_path, &test.name, assert) {

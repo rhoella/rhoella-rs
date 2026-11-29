@@ -9,6 +9,11 @@ repository = "https://github.com/rhoella/rhoella"
 [lib]
 path = "src/lib.rs"
 
-[dependencies]
-serde = "1"
+# The library itself is dependency-free; the parity and behavior
+# conformance suites drive it from the tests below.
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# The upstream behavior fixtures are YAML (aliases/anchors within a
+# document) — see testsuite/upstream/behavior/IMPORT.md.
+serde_yaml = "0.9"

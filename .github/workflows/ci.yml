@@ -25,3 +25,8 @@ jobs:
         run: diff -r testsuite ../rhoella/testsuite
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test
+      # Layer 2: the fluent-rs behavior fixtures against the crate
+      # engine (tests/behavior.rs), counted against the Ruby reference
+      # runner — 115 pass / 51 skipped at the pinned SSOT ref.
+      - name: Upstream behavior conformance
+        run: cargo test --test behavior -- --nocapture

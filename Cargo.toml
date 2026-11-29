@@ -3,8 +3,10 @@ name = "rhoella"
 version = "0.1.0"
 edition = "2021"
 description = "Rhoella — a minimal Fluent (FTL) engine for Metanorma (from the Greek rhoia: the flow)"
-license = "Apache-2.0"
-repository = "https://github.com/rhoella/rhoella"
+license = "BSD-2-Clause"
+repository = "https://github.com/rhoella/rhoella-rs"
+homepage = "https://www.rhoella.org"
+exclude = ["testsuite/**", ".github/**"]
 
 [lib]
 path = "src/lib.rs"

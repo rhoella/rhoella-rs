@@ -137,11 +137,12 @@ rhoella/rhoella at commit `198ad134dc52ed4dd355bad7369f1cb6ec0d7036`
    the runtime repository root, pinned to a `v`-prefixed tag of this
    repository.
 2. In CI, clone this repository at the pinned tag and verify the
-   vendored copy:
+   vendored copy (the diff excludes only the clone's `.git` metadata —
+   every content file must match):
 
        git clone https://github.com/rhoella/rhoella-testsuite.git ../rhoella-testsuite
        git -C ../rhoella-testsuite checkout --detach "$TESTSUITE_REF"
-       diff -r testsuite ../rhoella-testsuite
+       diff -r -x .git testsuite ../rhoella-testsuite
 
 3. Run the runtime's parity suite against the vendored copy: its
    upstream classifications must match `manifest.json` exactly and its

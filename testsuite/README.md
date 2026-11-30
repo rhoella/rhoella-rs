@@ -82,8 +82,11 @@ versioned snapshot.
 
 The suite is versioned by the `VERSION` file and `v`-prefixed tags of
 this repository. Every content tranche bumps `VERSION`, tags the
-snapshot, and consumers bump their pinned ref deliberately. This
-snapshot is `v0.1.0`, generated from rhoella/rhoella at commit
-`198ad134dc52ed4dd355bad7369f1cb6ec0d7036` (2026-11-29). The runtime
-contract — layout, manifest schema, fixture formats, vector formats,
-consumption rules — is specified in `RUNTIME-CONTRACT.md`.
+snapshot, and consumers bump their pinned ref deliberately. The suite
+content is generated from rhoella/rhoella at commit
+`198ad134dc52ed4dd355bad7369f1cb6ec0d7036` (2026-11-29); `v0.1.1`
+carries the same vectors as `v0.1.0` and corrects the documented
+consumption command (the CI diff excludes the clone's `.git`
+metadata). The runtime contract — layout, manifest schema, fixture
+formats, vector formats, consumption rules — is specified in
+`RUNTIME-CONTRACT.md`.

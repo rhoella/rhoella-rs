@@ -1043,26 +1043,17 @@ enum SpanPiece {
 
 /// Extends the run with source text [start, end). Text joins after
 /// any pending units (the run is one decoded stream), so the carry
-/// settles first. The bytes come from a &str, so the span path is the
-/// norm; the lossy path exists only if that invariant is ever broken.
+/// settles first. No UTF-8 validation: spans index the owned text
+/// buffer (a String), every boundary lands on an ASCII delimiter or
+/// a whole UTF-8 window, and materialization slices the String — so
+/// a slice cannot be invalid or panic.
 fn push_text_span(
-    raw: &[u8],
     start: usize,
     end: usize,
     pending: &mut Option<SpanRunPart>,
     parts: &mut Vec<SpanRunPart>,
     carry: &mut Option<u32>,
 ) {
-    if std::str::from_utf8(&raw[start..end]).is_err() {
-        settle_carry(pending, parts, carry);
-        if let Some(done) = pending.take() {
-            parts.push(done);
-        }
-        parts.push(SpanRunPart::Decoded(
-            String::from_utf8_lossy(&raw[start..end]).into_owned(),
-        ));
-        return;
-    }
     settle_carry(pending, parts, carry);
     match pending.take() {
         None => *pending = Some(SpanRunPart::Span(start as u32, end as u32)),
@@ -1215,7 +1206,7 @@ fn parse_elements_span(
             }
         } else {
             let run_end = text_run_end(raw, *pos, stop_arm);
-            push_text_span(raw, *pos, run_end, &mut pending, &mut parts, &mut carry);
+            push_text_span(*pos, run_end, &mut pending, &mut parts, &mut carry);
             *pos = run_end;
         }
     }

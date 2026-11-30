@@ -1144,6 +1144,21 @@ fn close_block<'a>(block: &mut Option<Block<'a>>, messages: &mut Vec<Message>) {
     }
 }
 
+/// The next line of `rest` and what follows it — a lazy `split('\n')`
+/// that never materializes the line vector (materializing it dominated
+/// the parse profile: ~970 fat-pointer pushes plus repeated growth).
+/// An exhausted `rest` yields no lines; a final line without a
+/// terminator yields itself and an empty tail.
+fn next_line(rest: &str) -> Option<(&str, &str)> {
+    if rest.is_empty() {
+        return None;
+    }
+    match rest.split_once('\n') {
+        Some((line, tail)) => Some((line, tail)),
+        None => Some((rest, "")),
+    }
+}
+
 /// Parser v3 line machine with junk recovery: a message block is its
 /// id line plus the lines that follow it (indented lines, blank lines
 /// and — while the pattern has unbalanced braces — any line at all).
@@ -1160,14 +1175,11 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
     } else {
         source
     };
-    let mut lines: Vec<&str> = source.split('\n').collect();
-    if lines.len() > 1 && lines.last().map_or(false, |l| l.is_empty()) {
-        lines.pop();
-    }
     let mut messages = Vec::new();
     let mut block: Option<Block> = None;
-    for i in 0..lines.len() {
-        let line = lines[i];
+    let mut rest = source;
+    while let Some((line, remainder)) = next_line(rest) {
+        rest = remainder;
         if let Some((id, head)) = id_line(line) {
             close_block(&mut block, &mut messages);
             block = Some(Block::new(id, head));
@@ -1176,14 +1188,21 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
         } else if is_blank(line) {
             // Lookahead: the blank line is interior to the block when a
             // later line continues it (indented, or the pattern is
-            // still unbalanced); otherwise the message ends here.
+            // still unbalanced); otherwise the message ends here. The
+            // scan borrows forward without consuming.
             let interior = {
                 let current = block.as_ref().expect("block checked above");
-                let mut j = i + 1;
-                while j < lines.len() && is_blank(lines[j]) {
-                    j += 1;
+                let mut found = None;
+                let mut t = rest;
+                while let Some((next, tail)) = next_line(t) {
+                    if is_blank(next) {
+                        t = tail;
+                    } else {
+                        found = Some(next);
+                        break;
+                    }
                 }
-                match lines.get(j) {
+                match found {
                     Some(next) => {
                         next.starts_with(' ') || next.starts_with('\t') || current.unbalanced()
                     }

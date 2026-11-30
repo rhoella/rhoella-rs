@@ -154,7 +154,9 @@ enum SpanElement {
     },
     Select {
         selector: Box<SpanElement>,
-        variants: Vec<(String, Vec<SpanElement>)>,
+        /// Arm keys are stripped ranges into the resource text; the
+        /// materialized key builds its String from the range.
+        variants: Vec<((u32, u32), Vec<SpanElement>)>,
         default: usize,
     },
 }
@@ -223,23 +225,31 @@ pub struct Bundle {
     store: std::cell::RefCell<Store>,
 }
 
-/// A message block under construction: the id line plus its
-/// continuation and attribute sections. Lines borrow from the
-/// resource text (already owned by the parse); the brace balance is
-/// maintained incrementally — the reference rescans the joined block
-/// on every blank/unindented line, which is quadratic in junk-heavy
-/// input.
-struct Block<'a> {
+/// A message block under construction: the id range plus the line
+/// ranges of its continuation and attribute sections. Every range
+/// indexes the resource text; no per-line fat pointers are kept.
+/// The brace balance is threaded incrementally: the line scan is fused
+/// into the resource cursor's single pass, and each pushed line
+/// applies its fresh-state delta (identical to a threaded fold while
+/// no string is open; the rare cross-line string re-scans with the
+/// threaded state).
+struct Block {
     id: (u32, u32),
-    value: Lines<'a>,
-    attrs: Vec<((u32, u32), Lines<'a>)>,
+    value: Lines,
+    attrs: Vec<((u32, u32), Lines)>,
     current: Current,
     /// Open-brace count over the block's lines so far (value plus
     /// attribute sections, in insertion order), ignoring braces inside
     /// string literals.
     open: i32,
-    /// Whether the scan is currently inside a string literal.
+    /// Whether the threaded scan is currently inside a string literal.
     in_string: bool,
+    /// Blank lines seen since the last content line. Their interiority
+    /// is decided by the NEXT content line (lag), so the cursor never
+    /// re-reads a byte: a blank run that turns out interior is flushed
+    /// into the current section before the deciding line is pushed; a
+    /// run that turns out terminal is dropped when the block closes.
+    pending_blanks: Vec<(u32, u32)>,
 }
 
 enum Current {
@@ -248,14 +258,14 @@ enum Current {
 }
 
 /// A section's lines: the overwhelmingly common single-line case
-/// stores the slice inline; only real continuations heap-allocate.
-enum Lines<'a> {
-    One(&'a str),
-    Many(Vec<&'a str>),
+/// stores the range inline; only real continuations heap-allocate.
+enum Lines {
+    One((u32, u32)),
+    Many(Vec<(u32, u32)>),
 }
 
-impl<'a> Lines<'a> {
-    fn push(&mut self, line: &'a str) {
+impl Lines {
+    fn push(&mut self, line: (u32, u32)) {
         match self {
             Lines::One(_) => {
                 let previous = match std::mem::replace(self, Lines::Many(Vec::new())) {
@@ -268,7 +278,7 @@ impl<'a> Lines<'a> {
         }
     }
 
-    fn as_slice(&self) -> &[&'a str] {
+    fn as_slice(&self) -> &[(u32, u32)] {
         match self {
             Lines::One(line) => std::slice::from_ref(line),
             Lines::Many(lines) => lines,
@@ -276,8 +286,8 @@ impl<'a> Lines<'a> {
     }
 }
 
-impl<'a> Block<'a> {
-    fn new(id: (u32, u32), head: &'a str) -> Self {
+impl Block {
+    fn new(bytes: &[u8], id: (u32, u32), head: (u32, u32)) -> Self {
         let mut block = Block {
             id,
             value: Lines::One(head),
@@ -285,16 +295,53 @@ impl<'a> Block<'a> {
             current: Current::Value,
             open: 0,
             in_string: false,
+            pending_blanks: Vec::new(),
         };
-        block.scan(head);
+        block.scan(bytes, head);
         block
     }
 
     /// Folds a line into the cumulative brace-balance state (newline
-    /// separators are no-ops, so per-line folds equal the joined scan)
-    /// and appends it to the current section.
-    fn push_line(&mut self, line: &'a str) {
-        self.scan(line);
+    /// separators are no-ops, so per-line folds equal the joined scan).
+    /// Braces and quotes are ASCII; a byte walk is balance-equivalent.
+    fn scan(&mut self, bytes: &[u8], line: (u32, u32)) {
+        let (delta, in_string) =
+            threaded_scan(bytes, line.0 as usize, line.1 as usize, self.in_string);
+        self.open += delta;
+        self.in_string = in_string;
+    }
+
+    /// Emits the pending blank run into the current section (in
+    /// arrival order, before the deciding line).
+    fn flush_blanks(&mut self) {
+        let blanks = std::mem::take(&mut self.pending_blanks);
+        for range in blanks {
+            match &mut self.current {
+                Current::Value => self.value.push(range),
+                Current::Attr(name) => {
+                    let current = self
+                        .attrs
+                        .iter_mut()
+                        .find(|(existing, _)| *existing == *name)
+                        .expect("attr section exists");
+                    current.1.push(range);
+                }
+            }
+        }
+    }
+
+    /// An indented `.attr = value` line opens an attribute section of
+    /// the current message. A repeated name reopens its section
+    /// (HashMap last-wins semantics preserved at materialization).
+    fn open_attr(&mut self, name: (u32, u32), value: (u32, u32)) {
+        match self.attrs.iter_mut().find(|(existing, _)| *existing == name) {
+            Some((_, lines)) => *lines = Lines::One(value),
+            None => self.attrs.push((name, Lines::One(value))),
+        }
+        self.current = Current::Attr(name);
+    }
+
+    fn push_line(&mut self, line: (u32, u32)) {
         match &mut self.current {
             Current::Value => self.value.push(line),
             Current::Attr(name) => {
@@ -308,47 +355,58 @@ impl<'a> Block<'a> {
         }
     }
 
-    /// An indented `.attr = value` line opens an attribute section of
-    /// the current message. A repeated name reopens its section
-    /// (HashMap last-wins semantics preserved at materialization).
-    fn open_attr(&mut self, name: (u32, u32), value: &'a str) {
-        self.scan(value);
-        match self.attrs.iter_mut().find(|(existing, _)| *existing == name) {
-            Some((_, lines)) => *lines = Lines::One(value),
-            None => self.attrs.push((name, Lines::One(value))),
-        }
-        self.current = Current::Attr(name);
-    }
-
-    fn scan(&mut self, line: &str) {
-        // Braces and quotes are ASCII; byte iteration skips UTF-8
-        // decoding and is balance-equivalent.
-        for &byte in line.as_bytes() {
-            if self.in_string {
-                if byte == b'"' {
-                    self.in_string = false;
-                }
-            } else if byte == b'"' {
-                self.in_string = true;
-            } else if byte == b'{' {
-                self.open += 1;
-            } else if byte == b'}' {
-                self.open -= 1;
-            }
-        }
-    }
-
     fn unbalanced(&self) -> bool {
         self.open > 0
     }
 }
 
-fn is_blank(line: &str) -> bool {
-    // Ruby String#strip's whitespace set: NUL, tab, LF, VT, FF, CR,
-    // space — pure ASCII, so byte iteration is equivalent (any other
-    // byte, including UTF-8 payload, is non-blank).
-    line.bytes()
+/// Quote-aware brace delta over one line whose string state continues
+/// from the block (fresh-state scans fuse into the cursor loop).
+fn threaded_scan(bytes: &[u8], start: usize, end: usize, mut in_string: bool) -> (i32, bool) {
+    let mut open = 0i32;
+    let mut i = start;
+    while i < end {
+        let byte = bytes[i];
+        if in_string {
+            if byte == b'"' {
+                in_string = false;
+            }
+        } else if byte == b'"' {
+            in_string = true;
+        } else if byte == b'{' {
+            open += 1;
+        } else if byte == b'}' {
+            open -= 1;
+        }
+        i += 1;
+    }
+    (open, in_string)
+}
+
+/// Blankness over a byte range — Ruby String#strip's whitespace set:
+/// NUL, tab, LF, VT, FF, CR, space (any other byte, including UTF-8
+/// payload, is non-blank). Empty ranges are blank.
+fn is_blank_range(bytes: &[u8], range: (u32, u32)) -> bool {
+    bytes[range.0 as usize..range.1 as usize]
+        .iter()
         .all(|c| matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
+}
+
+/// Ruby `String#strip` over a byte range: the bounds of the payload
+/// between the leading and trailing whitespace runs. An all-blank
+/// range strips to an empty range at its start.
+fn strip_range(bytes: &[u8], range: (u32, u32)) -> (u32, u32) {
+    let (start, end) = (range.0 as usize, range.1 as usize);
+    let is_ws = |c: u8| matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00);
+    let first = match bytes[start..end].iter().position(|c| !is_ws(*c)) {
+        Some(offset) => start + offset,
+        None => return (range.0, range.0),
+    };
+    let last = bytes[first..end]
+        .iter()
+        .rposition(|c| !is_ws(*c))
+        .map_or(first, |back| first + back + 1);
+    (first as u32, last as u32)
 }
 
 fn ruby_strip(line: &str) -> &str {
@@ -687,16 +745,20 @@ fn parse_placeable(
         return Ok(Piece::Merged);
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
-        if let Some((text, len)) = scan_number_open(raw, *pos) {
-            // A number literal may be a select selector.
+        if let Some((range, len)) = scan_number_open(raw, *pos) {
+            // A number literal may be a select selector. The owned
+            // path materializes the decoded text from the range (the
+            // source bytes ARE the decoded text).
+            let (a, b) = range;
             *pos += len;
             *pos = skip_placeable_spaces(raw, *pos);
             if at(raw, *pos, b"->") {
                 *pos += 2;
+                let text = String::from_utf8_lossy(&raw[a as usize..b as usize]).into_owned();
                 return parse_select(raw, pos, Element::Text(text)).map(Piece::Element);
             }
             flush_carry(run, carry);
-            run.push_str(&text);
+            run.push_str(std::str::from_utf8(&raw[a as usize..b as usize]).unwrap_or(""));
             expect(raw, pos, b'}')?;
             return Ok(Piece::Merged);
         }
@@ -884,12 +946,14 @@ fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> PResult<Element> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
         let mut units = Vec::new();
-        parse_string_literal(raw, pos, true, &mut units)?;
+        let _ = parse_string_literal(raw, pos, true, &mut units)?;
         return Ok(Element::Str(decode_units(&units)));
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
-        if let Some((text, len)) = scan_number_open(raw, *pos) {
+        if let Some((range, len)) = scan_number_open(raw, *pos) {
             *pos += len;
+            let text = String::from_utf8_lossy(&raw[range.0 as usize..range.1 as usize])
+                .into_owned();
             return Ok(Element::Text(text));
         }
     }
@@ -906,21 +970,20 @@ fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> PResult<Element> {
 
 /// Number literal `-?[0-9]+(\.[0-9]+)?` without the closing brace
 /// (placeable and argument-expression context; the placeable caller
-/// checks for `->` or `}` itself).
-fn scan_number_open(raw: &[u8], start: usize) -> Option<(String, usize)> {
+/// checks for `->` or `}` itself). The literal's source bytes ARE its
+/// decoded text (ASCII digits, dot and minus), so a byte range is
+/// returned and no copy is made.
+fn scan_number_open(raw: &[u8], start: usize) -> Option<((u32, u32), usize)> {
     scan_number_body(raw, start)
 }
 
-fn scan_number_body(raw: &[u8], start: usize) -> Option<(String, usize)> {
+fn scan_number_body(raw: &[u8], start: usize) -> Option<((u32, u32), usize)> {
     let mut i = start;
-    let mut text = String::new();
     if i < raw.len() && raw[i] == b'-' {
-        text.push('-');
         i += 1;
     }
     let digits_start = i;
     while i < raw.len() && raw[i].is_ascii_digit() {
-        text.push(raw[i] as char);
         i += 1;
     }
     if i == digits_start {
@@ -932,12 +995,10 @@ fn scan_number_body(raw: &[u8], start: usize) -> Option<(String, usize)> {
             j += 1;
         }
         if j > i + 1 {
-            text.push('.');
-            text.push_str(&String::from_utf8_lossy(&raw[i + 1..j]));
             i = j;
         }
     }
-    Some((text, i - start))
+    Some(((start as u32, i as u32), i - start))
 }
 
 /// String literals decode as UTF-16 code units — Fluent semantics: a
@@ -951,18 +1012,23 @@ fn parse_string_literal(
     pos: &mut usize,
     _skip_close: bool,
     units: &mut Vec<u32>,
-) -> PResult<()> {
+) -> PResult<(usize, usize, bool)> {
     *pos += 1; // opening quote
+    let content_start = *pos;
+    let mut had_escape = false;
     loop {
         if *pos >= raw.len() {
             return Err(Fail::UnterminatedString);
         }
         let byte = raw[*pos];
         if byte == b'"' {
+            let content_end = *pos;
             *pos += 1;
-            break;
+            *pos = skip_placeable_spaces(raw, *pos);
+            return Ok((content_start, content_end, had_escape));
         }
         if byte == b'\\' {
+            had_escape = true;
             let esc = raw.get(*pos + 1).copied();
             match esc {
                 Some(b'u') => {
@@ -1017,8 +1083,6 @@ fn parse_string_literal(
             *pos = end;
         }
     }
-    *pos = skip_placeable_spaces(raw, *pos);
-    Ok(())
 }
 
 /// Decodes UTF-16 code units standalone (selectors and call
@@ -1115,27 +1179,6 @@ fn push_decoded(
     *pending = Some(SpanRunPart::Decoded(text));
 }
 
-/// Merges already-decoded bytes (a number literal) into the run.
-fn push_decoded_str(
-    pending: &mut Option<SpanRunPart>,
-    parts: &mut Vec<SpanRunPart>,
-    carry: &mut Option<u32>,
-    text: String,
-) {
-    settle_carry(pending, parts, carry);
-    let extends = matches!(pending, Some(SpanRunPart::Decoded(_)));
-    if extends {
-        if let Some(SpanRunPart::Decoded(decoded)) = pending {
-            decoded.push_str(&text);
-        }
-        return;
-    }
-    if let Some(done) = pending.take() {
-        parts.push(done);
-    }
-    *pending = Some(SpanRunPart::Decoded(text));
-}
-
 /// Ends the run: settle the carry, commit the trailing part, and
 /// emit one element — a bare span, a decoded String, or the mixed
 /// parts in order.
@@ -1168,8 +1211,10 @@ fn parse_elements_span(
     stop_arm: bool,
 ) -> PResult<Vec<SpanElement>> {
     // Most patterns carry one or two elements; SpanElement is ~48
-    // bytes, so capacity 2 halves the allocation class.
-    let mut elements: Vec<SpanElement> = Vec::with_capacity(2);
+    // bytes. The vec stays unallocated until the first element — a
+    // junk pattern (this corpus is junk-heavy) fails without ever
+    // touching the allocator.
+    let mut elements: Vec<SpanElement> = Vec::new();
     let mut parts: Vec<SpanRunPart> = Vec::new();
     let mut pending: Option<SpanRunPart> = None;
     // A pending high surrogate: a literal's trailing high surrogate
@@ -1237,31 +1282,45 @@ fn parse_placeable_span(
         return Ok(inner);
     }
     if *pos < raw.len() && raw[*pos] == b'"' {
-        // A string literal may be a select selector.
+        // A string literal may be a select selector. An escape-free
+        // literal decodes to exactly its source bytes, so the run
+        // carries the range and no copy is made (only escapes can
+        // produce surrogates, so the carry cannot interact).
         scratch.clear();
-        parse_string_literal(raw, pos, true, scratch)?;
+        let (content_start, content_end, had_escape) =
+            parse_string_literal(raw, pos, true, scratch)?;
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            let selector = decode_units(scratch);
-            return parse_select_span(raw, pos, SpanElement::Str(selector))
-                .map(SpanPiece::Element);
+            let selector = if had_escape {
+                SpanElement::Str(decode_units(scratch))
+            } else {
+                SpanElement::Text(content_start as u32, content_end as u32)
+            };
+            return parse_select_span(raw, pos, selector).map(SpanPiece::Element);
         }
-        push_decoded(pending, parts, carry, scratch);
+        if had_escape {
+            push_decoded(pending, parts, carry, scratch);
+        } else {
+            push_text_span(content_start, content_end, pending, parts, carry);
+        }
         expect(raw, pos, b'}')?;
         return Ok(SpanPiece::Merged);
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
-        if let Some((text, len)) = scan_number_open(raw, *pos) {
-            // A number literal may be a select selector.
+        if let Some((range, len)) = scan_number_open(raw, *pos) {
+            // A number literal may be a select selector. Its source
+            // bytes are its decoded text, so the run carries the
+            // range; format renders Text and Decoded identically.
+            let (a, b) = range;
             *pos += len;
             *pos = skip_placeable_spaces(raw, *pos);
             if at(raw, *pos, b"->") {
                 *pos += 2;
-                return parse_select_span(raw, pos, SpanElement::TextDecoded(text))
+                return parse_select_span(raw, pos, SpanElement::Text(a, b))
                     .map(SpanPiece::Element);
             }
-            push_decoded_str(pending, parts, carry, text);
+            push_text_span(a as usize, b as usize, pending, parts, carry);
             expect(raw, pos, b'}')?;
             return Ok(SpanPiece::Merged);
         }
@@ -1415,13 +1474,18 @@ fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
         let mut units = Vec::new();
-        parse_string_literal(raw, pos, true, &mut units)?;
-        return Ok(SpanElement::Str(decode_units(&units)));
+        let (content_start, content_end, had_escape) =
+            parse_string_literal(raw, pos, true, &mut units)?;
+        if had_escape {
+            return Ok(SpanElement::Str(decode_units(&units)));
+        }
+        let _ = (content_start, content_end);
+        return Ok(SpanElement::Text(content_start as u32, content_end as u32));
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
-        if let Some((text, len)) = scan_number_open(raw, *pos) {
+        if let Some((range, len)) = scan_number_open(raw, *pos) {
             *pos += len;
-            return Ok(SpanElement::TextDecoded(text));
+            return Ok(SpanElement::Text(range.0, range.1));
         }
     }
     if *pos < raw.len() && raw[*pos] == b'$' {
@@ -1458,7 +1522,7 @@ fn parse_select_span(
     pos: &mut usize,
     selector: SpanElement,
 ) -> PResult<SpanElement> {
-    let mut variants: Vec<(String, Vec<SpanElement>)> = Vec::with_capacity(2);
+    let mut variants: Vec<((u32, u32), Vec<SpanElement>)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
         *pos = skip_placeable_spaces(raw, *pos);
@@ -1475,7 +1539,9 @@ fn parse_select_span(
             .position(|b| *b == b']')
             .map(|i| i + *pos)
             .ok_or(Fail::UnclosedArmKey)?;
-        let key = ruby_strip(&String::from_utf8_lossy(&raw[*pos..close])).to_string();
+        // The key is a stripped range of the source — no copy (the
+        // materialized key builds its String from the range).
+        let key = strip_range(raw, (*pos as u32, close as u32));
         *pos = close + 1;
         *pos = skip_placeable_spaces(raw, *pos);
         let elements = parse_elements_span(raw, pos, true)?;
@@ -1578,7 +1644,7 @@ fn materialize_element(text: &str, base: u32, element: &SpanElement) -> Element 
                 .iter()
                 .map(|(key, elements)| {
                     (
-                        key.clone(),
+                        slice(*key).to_string(),
                         elements
                             .iter()
                             .map(|element| materialize_element(text, base, element))
@@ -1682,11 +1748,12 @@ struct DraftMessage {
 /// attribute section) parse; a pattern that fails to parse is Junk —
 /// the entry is dropped. An attributes-only message has no value
 /// (upstream NoValue).
-fn build<'a>(block: Block<'a>, text: &str) -> Option<DraftMessage> {
+fn build(block: Block, text: &str) -> Option<DraftMessage> {
     let Block { id, value, attrs, .. } = block;
-    let value = value.as_slice();
-    let mut value_pattern = Some(parse_section_span(text, value)?);
-    if value.iter().all(|l| is_blank(l)) {
+    let bytes = text.as_bytes();
+    let value_lines = value.as_slice();
+    let mut value_pattern = Some(parse_section_span(text, value_lines)?);
+    if value_lines.iter().all(|l| is_blank_range(bytes, *l)) {
         value_pattern = None;
     }
     let mut attr_patterns = Vec::with_capacity(attrs.len());
@@ -1700,46 +1767,59 @@ fn build<'a>(block: Block<'a>, text: &str) -> Option<DraftMessage> {
     })
 }
 
-/// Parses one section into spans over the resource text.
-fn parse_section_span(text: &str, lines: &[&str]) -> Option<DraftPattern> {
-    let prefix = lines
-        .iter()
-        .filter(|l| !l.is_empty())
-        .map(|l| l.len() - l.trim_start_matches([' ', '\t']).len())
-        .min()
-        .unwrap_or(0);
+/// Parses one section into spans over the resource text. Lines are
+/// ranges into `text`; the common-strip prefix and the per-line strip
+/// are pure range arithmetic.
+fn parse_section_span(text: &str, lines: &[(u32, u32)]) -> Option<DraftPattern> {
+    let bytes = text.as_bytes();
+    let mut prefix = u32::MAX;
+    for &(start, end) in lines {
+        if end > start {
+            let mut j = start as usize;
+            while j < end as usize && (bytes[j] == b' ' || bytes[j] == b'\t') {
+                j += 1;
+            }
+            let indent = (j - start as usize) as u32;
+            if indent < prefix {
+                prefix = indent;
+            }
+        }
+    }
+    let prefix = if prefix == u32::MAX { 0 } else { prefix };
     if lines.len() == 1 {
         // Single line: spans point into the line's own bytes inside
         // `text`; the prefix strip is a slice of the same line.
-        let line = if prefix == 0 { lines[0] } else { skip_chars(lines[0], prefix) };
-        let base = (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
-        let bytes = line.as_bytes();
+        let (start, end) = skip_chars_range(bytes, lines[0], prefix);
+        let raw = &bytes[start as usize..end as usize];
         let mut pos = 0;
-        let elements = parse_elements_span(bytes, &mut pos, false).ok()?;
+        let elements = parse_elements_span(raw, &mut pos, false).ok()?;
         return Some(DraftPattern {
-            base,
+            base: start,
             joined: None,
             elements,
         });
     }
     // Multi-line: strip per line, skip leading blanks, join with the
     // newline separators the reference joins with.
-    let stripped: Vec<&str> = lines.iter().map(|l| skip_chars(l, prefix)).collect();
+    let stripped: Vec<(u32, u32)> = lines
+        .iter()
+        .map(|&line| skip_chars_range(bytes, line, prefix))
+        .collect();
     let mut start = 0;
-    while stripped.len() - start > 1 && is_blank(stripped[start]) {
+    while stripped.len() - start > 1 && is_blank_range(bytes, stripped[start]) {
         start += 1;
     }
     let stripped = &stripped[start..];
-    let mut joined = String::with_capacity(stripped.iter().map(|l| l.len() + 1).sum());
-    for (i, line) in stripped.iter().enumerate() {
+    let mut joined = String::with_capacity(stripped.iter().map(|&(s, e)| (e - s) as usize + 1).sum());
+    for (i, &(s, e)) in stripped.iter().enumerate() {
         if i > 0 {
             joined.push('\n');
         }
-        joined.push_str(line);
+        joined.push_str(&text[s as usize..e as usize]);
     }
-    let bytes = joined.as_bytes();
+    let raw = joined.as_bytes();
     let mut pos = 0;
-    let elements = parse_elements_span(bytes, &mut pos, false).ok()?;
+    let elements = parse_elements_span(raw, &mut pos, false).ok()?;
     Some(DraftPattern {
         base: 0,
         joined: Some(joined),
@@ -1768,90 +1848,100 @@ fn parse_pattern_public(raw: &[u8]) -> PResult<Vec<Element>> {
     parse_elements(raw, &mut pos, false)
 }
 
-/// The remainder of `line` after its first `n` characters.
-fn skip_chars(line: &str, n: usize) -> &str {
-    // A leading run of ASCII spaces/tabs counts characters 1:1.
-    let leading = line.len() - line.trim_start_matches([' ', '\t']).len();
-    if leading >= n {
-        return &line[n..];
+/// The remainder of a line range after its first `n` characters. A
+/// leading run of ASCII spaces/tabs counts characters 1:1.
+fn skip_chars_range(bytes: &[u8], line: (u32, u32), n: u32) -> (u32, u32) {
+    let (start, end) = (line.0 as usize, line.1 as usize);
+    let mut leading = 0usize;
+    let mut j = start;
+    while j < end && (bytes[j] == b' ' || bytes[j] == b'\t') {
+        leading += 1;
+        j += 1;
     }
-    match line.char_indices().nth(n) {
-        Some((offset, _)) => &line[offset..],
-        None => "",
+    if leading >= n as usize {
+        return (line.0 + n, line.1);
     }
+    // Skip n characters from the line's start (multi-byte payload).
+    let mut count = 0u32;
+    let mut k = start;
+    while k < end && count < n {
+        k += 1;
+        while k < end && (bytes[k] & 0xC0) == 0x80 {
+            k += 1;
+        }
+        count += 1;
+    }
+    (k as u32, line.1)
 }
 
 /// `id = pattern` / `-term = pattern`: ids are
 /// `-?[A-Za-z][A-Za-z0-9_-]*`, one optional space or tab after `=`.
-/// Returns the id's byte range and the head of the pattern.
-fn id_line(line: &str) -> Option<((u32, u32), &str)> {
-    let bytes = line.as_bytes();
-    let mut i = 0;
-    if i < bytes.len() && bytes[i] == b'-' {
+/// Returns the id's byte range and the head of the pattern, both in
+/// text coordinates.
+fn id_line(bytes: &[u8], start: usize, end: usize) -> Option<((u32, u32), (u32, u32))> {
+    let mut i = start;
+    if i < end && bytes[i] == b'-' {
         i += 1;
     }
-    if i >= bytes.len() || !bytes[i].is_ascii_alphabetic() {
+    if i >= end || !bytes[i].is_ascii_alphabetic() {
         return None;
     }
     i += 1;
-    while i < bytes.len()
+    while i < end
         && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_' || bytes[i] == b'-')
     {
         i += 1;
     }
     let mut j = i;
-    while j < bytes.len() && (bytes[j] == b' ' || bytes[j] == b'\t') {
+    while j < end && (bytes[j] == b' ' || bytes[j] == b'\t') {
         j += 1;
     }
-    if j < bytes.len() && bytes[j] == b'=' {
+    if j < end && bytes[j] == b'=' {
         let mut k = j + 1;
-        if k < bytes.len() && (bytes[k] == b' ' || bytes[k] == b'\t') {
+        if k < end && (bytes[k] == b' ' || bytes[k] == b'\t') {
             k += 1;
         }
-        return Some(((0, i as u32), &line[k..]));
+        return Some(((start as u32, i as u32), (k as u32, end as u32)));
     }
     None
 }
 
 /// `.attr = value` — matched against the stripped line; only indented
 /// lines may open an attribute section. Returns the attribute name's
-/// byte range (within the stripped line) and the value head.
-fn attr_line(stripped: &str) -> Option<((u32, u32), &str)> {
-    let bytes = stripped.as_bytes();
-    if bytes.first() != Some(&b'.') {
+/// byte range (absolute) and the value head.
+fn attr_line(bytes: &[u8], stripped: (u32, u32)) -> Option<((u32, u32), (u32, u32))> {
+    let start = stripped.0 as usize;
+    let end = stripped.1 as usize;
+    if start >= end || bytes[start] != b'.' {
         return None;
     }
-    let mut i = 1;
-    if i >= bytes.len() || !bytes[i].is_ascii_alphabetic() {
+    let mut i = start + 1;
+    if i >= end || !bytes[i].is_ascii_alphabetic() {
         return None;
     }
     i += 1;
-    while i < bytes.len()
+    while i < end
         && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_' || bytes[i] == b'-')
     {
         i += 1;
     }
     let mut j = i;
-    while j < bytes.len() && (bytes[j] == b' ' || bytes[j] == b'\t') {
+    while j < end && (bytes[j] == b' ' || bytes[j] == b'\t') {
         j += 1;
     }
-    if j < bytes.len() && bytes[j] == b'=' {
+    if j < end && bytes[j] == b'=' {
         let mut k = j + 1;
-        if k < bytes.len() && (bytes[k] == b' ' || bytes[k] == b'\t') {
+        if k < end && (bytes[k] == b' ' || bytes[k] == b'\t') {
             k += 1;
         }
-        return Some(((1, i as u32), &stripped[k..]));
+        return Some(((start as u32 + 1, i as u32), (k as u32, end as u32)));
     }
     None
 }
 
 /// Folds a closed block into the draft list; a failed pattern drops
 /// the entry (Junk).
-fn close_block<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    text: &str,
-) {
+fn close_block(block: &mut Option<Block>, drafts: &mut Vec<DraftMessage>, text: &str) {
     if let Some(block) = block.take() {
         if let Some(draft) = build(block, text) {
             drafts.push(draft);
@@ -1859,76 +1949,119 @@ fn close_block<'a>(
     }
 }
 
+/// A non-blank, unindented line continues an unbalanced block, ends a
+/// balanced one (the line itself is junk outside any message), or is
+/// junk with no block at all.
+fn continue_or_close(
+    block: &mut Option<Block>,
+    drafts: &mut Vec<DraftMessage>,
+    bytes: &[u8],
+    line: (u32, u32),
+    text: &str,
+) {
+    if let Some(current) = block.as_mut() {
+        if current.unbalanced() {
+            // While the pattern has unbalanced braces, unindented
+            // lines continue it too (a placeable stays open).
+            current.flush_blanks();
+            current.scan(bytes, line);
+            current.push_line(line);
+        } else {
+            close_block(block, drafts, text);
+        }
+    }
+    // else: junk outside any message — consumed, parsing continues.
+}
+
 /// Parses a full resource: the owned text (CR normalized when needed)
 /// plus span messages. Multi-line sections' joined bytes append to
 /// the text after the scan.
+///
+/// Cursor v4: a tight terminator scan per line (one comparison per
+/// byte), classification with early exits (blankness stops at the
+/// first payload byte, id/attr probes are bounded to the line's
+/// head), brace folds only over lines actually pushed into a block,
+/// and line coordinates kept as `(u32, u32)` ranges into the owned
+/// text — no per-line fat pointers and no pointer-difference shifts.
+/// The blank-interior lookahead is replaced by lag: a blank run is
+/// stashed on the block and decided by the NEXT content line, so no
+/// byte is ever re-read forward.
 fn parse_resource(source: &str) -> Resource {
     let mut text = if source.contains('\r') {
         source.replace("\r\n", "\n").replace('\r', "\n")
     } else {
         source.to_string()
     };
+    let bytes = text.as_bytes();
+    let len = bytes.len();
     let mut drafts: Vec<DraftMessage> = Vec::with_capacity(64);
-    {
-        let mut block: Option<Block> = None;
-        let mut rest = text.as_str();
-        while let Some((line, remainder)) = next_line(rest) {
-            rest = remainder;
-            // First-byte dispatch: only an id-character line can be an
-            // id line, only a whitespace-led line can be blank or
-            // indented — everything else walks straight to the
-            // junk/continuation branches.
-            let bytes = line.as_bytes();
-            match bytes.first() {
-                None => close_or_continue(&mut block, &mut drafts, rest, text.as_str()),
-                Some(&b'#') => close_block(&mut block, &mut drafts, &text),
-                Some(&b' ') | Some(&b'\t') => {
-                    if is_blank(line) {
-                        close_or_continue(&mut block, &mut drafts, rest, text.as_str());
-                    } else if block.is_some() {
-                        let current = block.as_mut().expect("block checked above");
-                        let stripped = ruby_strip(line);
-                        if let Some((name, value)) = attr_line(stripped) {
-                            // The name range indexes the stripped
-                            // line; shift it into text coordinates.
-                            let shift = (stripped.as_ptr() as usize
-                                - text.as_ptr() as usize)
-                                as u32;
-                            let name = (name.0 + shift, name.1 + shift);
-                            current.open_attr(name, value);
-                        } else {
-                            // Continuation: indented lines.
-                            current.push_line(line);
-                        }
-                    } else if block
-                        .as_ref()
-                        .map_or(false, |current| current.unbalanced())
-                    {
-                        block
-                            .as_mut()
-                            .expect("block checked above")
-                            .push_line(line);
-                    }
-                    // else: junk outside any message — consumed.
-                }
-                Some(&c) if c.is_ascii_alphabetic() || c == b'-' => {
-                    if let Some((id, head)) = id_line(line) {
-                        close_block(&mut block, &mut drafts, &text);
-                        // The id range indexes the line; shift into
-                        // text coordinates.
-                        let shift =
-                            (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
-                        let id = (id.0 + shift, id.1 + shift);
-                        block = Some(Block::new(id, head));
-                    } else {
-                        continue_or_close(&mut block, &mut drafts, line, &text);
-                    }
-                }
-                Some(_) => continue_or_close(&mut block, &mut drafts, line, &text),
-            }
+    let mut block: Option<Block> = None;
+    let mut pos = 0usize;
+    while pos < len {
+        // ---- terminator scan (the only walk over the line) ----
+        let start = pos;
+        let mut i = start;
+        while i < len && bytes[i] != b'\n' {
+            i += 1;
         }
-        close_block(&mut block, &mut drafts, &text);
+        let end = i;
+        pos = if i < len { i + 1 } else { len };
+        let line = (start as u32, end as u32);
+        if start == end || bytes[start] == b' ' || bytes[start] == b'\t' {
+            // Blank (spaces/tabs only, or empty), or an indented line.
+            if is_blank_range(bytes, line) {
+                // Its fate — interior blank of the open block, or
+                // junk — is decided by the next content line, never
+                // by re-reading forward.
+                if let Some(current) = block.as_mut() {
+                    current.pending_blanks.push(line);
+                }
+                continue;
+            }
+            if let Some(current) = block.as_mut() {
+                let stripped = strip_range(bytes, line);
+                if let Some((name, value)) = attr_line(bytes, stripped) {
+                    current.flush_blanks();
+                    current.scan(bytes, line);
+                    current.open_attr(name, value);
+                } else {
+                    // Continuation: indented lines.
+                    current.flush_blanks();
+                    current.scan(bytes, line);
+                    current.push_line(line);
+                }
+            }
+            // else: junk outside any message — consumed.
+            continue;
+        }
+        let first = bytes[start];
+        if first == b'#' {
+            // A comment ends the block; an unbalanced block's pending
+            // blank run was interior (the reference folds it in
+            // before the comment arrives).
+            if let Some(current) = block.as_mut() {
+                if current.unbalanced() {
+                    current.flush_blanks();
+                }
+            }
+            close_block(&mut block, &mut drafts, &text);
+        } else if first.is_ascii_alphabetic() || first == b'-' {
+            if let Some((id, head)) = id_line(bytes, start, end) {
+                if let Some(current) = block.as_mut() {
+                    if current.unbalanced() {
+                        current.flush_blanks();
+                    }
+                }
+                close_block(&mut block, &mut drafts, &text);
+                block = Some(Block::new(bytes, id, head));
+            } else {
+                continue_or_close(&mut block, &mut drafts, bytes, line, &text);
+            }
+        } else {
+            continue_or_close(&mut block, &mut drafts, bytes, line, &text);
+        }
     }
+    close_block(&mut block, &mut drafts, &text);
     // Append pass: joined sections land at the end of the text.
     let mut messages = Vec::with_capacity(drafts.len());
     for draft in drafts {
@@ -1941,95 +2074,6 @@ fn parse_resource(source: &str) -> Resource {
         messages.push(SpanMessage { id, value, attrs });
     }
     Resource { text, messages }
-}
-
-/// A blank line interior to a message block is pushed into it; a
-/// blank line with no block or no continuation closes the block.
-fn close_or_continue<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    rest: &str,
-    text: &str,
-) {
-    if block.is_none() {
-        close_block(block, drafts, text);
-        return;
-    }
-    // Lookahead: the blank line is interior to the block when a later
-    // line continues it (indented, or the pattern is still
-    // unbalanced); otherwise the message ends here. The scan borrows
-    // forward without consuming.
-    let interior = {
-        let current = block.as_ref().expect("block checked above");
-        let mut found = None;
-        let mut t = rest;
-        while let Some((next, tail)) = next_line(t) {
-            if is_blank(next) {
-                t = tail;
-            } else {
-                found = Some(next);
-                break;
-            }
-        }
-        match found {
-            Some(next) => {
-                next.starts_with(' ') || next.starts_with('\t') || current.unbalanced()
-            }
-            None => false,
-        }
-    };
-    if interior {
-        block
-            .as_mut()
-            .expect("block checked above")
-            .push_line("");
-    } else {
-        close_block(block, drafts, text);
-    }
-}
-
-/// A non-blank, unindented line continues an unbalanced block, ends a
-/// balanced one (the line itself is junk outside any message), or is
-/// junk with no block at all.
-fn continue_or_close<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    line: &'a str,
-    text: &str,
-) {
-    if block.as_ref().map_or(false, |current| current.unbalanced()) {
-        // While the pattern has unbalanced braces, unindented lines
-        // continue it too (a placeable stays open).
-        block
-            .as_mut()
-            .expect("block checked above")
-            .push_line(line);
-    } else if block.is_some() {
-        close_block(block, drafts, text);
-    }
-    // else: junk outside any message — consumed, parsing continues.
-}
-
-/// The next line of `rest` and what follows it — a lazy `split('\n')`
-/// that never materializes the line vector (materializing it dominated
-/// the parse profile: ~970 fat-pointer pushes plus repeated growth).
-/// An exhausted `rest` yields no lines; a final line without a
-/// terminator yields itself and an empty tail.
-fn next_line(rest: &str) -> Option<(&str, &str)> {
-    if rest.is_empty() {
-        return None;
-    }
-    // Lines are short (this corpus averages ~17 bytes), so a plain
-    // byte scan beats memchr's setup per call.
-    let bytes = rest.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'\n' {
-            return Some((&rest[..i], &rest[i + 1..]));
-        }
-        i += 1;
-    }
-    Some((rest, ""))
 }
 
 /// Parser v3 line machine with junk recovery: a message block is its

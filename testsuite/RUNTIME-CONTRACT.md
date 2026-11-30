@@ -1,0 +1,161 @@
+# Runtime contract
+
+How a runtime consumes this suite, and what every file in it means.
+
+## Directory layout
+
+    manifest.json                     # upstream parse-layer classification (generated)
+    semantics/
+      resources/*.ftl                 # resolution-layer source documents
+      expected/core.json              # resolution vectors (generated, machine-readable)
+      expected/errors.json            # error-path vectors (generated, machine-readable)
+    upstream/
+      fixtures/*.ftl + *.json         # projectfluent/fluent parse fixtures + AST dumps
+      behavior/*.yaml                 # fluent-rs resolution ("behavior") suite
+      behavior/defaults.yaml          # behavior suite defaults
+      behavior/legacy-2019/           # frozen 2019 .ftl + .json behavior pairs (historical)
+      IMPORT.md, LICENSE, NOTICE      # upstream parse-layer provenance + licensing
+      behavior/IMPORT.md              # upstream behavior-layer provenance + licensing
+      behavior/LICENSE-APACHE-fluent-rs
+
+All paths are relative to the suite root. Runtime repos vendor the
+suite with this layout verbatim, as the `testsuite/` directory at the
+runtime repository root — tests reference fixtures through those paths
+(for example `testsuite/semantics/resources/features.ftl`).
+
+## Classification manifest (`manifest.json`)
+
+One entry per upstream parse fixture, keyed by file name:
+
+```json
+{
+  "any_char.ftl": {
+    "upstream_entries": { "valid": 3, "junk": 0 },
+    "upstream": "valid",
+    "rhoella": "accept",
+    "status": "conformant"
+  }
+}
+```
+
+- `upstream_entries` — the valid/Junk entry counts from the official
+  upstream AST dump (`upstream/fixtures/<name>.json`).
+- `upstream` — `valid` (no junk entries), `invalid` (no valid entries)
+  or `mixed`.
+- `rhoella` — `accept` if the reference parser parses the whole file,
+  `reject` if it raises.
+- `status` — the classification: `conformant`, `gap`, `partial-gap` or
+  `lenient` (definitions in the suite README).
+
+The manifest is generated, not hand-written: `tools/gen_manifest.rb`
+in the [rhoella/rhoella](https://github.com/rhoella/rhoella) monorepo
+triages every fixture against the Ruby reference and rewrites it. A
+runtime asserting parity must reproduce these classifications exactly;
+a committed manifest change that reflects engine drift fails the suite.
+
+## Behavior fixtures (`upstream/behavior/*.yaml`)
+
+The fluent-rs resolution suite, imported verbatim. Schema (full
+definition in `upstream/behavior/IMPORT.md`):
+
+```yaml
+suites:            # named, recursively nested test groups
+  - name: <suite name>
+    resources:     # FTL sources added to every bundle in this scope
+      - source: |-
+          foo = Foo {$num}
+    bundles:       # optional bundle configuration for this scope
+    tests:
+      - name: <test name>
+        skip: true        # optional: upstream-marked divergent case
+        resources: [...]
+        asserts:
+          - id: foo                 # message or term id ("-brand")
+            attribute: attr         # optional
+            args: {num: 3}          # optional external arguments
+            value: <expected rendered string>
+            errors: [...]           # expected resolution errors, in order
+```
+
+`defaults.yaml` holds the suite defaults (`useIsolating: false`,
+`locales: [en-US]`).
+
+### Documented skip classes
+
+The minimal engine subset covers the suite minus builtins, plural
+categories, isolation and transform. Suites and asserts outside the
+subset are skipped EXPLICITLY — a runner may not skip silently. The
+reference runner (`tools/run_behavior.rb` in rhoella/rhoella) defines
+the classes:
+
+1. **Registered builtins** — suites or asserts needing a function
+   registry (`functions_runtime`; IDENTITY/NUMBER/CONCAT call cases:
+   "can be a positional argument", "accepts strings", "the arity",
+   and so on). Only the unregistered-fallback asserts run.
+2. **Plural categories** — number selectors matching CLDR plural
+   categories (`isolating`-adjacent cases in `select_expression`,
+   `literals`, `primitives`; recognized by the markers "matches plural
+   categories", "the plural category forms" and the path rule
+   "plural categor"). Exact-match selector cases still run.
+3. **Isolation / transform** — the `isolating` suite (U+2068/U+2069
+   placeable isolation) and the `transform` suite (case transform).
+4. **Null-value divergence** — direct format of a no-value message
+   ("returns the null value" asserts): the minimal engine raises,
+   fluent.js returns null, fluent-rs renders "Foo".
+5. Whole suites `bomb`, `context` and `values_format` exercise error
+   shape and bundle API surface outside the minimal subset.
+
+At the `v0.1.0` snapshot the reference runner counts 123 asserts
+passing, 56 skipped (out of subset). Every port runner must report the
+same counts against the same pinned snapshot.
+
+## Parity vectors (`semantics/expected/`)
+
+Machine-readable resolution vectors generated by the Ruby reference —
+never hand-written. Two files:
+
+- `core.json` — case id → `{ "message", "vars", "expected" }`:
+  formatting, placeables, references, selectors, escapes,
+  missing-variable fallback, term parameters, attribute references,
+  depth chains.
+- `errors.json` — case id → `{ "message", "vars", "error" }`: unknown
+  messages, cycles, select-without-default; `error` is the reference
+  error class name.
+
+A conforming runtime loads `semantics/resources/<resource>.ftl`,
+formats each case, and reproduces the map byte-for-byte. The vectors
+are regenerated by `tools/gen_vectors.rb` in the rhoella/rhoella
+monorepo (`ruby tools/gen_vectors.rb` from the monorepo root); the
+committed vectors must always equal the regeneration output of the
+pinned reference. The `v0.1.0` vectors were generated by
+rhoella/rhoella at commit `198ad134dc52ed4dd355bad7369f1cb6ec0d7036`
+(2026-11-29).
+
+## How a runtime consumes the suite
+
+1. Vendor this repository's content as the `testsuite/` directory at
+   the runtime repository root, pinned to a `v`-prefixed tag of this
+   repository.
+2. In CI, clone this repository at the pinned tag and verify the
+   vendored copy:
+
+       git clone https://github.com/rhoella/rhoella-testsuite.git ../rhoella-testsuite
+       git -C ../rhoella-testsuite checkout --detach "$TESTSUITE_REF"
+       diff -r testsuite ../rhoella-testsuite
+
+3. Run the runtime's parity suite against the vendored copy: its
+   upstream classifications must match `manifest.json` exactly and its
+   resolutions must reproduce `semantics/expected/` byte-for-byte.
+
+The diff gate fails loudly on drift; refresh the vendored copy only by
+re-syncing from a published tag of this repository.
+
+## Versioning
+
+- `VERSION` — the current suite version (`0.1.0`).
+- Tags — `v`-prefixed (`v0.1.0`), annotated, one per content tranche.
+- Consumers pin a tag (`TESTSUITE_REF`) and bump it deliberately with
+  each adopted tranche; a tag is immutable once published.
+- Content changes are developed in the rhoella/rhoella monorepo
+  working copy (`testsuite/`), verified there by the reference tools,
+  then published here as the next version.

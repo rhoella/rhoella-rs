@@ -1,11 +1,12 @@
 name: CI
 
-# SSOT contract: this repo vendors the rhoella testsuite at a pinned
-# ref of rhoella/rhoella (the arbiter). The diff gate fails loudly on
-# drift; the parity + conformance suites then run against the vendored
-# copy.
+# Testsuite contract: this repo vendors the rhoella testsuite at a
+# pinned ref of rhoella/rhoella-testsuite (the published snapshot of
+# the rhoella/rhoella working copy, the arbiter). The diff gate fails
+# loudly on drift; the parity + conformance suites then run against the
+# vendored copy.
 env:
-  RHOELLA_REF: "94b39de3a3c0bdda8791f5453957c1f818598cb2"
+  TESTSUITE_REF: "v0.1.0"
 
 on:
   push:
@@ -17,16 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Clone the SSOT (rhoella/rhoella) at $RHOELLA_REF
+      - name: Clone the testsuite (rhoella/rhoella-testsuite) at $TESTSUITE_REF
         run: |
-          git clone https://github.com/rhoella/rhoella.git ../rhoella
-          git -C ../rhoella checkout --detach "$RHOELLA_REF"
-      - name: Verify the vendored testsuite matches the SSOT
-        run: diff -r testsuite ../rhoella/testsuite
+          git clone https://github.com/rhoella/rhoella-testsuite.git ../rhoella-testsuite
+          git -C ../rhoella-testsuite checkout --detach "$TESTSUITE_REF"
+      - name: Verify the vendored testsuite matches the testsuite repo
+        run: diff -r testsuite ../rhoella-testsuite
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test
       # Layer 2: the fluent-rs behavior fixtures against the crate
       # engine (tests/behavior.rs), counted against the Ruby reference
-      # runner — 115 pass / 51 skipped at the pinned SSOT ref.
+      # runner — 123 pass / 56 skipped.
       - name: Upstream behavior conformance
         run: cargo test --test behavior -- --nocapture

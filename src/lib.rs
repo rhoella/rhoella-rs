@@ -47,6 +47,17 @@ use std::collections::HashMap;
 pub enum FluentError {
     Parse(String),
     Resolution(String),
+    /// A registered function rejected its arguments (wrong arity,
+    /// non-numeric input) — the formatter renders the function-name
+    /// fallback `FN()` (no braces); any other error propagates.
+    Function(String),
+    /// The sealed CLDR package cannot serve a request (no data
+    /// installed, a locale or ruleset it does not carry, a checksum
+    /// mismatch against the manifest seal) — loud, never silently
+    /// wrong.
+    Cldr(String),
+    /// Rule syntax beyond the RBNF evaluator's documented subset.
+    UnsupportedRule(String),
 }
 
 impl std::fmt::Display for FluentError {
@@ -54,6 +65,9 @@ impl std::fmt::Display for FluentError {
         match self {
             FluentError::Parse(m) => write!(f, "ParseError: {m}"),
             FluentError::Resolution(m) => write!(f, "ResolutionError: {m}"),
+            FluentError::Function(m) => write!(f, "FunctionError: {m}"),
+            FluentError::Cldr(m) => write!(f, "CldrError: {m}"),
+            FluentError::UnsupportedRule(m) => write!(f, "UnsupportedRuleError: {m}"),
         }
     }
 }
@@ -61,10 +75,15 @@ impl std::fmt::Display for FluentError {
 impl std::error::Error for FluentError {}
 
 impl FluentError {
+    /// The reference error class name ("ParseError", "ResolutionError",
+    /// "FunctionError", "CldrError", "UnsupportedRuleError").
     pub fn kind(&self) -> &'static str {
         match self {
             FluentError::Parse(_) => "ParseError",
             FluentError::Resolution(_) => "ResolutionError",
+            FluentError::Function(_) => "FunctionError",
+            FluentError::Cldr(_) => "CldrError",
+            FluentError::UnsupportedRule(_) => "UnsupportedRuleError",
         }
     }
 }
@@ -218,9 +237,250 @@ impl Default for Store {
     }
 }
 
-#[derive(Debug, Default, Clone)]
+#[derive(Default, Clone)]
 pub struct Bundle {
     store: std::cell::RefCell<Store>,
+    /// The function registry: the ONLY source of function behavior —
+    /// an unregistered name keeps the `{FN()}` fallback. `None` means
+    /// the default registry (constructed lazily, so Bundle
+    /// construction stays allocation-free — the bench gate).
+    functions: Option<std::sync::Arc<FunctionMap>>,
+}
+
+/// A registered function callable (the reference:
+/// `callable.call(*positional, **named)` — rendered positional
+/// arguments and named options as strings in, rendered string out).
+/// A `FunctionError` renders the bare `FN()` fallback; any other
+/// error propagates, because it is a bug in the callable.
+pub type RhoellaFunction =
+    dyn Fn(&[String], &HashMap<String, String>) -> Result<String, FluentError> + Send + Sync;
+
+pub type FunctionMap = HashMap<String, std::sync::Arc<RhoellaFunction>>;
+
+/// The default function registry a Bundle starts with: the ISO-style
+/// set the fleet needs first (the reference's `Functions::DEFAULT`).
+/// Registration is explicit — a Bundle's registry is the ONLY source
+/// of function behavior, and an unregistered name keeps the `{FN()}`
+/// fallback. Hosts add their own with `Bundle::register`.
+pub fn default_functions() -> &'static FunctionMap {
+    static DEFAULT: std::sync::OnceLock<FunctionMap> = std::sync::OnceLock::new();
+    DEFAULT.get_or_init(|| {
+        let mut map = FunctionMap::new();
+        map.insert("NUMBER".into(), std::sync::Arc::new(number_function));
+        map.insert("SPELLOUT".into(), std::sync::Arc::new(spellout_function));
+        map.insert("ORDINAL".into(), std::sync::Arc::new(ordinal_function));
+        map.insert("LIST".into(), std::sync::Arc::new(list_function));
+        map
+    })
+}
+
+impl Bundle {
+    /// The bundle's registry (the default registry when none was
+    /// supplied or registered into).
+    pub fn functions(&self) -> &FunctionMap {
+        self.functions.as_deref().unwrap_or_else(|| default_functions())
+    }
+
+    /// Register a function callable. Registered functions participate
+    /// in call expressions `{ FN($x, opt: "v") }`.
+    pub fn register(
+        &mut self,
+        name: impl Into<String>,
+        callable: std::sync::Arc<RhoellaFunction>,
+    ) -> &mut Self {
+        let mut map = self.functions().clone();
+        map.insert(name.into(), callable);
+        self.functions = Some(std::sync::Arc::new(map));
+        self
+    }
+
+    /// Overrides the registry wholesale (the reference's
+    /// `Bundle.new(functions: {})` — an empty map keeps the `{FN()}`
+    /// fallback for every name).
+    pub fn set_functions(&mut self, map: FunctionMap) -> &mut Self {
+        self.functions = Some(std::sync::Arc::new(map));
+        self
+    }
+}
+
+/// Renders an option lookup the way Ruby's `digits(opts[key]) || d`
+/// does — 0 is truthy there, so only a missing/non-integer option
+/// falls back.
+fn option_digits(named: &HashMap<String, String>, key: &str) -> Option<i64> {
+    named.get(key).and_then(|text| {
+        let trimmed = text.trim();
+        let body = trimmed.strip_prefix('-').unwrap_or(trimmed);
+        if !body.is_empty() && body.bytes().all(|b| b.is_ascii_digit()) {
+            trimmed.parse().ok()
+        } else {
+            None
+        }
+    })
+}
+
+/// NUMBER: fluent NUMBER semantics for the default en-US locale —
+/// group separators every three integer digits, half-up rounding to
+/// `maximumFractionDigits` (default 3, the Intl default), zero-padded
+/// to `minimumFractionDigits` (default 0) and `minimumIntegerDigits`
+/// (default 1). `useGrouping: false` disables the separators; unknown
+/// options are ignored. The value is decimal-string math — no Float
+/// precision artifacts (i128 arithmetic, exact).
+pub fn number_function(
+    positional: &[String],
+    named: &HashMap<String, String>,
+) -> Result<String, FluentError> {
+    let value = positional.first().map(String::as_str).unwrap_or("");
+    let trimmed = value.trim();
+    let (sign_part, rest) = match trimmed.strip_prefix('-') {
+        Some(body) => ("-", body),
+        None => ("", trimmed),
+    };
+    let (int_part, frac_part) = match rest.split_once('.') {
+        Some((int_part, frac_part))
+            if !int_part.is_empty()
+                && int_part.bytes().all(|b| b.is_ascii_digit())
+                && frac_part.bytes().all(|b| b.is_ascii_digit()) =>
+        {
+            (int_part, frac_part)
+        }
+        _ if !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_digit()) => (rest, ""),
+        _ => {
+            return Err(FluentError::Function(format!(
+                "NUMBER expects a number, got {value:?}"
+            )))
+        }
+    };
+    let max_digits = option_digits(named, "maximumFractionDigits").unwrap_or(3);
+    let min_digits = option_digits(named, "minimumFractionDigits").unwrap_or(0);
+    let mut max_frac = max_digits.max(0) as usize;
+    let min_frac = min_digits.max(0) as usize;
+    if max_frac < min_frac {
+        max_frac = min_frac;
+    }
+
+    // Round the magnitude half-up at max_frac fraction digits: keep
+    // int+frac padded to exactly int.len + max_frac digits, look at
+    // the first dropped digit.
+    let padded_frac = format!("{frac_part:0<width$}", width = max_frac);
+    let all = format!("{int_part}{padded_frac}");
+    let keep = int_part.len() + max_frac;
+    let dropped = all.as_bytes().get(keep).map(|b| b - b'0');
+    let kept = all[..keep.min(all.len())].trim_start_matches('0');
+    let mut scaled: i128 = if kept.is_empty() { 0 } else { kept.parse().unwrap_or(0) };
+    if dropped.is_some_and(|digit| digit >= 5) {
+        scaled += 1;
+    }
+    let scale = 10i128.pow(max_frac as u32);
+    let mut frac_str = if max_frac > 0 {
+        format!("{:0>width$}", (scaled % scale) as u64, width = max_frac)
+    } else {
+        String::new()
+    };
+    let mut int_str = (scaled / scale).to_string();
+
+    frac_str = frac_str.trim_end_matches('0').to_string();
+    if frac_str.len() < min_frac {
+        frac_str = format!("{frac_str:0<width$}", width = min_frac);
+    }
+    let min_int = option_digits(named, "minimumIntegerDigits").unwrap_or(1).max(0) as usize;
+    int_str = format!("{int_str:0>width$}", width = min_int);
+    let grouping = named
+        .get("useGrouping")
+        .map(|value| value.to_lowercase())
+        .unwrap_or_default();
+    if grouping != "false" {
+        int_str = group_thousands(&int_str);
+    }
+    Ok(format!(
+        "{sign_part}{int_str}{}",
+        if frac_str.is_empty() {
+            String::new()
+        } else {
+            format!(".{frac_str}")
+        }
+    ))
+}
+
+fn group_thousands(digits: &str) -> String {
+    let bytes = digits.as_bytes();
+    let mut grouped = String::with_capacity(digits.len() + digits.len() / 3);
+    for (i, byte) in bytes.iter().enumerate() {
+        if i > 0 && (bytes.len() - i) % 3 == 0 {
+            grouped.push(',');
+        }
+        grouped.push(*byte as char);
+    }
+    grouped
+}
+
+/// SPELLOUT: RBNF-backed number spelling over the sealed CLDR
+/// package — `SPELLOUT($n, locale: "ja", ruleset: "spellout-cardinal")`.
+/// Invalid number arguments raise FunctionError (the `SPELLOUT()`
+/// fallback); a locale or ruleset the package lacks, or rule syntax
+/// the evaluator does not implement, raises CldrError — loud, never
+/// silently wrong.
+pub fn spellout_function(
+    positional: &[String],
+    named: &HashMap<String, String>,
+) -> Result<String, FluentError> {
+    let value = positional.first().map(String::as_str).unwrap_or("");
+    let locale = named.get("locale").cloned().unwrap_or_else(|| "en-US".into());
+    let ruleset = named
+        .get("ruleset")
+        .cloned()
+        .unwrap_or_else(|| "spellout-cardinal".into());
+    cldr::spellout(integer_argument("SPELLOUT", value)?, &locale, &ruleset)
+}
+
+/// ORDINAL: the spellout-ordinal surface ("1st"→"first", ja "第…"),
+/// defaulting to the locale's citation ordinal role.
+pub fn ordinal_function(
+    positional: &[String],
+    named: &HashMap<String, String>,
+) -> Result<String, FluentError> {
+    let value = positional.first().map(String::as_str).unwrap_or("");
+    let locale = named.get("locale").cloned().unwrap_or_else(|| "en-US".into());
+    let ruleset = named
+        .get("ruleset")
+        .cloned()
+        .unwrap_or_else(|| "spellout-ordinal".into());
+    cldr::spellout(integer_argument("ORDINAL", value)?, &locale, &ruleset)
+}
+
+fn integer_argument(name: &str, value: &str) -> Result<i128, FluentError> {
+    let trimmed = value.trim();
+    let body = trimmed.strip_prefix('-').unwrap_or(trimmed);
+    if body.is_empty() || !body.bytes().all(|b| b.is_ascii_digit()) {
+        return Err(FluentError::Function(format!(
+            "{name} expects a number, got {value:?}"
+        )));
+    }
+    trimmed
+        .parse::<i128>()
+        .map_err(|_| FluentError::Function(format!("expects an integer, got {value:?}")))
+}
+
+/// LIST: fluent's list-conjunction builtin over the baked CLDR
+/// listPatterns — `LIST($items, conj: "and"/"or"/"unit")` joins
+/// already-localized items with the locale's start/middle/end/"2"
+/// pairs (the host localizes; rhoella only joins). Items arrive as a
+/// Fluent list variable (rendered ", "-joined — the formatter's join
+/// convention) or a literal string of the same shape; locales the
+/// package lacks fall back to the bare ", " join.
+pub fn list_function(
+    positional: &[String],
+    named: &HashMap<String, String>,
+) -> Result<String, FluentError> {
+    let value = positional.first().map(String::as_str).unwrap_or("");
+    let items: Vec<&str> = if value.is_empty() {
+        Vec::new()
+    } else {
+        value.split(", ").collect()
+    };
+    let locale = named.get("locale").cloned().unwrap_or_else(|| "en-US".into());
+    let conj = named.get("conj").cloned().unwrap_or_else(|| "and".into());
+    let style = named.get("style").cloned().unwrap_or_else(|| "standard".into());
+    cldr::list(&items, &locale, &conj, &style)
 }
 
 /// A message block under construction: the id line plus its
@@ -2102,23 +2362,28 @@ impl Bundle {
         id: &str,
         vars: &HashMap<String, String>,
         attribute: Option<&str>,
-    ) -> Result<String, FluentError> {
+    ) -> Result<Option<String>, FluentError> {
         // Catalog patterns are short; 32 bytes absorbs most outputs
         // without the growth ladder (8 -> 16 -> 32 -> 64).
         let mut out = String::with_capacity(32);
-        self.format_into(id, vars, attribute, &mut out)?;
-        Ok(out)
+        match self.format_into(id, vars, attribute, &mut out)? {
+            Some(_) => Ok(Some(out)),
+            None => Ok(None),
+        }
     }
 
     /// Formats into a caller-provided buffer and returns the number of
-    /// bytes appended — the allocation-free core of `format`.
+    /// bytes appended — the allocation-free core of `format`. `None`
+    /// is the null value: a direct format of a no-value message
+    /// (upstream NoValue) appends nothing (the conformed ruling; the
+    /// `Option` distinction lives in `format`).
     pub fn format_into(
         &self,
         id: &str,
         vars: &HashMap<String, String>,
         attribute: Option<&str>,
         out: &mut String,
-    ) -> Result<usize, FluentError> {
+    ) -> Result<Option<usize>, FluentError> {
         let before = out.len();
         let messages = self.indexed();
         let message = messages
@@ -2136,9 +2401,11 @@ impl Bundle {
             },
         };
         let Some(pattern) = pattern else {
-            return Err(FluentError::Resolution(format!(
-                "message {id:?} has no value"
-            )));
+            // The null value ruling: a direct format of a message with
+            // no value is the null — fluent.js and fluent-rs
+            // semantics. Unknown messages and unknown attributes still
+            // raise.
+            return Ok(None);
         };
         // Direct attribute formatting starts a fresh resolution scope
         // with no entry frame. Value formats seed the root frame; the
@@ -2161,9 +2428,10 @@ impl Bundle {
             local: Vec::new(),
             term_scope: false,
             budget: &budget,
+            functions: self.functions(),
         };
         formatter.format_pattern(pattern, &mut scope, out)?;
-        Ok(out.len() - before)
+        Ok(Some(out.len() - before))
     }
 }
 
@@ -2185,6 +2453,7 @@ pub fn format(
         local: Vec::new(),
         term_scope: false,
         budget: &budget,
+        functions: default_functions(),
     };
     let mut out = String::new();
     let mut scope = Scope {
@@ -2256,6 +2525,9 @@ struct Formatter<'a, 'v> {
     /// semantics — externals are not inherited into term resolution).
     term_scope: bool,
     budget: &'a Budget,
+    /// The bundle's function registry (the ONLY source of function
+    /// behavior).
+    functions: &'a FunctionMap,
 }
 
 impl<'a, 'v> Formatter<'a, 'v> {
@@ -2315,10 +2587,8 @@ impl<'a, 'v> Formatter<'a, 'v> {
                 Element::TermAttr { id, attr, args } => {
                     self.format_term_attr(id, attr, args.as_ref(), scope, out)?
                 }
-                Element::FuncRef { name, .. } => {
-                    out.push('{');
-                    out.push_str(name);
-                    out.push_str("()}");
+                Element::FuncRef { name, args } => {
+                    self.format_function(name, args, scope, out)?;
                 }
                 Element::Select {
                     selector,
@@ -2431,6 +2701,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             local,
             term_scope: true,
             budget: self.budget,
+            functions: self.functions,
         }
         .format_pattern(pattern, scope, out);
         scope.pop();
@@ -2472,6 +2743,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             local,
             term_scope: true,
             budget: self.budget,
+            functions: self.functions,
         }
         .format_pattern(elements, scope, out);
         scope.pop();
@@ -2498,6 +2770,49 @@ impl<'a, 'v> Formatter<'a, 'v> {
             }
         }
         Ok(local)
+    }
+
+    /// A function call resolves through the bundle's registry: an
+    /// unregistered name renders the unknown-function fallback
+    /// `{FN()}` (name only, per upstream); a registered callable
+    /// receives the rendered positional arguments and named options,
+    /// and a FunctionError renders the argument-error fallback `FN()`
+    /// (no braces, per upstream's arity fixture).
+    fn format_function<'s>(
+        &self,
+        name: &str,
+        args: &'s CallArgs,
+        scope: &mut Scope<'s>,
+        out: &mut String,
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
+        let Some(callable) = self.functions.get(name) else {
+            out.push('{');
+            out.push_str(name);
+            out.push_str("()}");
+            return Ok(());
+        };
+        let mut positional = Vec::with_capacity(args.positional.len());
+        for element in &args.positional {
+            let mut rendered = String::new();
+            self.render_arg(element, scope, &mut rendered)?;
+            positional.push(rendered);
+        }
+        let mut named = HashMap::new();
+        for (key, element) in &args.named {
+            let mut rendered = String::new();
+            self.render_arg(element, scope, &mut rendered)?;
+            named.insert(key.clone(), rendered);
+        }
+        match callable(&positional, &named) {
+            Ok(rendered) => out.push_str(&rendered),
+            Err(FluentError::Function(_)) => out.push_str(&format!("{name}()")),
+            Err(error) => return Err(error),
+        }
+        Ok(())
     }
 
     fn format_select<'s>(
@@ -2570,4 +2885,74 @@ impl<'a, 'v> Formatter<'a, 'v> {
             other => self.format_pattern(std::slice::from_ref(other), scope, out),
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// The CLDR engine API (Kaleidl-style module functions): the audited
+// surface every consumer of the twitter_cldr replacement calls. The
+// data lives in the optional rhoella-cldr data (or any directory the
+// host supplies); without it these raise the named CldrError — loud,
+// never silently wrong.
+// ---------------------------------------------------------------------------
+
+mod cldr;
+mod plural_rules;
+mod rbnf;
+mod sha256;
+
+pub mod cldr_data {
+    //! The sealed-package loader (the reference's `Rhoella::Cldr`).
+    pub use crate::cldr::{
+        calendar_symbols, list, list_patterns, load_cldr_data, locales, plural_rules,
+        release, rbnf, set_data_dir, spellout, verify,
+    };
+}
+
+/// RBNF-backed number spelling: spellout(42, "ja", "spellout-cardinal")
+/// → "四十二". Raises CldrError for locales or rulesets the package
+/// lacks and for rule syntax beyond the evaluator's documented subset
+/// — never silently wrong.
+pub fn spellout(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    cldr::spellout(number, locale, ruleset)
+}
+
+/// The ordinal surface: ordinal(1, "en-US", "spellout-ordinal") →
+/// "first".
+pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    cldr::ordinal(number, locale, ruleset)
+}
+
+/// The gregorian calendar symbol tables for a locale: months, days,
+/// dayPeriods — wide/abbreviated contexts under their CLDR keys.
+pub fn calendar_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::calendar_symbols(locale)
+}
+
+/// The CLDR plural category for a number in a locale (delegates to
+/// the package-fed evaluator behind the plural selectors).
+/// `plural_type` selects the CLDR table: "cardinal" (default) or
+/// "ordinal".
+pub fn plural_category(
+    number: &str,
+    locale: &str,
+    plural_type: &str,
+) -> Result<String, FluentError> {
+    plural_rules::category(number, locale, plural_type)
+}
+
+/// Join already-localized items with the locale's baked listPattern
+/// (the host localizes; rhoella only joins).
+pub fn list(
+    items: &[&str],
+    locale: &str,
+    conj: &str,
+    style: &str,
+) -> Result<String, FluentError> {
+    cldr::list(items, locale, conj, style)
+}
+
+/// Point the loader at an explicit rhoella-cldr data directory and
+/// verify the seal eagerly.
+pub fn load_cldr_data(path: impl AsRef<std::path::Path>) -> Result<(), FluentError> {
+    cldr::load_cldr_data(path)
 }

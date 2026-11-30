@@ -20,8 +20,19 @@ attr-selector = { -brand.kind ->
 
 missing-attr-ref = See { brand-msg.absent } here.
 
-func-unknown = N { NUMBER($n, min: 2) }
+func-unknown = N { UNREGISTERED($n, min: 2) }
 func-missing-var = { FN($absent) }
+func-number = N { NUMBER($n) }
+func-number-fraction = N { NUMBER($n, minimumFractionDigits: 2) }
+func-number-grouping = N { NUMBER($n) }
+select-plural = { $n ->
+    [one] one item
+   *[other] many items
+}
+select-plural-exact = { $n ->
+    [3] exactly three
+   *[other] many items
+}
 
 unicode-U-escape = {"\U01F602"}
 unicode-u-escape = {"A"}
@@ -46,7 +57,7 @@ literal-number-selector = { 1 ->
    [1] One
   *[other] Other
 }
-null-value-message
+null-value-message =
   .attr = the attribute
 null-value-ref = Before { null-value-message } After
 attr-self-value = Qux

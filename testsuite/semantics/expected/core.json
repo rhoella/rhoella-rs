@@ -88,7 +88,7 @@
   "empty": {
     "message": "empty",
     "vars": {},
-    "error": "ResolutionError"
+    "expected": null
   },
   "only-continuation": {
     "message": "only-continuation",
@@ -130,12 +130,66 @@
     "vars": {
       "n": 3
     },
-    "expected": "N {NUMBER()}"
+    "expected": "N {UNREGISTERED()}"
   },
   "func-missing-var": {
     "message": "func-missing-var",
     "vars": {},
     "expected": "{FN()}"
+  },
+  "func-number": {
+    "message": "func-number",
+    "vars": {
+      "n": 3
+    },
+    "expected": "N 3"
+  },
+  "func-number-fraction": {
+    "message": "func-number-fraction",
+    "vars": {
+      "n": 3
+    },
+    "expected": "N 3.00"
+  },
+  "func-number-grouping": {
+    "message": "func-number-grouping",
+    "vars": {
+      "n": "1234.5"
+    },
+    "expected": "N 1,234.5"
+  },
+  "select-plural-one": {
+    "message": "select-plural",
+    "vars": {
+      "n": 1
+    },
+    "expected": "one item"
+  },
+  "select-plural-other": {
+    "message": "select-plural",
+    "vars": {
+      "n": 2
+    },
+    "expected": "many items"
+  },
+  "select-plural-decimal": {
+    "message": "select-plural",
+    "vars": {
+      "n": "1.5"
+    },
+    "expected": "many items"
+  },
+  "select-plural-exact": {
+    "message": "select-plural-exact",
+    "vars": {
+      "n": "3"
+    },
+    "expected": "exactly three"
+  },
+  "null-value-direct": {
+    "message": "null-value-message",
+    "vars": {},
+    "expected": null
   },
   "unicode-U-escape": {
     "message": "unicode-U-escape",
@@ -188,5 +242,145 @@
     "message": "attr-self-ref",
     "vars": {},
     "expected": "See Qux Attribute."
+  },
+  "cldr-clause": {
+    "message": "clause",
+    "vars": {
+      "n": 42
+    },
+    "expected": "Clause forty-two"
+  },
+  "cldr-clause-ja": {
+    "message": "clause-ja",
+    "vars": {
+      "n": 42
+    },
+    "expected": "Clause 四十二"
+  },
+  "cldr-clause-zh": {
+    "message": "clause-zh",
+    "vars": {
+      "n": 42
+    },
+    "expected": "Clause 四十二"
+  },
+  "cldr-clause-big": {
+    "message": "clause-big",
+    "vars": {
+      "n": 12345
+    },
+    "expected": "Clause 一万二千三百四十五"
+  },
+  "cldr-clause-negative": {
+    "message": "clause-negative",
+    "vars": {
+      "n": -3
+    },
+    "expected": "Clause minus three"
+  },
+  "cldr-annex": {
+    "message": "annex",
+    "vars": {
+      "n": 3
+    },
+    "expected": "Annex third"
+  },
+  "cldr-annex-de": {
+    "message": "annex-de",
+    "vars": {
+      "n": 9
+    },
+    "expected": "Annex neunte"
+  },
+  "cldr-annex-ja": {
+    "message": "annex-ja",
+    "vars": {
+      "n": 3
+    },
+    "expected": "Annex 第三"
+  },
+  "cldr-annex-hundred": {
+    "message": "annex-hundred",
+    "vars": {
+      "n": 100
+    },
+    "expected": "Annex ein­hundertste"
+  },
+  "cldr-refs": {
+    "message": "refs",
+    "vars": {
+      "items": [
+        "ISO",
+        "IEC",
+        "ITU"
+      ]
+    },
+    "expected": "See ISO, IEC, and ITU"
+  },
+  "cldr-refs-or": {
+    "message": "refs-or",
+    "vars": {
+      "items": [
+        "ISO",
+        "IEC",
+        "ITU"
+      ]
+    },
+    "expected": "See ISO, IEC, or ITU"
+  },
+  "cldr-refs-ja": {
+    "message": "refs-ja",
+    "vars": {
+      "items": [
+        "ISO",
+        "IEC",
+        "ITU"
+      ]
+    },
+    "expected": "See ISO、IEC、ITU"
+  },
+  "cldr-refs-zh": {
+    "message": "refs-zh",
+    "vars": {
+      "items": [
+        "ISO",
+        "IEC",
+        "ITU"
+      ]
+    },
+    "expected": "See ISO、IEC和ITU"
+  },
+  "cldr-refs-single": {
+    "message": "refs-single",
+    "vars": {
+      "items": [
+        "ISO"
+      ]
+    },
+    "expected": "See ISO"
+  },
+  "cldr-refs-unknown-locale": {
+    "message": "refs-unknown-locale",
+    "vars": {
+      "items": [
+        "ISO",
+        "IEC"
+      ]
+    },
+    "expected": "See ISO, IEC"
+  },
+  "cldr-spellout-fallback": {
+    "message": "spellout-fallback",
+    "vars": {
+      "n": "soon"
+    },
+    "expected": "SPELLOUT()"
+  },
+  "cldr-ordinal-fallback": {
+    "message": "ordinal-fallback",
+    "vars": {
+      "n": 1.5
+    },
+    "expected": "ORDINAL()"
   }
 }

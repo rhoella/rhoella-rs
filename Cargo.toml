@@ -6,13 +6,19 @@ description = "Rhoella — a minimal Fluent (FTL) engine for Metanorma (from the
 license = "BSD-2-Clause"
 repository = "https://github.com/rhoella/rhoella-rs"
 homepage = "https://www.rhoella.org"
-exclude = ["testsuite/**", ".github/**"]
+exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**"]
 
 [lib]
 path = "src/lib.rs"
 
-# The library itself is dependency-free; the parity and behavior
-# conformance suites drive it from the tests below.
+# The engine core is dependency-free; the optional CLDR loader reads
+# the sealed manifest with serde_json (preserve_order keeps the CLDR
+# evaluation order of the plural tables intact) and hashes the seals
+# with the in-crate sha256.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

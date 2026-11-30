@@ -1,7 +1,16 @@
 use rhoella::Bundle;
 use std::collections::HashMap;
+use std::path::Path;
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"));
+
+// The cldr-* vectors render SPELLOUT/ORDINAL/LIST through the default
+// registry: the sealed data package must be attached first (the test
+// fixture copy — rhoella-cldr v0.1.0 bytes — until the package is cut).
+fn attach_cldr_data() {
+    rhoella::load_cldr_data(Path::new(&format!("{ROOT}/tests/cldr-data")))
+        .expect("the sealed cldr fixtures verify");
+}
 
 // Mirrors tools/gen_vectors.rb: the resource each core vector runs
 // against (default: core.ftl).
@@ -13,6 +22,14 @@ const CORE_RESOURCES: &[(&str, &str)] = &[
     ("missing-attr-ref", "testsuite/semantics/resources/features.ftl"),
     ("func-unknown", "testsuite/semantics/resources/features.ftl"),
     ("func-missing-var", "testsuite/semantics/resources/features.ftl"),
+    ("func-number", "testsuite/semantics/resources/features.ftl"),
+    ("func-number-fraction", "testsuite/semantics/resources/features.ftl"),
+    ("func-number-grouping", "testsuite/semantics/resources/features.ftl"),
+    ("select-plural-one", "testsuite/semantics/resources/features.ftl"),
+    ("select-plural-other", "testsuite/semantics/resources/features.ftl"),
+    ("select-plural-decimal", "testsuite/semantics/resources/features.ftl"),
+    ("select-plural-exact", "testsuite/semantics/resources/features.ftl"),
+    ("null-value-direct", "testsuite/semantics/resources/features.ftl"),
     ("unicode-U-escape", "testsuite/semantics/resources/features.ftl"),
     ("unicode-u-escape", "testsuite/semantics/resources/features.ftl"),
     ("deep-chain", "testsuite/semantics/resources/depth.ftl"),
@@ -23,6 +40,36 @@ const CORE_RESOURCES: &[(&str, &str)] = &[
     ("literal-number-selector", "testsuite/semantics/resources/features.ftl"),
     ("null-value-ref", "testsuite/semantics/resources/features.ftl"),
     ("attr-self-ref", "testsuite/semantics/resources/features.ftl"),
+    ("cldr-clause", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-clause-ja", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-clause-zh", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-clause-big", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-clause-negative", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-annex", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-annex-de", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-annex-ja", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-annex-hundred", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-refs", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-refs-or", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-refs-ja", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-refs-zh", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-refs-single", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-refs-unknown-locale", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-spellout-fallback", "testsuite/semantics/resources/cldr.ftl"),
+    ("cldr-ordinal-fallback", "testsuite/semantics/resources/cldr.ftl"),
+];
+
+// Explicit skip class (the behavior runners' law: skipped vectors are
+// documented, never silent): the rhoella/rhoella#21 registry-wave
+// vectors — the plural-category SELECTORS (a numeric selector falling
+// back to the CLDR category). NUMBER is registered (the func-number
+// vectors run), the null-value ruling landed (the null vectors run),
+// and select-plural-exact runs on exact matching; the three
+// category-matching selectors wait for that wave.
+const PENDING_WAVE_VECTORS: &[&str] = &[
+    "select-plural-one",
+    "select-plural-other",
+    "select-plural-decimal",
 ];
 
 // Mirrors tools/gen_vectors.rb ERROR_CASES.
@@ -41,10 +88,23 @@ fn vars_of(value: &serde_json::Value) -> HashMap<String, String> {
     let mut map = HashMap::new();
     if let Some(obj) = value.as_object() {
         for (k, v) in obj {
-            let s = v
-                .as_str()
-                .map(str::to_string)
-                .unwrap_or_else(|| v.to_string());
+            // A Fluent list variable (an array external argument)
+            // renders as its elements joined with ", " (fluent.js
+            // semantics) — the join convention the LIST builtin
+            // consumes; the crate's external arguments are
+            // pre-rendered strings.
+            let s = match v {
+                serde_json::Value::Array(items) => items
+                    .iter()
+                    .map(|item| match item {
+                        serde_json::Value::String(text) => text.clone(),
+                        other => other.to_string(),
+                    })
+                    .collect::<Vec<String>>()
+                    .join(", "),
+                serde_json::Value::String(text) => text.clone(),
+                other => other.to_string(),
+            };
             map.insert(k.clone(), s);
         }
     }
@@ -61,8 +121,13 @@ fn run(resource: &str, expected: &serde_json::Value) {
     got.insert("message".into(), serde_json::Value::String(message.into()));
     got.insert("vars".into(), expected["vars"].clone());
     match bundle.add_resource(&text).and_then(|b| b.format(message, &vars, None)) {
-        Ok(rendered) => {
+        Ok(Some(rendered)) => {
             got.insert("expected".into(), serde_json::Value::String(rendered));
+        }
+        Ok(None) => {
+            // The null value ruling: a direct format of a no-value
+            // message (the conformed ruling).
+            got.insert("expected".into(), serde_json::Value::Null);
         }
         Err(e) => {
             got.insert("error".into(), serde_json::Value::String(e.kind().into()));
@@ -73,13 +138,19 @@ fn run(resource: &str, expected: &serde_json::Value) {
 
 #[test]
 fn parity() {
+    attach_cldr_data();
     let mut total = 0;
+    let mut skipped = 0;
     let core: serde_json::Map<String, serde_json::Value> = serde_json::from_str(
         &std::fs::read_to_string(format!("{ROOT}/testsuite/semantics/expected/core.json"))
             .expect("vectors"),
     )
     .expect("parse");
     for (case_id, expected) in &core {
+        if PENDING_WAVE_VECTORS.contains(&case_id.as_str()) {
+            skipped += 1;
+            continue;
+        }
         let resource = CORE_RESOURCES
             .iter()
             .find(|(c, _)| c == case_id)
@@ -102,7 +173,10 @@ fn parity() {
         run(resource, expected);
         total += 1;
     }
-    println!("rhoella rust parity: {total} cases green");
+    println!(
+        "rhoella rust parity: {total} cases green, {skipped} skipped \
+         (rhoella/rhoella#21 registry wave pending)"
+    );
 }
 
 #[test]

@@ -1,0 +1,455 @@
+//! The sealed CLDR data package loader, ported from the Ruby reference
+//! (reference/ruby/rhoella/cldr.rb): compact JSON artifacts baked
+//! offline from unicode-org/cldr-json at the release pinned in
+//! manifest.json (CLDR 49 as shipped — the rhoella/rhoella
+//! tools/bake_cldr.rb pipeline). The DATA is not bundled with the
+//! crate: it lives in the optional rhoella-cldr data, from a directory
+//! the host supplies (set_data_dir / load_cldr_data / the
+//! RHOELLA_CLDR_DATA variable). Without it the locale functions raise
+//! the named CldrError — loud, never silently wrong.
+//!
+//! Every read is lazy and checksum-verified against the manifest seal
+//! (sha256 per artifact, computed over the raw bytes); a corrupted or
+//! stale artifact raises CldrError instead of serving wrong locale
+//! data (the normative-output law). Artifacts are parsed once and
+//! served shared.
+
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+
+use serde::Deserialize;
+use serde_json::Value;
+
+use crate::rbnf::Group;
+use crate::sha256::sha256_hex;
+use crate::FluentError;
+
+pub(crate) const NO_DATA_MESSAGE: &str = "no CLDR data available — install the rhoella-cldr data (cargo add rhoella-cldr once the data crate is published, or point the loader at its directory: cldr::set_data_dir / load_cldr_data / the RHOELLA_CLDR_DATA variable)";
+
+/// The conjunction option name → the baked listPattern type.
+pub const LIST_TYPES: &[(&str, &str)] = &[("and", "standard"), ("or", "or"), ("unit", "unit")];
+
+#[derive(Deserialize)]
+struct Manifest {
+    cldr_release: String,
+    locales: Vec<String>,
+    artifacts: HashMap<String, Seal>,
+}
+
+#[derive(Clone, Deserialize)]
+struct Seal {
+    sha256: String,
+}
+
+#[derive(Default)]
+struct State {
+    /// The explicit data directory (load_cldr_data / set_data_dir).
+    data_dir: Option<PathBuf>,
+    manifest: Option<Manifest>,
+    artifacts: HashMap<String, Value>,
+    groups: HashMap<String, Group>,
+}
+
+fn state() -> std::sync::MutexGuard<'static, State> {
+    static STATE: std::sync::OnceLock<Mutex<State>> = std::sync::OnceLock::new();
+    STATE
+        .get_or_init(|| Mutex::new(State::default()))
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+fn cldr_error(message: impl Into<String>) -> FluentError {
+    FluentError::Cldr(message.into())
+}
+
+/// Points the loader at an explicit rhoella-cldr data directory
+/// (resets all caches: the next read re-verifies the seal). `None`
+/// detaches — the locale functions raise until a new source is
+/// supplied (the core Fluent functions are unaffected).
+pub fn set_data_dir(dir: Option<PathBuf>) {
+    let mut state = state();
+    state.data_dir = dir;
+    state.manifest = None;
+    state.artifacts.clear();
+    state.groups.clear();
+}
+
+/// Points the loader at an explicit rhoella-cldr data directory and
+/// verifies the seal eagerly (checksums over every artifact).
+pub fn load_cldr_data(path: impl AsRef<Path>) -> Result<(), FluentError> {
+    set_data_dir(Some(path.as_ref().to_path_buf()));
+    verify()?;
+    Ok(())
+}
+
+/// The discovery order: the explicit directory, then the
+/// `RHOELLA_CLDR_DATA` environment variable (the test override). When
+/// the rhoella-cldr data crate ships, hosts point one of these at its
+/// artifact directory.
+fn resolve_dir(state: &State) -> Result<PathBuf, FluentError> {
+    if let Some(dir) = &state.data_dir {
+        return Ok(dir.clone());
+    }
+    if let Ok(env) = std::env::var("RHOELLA_CLDR_DATA") {
+        if !env.is_empty() {
+            return Ok(PathBuf::from(env));
+        }
+    }
+    Err(cldr_error(NO_DATA_MESSAGE))
+}
+
+fn manifest(state: &mut State) -> Result<&Manifest, FluentError> {
+    if state.manifest.is_none() {
+        let text = {
+            let dir = resolve_dir(state)?;
+            std::fs::read_to_string(dir.join("manifest.json")).map_err(|error| {
+                cldr_error(format!("cannot read manifest.json from {dir:?}: {error}"))
+            })?
+        };
+        state.manifest = Some(serde_json::from_str::<Manifest>(&text).map_err(|error| {
+            cldr_error(format!("malformed manifest.json: {error}"))
+        })?);
+    }
+    Ok(state.manifest.as_ref().expect("manifest set above"))
+}
+
+fn load_artifact(path: &str) -> Result<Value, FluentError> {
+    // One lock acquisition for the whole read: helper calls take
+    // &mut State, never the mutex again (no re-entrant locking).
+    let mut state = state();
+    if let Some(cached) = state.artifacts.get(path) {
+        return Ok(cached.clone());
+    }
+    let entry: Seal = {
+        let manifest = manifest(&mut state)?;
+        manifest
+            .artifacts
+            .get(path)
+            .ok_or_else(|| cldr_error(format!("artifact {path:?} is not in the package manifest")))?
+            .clone()
+    };
+    let dir = resolve_dir(&state)?;
+    let content = std::fs::read_to_string(dir.join(path)).map_err(|error| {
+        cldr_error(format!(
+            "cannot read artifact {path:?} from {dir:?}: {error}"
+        ))
+    })?;
+    let actual = sha256_hex(content.as_bytes());
+    if actual != entry.sha256 {
+        return Err(cldr_error(format!(
+            "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+            entry.sha256
+        )));
+    }
+    let parsed: Value = serde_json::from_str(&content)
+        .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
+    state.artifacts.insert(path.to_string(), parsed.clone());
+    Ok(parsed)
+}
+
+fn artifact_locale_keys(kind: &str) -> Result<Vec<String>, FluentError> {
+    let mut state = state();
+    let prefix = format!("{kind}/");
+    let mut keys = Vec::new();
+    for path in manifest(&mut state)?.artifacts.keys() {
+        if let Some(rest) = path.strip_prefix(&prefix) {
+            if let Some(locale) = rest.strip_suffix(".json") {
+                keys.push(locale.to_string());
+            }
+        }
+    }
+    keys.sort();
+    Ok(keys)
+}
+
+/// Locale resolution: exact key first, then subtags stripped from the
+/// right ("en-US" → "en"; "zh-Hant-TW" → "zh-Hant" → "zh").
+fn resolve(locale: &str, available: &[String]) -> Option<String> {
+    let normalized = locale.replace('_', "-");
+    let mut parts: Vec<&str> = normalized.split('-').collect();
+    while !parts.is_empty() {
+        let candidate = parts.join("-");
+        if available.iter().any(|key| key == &candidate) {
+            return Some(candidate);
+        }
+        parts.pop();
+    }
+    None
+}
+
+/// The pinned CLDR release the package was baked from.
+pub fn release() -> Result<String, FluentError> {
+    let mut state = state();
+    Ok(manifest(&mut state)?.cldr_release.clone())
+}
+
+/// The locale set the package carries.
+pub fn locales() -> Result<Vec<String>, FluentError> {
+    let mut state = state();
+    Ok(manifest(&mut state)?.locales.clone())
+}
+
+/// The plural rule table for a locale ({"one": "i = 1 and v = 0", …}
+/// in CLDR evaluation order — serde_json's order-preserving map keeps
+/// the artifact order), cardinal by default; None when the locale is
+/// not in the package (the caller falls back to "other").
+pub fn plural_rules(
+    locale: &str,
+    plural_type: &str,
+) -> Result<Option<Vec<(String, String)>>, FluentError> {
+    let table = load_artifact("plural-rules.json")?;
+    let Some(table) = table.get(plural_type).and_then(|t| t.as_object()) else {
+        return Ok(None);
+    };
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys).and_then(|key| {
+        table.get(&key).map(|value| {
+            value
+                .as_object()
+                .expect("a plural rule table is an object")
+                .iter()
+                .map(|(category, rule)| {
+                    (category.clone(), rule.as_str().expect("rule text").to_string())
+                })
+                .collect()
+        })
+    }))
+}
+
+/// The gregorian calendar symbol tables for a locale (months, days,
+/// dayPeriods — wide/abbreviated contexts, CLDR keys).
+pub fn calendar_symbols(locale: &str) -> Result<Option<Value>, FluentError> {
+    let keys = artifact_locale_keys("calendars")?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("calendars/{key}.json"))?;
+    Ok(artifact.get("gregorian").cloned())
+}
+
+/// The baked listPattern tables ({locale => {"types" => …}}) — the
+/// catalog-addressable data surface behind [`list`].
+pub fn list_patterns() -> Result<Value, FluentError> {
+    Ok(load_artifact("list-patterns.json")?
+        .get("locales")
+        .cloned()
+        .unwrap_or(Value::Null))
+}
+
+fn list_locale_keys() -> Result<Vec<String>, FluentError> {
+    Ok(list_patterns()?
+        .as_object()
+        .map(|object| object.keys().cloned().collect())
+        .unwrap_or_default())
+}
+
+/// Join already-localized items with the locale's listPattern
+/// (start/middle/end/"2" composition). Locales or types the package
+/// lacks fall back to the bare ", " join — the same fallback law as
+/// plurals.
+pub fn list(
+    items: &[&str],
+    locale: &str,
+    conj: &str,
+    style: &str,
+) -> Result<String, FluentError> {
+    if style != "standard" {
+        return Err(cldr_error(format!("unknown list style {style:?}")));
+    }
+    let Some(list_type) = LIST_TYPES
+        .iter()
+        .find(|(name, _)| *name == conj)
+        .map(|(_, kind)| kind)
+    else {
+        return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
+    };
+    let keys = list_locale_keys()?;
+    let patterns = resolve(locale, &keys)
+        .and_then(|key| {
+            list_patterns()
+                .ok()
+                .and_then(|patterns| {
+                    patterns.get(&key).and_then(|locale_table| {
+                        locale_table.get("types").and_then(|types| {
+                            types.get(list_type).and_then(|table| table.as_object().cloned())
+                        })
+                    })
+                })
+        });
+    let Some(patterns) = patterns else {
+        return Ok(items.join(", "));
+    };
+    Ok(compose_list(items, &patterns))
+}
+
+/// ListPattern composition (CLDR): two items use the "2" pair
+/// (falling back to start); more items nest end, then middle, with
+/// start at the head.
+fn compose_list(items: &[&str], patterns: &serde_json::Map<String, Value>) -> String {
+    match items.len() {
+        0 => String::new(),
+        1 => items[0].to_string(),
+        _ => build_list_level(
+            items,
+            patterns,
+            if items.len() == 2 { "2" } else { "end" },
+        ),
+    }
+}
+
+fn build_list_level(
+    items: &[&str],
+    patterns: &serde_json::Map<String, Value>,
+    level: &str,
+) -> String {
+    if items.len() == 2 {
+        return format_pair(items[0], items[1], &pattern_for(patterns, level, "start"));
+    }
+    let head = build_list_level(
+        &items[..items.len() - 1],
+        patterns,
+        if items.len() == 3 { "start" } else { "middle" },
+    );
+    format_pair(&head, items[items.len() - 1], &pattern_for(patterns, level, "middle"))
+}
+
+fn pattern_for(
+    patterns: &serde_json::Map<String, Value>,
+    level: &str,
+    fallback: &str,
+) -> String {
+    patterns
+        .get(level)
+        .and_then(|value| value.as_str())
+        .or_else(|| patterns.get(fallback).and_then(|value| value.as_str()))
+        .unwrap_or("{0}, {1}")
+        .to_string()
+}
+
+fn format_pair(first: &str, second: &str, pattern: &str) -> String {
+    pattern.replace("{0}", first).replace("{1}", second)
+}
+
+/// RBNF rendering through the baked rules: the surface names map to
+/// the artifact's roles ("SpelloutRules/spellout-cardinal" paths —
+/// the bake resolved the citation ruleset per locale); any other name
+/// is looked up explicitly across OrdinalRules then SpelloutRules by
+/// CLDR name (leading % prefixes stripped).
+fn format_rbnf(
+    number: i128,
+    locale: &str,
+    ruleset: &str,
+    role: &str,
+) -> Result<String, FluentError> {
+    let artifact = rbnf(locale)?.ok_or_else(|| {
+        cldr_error(no_locale_message(locale, "rbnf"))
+    })?;
+    let path = roles_and_groups(&artifact, ruleset, role)?;
+    let (group_name, set_name) = path.split_once('/').expect("a role path");
+    let cache_key = format!("{locale}/{group_name}");
+    // The group is cached across calls; it leaves the state map for
+    // the render (the plural substitutions re-enter the loader, so
+    // the state mutex must stay free) and returns afterwards.
+    {
+        let mut state = state();
+        if !state.groups.contains_key(&cache_key) {
+            let group_data = artifact
+                .get(group_name)
+                .and_then(|value| value.as_object())
+                .ok_or_else(|| {
+                    cldr_error(format!("the artifact lacks the {group_name:?} group"))
+                })?;
+            let group = Group::new(group_data, locale)?;
+            state.groups.insert(cache_key.clone(), group);
+        }
+    }
+    let mut group = state()
+        .groups
+        .remove(&cache_key)
+        .expect("inserted above");
+    let rendered = group.format_number(number, set_name);
+    state().groups.insert(cache_key, group);
+    rendered
+}
+
+fn roles_and_groups(artifact: &Value, ruleset: &str, role: &str) -> Result<String, FluentError> {
+    if let Some(roles) = artifact.get("roles").and_then(|value| value.as_object()) {
+        if ruleset == format!("spellout-{role}") {
+            if let Some(resolved) = roles.get(role).and_then(|value| value.as_str()) {
+                return Ok(resolved.to_string());
+            }
+        }
+    }
+    for group_name in ["OrdinalRules", "SpelloutRules"] {
+        if let Some(group) = artifact.get(group_name).and_then(|value| value.as_object()) {
+            for key in group.keys() {
+                if strip_double_prefix(key) == ruleset {
+                    return Ok(format!("{group_name}/{key}"));
+                }
+            }
+        }
+    }
+    let roles = artifact.get("roles").cloned().unwrap_or(Value::Null);
+    Err(cldr_error(format!(
+        "ruleset {ruleset:?} not found for this locale (roles: {roles})"
+    )))
+}
+
+fn strip_double_prefix(key: &str) -> &str {
+    let mut text = key;
+    if let Some(rest) = text.strip_prefix('%') {
+        text = rest;
+        if let Some(rest) = text.strip_prefix('%') {
+            text = rest;
+        }
+    }
+    text
+}
+
+fn no_locale_message(locale: &str, kind: &str) -> String {
+    let carries = locales()
+        .map(|locales| locales.join(", "))
+        .unwrap_or_else(|_| "the package locales".to_string());
+    format!(
+        "no baked {kind} data for locale {locale:?} (package carries: \
+         {carries}; extend LOCALES in tools/bake_cldr.rb and re-bake)"
+    )
+}
+
+/// The raw rbnf artifact for a locale: roles + the full
+/// SpelloutRules/OrdinalRules groups.
+pub fn rbnf(locale: &str) -> Result<Option<Value>, FluentError> {
+    let keys = artifact_locale_keys("rbnf")?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    Ok(Some(load_artifact(&format!("rbnf/{key}.json"))?))
+}
+
+/// Verify every artifact in the seal (CI gate — no network, no
+/// re-bake; also exercised on every load).
+pub fn verify() -> Result<bool, FluentError> {
+    let paths: Vec<String> = {
+        let mut state = state();
+        manifest(&mut state)?.artifacts.keys().cloned().collect()
+    };
+    for path in paths {
+        load_artifact(&path)?;
+    }
+    Ok(true)
+}
+
+/// Spell a number with the locale's RBNF rules. `ruleset` accepts the
+/// surface names ("spellout-cardinal" — the locale's citation cardinal
+/// as resolved into the artifact's roles) or an explicit ruleset name
+/// from the baked groups.
+pub fn spellout(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    format_rbnf(number, locale, ruleset, "cardinal")
+}
+
+/// The ordinal surface; the artifact's ordinal role is the locale's
+/// citation ordinal (masculine where CLDR genders them).
+pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    format_rbnf(number, locale, ruleset, "ordinal")
+}

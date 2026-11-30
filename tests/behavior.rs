@@ -249,7 +249,8 @@ fn upstream_behavior() {
                                     );
                                     error
                                 })
-                                .ok();
+                                .ok()
+                                .flatten();
 
                             match expected {
                                 // Error assert: pass iff the fixture

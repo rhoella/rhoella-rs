@@ -247,16 +247,18 @@ impl<'a> Block<'a> {
     }
 
     fn scan(&mut self, line: &str) {
-        for ch in line.chars() {
+        // Braces and quotes are ASCII; byte iteration skips UTF-8
+        // decoding and is balance-equivalent.
+        for &byte in line.as_bytes() {
             if self.in_string {
-                if ch == '"' {
+                if byte == b'"' {
                     self.in_string = false;
                 }
-            } else if ch == '"' {
+            } else if byte == b'"' {
                 self.in_string = true;
-            } else if ch == '{' {
+            } else if byte == b'{' {
                 self.open += 1;
-            } else if ch == '}' {
+            } else if byte == b'}' {
                 self.open -= 1;
             }
         }
@@ -268,13 +270,26 @@ impl<'a> Block<'a> {
 }
 
 fn is_blank(line: &str) -> bool {
-    // Ruby String#strip's whitespace set: NUL, tab, LF, VT, FF, CR, space.
-    line.chars()
-        .all(|c| matches!(c, ' ' | '\t' | '\n' | '\u{0B}' | '\u{0C}' | '\r' | '\0'))
+    // Ruby String#strip's whitespace set: NUL, tab, LF, VT, FF, CR,
+    // space — pure ASCII, so byte iteration is equivalent (any other
+    // byte, including UTF-8 payload, is non-blank).
+    line.bytes()
+        .all(|c| matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
 }
 
 fn ruby_strip(line: &str) -> &str {
-    line.trim_matches(|c| matches!(c, ' ' | '\t' | '\n' | '\u{0B}' | '\u{0C}' | '\r' | '\0'))
+    // The strip set is ASCII, so byte-level trimming slices at the
+    // same character boundaries.
+    let bytes = line.as_bytes();
+    let start = bytes
+        .iter()
+        .position(|c| !matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
+        .unwrap_or(bytes.len());
+    let end = bytes
+        .iter()
+        .rposition(|c| !matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
+        .map_or(start, |end| end + 1);
+    &line[start..end]
 }
 
 fn skip_placeable_spaces(raw: &[u8], mut pos: usize) -> usize {
@@ -422,27 +437,34 @@ fn parse_elements(
             elements.push(parse_placeable(raw, pos, stop_arm)?);
         } else {
             // Text has no escape sequences (backslash is a literal).
-            // Size the run once — the growth ladder dominated parse —
-            // then fill it with the exact reference semantics: an
-            // ASCII batch up to the next placeable opener (or, inside
-            // a select variant, up to the next arm key or closing
-            // brace after intervening whitespace), and per-character
-            // UTF-8 windows where invalid bytes decode to U+FFFD.
+            // The run boundaries come from a &str (join slices or the
+            // caller's pattern), so the bytes are valid UTF-8: copy
+            // the run in one push. (If the invariant were ever
+            // violated, fall back to the per-window decode with
+            // U+FFFD replacements rather than trusting the bytes.)
             let run_end = text_run_end(raw, *pos, stop_arm);
             buffer.reserve(run_end - *pos);
-            while *pos < run_end {
-                let ch = raw[*pos];
-                if ch < 0x80 {
-                    buffer.push(ch as char);
-                    *pos += 1;
-                } else {
-                    let len = utf8_len(ch);
-                    let end = (*pos + len).min(raw.len());
-                    match std::str::from_utf8(&raw[*pos..end]) {
-                        Ok(s) => buffer.push_str(s),
-                        Err(_) => buffer.push('\u{FFFD}'),
+            match std::str::from_utf8(&raw[*pos..run_end]) {
+                Ok(text) => {
+                    buffer.push_str(text);
+                    *pos = run_end;
+                }
+                Err(_) => {
+                    while *pos < run_end {
+                        let ch = raw[*pos];
+                        if ch < 0x80 {
+                            buffer.push(ch as char);
+                            *pos += 1;
+                        } else {
+                            let len = utf8_len(ch);
+                            let end = (*pos + len).min(raw.len());
+                            match std::str::from_utf8(&raw[*pos..end]) {
+                                Ok(s) => buffer.push_str(s),
+                                Err(_) => buffer.push('\u{FFFD}'),
+                            }
+                            *pos = end;
+                        }
                     }
-                    *pos = end;
                 }
             }
         }
@@ -1182,7 +1204,10 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
     } else {
         source
     };
-    let mut messages = Vec::new();
+    // Fixture-sized presize: one growth ladder fewer for the message
+    // vector (a corpus rarely carries fewer than a handful of
+    // messages, and the exact count is unknown until scanned).
+    let mut messages: Vec<Message> = Vec::with_capacity(16);
     let mut block: Option<Block> = None;
     let mut rest = source;
     while let Some((line, remainder)) = next_line(rest) {
@@ -1190,9 +1215,13 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
         if let Some((id, head)) = id_line(line) {
             close_block(&mut block, &mut messages);
             block = Some(Block::new(id, head));
-        } else if line.starts_with('#') || (is_blank(line) && block.is_none()) {
+        } else if line.starts_with('#') {
             close_block(&mut block, &mut messages);
         } else if is_blank(line) {
+            if block.is_none() {
+                close_block(&mut block, &mut messages);
+                continue;
+            }
             // Lookahead: the blank line is interior to the block when a
             // later line continues it (indented, or the pattern is
             // still unbalanced); otherwise the message ends here. The

@@ -1176,7 +1176,9 @@ fn parse_elements_span(
     pos: &mut usize,
     stop_arm: bool,
 ) -> PResult<Vec<SpanElement>> {
-    let mut elements: Vec<SpanElement> = Vec::with_capacity(4);
+    // Most patterns carry one or two elements; SpanElement is ~48
+    // bytes, so capacity 2 halves the allocation class.
+    let mut elements: Vec<SpanElement> = Vec::with_capacity(2);
     let mut parts: Vec<SpanRunPart> = Vec::new();
     let mut pending: Option<SpanRunPart> = None;
     // A pending high surrogate: a literal's trailing high surrogate
@@ -1875,7 +1877,7 @@ fn parse_resource(source: &str) -> Resource {
     } else {
         source.to_string()
     };
-    let mut drafts: Vec<DraftMessage> = Vec::with_capacity(16);
+    let mut drafts: Vec<DraftMessage> = Vec::with_capacity(64);
     {
         let mut block: Option<Block> = None;
         let mut rest = text.as_str();

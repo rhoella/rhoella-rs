@@ -523,6 +523,13 @@ fn finalize(raw: RawElement) -> Element {
 /// literals concatenates its text directly (the units round-trip is
 /// the identity for plain text).
 fn merge_adjacent_text(elements: Vec<RawElement>) -> Vec<Element> {
+    // No string literals in the pattern: adjacent-text merging is an
+    // identity (parse_elements flushes its buffer on every placeable,
+    // so two Text elements are never adjacent, and each Text already
+    // owns its bytes) — map without re-copying the text.
+    if !elements.iter().any(|e| matches!(e, RawElement::Units(_))) {
+        return elements.into_iter().map(finalize).collect();
+    }
     let mut merged: Vec<Element> = Vec::with_capacity(elements.len());
     let mut text = String::new();
     let mut units: Vec<u32> = Vec::new();

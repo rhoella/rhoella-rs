@@ -272,7 +272,72 @@ fn context(raw: &[u8], pos: usize) -> String {
     format!("{:?}", String::from_utf8_lossy(&raw[start..end]))
 }
 
-fn ident(raw: &[u8], pos: &mut usize) -> Result<String, FluentError> {
+/// An allocation-free parse failure: the pattern and position are
+/// enough to render the reference message on demand. The junk-heavy
+/// upstream corpus fails patterns constantly (junk recovery drops the
+/// entry and keeps parsing), so eagerly formatting `context` windows
+/// through `format!`/Debug dominated the parse profile — the rendered
+/// FluentError only materializes when a caller actually surfaces it
+/// (the public pattern-format entry point).
+#[derive(Debug, Clone, Copy)]
+enum Fail {
+    /// identifier expected near {}
+    Ident(usize),
+    /// expected {:?} near {}
+    Expected(u8, usize),
+    UnterminatedString,
+    BadUnicodeEscape,
+    BadEscape,
+    /// unsupported placeable near {}
+    UnsupportedPlaceable(usize),
+    /// unsupported argument near {}
+    UnsupportedArgument(usize),
+    /// selector arm expected near {}
+    SelectorArm(usize),
+    SelectorNoDefault,
+    UnclosedArmKey,
+    TermValueSelector,
+    FuncRequiresArgs,
+    MessageNotCallable,
+    /// expected , or ) in call arguments near {}
+    ExpectedCommaOrParen(usize),
+}
+
+impl Fail {
+    /// Renders the exact message the eager path produced, against the
+    /// bytes the scan was running over.
+    fn render(self, raw: &[u8]) -> String {
+        match self {
+            Fail::Ident(pos) => format!("identifier expected near {}", context(raw, pos)),
+            Fail::Expected(ch, pos) => {
+                format!("expected {:?} near {}", ch as char, context(raw, pos))
+            }
+            Fail::UnterminatedString => "unterminated string literal".into(),
+            Fail::BadUnicodeEscape => "bad unicode escape".into(),
+            Fail::BadEscape => "bad escape in string literal".into(),
+            Fail::UnsupportedPlaceable(pos) => {
+                format!("unsupported placeable near {}", context(raw, pos))
+            }
+            Fail::UnsupportedArgument(pos) => {
+                format!("unsupported argument near {}", context(raw, pos))
+            }
+            Fail::SelectorArm(pos) => format!("selector arm expected near {}", context(raw, pos)),
+            Fail::SelectorNoDefault => "selector without default arm".into(),
+            Fail::UnclosedArmKey => "unclosed arm key".into(),
+            Fail::TermValueSelector => "term value may not be a selector".into(),
+            Fail::FuncRequiresArgs => "function reference requires call arguments".into(),
+            Fail::MessageNotCallable => "message is not callable".into(),
+            Fail::ExpectedCommaOrParen(pos) => format!(
+                "expected , or ) in call arguments near {}",
+                context(raw, pos)
+            ),
+        }
+    }
+}
+
+type PResult<T> = Result<T, Fail>;
+
+fn ident(raw: &[u8], pos: &mut usize) -> PResult<String> {
     let start = *pos;
     if start < raw.len() && (raw[start].is_ascii_alphabetic() || raw[start] == b'-') {
         let mut i = start + 1;
@@ -284,10 +349,7 @@ fn ident(raw: &[u8], pos: &mut usize) -> Result<String, FluentError> {
         *pos = i;
         return Ok(String::from_utf8_lossy(&raw[start..i]).into_owned());
     }
-    Err(FluentError::Parse(format!(
-        "identifier expected near {}",
-        context(raw, *pos)
-    )))
+    Err(Fail::Ident(*pos))
 }
 
 /// `\A[A-Z][A-Z0-9_-]*\z` — function callees must be uppercase.
@@ -300,13 +362,9 @@ fn is_uppercase(name: &str) -> bool {
             .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || *b == b'_' || *b == b'-')
 }
 
-fn expect(raw: &[u8], pos: &mut usize, ch: u8) -> Result<(), FluentError> {
+fn expect(raw: &[u8], pos: &mut usize, ch: u8) -> PResult<()> {
     if *pos >= raw.len() || raw[*pos] != ch {
-        return Err(FluentError::Parse(format!(
-            "expected {:?} near {}",
-            ch as char,
-            context(raw, *pos)
-        )));
+        return Err(Fail::Expected(ch, *pos));
     }
     *pos += 1;
     Ok(())
@@ -322,7 +380,7 @@ fn parse_elements(
     raw: &[u8],
     pos: &mut usize,
     stop_arm: bool,
-) -> Result<Vec<Element>, FluentError> {
+) -> PResult<Vec<Element>> {
     let mut elements: Vec<RawElement> = Vec::with_capacity(4);
     let mut buffer = String::new();
     while *pos < raw.len() {
@@ -523,7 +581,7 @@ fn decode_units(units: &[u32]) -> String {
 }
 
 /// Placeable := "{" Expression "}"
-fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> Result<RawElement, FluentError> {
+fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> PResult<RawElement> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'{' {
         // Placeables nest: { { "Foo" } }.
@@ -572,10 +630,7 @@ fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> Result<RawElement
         let name = ident(raw, pos)?;
         return parse_reference(raw, pos, &name, stop);
     }
-    Err(FluentError::Parse(format!(
-        "unsupported placeable near {}",
-        context(raw, *pos)
-    )))
+    Err(Fail::UnsupportedPlaceable(*pos))
 }
 
 /// Reference expressions: message `{ id }`, member `{ id.attr }`,
@@ -590,7 +645,7 @@ fn parse_reference(
     pos: &mut usize,
     name: &str,
     _stop: bool,
-) -> Result<RawElement, FluentError> {
+) -> PResult<RawElement> {
     let mut attribute: Option<String> = None;
     if *pos < raw.len() && raw[*pos] == b'.' {
         *pos += 1;
@@ -607,7 +662,7 @@ fn parse_reference(
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             if attribute.is_none() {
-                return Err(FluentError::Parse("term value may not be a selector".into()));
+                return Err(Fail::TermValueSelector);
             }
             *pos += 2;
             let attr = attribute.expect("checked above");
@@ -621,9 +676,7 @@ fn parse_reference(
     }
     if is_uppercase(name) {
         if !has_call {
-            return Err(FluentError::Parse(
-                "function reference requires call arguments".into(),
-            ));
+            return Err(Fail::FuncRequiresArgs);
         }
         let args = parse_call_arguments(raw, pos)?;
         *pos = skip_placeable_spaces(raw, *pos);
@@ -636,7 +689,7 @@ fn parse_reference(
     }
     // Message callees are Junk per the grammar.
     if has_call {
-        return Err(FluentError::Parse("message is not callable".into()));
+        return Err(Fail::MessageNotCallable);
     }
     *pos = skip_placeable_spaces(raw, *pos);
     if at(raw, *pos, b"->") {
@@ -655,7 +708,7 @@ fn parse_reference(
 }
 
 /// CallArguments := "(" (positional | named)* ")"
-fn parse_call_arguments(raw: &[u8], pos: &mut usize) -> Result<CallArgs, FluentError> {
+fn parse_call_arguments(raw: &[u8], pos: &mut usize) -> PResult<CallArgs> {
     expect(raw, pos, b'(')?;
     let mut named: Vec<(String, Element)> = Vec::new();
     let mut positional: Vec<Element> = Vec::new();
@@ -676,10 +729,7 @@ fn parse_call_arguments(raw: &[u8], pos: &mut usize) -> Result<CallArgs, FluentE
         if *pos < raw.len() && raw[*pos] == b',' {
             *pos += 1;
         } else if !(*pos < raw.len() && raw[*pos] == b')') {
-            return Err(FluentError::Parse(format!(
-                "expected , or ) in call arguments near {}",
-                context(raw, *pos)
-            )));
+            return Err(Fail::ExpectedCommaOrParen(*pos));
         }
     }
     expect(raw, pos, b')')?;
@@ -714,7 +764,7 @@ fn scan_named(raw: &[u8], start: usize) -> Option<(String, usize)> {
 
 /// Argument values: string/number literals, variables and message
 /// references — parsed to the same element shape as placeables.
-fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> Result<Element, FluentError> {
+fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> PResult<Element> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
         let units = parse_string_literal(raw, pos, true)?;
@@ -734,10 +784,7 @@ fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> Result<Element, FluentEr
         let name = ident(raw, pos)?;
         return Ok(Element::MessageRef(name));
     }
-    Err(FluentError::Parse(format!(
-        "unsupported argument near {}",
-        context(raw, *pos)
-    )))
+    Err(Fail::UnsupportedArgument(*pos))
 }
 
 /// Number literal `-?[0-9]+(\.[0-9]+)?` without the closing brace
@@ -785,12 +832,12 @@ fn parse_string_literal(
     raw: &[u8],
     pos: &mut usize,
     skip_close: bool,
-) -> Result<Vec<u32>, FluentError> {
+) -> PResult<Vec<u32>> {
     *pos += 1; // opening quote
     let mut units: Vec<u32> = Vec::new();
     loop {
         if *pos >= raw.len() {
-            return Err(FluentError::Parse("unterminated string literal".into()));
+            return Err(Fail::UnterminatedString);
         }
         let byte = raw[*pos];
         if byte == b'"' {
@@ -805,14 +852,14 @@ fn parse_string_literal(
                         && raw[*pos + 2..*pos + 6].iter().all(u8::is_ascii_hexdigit)
                     {
                         let hex = std::str::from_utf8(&raw[*pos + 2..*pos + 6])
-                            .map_err(|_| FluentError::Parse("bad unicode escape".into()))?;
+                            .map_err(|_| Fail::BadUnicodeEscape)?;
                         units.push(
                             u32::from_str_radix(hex, 16)
-                                .map_err(|_| FluentError::Parse("bad unicode escape".into()))?,
+                                .map_err(|_| Fail::BadUnicodeEscape)?,
                         );
                         *pos += 6;
                     } else {
-                        return Err(FluentError::Parse("bad unicode escape".into()));
+                        return Err(Fail::BadUnicodeEscape);
                     }
                 }
                 Some(b'U') => {
@@ -820,21 +867,21 @@ fn parse_string_literal(
                         && raw[*pos + 2..*pos + 8].iter().all(u8::is_ascii_hexdigit)
                     {
                         let hex = std::str::from_utf8(&raw[*pos + 2..*pos + 8])
-                            .map_err(|_| FluentError::Parse("bad unicode escape".into()))?;
+                            .map_err(|_| Fail::BadUnicodeEscape)?;
                         units.push(
                             u32::from_str_radix(hex, 16)
-                                .map_err(|_| FluentError::Parse("bad unicode escape".into()))?,
+                                .map_err(|_| Fail::BadUnicodeEscape)?,
                         );
                         *pos += 8;
                     } else {
-                        return Err(FluentError::Parse("bad unicode escape".into()));
+                        return Err(Fail::BadUnicodeEscape);
                     }
                 }
                 Some(e) if matches!(e, b'{' | b'}' | b'\\' | b'"') => {
                     units.push(e as u32);
                     *pos += 2;
                 }
-                _ => return Err(FluentError::Parse("bad escape in string literal".into())),
+                _ => return Err(Fail::BadEscape),
             }
         } else if byte < 0x80 {
             units.push(byte as u32);
@@ -847,7 +894,7 @@ fn parse_string_literal(
                         units.push(c as u32);
                     }
                 }
-                Err(_) => return Err(FluentError::Parse("bad escape in string literal".into())),
+                Err(_) => return Err(Fail::BadEscape),
             }
             *pos = end;
         }
@@ -865,7 +912,7 @@ fn parse_select(
     raw: &[u8],
     pos: &mut usize,
     selector: RawElement,
-) -> Result<RawElement, FluentError> {
+) -> PResult<RawElement> {
     let mut variants: Vec<(String, Vec<Element>)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
@@ -875,17 +922,14 @@ fn parse_select(
             *pos += 1;
         }
         if *pos >= raw.len() || raw[*pos] != b'[' {
-            return Err(FluentError::Parse(format!(
-                "selector arm expected near {}",
-                context(raw, *pos)
-            )));
+            return Err(Fail::SelectorArm(*pos));
         }
         *pos += 1;
         let close = raw[*pos..]
             .iter()
             .position(|b| *b == b']')
             .map(|i| i + *pos)
-            .ok_or_else(|| FluentError::Parse("unclosed arm key".into()))?;
+            .ok_or(Fail::UnclosedArmKey)?;
         let key = ruby_strip(&String::from_utf8_lossy(&raw[*pos..close])).to_string();
         *pos = close + 1;
         *pos = skip_placeable_spaces(raw, *pos);
@@ -906,7 +950,7 @@ fn parse_select(
             variants,
             default,
         }),
-        None => Err(FluentError::Parse("selector without default arm".into())),
+        None => Err(Fail::SelectorNoDefault),
     }
 }
 
@@ -980,6 +1024,14 @@ fn join_and_parse(lines: &[&str]) -> Option<Vec<Element>> {
     let bytes = joined.into_bytes();
     let mut pos = 0;
     parse_elements(&bytes, &mut pos, false).ok()
+}
+
+/// Parses a raw pattern directly (the public pattern-format entry
+/// point): failures render the reference message here — the only
+/// place a parse failure ever surfaces.
+fn parse_pattern_public(raw: &[u8]) -> PResult<Vec<Element>> {
+    let mut pos = 0;
+    parse_elements(raw, &mut pos, false)
 }
 
 /// The remainder of `line` after its first `n` characters.
@@ -1228,8 +1280,8 @@ pub fn format(
     messages: &HashMap<String, Message>,
 ) -> Result<String, FluentError> {
     let bytes = pattern.as_bytes();
-    let mut pos = 0;
-    let elements = parse_elements(bytes, &mut pos, false)?;
+    let elements =
+        parse_pattern_public(bytes).map_err(|fail| FluentError::Parse(fail.render(bytes)))?;
     let budget = Budget::new();
     let formatter = Formatter {
         messages,

@@ -103,24 +103,12 @@ pub enum Element {
     },
 }
 
-/// Internal parse-tree element: a string literal keeps its UTF-16
-/// code units until adjacent-text merge, so a surrogate pair may
-/// straddle two adjacent literals. Never present in a final pattern.
-#[derive(Debug, Clone)]
-enum RawElement {
-    Text(String),
-    Units(Vec<u32>),
-    Var(String),
-    MessageRef(String),
-    MessageAttr(String, String),
-    TermRef(String, Option<CallArgs>),
-    TermAttr(String, String, Option<CallArgs>),
-    FuncRef(String, CallArgs),
-    Select {
-        selector: Box<RawElement>,
-        variants: Vec<(String, Vec<Element>)>,
-        default: usize,
-    },
+/// A resolved placeable: either its bytes already merged into the
+/// pending text run (string literals via the carry accumulator,
+/// number literals) or an expression that ends the run.
+enum Piece {
+    Merged,
+    Element(Element),
 }
 
 #[derive(Debug, Clone)]
@@ -414,8 +402,14 @@ fn parse_elements(
     pos: &mut usize,
     stop_arm: bool,
 ) -> PResult<Vec<Element>> {
-    let mut elements: Vec<RawElement> = Vec::with_capacity(4);
-    let mut buffer = String::new();
+    let mut elements: Vec<Element> = Vec::with_capacity(4);
+    let mut run = String::new();
+    // A pending high surrogate: a string literal's trailing high
+    // surrogate pairs with the next unit — even a following literal's
+    // — so it stays pending across elements of the run.
+    let mut carry: Option<u32> = None;
+    // Reused scratch for one string literal's UTF-16 units.
+    let mut scratch = Vec::new();
     while *pos < raw.len() {
         if stop_arm {
             let mut scan = *pos;
@@ -430,37 +424,48 @@ fn parse_elements(
         }
         let ch = raw[*pos];
         if ch == b'{' {
-            if !buffer.is_empty() {
-                elements.push(RawElement::Text(std::mem::take(&mut buffer)));
-            }
+            flush_run(&mut run, &mut carry, &mut elements);
             *pos += 1;
-            elements.push(parse_placeable(raw, pos, stop_arm)?);
+            match parse_placeable(
+                raw,
+                pos,
+                stop_arm,
+                &mut run,
+                &mut carry,
+                &mut scratch,
+            )? {
+                Piece::Merged => {}
+                Piece::Element(element) => elements.push(element),
+            }
         } else {
             // Text has no escape sequences (backslash is a literal).
-            // The run boundaries come from a &str (join slices or the
-            // caller's pattern), so the bytes are valid UTF-8: copy
-            // the run in one push. (If the invariant were ever
-            // violated, fall back to the per-window decode with
-            // U+FFFD replacements rather than trusting the bytes.)
+            // Text joins the run AFTER any pending units (the run is
+            // one decoded stream), so settle the carry first. The run
+            // boundaries come from a &str (join slices or the caller's
+            // pattern), so the bytes are valid UTF-8: copy the run in
+            // one push. (If the invariant were ever violated, fall
+            // back to the per-window decode with U+FFFD replacements
+            // rather than trusting the bytes.)
             let run_end = text_run_end(raw, *pos, stop_arm);
-            buffer.reserve(run_end - *pos);
+            flush_carry(&mut run, &mut carry);
+            run.reserve(run_end - *pos);
             match std::str::from_utf8(&raw[*pos..run_end]) {
                 Ok(text) => {
-                    buffer.push_str(text);
+                    run.push_str(text);
                     *pos = run_end;
                 }
                 Err(_) => {
                     while *pos < run_end {
                         let ch = raw[*pos];
                         if ch < 0x80 {
-                            buffer.push(ch as char);
+                            run.push(ch as char);
                             *pos += 1;
                         } else {
                             let len = utf8_len(ch);
                             let end = (*pos + len).min(raw.len());
                             match std::str::from_utf8(&raw[*pos..end]) {
-                                Ok(s) => buffer.push_str(s),
-                                Err(_) => buffer.push('\u{FFFD}'),
+                                Ok(s) => run.push_str(s),
+                                Err(_) => run.push('\u{FFFD}'),
                             }
                             *pos = end;
                         }
@@ -469,10 +474,48 @@ fn parse_elements(
             }
         }
     }
-    if !buffer.is_empty() {
-        elements.push(RawElement::Text(buffer));
+    flush_run(&mut run, &mut carry, &mut elements);
+    Ok(elements)
+}
+
+/// Ends the run: settle a pending lone surrogate (it renders U+FFFD)
+/// and push the accumulated text as one element.
+fn flush_run(run: &mut String, carry: &mut Option<u32>, elements: &mut Vec<Element>) {
+    flush_carry(run, carry);
+    if !run.is_empty() {
+        elements.push(Element::Text(std::mem::take(run)));
     }
-    Ok(merge_adjacent_text(elements))
+}
+
+fn flush_carry(run: &mut String, carry: &mut Option<u32>) {
+    if carry.take().is_some() {
+        run.push('\u{FFFD}');
+    }
+}
+
+/// Extends the run with UTF-16 code units — Fluent semantics: a high
+/// surrogate pairs with the following low surrogate (which may arrive
+/// with a later literal); a lone surrogate or an out-of-range code
+/// point (a raw \U escape can exceed the Unicode range) decodes to
+/// U+FFFD.
+fn push_units(run: &mut String, carry: &mut Option<u32>, units: &[u32]) {
+    for &unit in units {
+        if let Some(high) = carry.take() {
+            if (0xDC00..=0xDFFF).contains(&unit) {
+                let c = 0x10000 + ((high - 0xD800) << 10) + (unit - 0xDC00);
+                run.push(char::from_u32(c).unwrap_or('\u{FFFD}'));
+                continue;
+            }
+            run.push('\u{FFFD}');
+        }
+        if (0xD800..=0xDBFF).contains(&unit) {
+            *carry = Some(unit);
+        } else if (0xD800..=0xDFFF).contains(&unit) {
+            run.push('\u{FFFD}');
+        } else {
+            run.push(char::from_u32(unit).unwrap_or('\u{FFFD}'));
+        }
+    }
 }
 
 /// The exclusive end of the text run starting at `start`: the next
@@ -516,138 +559,41 @@ fn utf8_len(byte: u8) -> usize {
     }
 }
 
-fn finalize(raw: RawElement) -> Element {
-    match raw {
-        RawElement::Text(text) => Element::Text(text),
-        RawElement::Units(units) => Element::Str(decode_units(&units)),
-        RawElement::Var(name) => Element::Var(name),
-        RawElement::MessageRef(id) => Element::MessageRef(id),
-        RawElement::MessageAttr(id, attr) => Element::MessageAttr { id, attr },
-        RawElement::TermRef(id, args) => Element::TermRef { id, args },
-        RawElement::TermAttr(id, attr, args) => Element::TermAttr { id, attr, args },
-        RawElement::FuncRef(name, args) => Element::FuncRef { name, args },
-        RawElement::Select {
-            selector,
-            variants,
-            default,
-        } => Element::Select {
-            selector: Box::new(finalize(*selector)),
-            variants,
-            default,
-        },
-    }
-}
-
-/// Adjacent literal text — including two adjacent string literals
-/// each carrying half of a UTF-16 surrogate pair — concatenates: the
-/// UTF-16 code units accumulate across the run and decode once, so
-/// {"\uD83D"}{"\uDE02"} is the astral emoji. A run carrying no string
-/// literals concatenates its text directly (the units round-trip is
-/// the identity for plain text).
-fn merge_adjacent_text(elements: Vec<RawElement>) -> Vec<Element> {
-    // No string literals in the pattern: adjacent-text merging is an
-    // identity (parse_elements flushes its buffer on every placeable,
-    // so two Text elements are never adjacent, and each Text already
-    // owns its bytes) — map without re-copying the text.
-    if !elements.iter().any(|e| matches!(e, RawElement::Units(_))) {
-        return elements.into_iter().map(finalize).collect();
-    }
-    let mut merged: Vec<Element> = Vec::with_capacity(elements.len());
-    let mut text = String::new();
-    let mut units: Vec<u32> = Vec::new();
-    let mut in_units = false;
-    for element in elements {
-        match element {
-            RawElement::Text(part) => {
-                if in_units {
-                    units.extend(part.chars().map(|c| c as u32));
-                } else {
-                    text.push_str(&part);
-                }
-            }
-            RawElement::Units(part) => {
-                if !in_units && !text.is_empty() {
-                    units.extend(text.chars().map(|c| c as u32));
-                    text.clear();
-                }
-                in_units = true;
-                units.extend(part);
-            }
-            other => {
-                flush_run(&mut text, &mut units, &mut in_units, &mut merged);
-                merged.push(finalize(other));
-            }
-        }
-    }
-    flush_run(&mut text, &mut units, &mut in_units, &mut merged);
-    merged
-}
-
-fn flush_run(
-    text: &mut String,
-    units: &mut Vec<u32>,
-    in_units: &mut bool,
-    merged: &mut Vec<Element>,
-) {
-    if *in_units {
-        if !units.is_empty() {
-            let decoded = decode_units(units);
-            units.clear();
-            merged.push(Element::Text(decoded));
-        }
-    } else if !text.is_empty() {
-        merged.push(Element::Text(std::mem::take(text)));
-    }
-    *in_units = false;
-}
-
-/// Fluent's UTF-16 semantics: pair a high surrogate with a following
-/// low surrogate; a lone surrogate or an out-of-range code point (a
-/// raw \U escape can exceed the Unicode range) decodes to U+FFFD.
-fn decode_units(units: &[u32]) -> String {
-    let mut out = String::with_capacity(units.len());
-    let mut i = 0;
-    while i < units.len() {
-        let code = units[i];
-        if (0xD800..=0xDBFF).contains(&code)
-            && i + 1 < units.len()
-            && (0xDC00..=0xDFFF).contains(&units[i + 1])
-        {
-            let c = 0x10000 + ((code - 0xD800) << 10) + (units[i + 1] - 0xDC00);
-            out.push(char::from_u32(c).unwrap_or('\u{FFFD}'));
-            i += 2;
-        } else if (0xD800..=0xDFFF).contains(&code) {
-            out.push('\u{FFFD}');
-            i += 1;
-        } else {
-            out.push(char::from_u32(code).unwrap_or('\u{FFFD}'));
-            i += 1;
-        }
-    }
-    out
-}
-
-/// Placeable := "{" Expression "}"
-fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> PResult<RawElement> {
+/// Placeable := "{" Expression "}". String literals and number
+/// literals merge into the caller's pending text run (a string
+/// literal's UTF-16 units flow through the carry accumulator, so a
+/// surrogate pair may straddle adjacent literals); everything else
+/// resolves to an element that ends the run.
+fn parse_placeable(
+    raw: &[u8],
+    pos: &mut usize,
+    stop: bool,
+    run: &mut String,
+    carry: &mut Option<u32>,
+    scratch: &mut Vec<u32>,
+) -> PResult<Piece> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'{' {
         // Placeables nest: { { "Foo" } }.
         *pos += 1;
-        let inner = parse_placeable(raw, pos, stop)?;
+        let inner = parse_placeable(raw, pos, stop, run, carry, scratch)?;
         *pos = skip_placeable_spaces(raw, *pos);
         expect(raw, pos, b'}')?;
         return Ok(inner);
     }
     if *pos < raw.len() && raw[*pos] == b'"' {
         // A string literal may be a select selector.
-        let units = parse_string_literal(raw, pos, true)?;
+        scratch.clear();
+        parse_string_literal(raw, pos, true, scratch)?;
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            return parse_select(raw, pos, RawElement::Units(units));
+            let selector = decode_units(scratch);
+            return parse_select(raw, pos, Element::Str(selector)).map(Piece::Element);
         }
+        push_units(run, carry, scratch);
         expect(raw, pos, b'}')?;
-        return Ok(RawElement::Units(units));
+        return Ok(Piece::Merged);
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
         if let Some((text, len)) = scan_number_open(raw, *pos) {
@@ -656,10 +602,12 @@ fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> PResult<RawElemen
             *pos = skip_placeable_spaces(raw, *pos);
             if at(raw, *pos, b"->") {
                 *pos += 2;
-                return parse_select(raw, pos, RawElement::Text(text));
+                return parse_select(raw, pos, Element::Text(text)).map(Piece::Element);
             }
+            flush_carry(run, carry);
+            run.push_str(&text);
             expect(raw, pos, b'}')?;
-            return Ok(RawElement::Text(text));
+            return Ok(Piece::Merged);
         }
     }
     if *pos < raw.len() && raw[*pos] == b'$' {
@@ -668,10 +616,10 @@ fn parse_placeable(raw: &[u8], pos: &mut usize, stop: bool) -> PResult<RawElemen
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            return parse_select(raw, pos, RawElement::Var(name));
+            return parse_select(raw, pos, Element::Var(name)).map(Piece::Element);
         }
         expect(raw, pos, b'}')?;
-        return Ok(RawElement::Var(name));
+        return Ok(Piece::Element(Element::Var(name)));
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_alphabetic() || raw[*pos] == b'-') {
         let name = ident(raw, pos)?;
@@ -692,7 +640,7 @@ fn parse_reference(
     pos: &mut usize,
     name: &str,
     _stop: bool,
-) -> PResult<RawElement> {
+) -> PResult<Piece> {
     let mut attribute: Option<String> = None;
     if *pos < raw.len() && raw[*pos] == b'.' {
         *pos += 1;
@@ -713,13 +661,29 @@ fn parse_reference(
             }
             *pos += 2;
             let attr = attribute.expect("checked above");
-            return parse_select(raw, pos, RawElement::TermAttr(name.to_string(), attr, args));
+            return parse_select(
+                raw,
+                pos,
+                Element::TermAttr {
+                    id: name.to_string(),
+                    attr,
+                    args,
+                },
+            )
+            .map(Piece::Element);
         }
         expect(raw, pos, b'}')?;
-        return Ok(match attribute {
-            Some(attr) => RawElement::TermAttr(name.to_string(), attr, args),
-            None => RawElement::TermRef(name.to_string(), args),
-        });
+        return Ok(Piece::Element(match attribute {
+            Some(attr) => Element::TermAttr {
+                id: name.to_string(),
+                attr,
+                args,
+            },
+            None => Element::TermRef {
+                id: name.to_string(),
+                args,
+            },
+        }));
     }
     if is_uppercase(name) {
         if !has_call {
@@ -729,10 +693,21 @@ fn parse_reference(
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            return parse_select(raw, pos, RawElement::FuncRef(name.to_string(), args));
+            return parse_select(
+                raw,
+                pos,
+                Element::FuncRef {
+                    name: name.to_string(),
+                    args,
+                },
+            )
+            .map(Piece::Element);
         }
         expect(raw, pos, b'}')?;
-        return Ok(RawElement::FuncRef(name.to_string(), args));
+        return Ok(Piece::Element(Element::FuncRef {
+            name: name.to_string(),
+            args,
+        }));
     }
     // Message callees are Junk per the grammar.
     if has_call {
@@ -742,16 +717,19 @@ fn parse_reference(
     if at(raw, *pos, b"->") {
         *pos += 2;
         let element = match attribute {
-            Some(attr) => RawElement::MessageAttr(name.to_string(), attr),
-            None => RawElement::MessageRef(name.to_string()),
+            Some(attr) => Element::MessageAttr { id: name.to_string(), attr },
+            None => Element::MessageRef(name.to_string()),
         };
-        return parse_select(raw, pos, element);
+        return parse_select(raw, pos, element).map(Piece::Element);
     }
     expect(raw, pos, b'}')?;
-    Ok(match attribute {
-        Some(attr) => RawElement::MessageAttr(name.to_string(), attr),
-        None => RawElement::MessageRef(name.to_string()),
-    })
+    Ok(Piece::Element(match attribute {
+        Some(attr) => Element::MessageAttr {
+            id: name.to_string(),
+            attr,
+        },
+        None => Element::MessageRef(name.to_string()),
+    }))
 }
 
 /// CallArguments := "(" (positional | named)* ")"
@@ -814,7 +792,8 @@ fn scan_named(raw: &[u8], start: usize) -> Option<(String, usize)> {
 fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> PResult<Element> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
-        let units = parse_string_literal(raw, pos, true)?;
+        let mut units = Vec::new();
+        parse_string_literal(raw, pos, true, &mut units)?;
         return Ok(Element::Str(decode_units(&units)));
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_digit() || raw[*pos] == b'-') {
@@ -872,16 +851,17 @@ fn scan_number_body(raw: &[u8], start: usize) -> Option<(String, usize)> {
 
 /// String literals decode as UTF-16 code units — Fluent semantics: a
 /// surrogate pair may straddle two adjacent string literals
-/// ({"\uD83D"}{"\uDE02"} is the astral emoji), so the literal keeps
-/// its units and adjacent text merges in parse_elements. Escapes:
-/// `\"` `\\` `\uXXXX` and `\UXXXXXX` (six hex digits).
+/// ({"\uD83D"}{"\uDE02"} is the astral emoji), so the literal's units
+/// land in the caller's scratch and merge through the run's carry
+/// accumulator. Escapes: `\"` `\\` `\uXXXX` and `\UXXXXXX` (six hex
+/// digits).
 fn parse_string_literal(
     raw: &[u8],
     pos: &mut usize,
-    skip_close: bool,
-) -> PResult<Vec<u32>> {
+    _skip_close: bool,
+    units: &mut Vec<u32>,
+) -> PResult<()> {
     *pos += 1; // opening quote
-    let mut units: Vec<u32> = Vec::new();
     loop {
         if *pos >= raw.len() {
             return Err(Fail::UnterminatedString);
@@ -947,10 +927,18 @@ fn parse_string_literal(
         }
     }
     *pos = skip_placeable_spaces(raw, *pos);
-    if !skip_close {
-        expect(raw, pos, b'}')?;
-    }
-    Ok(units)
+    Ok(())
+}
+
+/// Decodes UTF-16 code units standalone (selectors and call
+/// arguments): a surrogate pair pairs within the slice, a lone
+/// surrogate or an out-of-range code point decodes to U+FFFD.
+fn decode_units(units: &[u32]) -> String {
+    let mut run = String::with_capacity(units.len());
+    let mut carry = None;
+    push_units(&mut run, &mut carry, units);
+    flush_carry(&mut run, &mut carry);
+    run
 }
 
 /// SelectExpression := expression "->" variants; the default arm is
@@ -958,8 +946,8 @@ fn parse_string_literal(
 fn parse_select(
     raw: &[u8],
     pos: &mut usize,
-    selector: RawElement,
-) -> PResult<RawElement> {
+    selector: Element,
+) -> PResult<Element> {
     let mut variants: Vec<(String, Vec<Element>)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
@@ -992,7 +980,7 @@ fn parse_select(
         }
     }
     match default {
-        Some(default) => Ok(RawElement::Select {
+        Some(default) => Ok(Element::Select {
             selector: Box::new(selector),
             variants,
             default,

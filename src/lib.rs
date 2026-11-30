@@ -1296,7 +1296,9 @@ impl Bundle {
         vars: &HashMap<String, String>,
         attribute: Option<&str>,
     ) -> Result<String, FluentError> {
-        let mut out = String::new();
+        // Catalog patterns are short; 32 bytes absorbs most outputs
+        // without the growth ladder (8 -> 16 -> 32 -> 64).
+        let mut out = String::with_capacity(32);
         self.format_into(id, vars, attribute, &mut out)?;
         Ok(out)
     }
@@ -1331,13 +1333,19 @@ impl Bundle {
                 "message {id:?} has no value"
             )));
         };
-        // Direct attribute formatting starts a fresh resolution stack.
-        // Stack keys are (id, attribute) pairs — no per-resolution
-        // key allocation. The variable bag is borrowed, not cloned;
-        // term scopes replace it with their call arguments.
-        let mut stack: Vec<(&str, Option<&str>)> = match attribute {
-            Some(_) => Vec::new(),
-            None => vec![(id, None)],
+        // Direct attribute formatting starts a fresh resolution scope
+        // with no entry frame. Value formats seed the root frame; the
+        // reference stack below it only fills when a pattern actually
+        // nests another message, so a leaf pattern never allocates.
+        // The variable bag is borrowed, not cloned; term scopes
+        // replace it with their call arguments.
+        let root = match attribute {
+            Some(_) => None,
+            None => Some((id, None)),
+        };
+        let mut scope = Scope {
+            root,
+            stack: Vec::new(),
         };
         let budget = Budget::new();
         let formatter = Formatter {
@@ -1347,7 +1355,7 @@ impl Bundle {
             term_scope: false,
             budget: &budget,
         };
-        formatter.format_pattern(pattern, &mut stack, out)?;
+        formatter.format_pattern(pattern, &mut scope, out)?;
         Ok(out.len() - before)
     }
 }
@@ -1372,8 +1380,11 @@ pub fn format(
         budget: &budget,
     };
     let mut out = String::new();
-    let mut stack: Vec<(&str, Option<&str>)> = Vec::new();
-    formatter.format_pattern(&elements, &mut stack, &mut out)?;
+    let mut scope = Scope {
+        root: None,
+        stack: Vec::new(),
+    };
+    formatter.format_pattern(&elements, &mut scope, &mut out)?;
     Ok(out)
 }
 
@@ -1402,10 +1413,30 @@ impl Budget {
     }
 }
 
-/// The reference-resolution cycle stack: (id, attribute) pairs —
-/// `None` for message/term scopes, `Some` for attribute scopes, so
-/// cycle keys never allocate.
-type Stack<'s> = Vec<(&'s str, Option<&'s str>)>;
+/// The reference-resolution cycle scope: the entry frame (`root` —
+/// `(id, attribute)`, `None` for a direct attribute format) plus the
+/// frames pushed by nested references, so cycle keys never allocate.
+struct Scope<'s> {
+    root: Option<(&'s str, Option<&'s str>)>,
+    stack: Vec<(&'s str, Option<&'s str>)>,
+}
+
+impl<'s> Scope<'s> {
+    fn on_stack(&self, id: &str, attr: Option<&str>) -> bool {
+        if self.root == Some((id, attr)) {
+            return true;
+        }
+        self.stack.iter().any(|&(key, slot)| key == id && slot == attr)
+    }
+
+    fn push(&mut self, frame: (&'s str, Option<&'s str>)) {
+        self.stack.push(frame);
+    }
+
+    fn pop(&mut self) {
+        self.stack.pop();
+    }
+}
 
 struct Formatter<'a, 'v> {
     messages: &'a HashMap<String, Message>,
@@ -1446,14 +1477,10 @@ impl<'a, 'v> Formatter<'a, 'v> {
         out.push('}');
     }
 
-    fn on_stack(stack: &Stack, id: &str, attr: Option<&str>) -> bool {
-        stack.iter().any(|&(key, slot)| key == id && slot == attr)
-    }
-
     fn format_pattern<'s>(
         &self,
         elements: &'s [Element],
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1475,11 +1502,11 @@ impl<'a, 'v> Formatter<'a, 'v> {
                         }
                     }
                 }
-                Element::MessageRef(id) => self.format_ref(id, stack, out)?,
-                Element::MessageAttr { id, attr } => self.format_attr_ref(id, attr, stack, out)?,
-                Element::TermRef { id, args } => self.format_term(id, args.as_ref(), stack, out)?,
+                Element::MessageRef(id) => self.format_ref(id, scope, out)?,
+                Element::MessageAttr { id, attr } => self.format_attr_ref(id, attr, scope, out)?,
+                Element::TermRef { id, args } => self.format_term(id, args.as_ref(), scope, out)?,
                 Element::TermAttr { id, attr, args } => {
-                    self.format_term_attr(id, attr, args.as_ref(), stack, out)?
+                    self.format_term_attr(id, attr, args.as_ref(), scope, out)?
                 }
                 Element::FuncRef { name, .. } => {
                     out.push('{');
@@ -1490,7 +1517,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
                     selector,
                     variants,
                     default,
-                } => self.format_select(selector, variants, *default, stack, out)?,
+                } => self.format_select(selector, variants, *default, scope, out)?,
             }
         }
         Ok(())
@@ -1502,7 +1529,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
     fn format_ref<'s>(
         &self,
         id: &'s str,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1514,7 +1541,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         };
-        if Self::on_stack(stack, id, None) {
+        if scope.on_stack(id, None) {
             Self::push_missing(out, id, None);
             return Ok(());
         }
@@ -1522,9 +1549,9 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         };
-        stack.push((id, None));
-        let resolved = self.format_pattern(pattern, stack, out);
-        stack.pop();
+        scope.push((id, None));
+        let resolved = self.format_pattern(pattern, scope, out);
+        scope.pop();
         resolved
     }
 
@@ -1535,7 +1562,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         &self,
         id: &'s str,
         attr: &'s str,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1547,7 +1574,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        if Self::on_stack(stack, id, Some(attr)) {
+        if scope.on_stack(id, Some(attr)) {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
@@ -1555,9 +1582,9 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        stack.push((id, Some(attr)));
-        let resolved = self.format_pattern(elements, stack, out);
-        stack.pop();
+        scope.push((id, Some(attr)));
+        let resolved = self.format_pattern(elements, scope, out);
+        scope.pop();
         resolved
     }
 
@@ -1569,7 +1596,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         &self,
         id: &'s str,
         args: Option<&'s CallArgs>,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1581,7 +1608,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         };
-        if Self::on_stack(stack, id, None) {
+        if scope.on_stack(id, None) {
             Self::push_missing(out, id, None);
             return Ok(());
         }
@@ -1589,8 +1616,8 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         };
-        let local = self.render_named_args(args, stack)?;
-        stack.push((id, None));
+        let local = self.render_named_args(args, scope)?;
+        scope.push((id, None));
         let resolved = Formatter {
             messages: self.messages,
             vars: self.vars,
@@ -1598,8 +1625,8 @@ impl<'a, 'v> Formatter<'a, 'v> {
             term_scope: true,
             budget: self.budget,
         }
-        .format_pattern(pattern, stack, out);
-        stack.pop();
+        .format_pattern(pattern, scope, out);
+        scope.pop();
         resolved
     }
 
@@ -1610,7 +1637,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         id: &'s str,
         attr: &'s str,
         args: Option<&'s CallArgs>,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1626,12 +1653,12 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        if Self::on_stack(stack, id, Some(attr)) {
+        if scope.on_stack(id, Some(attr)) {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
-        let local = self.render_named_args(args, stack)?;
-        stack.push((id, Some(attr)));
+        let local = self.render_named_args(args, scope)?;
+        scope.push((id, Some(attr)));
         let resolved = Formatter {
             messages: self.messages,
             vars: self.vars,
@@ -1639,8 +1666,8 @@ impl<'a, 'v> Formatter<'a, 'v> {
             term_scope: true,
             budget: self.budget,
         }
-        .format_pattern(elements, stack, out);
-        stack.pop();
+        .format_pattern(elements, scope, out);
+        scope.pop();
         resolved
     }
 
@@ -1649,7 +1676,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
     fn render_named_args<'s>(
         &self,
         args: Option<&'s CallArgs>,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
     ) -> Result<Vec<(&'s str, String)>, FluentError>
     where
         'a: 's,
@@ -1659,7 +1686,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         if let Some(args) = args {
             for (name, element) in &args.named {
                 let mut rendered = String::new();
-                self.render_arg(element, stack, &mut rendered)?;
+                self.render_arg(element, scope, &mut rendered)?;
                 local.push((name.as_str(), rendered));
             }
         }
@@ -1671,7 +1698,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         selector: &'s Element,
         variants: &'s [(String, Vec<Element>)],
         default: usize,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1679,19 +1706,19 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'v: 's,
     {
         let mut value = String::new();
-        self.render_arg(selector, stack, &mut value)?;
+        self.render_arg(selector, scope, &mut value)?;
         let arm = variants.iter().find(|(key, _)| *key == value);
         let elements = match arm {
             Some((_, elements)) => elements,
             None => &variants[default].1,
         };
-        self.format_pattern(elements, stack, out)
+        self.format_pattern(elements, scope, out)
     }
 
     fn render_arg<'s>(
         &self,
         element: &'s Element,
-        stack: &mut Stack<'s>,
+        scope: &mut Scope<'s>,
         out: &mut String,
     ) -> Result<(), FluentError>
     where
@@ -1718,9 +1745,9 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Element::MessageRef(id) => match self.messages.get(id) {
                 Some(entry) => match &entry.pattern {
                     Some(pattern) => {
-                        stack.push((id, None));
-                        let resolved = self.format_pattern(pattern, stack, out);
-                        stack.pop();
+                        scope.push((id, None));
+                        let resolved = self.format_pattern(pattern, scope, out);
+                        scope.pop();
                         resolved
                     }
                     None => {
@@ -1733,7 +1760,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
                     Ok(())
                 }
             },
-            other => self.format_pattern(std::slice::from_ref(other), stack, out),
+            other => self.format_pattern(std::slice::from_ref(other), scope, out),
         }
     }
 }

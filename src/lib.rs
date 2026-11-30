@@ -2028,10 +2028,17 @@ fn next_line(rest: &str) -> Option<(&str, &str)> {
     if rest.is_empty() {
         return None;
     }
-    match rest.split_once('\n') {
-        Some((line, tail)) => Some((line, tail)),
-        None => Some((rest, "")),
+    // Lines are short (this corpus averages ~17 bytes), so a plain
+    // byte scan beats memchr's setup per call.
+    let bytes = rest.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'\n' {
+            return Some((&rest[..i], &rest[i + 1..]));
+        }
+        i += 1;
     }
+    Some((rest, ""))
 }
 
 /// Parser v3 line machine with junk recovery: a message block is its

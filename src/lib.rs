@@ -133,9 +133,27 @@ pub struct Message {
     pub attributes: HashMap<String, Vec<Element>>,
 }
 
+/// The bundle's storage. Resources arrive as parsed messages; the
+/// id-keyed lookup index builds on first use. Indexing during
+/// `add_resource` (SipHash per id plus growth rehashes plus the drop
+/// of every duplicate-id overwrite) cost a quarter of the parse
+/// profile, and fluent-rs also indexes nothing at parse time — the
+/// resource is stored, the bundle hashes on lookup.
+#[derive(Debug, Clone)]
+enum Store {
+    Linear(Vec<Message>),
+    Indexed(HashMap<String, Message>),
+}
+
+impl Default for Store {
+    fn default() -> Self {
+        Store::Linear(Vec::new())
+    }
+}
+
 #[derive(Debug, Default, Clone)]
 pub struct Bundle {
-    messages: HashMap<String, Message>,
+    store: std::cell::RefCell<Store>,
 }
 
 /// A message block under construction: the id line plus its
@@ -1008,22 +1026,31 @@ fn parse_section(lines: &[&str]) -> Option<Vec<Element>> {
 }
 
 fn join_and_parse(lines: &[&str]) -> Option<Vec<Element>> {
-    let mut joined = String::with_capacity(lines.iter().map(|l| l.len() + 1).sum());
-    for (i, line) in lines.iter().enumerate() {
-        if i > 0 {
-            joined.push('\n');
+    // The overwhelmingly common single-line section parses in place:
+    // joining it would only copy the line into a fresh buffer.
+    let owned;
+    let text: &str = if lines.len() == 1 {
+        lines[0]
+    } else {
+        let mut joined = String::with_capacity(lines.iter().map(|l| l.len() + 1).sum());
+        for (i, line) in lines.iter().enumerate() {
+            if i > 0 {
+                joined.push('\n');
+            }
+            joined.push_str(line);
         }
-        joined.push_str(line);
-    }
+        owned = joined;
+        &owned
+    };
     // A placeable-free section parses to exactly one text element (the
     // source is a &str, so no invalid-UTF-8 replacement can arise) —
     // skip the element pipeline.
-    if !joined.contains('{') {
-        return Some(vec![Element::Text(joined)]);
+    if !text.contains('{') {
+        return Some(vec![Element::Text(text.to_string())]);
     }
-    let bytes = joined.into_bytes();
+    let bytes = text.as_bytes();
     let mut pos = 0;
-    parse_elements(&bytes, &mut pos, false).ok()
+    parse_elements(bytes, &mut pos, false).ok()
 }
 
 /// Parses a raw pattern directly (the public pattern-format entry
@@ -1203,10 +1230,38 @@ impl Bundle {
     }
 
     pub fn add_resource(&mut self, source: &str) -> Result<&mut Self, FluentError> {
-        for message in parse(source)? {
-            self.messages.insert(message.id.clone(), message);
+        if let Store::Linear(messages) = &mut *self.store.borrow_mut() {
+            messages.extend(parse(source)?);
+        } else {
+            // An indexed bundle gains more resources: parse, then fold
+            // them in (insertion order keeps the last-wins overwrite
+            // semantics of the linear fold).
+            let messages = parse(source)?;
+            if let Store::Indexed(index) = &mut *self.store.borrow_mut() {
+                for message in messages {
+                    index.insert(message.id.clone(), message);
+                }
+            }
         }
         Ok(self)
+    }
+
+    /// The id-keyed index, built from the linear store on first use.
+    fn indexed(&self) -> std::cell::Ref<'_, HashMap<String, Message>> {
+        {
+            let mut store = self.store.borrow_mut();
+            if let Store::Linear(messages) = &mut *store {
+                let mut index = HashMap::with_capacity(messages.len());
+                for message in messages.drain(..) {
+                    index.insert(message.id.clone(), message);
+                }
+                *store = Store::Indexed(index);
+            }
+        }
+        std::cell::Ref::map(self.store.borrow(), |store| match store {
+            Store::Indexed(index) => index,
+            Store::Linear(_) => unreachable!("indexed above"),
+        })
     }
 
     pub fn format(
@@ -1230,8 +1285,8 @@ impl Bundle {
         out: &mut String,
     ) -> Result<usize, FluentError> {
         let before = out.len();
-        let message = self
-            .messages
+        let messages = self.indexed();
+        let message = messages
             .get(id)
             .ok_or_else(|| FluentError::Resolution(format!("unknown message {id:?}")))?;
         let pattern = match attribute {
@@ -1260,7 +1315,7 @@ impl Bundle {
         };
         let budget = Budget::new();
         let formatter = Formatter {
-            messages: &self.messages,
+            messages: &messages,
             vars,
             local: Vec::new(),
             term_scope: false,

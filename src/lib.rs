@@ -139,12 +139,21 @@ pub struct Bundle {
 }
 
 /// A message block under construction: the id line plus its
-/// continuation and attribute sections.
-struct Block {
+/// continuation and attribute sections. Lines borrow from the
+/// (possibly normalized) source; the brace balance is maintained
+/// incrementally — the reference rescans the joined block on every
+/// blank/unindented line, which is quadratic in junk-heavy input.
+struct Block<'a> {
     id: String,
-    value: Vec<String>,
-    attrs: HashMap<String, Vec<String>>,
+    value: Vec<&'a str>,
+    attrs: HashMap<String, Vec<&'a str>>,
     current: Current,
+    /// Open-brace count over the block's lines so far (value plus
+    /// attribute sections, in insertion order), ignoring braces inside
+    /// string literals.
+    open: i32,
+    /// Whether the scan is currently inside a string literal.
+    in_string: bool,
 }
 
 enum Current {
@@ -152,8 +161,57 @@ enum Current {
     Attr(String),
 }
 
-impl Block {
-    fn current_section(&mut self) -> &mut Vec<String> {
+impl<'a> Block<'a> {
+    fn new(id: String, head: &'a str) -> Self {
+        let mut block = Block {
+            id,
+            value: Vec::new(),
+            attrs: HashMap::new(),
+            current: Current::Value,
+            open: 0,
+            in_string: false,
+        };
+        block.push_line(head);
+        block
+    }
+
+    /// Folds a line into the cumulative brace-balance state (newline
+    /// separators are no-ops, so per-line folds equal the joined scan)
+    /// and appends it to the current section.
+    fn push_line(&mut self, line: &'a str) {
+        self.scan(line);
+        self.current_section().push(line);
+    }
+
+    /// An indented `.attr = value` line opens an attribute section of
+    /// the current message.
+    fn open_attr(&mut self, name: String, value: &'a str) {
+        self.scan(value);
+        self.attrs.insert(name.clone(), vec![value]);
+        self.current = Current::Attr(name);
+    }
+
+    fn scan(&mut self, line: &str) {
+        for ch in line.chars() {
+            if self.in_string {
+                if ch == '"' {
+                    self.in_string = false;
+                }
+            } else if ch == '"' {
+                self.in_string = true;
+            } else if ch == '{' {
+                self.open += 1;
+            } else if ch == '}' {
+                self.open -= 1;
+            }
+        }
+    }
+
+    fn unbalanced(&self) -> bool {
+        self.open > 0
+    }
+
+    fn current_section(&mut self) -> &mut Vec<&'a str> {
         match &self.current {
             Current::Value => &mut self.value,
             Current::Attr(name) => self.attrs.get_mut(name).expect("attr section exists"),
@@ -256,8 +314,42 @@ fn parse_elements(
             }
             *pos += 1;
             elements.push(parse_placeable(raw, pos, stop_arm)?);
+        } else if ch < 0x80 {
+            // Text has no escape sequences (backslash is a literal):
+            // batch the ASCII run up to the next placeable opener —
+            // or, inside a select variant, up to the next arm key or
+            // closing brace after intervening whitespace (the same
+            // boundary the stop-arm lookahead probes for).
+            let start = *pos;
+            let mut end = *pos;
+            while end < raw.len() {
+                let b = raw[end];
+                if b >= 0x80 || b == b'{' {
+                    break;
+                }
+                if stop_arm {
+                    let mut scan = end;
+                    while scan < raw.len()
+                        && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
+                    {
+                        scan += 1;
+                    }
+                    if scan < raw.len()
+                        && (raw[scan] == b'*' || raw[scan] == b'[' || raw[scan] == b'}')
+                    {
+                        break;
+                    }
+                }
+                end += 1;
+            }
+            match std::str::from_utf8(&raw[start..end]) {
+                Ok(s) => buffer.push_str(s),
+                Err(_) => buffer.push('\u{FFFD}'),
+            }
+            *pos = end;
         } else {
-            // Text has no escape sequences: backslash is a literal.
+            // Non-ASCII: consume one UTF-8 character; invalid bytes
+            // decode to U+FFFD.
             let len = utf8_len(ch);
             let end = (*pos + len).min(raw.len());
             match std::str::from_utf8(&raw[*pos..end]) {
@@ -307,30 +399,57 @@ fn finalize(raw: RawElement) -> Element {
 /// Adjacent literal text — including two adjacent string literals
 /// each carrying half of a UTF-16 surrogate pair — concatenates: the
 /// UTF-16 code units accumulate across the run and decode once, so
-/// {"\uD83D"}{"\uDE02"} is the astral emoji.
+/// {"\uD83D"}{"\uDE02"} is the astral emoji. A run carrying no string
+/// literals concatenates its text directly (the units round-trip is
+/// the identity for plain text).
 fn merge_adjacent_text(elements: Vec<RawElement>) -> Vec<Element> {
     let mut merged: Vec<Element> = Vec::new();
-    let mut run: Vec<u32> = Vec::new();
+    let mut text = String::new();
+    let mut units: Vec<u32> = Vec::new();
+    let mut in_units = false;
     for element in elements {
         match element {
-            RawElement::Text(text) => run.extend(text.chars().map(|c| c as u32)),
-            RawElement::Units(units) => run.extend(units),
+            RawElement::Text(part) => {
+                if in_units {
+                    units.extend(part.chars().map(|c| c as u32));
+                } else {
+                    text.push_str(&part);
+                }
+            }
+            RawElement::Units(part) => {
+                if !in_units && !text.is_empty() {
+                    units.extend(text.chars().map(|c| c as u32));
+                    text.clear();
+                }
+                in_units = true;
+                units.extend(part);
+            }
             other => {
-                flush_run(&mut run, &mut merged);
+                flush_run(&mut text, &mut units, &mut in_units, &mut merged);
                 merged.push(finalize(other));
             }
         }
     }
-    flush_run(&mut run, &mut merged);
+    flush_run(&mut text, &mut units, &mut in_units, &mut merged);
     merged
 }
 
-fn flush_run(run: &mut Vec<u32>, merged: &mut Vec<Element>) {
-    if !run.is_empty() {
-        let decoded = decode_units(run);
-        run.clear();
-        merged.push(Element::Text(decoded));
+fn flush_run(
+    text: &mut String,
+    units: &mut Vec<u32>,
+    in_units: &mut bool,
+    merged: &mut Vec<Element>,
+) {
+    if *in_units {
+        if !units.is_empty() {
+            let decoded = decode_units(units);
+            units.clear();
+            merged.push(Element::Text(decoded));
+        }
+    } else if !text.is_empty() {
+        merged.push(Element::Text(std::mem::take(text)));
     }
+    *in_units = false;
 }
 
 /// Fluent's UTF-16 semantics: pair a high surrogate with a following
@@ -747,70 +866,70 @@ fn parse_select(
     }
 }
 
-/// Brace balance of the block so far (value section plus attribute
-/// sections), ignoring brace characters inside string literals.
-fn block_unbalanced(block: &Block) -> bool {
-    let mut joined = block.value.join("\n");
-    for lines in block.attrs.values() {
-        joined.push('\n');
-        joined.push_str(&lines.join("\n"));
-    }
-    let mut open = 0i32;
-    let mut in_string = false;
-    for ch in joined.chars() {
-        if in_string {
-            if ch == '"' {
-                in_string = false;
-            }
-        } else if ch == '"' {
-            in_string = true;
-        } else if ch == '{' {
-            open += 1;
-        } else if ch == '}' {
-            open -= 1;
-        }
-    }
-    open > 0
-}
-
 /// A block closes into a Message when its joined patterns (value and
 /// every attribute section) parse; a pattern that fails to parse is
 /// Junk — the entry is dropped. An attributes-only message has no
 /// value (upstream NoValue).
-fn build(block: &Block) -> Option<Message> {
-    let mut pattern = Some(parse_section(&block.value)?);
-    if block.value.iter().all(|l| is_blank(l)) {
+fn build<'a>(block: Block<'a>) -> Option<Message> {
+    let Block {
+        id,
+        value,
+        attrs,
+        ..
+    } = block;
+    let mut pattern = Some(parse_section(&value)?);
+    if value.iter().all(|l| is_blank(l)) {
         pattern = None;
     }
     let mut attributes = HashMap::new();
-    for (name, lines) in &block.attrs {
+    for (name, lines) in &attrs {
         attributes.insert(name.clone(), parse_section(lines)?);
     }
     Some(Message {
-        id: block.id.clone(),
+        id,
         pattern,
         attributes,
     })
 }
 
-fn parse_section(lines: &[String]) -> Option<Vec<Element>> {
+fn parse_section(lines: &[&str]) -> Option<Vec<Element>> {
     let prefix = lines
         .iter()
         .filter(|l| !l.is_empty())
         .map(|l| l.chars().take_while(|c| *c == ' ' || *c == '\t').count())
         .min()
         .unwrap_or(0);
-    let mut stripped: Vec<String> = lines
-        .iter()
-        .map(|l| l.chars().skip(prefix).collect())
-        .collect();
-    while stripped.len() > 1 && is_blank(&stripped[0]) {
-        stripped.remove(0);
+    // The reference strips by characters (`l[prefix..]` indexes
+    // characters, not bytes); slices avoid the per-line String copies.
+    let stripped: Vec<&str> = lines.iter().map(|l| skip_chars(l, prefix)).collect();
+    let mut start = 0;
+    while stripped.len() - start > 1 && is_blank(stripped[start]) {
+        start += 1;
     }
-    let joined = stripped.join("\n");
+    let stripped = &stripped[start..];
+    let mut joined = String::with_capacity(stripped.iter().map(|l| l.len() + 1).sum());
+    for (i, line) in stripped.iter().enumerate() {
+        if i > 0 {
+            joined.push('\n');
+        }
+        joined.push_str(line);
+    }
     let bytes = joined.into_bytes();
     let mut pos = 0;
     parse_elements(&bytes, &mut pos, false).ok()
+}
+
+/// The remainder of `line` after its first `n` characters.
+fn skip_chars(line: &str, n: usize) -> &str {
+    // A leading run of ASCII spaces/tabs counts characters 1:1.
+    let leading = line.len() - line.trim_start_matches([' ', '\t']).len();
+    if leading >= n {
+        return &line[n..];
+    }
+    match line.char_indices().nth(n) {
+        Some((offset, _)) => &line[offset..],
+        None => "",
+    }
 }
 
 /// `id = pattern` / `-term = pattern`: ids are
@@ -875,9 +994,9 @@ fn attr_line(stripped: &str) -> Option<(String, &str)> {
     None
 }
 
-fn close_block(block: &mut Option<Block>, messages: &mut Vec<Message>) {
+fn close_block<'a>(block: &mut Option<Block<'a>>, messages: &mut Vec<Message>) {
     if let Some(block) = block.take() {
-        if let Some(message) = build(&block) {
+        if let Some(message) = build(block) {
             messages.push(message);
         }
     }
@@ -890,8 +1009,16 @@ fn close_block(block: &mut Option<Block>, messages: &mut Vec<Message>) {
 /// ends at a comment or an id line; an unindented non-blank line with
 /// balanced braces ends the block and becomes Junk.
 pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
-    let normalized = source.replace("\r\n", "\n").replace('\r', "\n");
-    let mut lines: Vec<&str> = normalized.split('\n').collect();
+    // Line terminators are CR, LF and CRLF; a CR-free source (the
+    // common case) parses without copying.
+    let normalized;
+    let source = if source.contains('\r') {
+        normalized = source.replace("\r\n", "\n").replace('\r', "\n");
+        normalized.as_str()
+    } else {
+        source
+    };
+    let mut lines: Vec<&str> = source.split('\n').collect();
     if lines.len() > 1 && lines.last().map_or(false, |l| l.is_empty()) {
         lines.pop();
     }
@@ -901,12 +1028,7 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
         let line = lines[i];
         if let Some((id, head)) = id_line(line) {
             close_block(&mut block, &mut messages);
-            block = Some(Block {
-                id,
-                value: vec![head.to_string()],
-                attrs: HashMap::new(),
-                current: Current::Value,
-            });
+            block = Some(Block::new(id, head));
         } else if line.starts_with('#') || (is_blank(line) && block.is_none()) {
             close_block(&mut block, &mut messages);
         } else if is_blank(line) {
@@ -921,7 +1043,7 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
                 }
                 match lines.get(j) {
                     Some(next) => {
-                        next.starts_with(' ') || next.starts_with('\t') || block_unbalanced(current)
+                        next.starts_with(' ') || next.starts_with('\t') || current.unbalanced()
                     }
                     None => false,
                 }
@@ -930,33 +1052,25 @@ pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
                 block
                     .as_mut()
                     .expect("block checked above")
-                    .current_section()
-                    .push(String::new());
+                    .push_line("");
             } else {
                 close_block(&mut block, &mut messages);
             }
         } else if block.is_some() && (line.starts_with(' ') || line.starts_with('\t')) {
             let current = block.as_mut().expect("block checked above");
             if let Some((name, value)) = attr_line(ruby_strip(line)) {
-                // An indented `.attr = value` line opens an attribute
-                // section of the current message.
-                current.attrs.insert(name.clone(), vec![value.to_string()]);
-                current.current = Current::Attr(name);
+                current.open_attr(name, value);
             } else {
                 // Continuation: indented lines.
-                current.current_section().push(line.to_string());
+                current.push_line(line);
             }
-        } else if block
-            .as_ref()
-            .map_or(false, |current| block_unbalanced(current))
-        {
+        } else if block.as_ref().map_or(false, |current| current.unbalanced()) {
             // While the pattern has unbalanced braces, unindented
             // lines continue it too (a placeable stays open).
             block
                 .as_mut()
                 .expect("block checked above")
-                .current_section()
-                .push(line.to_string());
+                .push_line(line);
         } else if block.is_some() {
             // An unindented, brace-balanced line ends the block; the
             // line itself is junk outside any message.

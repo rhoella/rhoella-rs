@@ -145,8 +145,8 @@ pub struct Bundle {
 /// blank/unindented line, which is quadratic in junk-heavy input.
 struct Block<'a> {
     id: String,
-    value: Vec<&'a str>,
-    attrs: HashMap<String, Vec<&'a str>>,
+    value: Lines<'a>,
+    attrs: HashMap<String, Lines<'a>>,
     current: Current,
     /// Open-brace count over the block's lines so far (value plus
     /// attribute sections, in insertion order), ignoring braces inside
@@ -161,17 +161,46 @@ enum Current {
     Attr(String),
 }
 
+/// A section's lines: the overwhelmingly common single-line case
+/// stores the slice inline; only real continuations heap-allocate.
+enum Lines<'a> {
+    One(&'a str),
+    Many(Vec<&'a str>),
+}
+
+impl<'a> Lines<'a> {
+    fn push(&mut self, line: &'a str) {
+        match self {
+            Lines::One(_) => {
+                let previous = match std::mem::replace(self, Lines::Many(Vec::new())) {
+                    Lines::One(previous) => previous,
+                    Lines::Many(_) => unreachable!("replaced above"),
+                };
+                *self = Lines::Many(vec![previous, line]);
+            }
+            Lines::Many(lines) => lines.push(line),
+        }
+    }
+
+    fn as_slice(&self) -> &[&'a str] {
+        match self {
+            Lines::One(line) => std::slice::from_ref(line),
+            Lines::Many(lines) => lines,
+        }
+    }
+}
+
 impl<'a> Block<'a> {
     fn new(id: String, head: &'a str) -> Self {
         let mut block = Block {
             id,
-            value: Vec::new(),
+            value: Lines::One(head),
             attrs: HashMap::new(),
             current: Current::Value,
             open: 0,
             in_string: false,
         };
-        block.push_line(head);
+        block.scan(head);
         block
     }
 
@@ -180,14 +209,22 @@ impl<'a> Block<'a> {
     /// and appends it to the current section.
     fn push_line(&mut self, line: &'a str) {
         self.scan(line);
-        self.current_section().push(line);
+        match &mut self.current {
+            Current::Value => self.value.push(line),
+            Current::Attr(name) => {
+                self.attrs
+                    .get_mut(name)
+                    .expect("attr section exists")
+                    .push(line);
+            }
+        }
     }
 
     /// An indented `.attr = value` line opens an attribute section of
     /// the current message.
     fn open_attr(&mut self, name: String, value: &'a str) {
         self.scan(value);
-        self.attrs.insert(name.clone(), vec![value]);
+        self.attrs.insert(name.clone(), Lines::One(value));
         self.current = Current::Attr(name);
     }
 
@@ -209,13 +246,6 @@ impl<'a> Block<'a> {
 
     fn unbalanced(&self) -> bool {
         self.open > 0
-    }
-
-    fn current_section(&mut self) -> &mut Vec<&'a str> {
-        match &self.current {
-            Current::Value => &mut self.value,
-            Current::Attr(name) => self.attrs.get_mut(name).expect("attr section exists"),
-        }
     }
 }
 
@@ -293,7 +323,7 @@ fn parse_elements(
     pos: &mut usize,
     stop_arm: bool,
 ) -> Result<Vec<Element>, FluentError> {
-    let mut elements: Vec<RawElement> = Vec::new();
+    let mut elements: Vec<RawElement> = Vec::with_capacity(4);
     let mut buffer = String::new();
     while *pos < raw.len() {
         if stop_arm {
@@ -314,55 +344,69 @@ fn parse_elements(
             }
             *pos += 1;
             elements.push(parse_placeable(raw, pos, stop_arm)?);
-        } else if ch < 0x80 {
-            // Text has no escape sequences (backslash is a literal):
-            // batch the ASCII run up to the next placeable opener —
-            // or, inside a select variant, up to the next arm key or
-            // closing brace after intervening whitespace (the same
-            // boundary the stop-arm lookahead probes for).
-            let start = *pos;
-            let mut end = *pos;
-            while end < raw.len() {
-                let b = raw[end];
-                if b >= 0x80 || b == b'{' {
-                    break;
-                }
-                if stop_arm {
-                    let mut scan = end;
-                    while scan < raw.len()
-                        && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
-                    {
-                        scan += 1;
-                    }
-                    if scan < raw.len()
-                        && (raw[scan] == b'*' || raw[scan] == b'[' || raw[scan] == b'}')
-                    {
-                        break;
-                    }
-                }
-                end += 1;
-            }
-            match std::str::from_utf8(&raw[start..end]) {
-                Ok(s) => buffer.push_str(s),
-                Err(_) => buffer.push('\u{FFFD}'),
-            }
-            *pos = end;
         } else {
-            // Non-ASCII: consume one UTF-8 character; invalid bytes
-            // decode to U+FFFD.
-            let len = utf8_len(ch);
-            let end = (*pos + len).min(raw.len());
-            match std::str::from_utf8(&raw[*pos..end]) {
-                Ok(s) => buffer.push_str(s),
-                Err(_) => buffer.push('\u{FFFD}'),
+            // Text has no escape sequences (backslash is a literal).
+            // Size the run once — the growth ladder dominated parse —
+            // then fill it with the exact reference semantics: an
+            // ASCII batch up to the next placeable opener (or, inside
+            // a select variant, up to the next arm key or closing
+            // brace after intervening whitespace), and per-character
+            // UTF-8 windows where invalid bytes decode to U+FFFD.
+            let run_end = text_run_end(raw, *pos, stop_arm);
+            buffer.reserve(run_end - *pos);
+            while *pos < run_end {
+                let ch = raw[*pos];
+                if ch < 0x80 {
+                    buffer.push(ch as char);
+                    *pos += 1;
+                } else {
+                    let len = utf8_len(ch);
+                    let end = (*pos + len).min(raw.len());
+                    match std::str::from_utf8(&raw[*pos..end]) {
+                        Ok(s) => buffer.push_str(s),
+                        Err(_) => buffer.push('\u{FFFD}'),
+                    }
+                    *pos = end;
+                }
             }
-            *pos = end;
         }
     }
     if !buffer.is_empty() {
         elements.push(RawElement::Text(buffer));
     }
     Ok(merge_adjacent_text(elements))
+}
+
+/// The exclusive end of the text run starting at `start`: the next
+/// placeable opener — or, inside a select variant, the next arm key
+/// or closing brace after intervening whitespace (the same boundary
+/// the stop-arm lookahead probes for).
+fn text_run_end(raw: &[u8], start: usize, stop_arm: bool) -> usize {
+    let mut end = start;
+    while end < raw.len() {
+        let b = raw[end];
+        if b == b'{' {
+            break;
+        }
+        if b >= 0x80 {
+            // Non-ASCII bytes belong to the run: consume the whole
+            // UTF-8 window so the end stays window-aligned.
+            end = (end + utf8_len(b)).min(raw.len());
+            continue;
+        }
+        if stop_arm {
+            let mut scan = end;
+            while scan < raw.len() && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
+            {
+                scan += 1;
+            }
+            if scan < raw.len() && (raw[scan] == b'*' || raw[scan] == b'[' || raw[scan] == b'}') {
+                break;
+            }
+        }
+        end += 1;
+    }
+    end
 }
 
 fn utf8_len(byte: u8) -> usize {
@@ -403,7 +447,7 @@ fn finalize(raw: RawElement) -> Element {
 /// literals concatenates its text directly (the units round-trip is
 /// the identity for plain text).
 fn merge_adjacent_text(elements: Vec<RawElement>) -> Vec<Element> {
-    let mut merged: Vec<Element> = Vec::new();
+    let mut merged: Vec<Element> = Vec::with_capacity(elements.len());
     let mut text = String::new();
     let mut units: Vec<u32> = Vec::new();
     let mut in_units = false;
@@ -456,7 +500,7 @@ fn flush_run(
 /// low surrogate; a lone surrogate or an out-of-range code point (a
 /// raw \U escape can exceed the Unicode range) decodes to U+FFFD.
 fn decode_units(units: &[u32]) -> String {
-    let mut out = String::new();
+    let mut out = String::with_capacity(units.len());
     let mut i = 0;
     while i < units.len() {
         let code = units[i];
@@ -822,7 +866,7 @@ fn parse_select(
     pos: &mut usize,
     selector: RawElement,
 ) -> Result<RawElement, FluentError> {
-    let mut variants: Vec<(String, Vec<Element>)> = Vec::new();
+    let mut variants: Vec<(String, Vec<Element>)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
         *pos = skip_placeable_spaces(raw, *pos);
@@ -846,7 +890,7 @@ fn parse_select(
         *pos = close + 1;
         *pos = skip_placeable_spaces(raw, *pos);
         let elements = parse_elements(raw, pos, true)?;
-        variants.push((key, elements.clone()));
+        variants.push((key, elements));
         if default_arm {
             default = Some(variants.len() - 1);
         }
@@ -877,13 +921,14 @@ fn build<'a>(block: Block<'a>) -> Option<Message> {
         attrs,
         ..
     } = block;
-    let mut pattern = Some(parse_section(&value)?);
+    let value = value.as_slice();
+    let mut pattern = Some(parse_section(value)?);
     if value.iter().all(|l| is_blank(l)) {
         pattern = None;
     }
     let mut attributes = HashMap::new();
     for (name, lines) in &attrs {
-        attributes.insert(name.clone(), parse_section(lines)?);
+        attributes.insert(name.clone(), parse_section(lines.as_slice())?);
     }
     Some(Message {
         id,
@@ -899,6 +944,15 @@ fn parse_section(lines: &[&str]) -> Option<Vec<Element>> {
         .map(|l| l.chars().take_while(|c| *c == ' ' || *c == '\t').count())
         .min()
         .unwrap_or(0);
+    if prefix == 0 {
+        // The common unindented section: no slicing, no per-line
+        // copies — just skip leading blank lines.
+        let mut start = 0;
+        while lines.len() - start > 1 && is_blank(lines[start]) {
+            start += 1;
+        }
+        return join_and_parse(&lines[start..]);
+    }
     // The reference strips by characters (`l[prefix..]` indexes
     // characters, not bytes); slices avoid the per-line String copies.
     let stripped: Vec<&str> = lines.iter().map(|l| skip_chars(l, prefix)).collect();
@@ -906,13 +960,22 @@ fn parse_section(lines: &[&str]) -> Option<Vec<Element>> {
     while stripped.len() - start > 1 && is_blank(stripped[start]) {
         start += 1;
     }
-    let stripped = &stripped[start..];
-    let mut joined = String::with_capacity(stripped.iter().map(|l| l.len() + 1).sum());
-    for (i, line) in stripped.iter().enumerate() {
+    join_and_parse(&stripped[start..])
+}
+
+fn join_and_parse(lines: &[&str]) -> Option<Vec<Element>> {
+    let mut joined = String::with_capacity(lines.iter().map(|l| l.len() + 1).sum());
+    for (i, line) in lines.iter().enumerate() {
         if i > 0 {
             joined.push('\n');
         }
         joined.push_str(line);
+    }
+    // A placeable-free section parses to exactly one text element (the
+    // source is a &str, so no invalid-UTF-8 replacement can arise) —
+    // skip the element pipeline.
+    if !joined.contains('{') {
+        return Some(vec![Element::Text(joined)]);
     }
     let bytes = joined.into_bytes();
     let mut pos = 0;
@@ -1100,6 +1163,21 @@ impl Bundle {
         vars: &HashMap<String, String>,
         attribute: Option<&str>,
     ) -> Result<String, FluentError> {
+        let mut out = String::new();
+        self.format_into(id, vars, attribute, &mut out)?;
+        Ok(out)
+    }
+
+    /// Formats into a caller-provided buffer and returns the number of
+    /// bytes appended — the allocation-free core of `format`.
+    pub fn format_into(
+        &self,
+        id: &str,
+        vars: &HashMap<String, String>,
+        attribute: Option<&str>,
+        out: &mut String,
+    ) -> Result<usize, FluentError> {
+        let before = out.len();
         let message = self
             .messages
             .get(id)
@@ -1121,19 +1199,23 @@ impl Bundle {
             )));
         };
         // Direct attribute formatting starts a fresh resolution stack.
-        let stack = match attribute {
+        // Stack keys are (id, attribute) pairs — no per-resolution
+        // key allocation. The variable bag is borrowed, not cloned;
+        // term scopes replace it with their call arguments.
+        let mut stack: Vec<(&str, Option<&str>)> = match attribute {
             Some(_) => Vec::new(),
-            None => vec![id.to_string()],
+            None => vec![(id, None)],
         };
         let budget = Budget::new();
         let formatter = Formatter {
             messages: &self.messages,
-            vars: vars.clone(),
+            vars,
+            local: Vec::new(),
+            term_scope: false,
             budget: &budget,
         };
-        let mut out = String::new();
-        formatter.format_pattern(pattern, &stack, &mut out)?;
-        Ok(out)
+        formatter.format_pattern(pattern, &mut stack, out)?;
+        Ok(out.len() - before)
     }
 }
 
@@ -1151,11 +1233,14 @@ pub fn format(
     let budget = Budget::new();
     let formatter = Formatter {
         messages,
-        vars: vars.clone(),
+        vars,
+        local: Vec::new(),
+        term_scope: false,
         budget: &budget,
     };
     let mut out = String::new();
-    formatter.format_pattern(&elements, &[], &mut out)?;
+    let mut stack: Vec<(&str, Option<&str>)> = Vec::new();
+    formatter.format_pattern(&elements, &mut stack, &mut out)?;
     Ok(out)
 }
 
@@ -1184,26 +1269,78 @@ impl Budget {
     }
 }
 
-struct Formatter<'a> {
+/// The reference-resolution cycle stack: (id, attribute) pairs —
+/// `None` for message/term scopes, `Some` for attribute scopes, so
+/// cycle keys never allocate.
+type Stack<'s> = Vec<(&'s str, Option<&'s str>)>;
+
+struct Formatter<'a, 'v> {
     messages: &'a HashMap<String, Message>,
-    vars: HashMap<String, String>,
+    /// The outer variable bag — ignored inside a term scope.
+    vars: &'v HashMap<String, String>,
+    /// Term parameter bindings in call order.
+    local: Vec<(&'v str, String)>,
+    /// A term scope resolves variables from `local` only: term
+    /// parameters bind WITHOUT the outer variables (upstream
+    /// semantics — externals are not inherited into term resolution).
+    term_scope: bool,
     budget: &'a Budget,
 }
 
-impl<'a> Formatter<'a> {
-    fn format_pattern(
+impl<'a, 'v> Formatter<'a, 'v> {
+    /// The value for variable `name`, or None when missing (a missing
+    /// variable renders as its own literal {$name}).
+    fn var_lookup(&self, name: &str) -> Option<&str> {
+        for (key, value) in &self.local {
+            if *key == name {
+                return Some(value.as_str());
+            }
+        }
+        if self.term_scope {
+            return None;
+        }
+        self.vars.get(name).map(String::as_str)
+    }
+
+    /// The source-form fallback for a reference: {id} / {id.attr}.
+    fn push_missing(out: &mut String, id: &str, attr: Option<&str>) {
+        out.push('{');
+        out.push_str(id);
+        if let Some(attr) = attr {
+            out.push('.');
+            out.push_str(attr);
+        }
+        out.push('}');
+    }
+
+    fn on_stack(stack: &Stack, id: &str, attr: Option<&str>) -> bool {
+        stack.iter().any(|&(key, slot)| key == id && slot == attr)
+    }
+
+    fn format_pattern<'s>(
         &self,
-        elements: &[Element],
-        stack: &[String],
+        elements: &'s [Element],
+        stack: &mut Stack<'s>,
         out: &mut String,
-    ) -> Result<(), FluentError> {
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         for element in elements {
             match element {
                 Element::Text(text) => out.push_str(text),
                 Element::Str(text) => out.push_str(text),
                 Element::Var(name) => {
                     self.budget.spend()?;
-                    out.push_str(&self.var_string(name));
+                    match self.var_lookup(name) {
+                        Some(value) => out.push_str(value),
+                        None => {
+                            out.push_str("{$");
+                            out.push_str(name);
+                            out.push('}');
+                        }
+                    }
                 }
                 Element::MessageRef(id) => self.format_ref(id, stack, out)?,
                 Element::MessageAttr { id, attr } => self.format_attr_ref(id, attr, stack, out)?,
@@ -1211,7 +1348,11 @@ impl<'a> Formatter<'a> {
                 Element::TermAttr { id, attr, args } => {
                     self.format_term_attr(id, attr, args.as_ref(), stack, out)?
                 }
-                Element::FuncRef { name, .. } => out.push_str(&format!("{{{name}()}}")),
+                Element::FuncRef { name, .. } => {
+                    out.push('{');
+                    out.push_str(name);
+                    out.push_str("()}");
+                }
                 Element::Select {
                     selector,
                     variants,
@@ -1222,159 +1363,188 @@ impl<'a> Formatter<'a> {
         Ok(())
     }
 
-    /// A missing variable renders as its own literal {$name}.
-    fn var_string(&self, name: &str) -> String {
-        match self.vars.get(name) {
-            Some(value) => value.clone(),
-            None => format!("{{${name}}}"),
-        }
-    }
-
-    fn push_stack(stack: &[String], key: &str) -> Vec<String> {
-        let mut next = stack.to_vec();
-        next.push(key.to_string());
-        next
-    }
-
     /// A cyclic reference falls back to its source form and resolution
     /// continues (it does not raise); an unknown message and a
     /// valueless (NoValue) message fall back the same way.
-    fn format_ref(&self, id: &str, stack: &[String], out: &mut String) -> Result<(), FluentError> {
+    fn format_ref<'s>(
+        &self,
+        id: &'s str,
+        stack: &mut Stack<'s>,
+        out: &mut String,
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         self.budget.spend()?;
-        let literal = format!("{{{id}}}");
         let Some(entry) = self.messages.get(id) else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, None);
             return Ok(());
         };
-        if stack.iter().any(|known| known == id) {
-            out.push_str(&literal);
+        if Self::on_stack(stack, id, None) {
+            Self::push_missing(out, id, None);
             return Ok(());
         }
         let Some(pattern) = &entry.pattern else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, None);
             return Ok(());
         };
-        self.format_pattern(pattern, &Self::push_stack(stack, id), out)
+        stack.push((id, None));
+        let resolved = self.format_pattern(pattern, stack, out);
+        stack.pop();
+        resolved
     }
 
     /// Attribute chains cycle on their own id.attr keys: an attribute
     /// referencing its own message's VALUE resolves, only attr->attr
     /// chains fall back.
-    fn format_attr_ref(
+    fn format_attr_ref<'s>(
         &self,
-        id: &str,
-        attr: &str,
-        stack: &[String],
+        id: &'s str,
+        attr: &'s str,
+        stack: &mut Stack<'s>,
         out: &mut String,
-    ) -> Result<(), FluentError> {
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         self.budget.spend()?;
-        let literal = format!("{{{id}.{attr}}}");
         let Some(entry) = self.messages.get(id) else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        let cycle_key = format!("{id}.{attr}");
-        if stack.iter().any(|known| known == &cycle_key) {
-            out.push_str(&literal);
+        if Self::on_stack(stack, id, Some(attr)) {
+            Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
         let Some(elements) = entry.attributes.get(attr) else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        self.format_pattern(elements, &Self::push_stack(stack, &cycle_key), out)
+        stack.push((id, Some(attr)));
+        let resolved = self.format_pattern(elements, stack, out);
+        stack.pop();
+        resolved
     }
 
     /// Term parameters bind WITHOUT the outer variables: upstream
     /// semantics — externals are not inherited into term resolution,
     /// only the call arguments are visible inside. Positional
     /// arguments parse but are ignored.
-    fn format_term(
+    fn format_term<'s>(
         &self,
-        id: &str,
-        args: Option<&CallArgs>,
-        stack: &[String],
+        id: &'s str,
+        args: Option<&'s CallArgs>,
+        stack: &mut Stack<'s>,
         out: &mut String,
-    ) -> Result<(), FluentError> {
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         self.budget.spend()?;
-        let literal = format!("{{{id}}}");
         let Some(entry) = self.messages.get(id) else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, None);
             return Ok(());
         };
-        if stack.iter().any(|known| known == id) {
-            out.push_str(&literal);
+        if Self::on_stack(stack, id, None) {
+            Self::push_missing(out, id, None);
             return Ok(());
         }
         let Some(pattern) = &entry.pattern else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, None);
             return Ok(());
         };
-        let mut vars: HashMap<String, String> = HashMap::new();
-        if let Some(args) = args {
-            for (name, element) in &args.named {
-                let mut rendered = String::new();
-                self.render_arg(element, stack, &mut rendered)?;
-                vars.insert(name.clone(), rendered);
-            }
-        }
-        Formatter {
+        let local = self.render_named_args(args, stack)?;
+        stack.push((id, None));
+        let resolved = Formatter {
             messages: self.messages,
-            vars,
+            vars: self.vars,
+            local,
+            term_scope: true,
             budget: self.budget,
         }
-        .format_pattern(pattern, &Self::push_stack(stack, id), out)
+        .format_pattern(pattern, stack, out);
+        stack.pop();
+        resolved
     }
 
     /// Term-attribute parameters bind without outer variables, like
     /// term references (upstream: {-ship.gender(style: "chicago")}).
-    fn format_term_attr(
+    fn format_term_attr<'s>(
         &self,
-        id: &str,
-        attr: &str,
-        args: Option<&CallArgs>,
-        stack: &[String],
+        id: &'s str,
+        attr: &'s str,
+        args: Option<&'s CallArgs>,
+        stack: &mut Stack<'s>,
         out: &mut String,
-    ) -> Result<(), FluentError> {
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         self.budget.spend()?;
-        let literal = format!("{{{id}.{attr}}}");
         let Some(entry) = self.messages.get(id) else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        let cycle_key = format!("{id}.{attr}");
         let Some(elements) = entry.attributes.get(attr) else {
-            out.push_str(&literal);
+            Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
-        if stack.iter().any(|known| known == &cycle_key) {
-            out.push_str(&literal);
+        if Self::on_stack(stack, id, Some(attr)) {
+            Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
-        let mut vars: HashMap<String, String> = HashMap::new();
+        let local = self.render_named_args(args, stack)?;
+        stack.push((id, Some(attr)));
+        let resolved = Formatter {
+            messages: self.messages,
+            vars: self.vars,
+            local,
+            term_scope: true,
+            budget: self.budget,
+        }
+        .format_pattern(elements, stack, out);
+        stack.pop();
+        resolved
+    }
+
+    /// Named call arguments render eagerly into the term scope's
+    /// parameter bindings (names borrow from the parsed arguments).
+    fn render_named_args<'s>(
+        &self,
+        args: Option<&'s CallArgs>,
+        stack: &mut Stack<'s>,
+    ) -> Result<Vec<(&'s str, String)>, FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
+        let mut local: Vec<(&'s str, String)> = Vec::new();
         if let Some(args) = args {
             for (name, element) in &args.named {
                 let mut rendered = String::new();
                 self.render_arg(element, stack, &mut rendered)?;
-                vars.insert(name.clone(), rendered);
+                local.push((name.as_str(), rendered));
             }
         }
-        Formatter {
-            messages: self.messages,
-            vars,
-            budget: self.budget,
-        }
-        .format_pattern(elements, &Self::push_stack(stack, &cycle_key), out)
+        Ok(local)
     }
 
-    fn format_select(
+    fn format_select<'s>(
         &self,
-        selector: &Element,
-        variants: &[(String, Vec<Element>)],
+        selector: &'s Element,
+        variants: &'s [(String, Vec<Element>)],
         default: usize,
-        stack: &[String],
+        stack: &mut Stack<'s>,
         out: &mut String,
-    ) -> Result<(), FluentError> {
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         let mut value = String::new();
         self.render_arg(selector, stack, &mut value)?;
         let arm = variants.iter().find(|(key, _)| *key == value);
@@ -1385,16 +1555,27 @@ impl<'a> Formatter<'a> {
         self.format_pattern(elements, stack, out)
     }
 
-    fn render_arg(
+    fn render_arg<'s>(
         &self,
-        element: &Element,
-        stack: &[String],
+        element: &'s Element,
+        stack: &mut Stack<'s>,
         out: &mut String,
-    ) -> Result<(), FluentError> {
+    ) -> Result<(), FluentError>
+    where
+        'a: 's,
+        'v: 's,
+    {
         match element {
             Element::Var(name) => {
                 self.budget.spend()?;
-                out.push_str(&self.var_string(name));
+                match self.var_lookup(name) {
+                    Some(value) => out.push_str(value),
+                    None => {
+                        out.push_str("{$");
+                        out.push_str(name);
+                        out.push('}');
+                    }
+                }
                 Ok(())
             }
             Element::Text(text) => {
@@ -1404,15 +1585,18 @@ impl<'a> Formatter<'a> {
             Element::MessageRef(id) => match self.messages.get(id) {
                 Some(entry) => match &entry.pattern {
                     Some(pattern) => {
-                        self.format_pattern(pattern, &Self::push_stack(stack, id), out)
+                        stack.push((id, None));
+                        let resolved = self.format_pattern(pattern, stack, out);
+                        stack.pop();
+                        resolved
                     }
                     None => {
-                        out.push_str(&format!("{{{id}}}"));
+                        Self::push_missing(out, id, None);
                         Ok(())
                     }
                 },
                 None => {
-                    out.push_str(&format!("{{{id}}}"));
+                    Self::push_missing(out, id, None);
                     Ok(())
                 }
             },

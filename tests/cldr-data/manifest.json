@@ -12,7 +12,33 @@
     "ar",
     "ko",
     "it",
-    "pt"
+    "pt",
+    "sr-Cyrl-ME",
+    "sr-Latn-ME",
+    "en-001",
+    "en-150",
+    "en-AU",
+    "en-CA",
+    "en-GB",
+    "en-IE",
+    "en-IN",
+    "en-NZ",
+    "en-SG",
+    "en-US",
+    "en-ZA",
+    "pt-PT",
+    "nl-BE",
+    "it-CH",
+    "fr-BE",
+    "fr-CA",
+    "fr-CH",
+    "de-AT",
+    "de-CH",
+    "es-419",
+    "es-AR",
+    "es-CO",
+    "es-MX",
+    "es-US"
   ],
   "artifacts": {
     "plural-rules.json": {
@@ -67,6 +93,110 @@
       "sha256": "95567a1932d690c1c7dda18885db10388cf47801e8e760498f5cc84d4c1edafc",
       "bytes": 864
     },
+    "calendars/sr-Cyrl-ME.json": {
+      "sha256": "8f2500cde24b98645f5a8d798e5307c82ddd3de868272c5ecf242c0cedf658b6",
+      "bytes": 1030
+    },
+    "calendars/sr-Latn-ME.json": {
+      "sha256": "72d2a40f36bc3e56c173d4f9555e22bd275c066b2e8b191ca312a109f3f874b1",
+      "bytes": 816
+    },
+    "calendars/en-001.json": {
+      "sha256": "dd344a72466873d00d3b40663ee6ba2c513a3fa6c981e9b5f9a7217a36a58e5a",
+      "bytes": 874
+    },
+    "calendars/en-150.json": {
+      "sha256": "24a310fec582b6bbbd9e52206ab924bb3a63b13d28957afc1984cff3b4f17835",
+      "bytes": 874
+    },
+    "calendars/en-AU.json": {
+      "sha256": "c08b4a3ffc95755084d8245a510f40a95fa94c1e4a5620c8c49d9eae65d7cef8",
+      "bytes": 875
+    },
+    "calendars/en-CA.json": {
+      "sha256": "b0d1229aab7457933f49db84ef78dde2bc639c63807d0d01b4a6b484c9216bfe",
+      "bytes": 876
+    },
+    "calendars/en-GB.json": {
+      "sha256": "6a1eecd3d6a7436d4137cc11556789c82080feac78c9906e3c41851df86bf2c7",
+      "bytes": 873
+    },
+    "calendars/en-IE.json": {
+      "sha256": "c982f2faadf2e252be7f01677e9788b6877f8661facb8f408a83e794abc13a16",
+      "bytes": 877
+    },
+    "calendars/en-IN.json": {
+      "sha256": "0248bbde037c890616209325d3253e4520e376fe8578672c0a01f415f9108179",
+      "bytes": 873
+    },
+    "calendars/en-NZ.json": {
+      "sha256": "b8fa582c4625abfbb4e141c909d0e70043c0bb2ceaf10c81b4c7418a2f886010",
+      "bytes": 873
+    },
+    "calendars/en-SG.json": {
+      "sha256": "77ff131b79c4b66c652a469088a1dc8a0426a3a628db968aab234e5a1fd68e7b",
+      "bytes": 873
+    },
+    "calendars/en-US.json": {
+      "sha256": "ec1f535bce25a993c7fe16acf76d0d970d2629dc598c430a593177978695b479",
+      "bytes": 894
+    },
+    "calendars/en-ZA.json": {
+      "sha256": "b0ce5491a505f2d1516ef8749a38cff5853d6f316b262002ba435972f01f737b",
+      "bytes": 873
+    },
+    "calendars/pt-PT.json": {
+      "sha256": "763cb6fdc540b247c93ea4a71b1eb153cabddfe9f9feef3e13a317540611ea1a",
+      "bytes": 895
+    },
+    "calendars/nl-BE.json": {
+      "sha256": "a1ce7700a7b76071de847868c480dc085f65fec39214ce6a8747cddcff36732d",
+      "bytes": 813
+    },
+    "calendars/it-CH.json": {
+      "sha256": "413c8337d31ec26d3ffa60930bf15e4ecc76602cc09c5b64c7a53fc99beb2f91",
+      "bytes": 837
+    },
+    "calendars/fr-BE.json": {
+      "sha256": "ef2f5fe9ce1138842f78e050df8fc1a8179667d855a6e737198c134e272e7300",
+      "bytes": 837
+    },
+    "calendars/fr-CA.json": {
+      "sha256": "913790d08add1014ca48bd7386f776b7067f3f1f15bbfe9c85a4224735248f2c",
+      "bytes": 842
+    },
+    "calendars/fr-CH.json": {
+      "sha256": "5b49aeda3f1f16e7021a329462c36e72f38ef5310255abcacf61a8404a8cc064",
+      "bytes": 837
+    },
+    "calendars/de-AT.json": {
+      "sha256": "65c47fb511f6d7040f3806c99a6d5c108948ab4b6ac8a15debe2c7a4b85ff7f8",
+      "bytes": 857
+    },
+    "calendars/de-CH.json": {
+      "sha256": "26f2a92b5d31e97aaeb42fadbdd922b6552bfddb8d8b3bf1d3bb924eeea8a91a",
+      "bytes": 856
+    },
+    "calendars/es-419.json": {
+      "sha256": "85ec49e982efe8d0d356e182926fe5a6147ab0a03e17277bfb74e5ceae49e210",
+      "bytes": 819
+    },
+    "calendars/es-AR.json": {
+      "sha256": "e447f75dc94bba04247746c32a58ac152e45156b4099a6a6261135063e845ee9",
+      "bytes": 794
+    },
+    "calendars/es-CO.json": {
+      "sha256": "223e004a8abe3ae970b0daf1cb44fbbbc43d180b185d71debe06c8bf0ce0f46a",
+      "bytes": 811
+    },
+    "calendars/es-MX.json": {
+      "sha256": "72c4c7c8a2d089d35cb1dec115b1618d4f06657290f581622a2bdc5ef0491925",
+      "bytes": 818
+    },
+    "calendars/es-US.json": {
+      "sha256": "c428695a198fffa89a4017334aa7743113318e3d810e3f319691ffce3989e0b9",
+      "bytes": 818
+    },
     "rbnf/en.json": {
       "sha256": "f177a544b18e16d71c5c91417e8d4b6a786ac04c652398a2140a13ed9ed077f7",
       "bytes": 4686
@@ -115,9 +245,117 @@
       "sha256": "57fd4cad24883d822fb58d639890d0fbb7daca6a412672e4f9de78fe8f1170f3",
       "bytes": 5389
     },
+    "rbnf/sr-Cyrl-ME.json": {
+      "sha256": "7e56d3c7b0be3a8e09dc5db60ad5d93afa96caf3ae821e979e09ad7757d25aab",
+      "bytes": 37107
+    },
+    "rbnf/sr-Latn-ME.json": {
+      "sha256": "e59787f832e40213ee5e0637b7a29a09508baf79988137b4e2cbfe3e2ce11d7d",
+      "bytes": 30049
+    },
+    "rbnf/en-001.json": {
+      "sha256": "a447443da11c9ca349ca99bcb35e40b87031e17b0e63e0d04a0bfac12bffc80e",
+      "bytes": 4712
+    },
+    "rbnf/en-150.json": {
+      "sha256": "d17c2f01c1916f7b075b1bc49c916d6189d54046cc105917a7aa7488c8d07e85",
+      "bytes": 4712
+    },
+    "rbnf/en-AU.json": {
+      "sha256": "fd06841753a094ffdbbdc8085dd0aadd7b3699d8da695c2d01ccdd32fded93d0",
+      "bytes": 4711
+    },
+    "rbnf/en-CA.json": {
+      "sha256": "4b0eeea666e27b0b38ca57b570dd4a92b8f3691482e9b97efe56b966b10035a2",
+      "bytes": 4711
+    },
+    "rbnf/en-GB.json": {
+      "sha256": "e25d9d55dabb3630ed590bb519177e1b84be59872de9ea75a16be5a859afe19c",
+      "bytes": 4711
+    },
+    "rbnf/en-IE.json": {
+      "sha256": "243b7441a731196ce732351424bbc4451a5ef6dec6173cc14e588b01243f4af0",
+      "bytes": 4711
+    },
+    "rbnf/en-IN.json": {
+      "sha256": "2971076165f2b536d6d2f296d825c5d41a54492e9bbb8c058fe8d6b8d449dd6a",
+      "bytes": 4545
+    },
+    "rbnf/en-NZ.json": {
+      "sha256": "7962c043cefd754f5e3b81b60636986d9a3184babc72fcf898efebb2434f64d8",
+      "bytes": 4711
+    },
+    "rbnf/en-SG.json": {
+      "sha256": "a72fd5d4bd80883ea0dd4aa3e9cd6833009f22ae8929b553ea7286ef73a6e673",
+      "bytes": 4711
+    },
+    "rbnf/en-US.json": {
+      "sha256": "e0d43559645e1e7ab5b6ef2b0f5adf97d5918346e069c352f5e65b188ab2be4a",
+      "bytes": 4711
+    },
+    "rbnf/en-ZA.json": {
+      "sha256": "fcd920268c376bb7d1363101e96ac3b88b2f6e5fdda39b7d9b27f77891e68023",
+      "bytes": 4711
+    },
+    "rbnf/pt-PT.json": {
+      "sha256": "d4968e9bc3bac18d8e1cca3a3f1d20a22faabe139b9c182c97885d7c62b0b4cb",
+      "bytes": 5096
+    },
+    "rbnf/nl-BE.json": {
+      "sha256": "500e5ee83ac85129fca0df7db4a9829eda52efcd489da01e4cc78b558f41e69a",
+      "bytes": 2742
+    },
+    "rbnf/it-CH.json": {
+      "sha256": "35d401ed391c900ad4465db4bb3c178d3e82876c1a712999f79b85e6ef18621a",
+      "bytes": 13295
+    },
+    "rbnf/fr-BE.json": {
+      "sha256": "99d4963eb714bbec1bc8d17f829a68ce6c3bb085f5d093c999455ce83d09eeed",
+      "bytes": 4980
+    },
+    "rbnf/fr-CA.json": {
+      "sha256": "bad4e36600f15d152a51ab3b1b7955023fb1d00423e936a8d20e1a9b60a7fc22",
+      "bytes": 5266
+    },
+    "rbnf/fr-CH.json": {
+      "sha256": "a6f9527baaa47283ed4a817ad72270581db8da15e05396b77d9810f11115dcac",
+      "bytes": 4990
+    },
+    "rbnf/de-AT.json": {
+      "sha256": "11a0a8003eee97e24a24cc757ab6e53025c025bc8437254ebe567e517166c536",
+      "bytes": 9249
+    },
+    "rbnf/de-CH.json": {
+      "sha256": "d1a284a56157f57e265dcedf2fbc32c90b8b0b80b6a6c3554a2c178a73c9a1da",
+      "bytes": 9227
+    },
+    "rbnf/es-419.json": {
+      "sha256": "5784b469182345bb82271adeb8c30538907d735c1301d00906cfd34c2e49839d",
+      "bytes": 6578
+    },
+    "rbnf/es-AR.json": {
+      "sha256": "6506ffc4e086da723d0a93f4975c944b3bb37f0890b62d83ed19642cb811c42a",
+      "bytes": 6987
+    },
+    "rbnf/es-CO.json": {
+      "sha256": "29a7bc94821f7624f436d1d8f2953fe0415ceea513a1d914d8eda36d56ed1a78",
+      "bytes": 6987
+    },
+    "rbnf/es-MX.json": {
+      "sha256": "0b1da6041fdd24ba288ce1fda84a5874841282a11f5503e3c985eafdd0ff627b",
+      "bytes": 6987
+    },
+    "rbnf/es-US.json": {
+      "sha256": "70301d957b6b2a859344677101483373cbdec91d006f3e70af614a893259b082",
+      "bytes": 6987
+    },
     "list-patterns.json": {
-      "sha256": "d02867f29c910699d76bcc592447f488527101b4f36ad64eb69310449487e8f3",
-      "bytes": 3751
+      "sha256": "47b2b612318e8aa71be3440635d08a0d56e6f09fea42694ebf87bfd57b977909",
+      "bytes": 11945
+    },
+    "number-symbols.json": {
+      "sha256": "2e6746950e22a99d06df88390794b30996be2381d3334dbfc28602aa1a5e6739",
+      "bytes": 8863
     }
   }
 }

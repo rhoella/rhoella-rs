@@ -237,6 +237,23 @@ pub fn list_patterns() -> Result<Value, FluentError> {
         .unwrap_or(Value::Null))
 }
 
+/// The number-symbol record for a locale (rhoella-cldr#1): the
+/// decimal/group/plus/minus/percent signs, minimumGroupingDigits and
+/// the decimal pattern — the per-locale symbol set number formatting
+/// needs (the plurimath surface). `None` for locales the package
+/// lacks (the fallback law, like plurals).
+pub fn number_symbols(locale: &str) -> Result<Option<Value>, FluentError> {
+    let table = load_artifact("number-symbols.json")?;
+    let Some(records) = table.get("locales").and_then(Value::as_object) else {
+        return Ok(None);
+    };
+    let available: Vec<String> = records.keys().cloned().collect();
+    let Some(key) = resolve(locale, &available) else {
+        return Ok(None);
+    };
+    Ok(records.get(&key).cloned())
+}
+
 fn list_locale_keys() -> Result<Vec<String>, FluentError> {
     Ok(list_patterns()?
         .as_object()

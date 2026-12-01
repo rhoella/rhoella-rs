@@ -67,13 +67,42 @@ fn present_state() {
         rhoella::cldr_data::release().expect("release"),
         "49.0.0"
     );
-    assert_eq!(
-        rhoella::cldr_data::locales().expect("locales"),
-        vec![
-            "en", "ja", "zh", "zh-Hant", "fr", "de", "es", "ru", "ar", "ko", "it", "pt"
-        ]
-    );
+    let locales = rhoella::cldr_data::locales().expect("locales");
+    assert_eq!(locales.len(), 38);
+    assert!(locales.contains(&"en".to_string()));
+    assert!(locales.contains(&"zh-Hant".to_string()));
     assert!(rhoella::cldr_data::verify().expect("verifies"));
+
+    // numberSymbols (rhoella-cldr#1 / rhoella#25): the sealed record set.
+    let en_symbols = rhoella::number_symbols("en").expect("symbols").expect("en");
+    let symbol = |record: &serde_json::Value, name: &str| -> String {
+        record
+            .get("symbols")
+            .and_then(|set| set.get(name))
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or_default()
+            .to_string()
+    };
+    assert_eq!(symbol(&en_symbols, "decimal"), ".");
+    assert_eq!(symbol(&en_symbols, "group"), ",");
+    assert_eq!(symbol(&en_symbols, "percentSign"), "%");
+    assert_eq!(
+        en_symbols.get("decimal_pattern").and_then(serde_json::Value::as_str),
+        Some("#,##0.###")
+    );
+    let de = rhoella::number_symbols("de").expect("symbols").expect("de");
+    assert_eq!(symbol(&de, "decimal"), ",");
+    assert_eq!(symbol(&de, "group"), ".");
+    let de_ch = rhoella::number_symbols("de-CH").expect("symbols").expect("de-CH");
+    assert_eq!(symbol(&de_ch, "group"), "'");
+    let pt_pt = rhoella::number_symbols("pt-PT").expect("symbols").expect("pt-PT");
+    assert_eq!(symbol(&pt_pt, "group"), "\u{a0}");
+    let en_us = rhoella::number_symbols("en-US").expect("symbols").expect("en-US");
+    assert_eq!(
+        en_us.get("inherited_from").and_then(serde_json::Value::as_str),
+        Some("en")
+    );
+    assert!(rhoella::number_symbols("xx").expect("xx").is_none());
 
     // The surface, sanity-pinned (the oracle below carries the volume).
     assert_eq!(
@@ -223,6 +252,31 @@ fn present_state() {
     assert_eq!(
         bundle.format("numbered", &vars([("n", "3")]), None).expect("renders"),
         Some("N 3.00".to_string())
+    );
+    // NUMBER locale: (rhoella#26): the signs come from the sealed
+    // record; the no-locale renders above stay byte-identical.
+    bundle
+        .add_resource(
+            "de = D { NUMBER($n, locale: \"de\") }\n\
+             dech = D { NUMBER($n, locale: \"de-CH\") }\n\
+             es = D { NUMBER($n, locale: \"es\", maximumFractionDigits: 0) }\n",
+        )
+        .expect("parses");
+    assert_eq!(
+        bundle.format("de", &vars([("n", "1234.5")]), None).expect("renders"),
+        Some("D 1.234,5".to_string())
+    );
+    assert_eq!(
+        bundle.format("dech", &vars([("n", "1234567.25")]), None).expect("renders"),
+        Some("D 1'234'567.25".to_string())
+    );
+    assert_eq!(
+        bundle.format("es", &vars([("n", "9999")]), None).expect("renders"),
+        Some("D 9999".to_string())
+    );
+    assert_eq!(
+        bundle.format("es", &vars([("n", "10000")]), None).expect("renders"),
+        Some("D 10.000".to_string())
     );
     bundle.register(
         "SHOUT",

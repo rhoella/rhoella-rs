@@ -350,6 +350,67 @@ pub fn number_function(
             )))
         }
     };
+    // The localized sign/decimal/group set (rhoella-cldr#1): resolved
+    // only when a locale option is present; without it the package is
+    // never touched (the en-US defaults, byte-identical output).
+    let symbols = match named.get("locale") {
+        Some(locale) => {
+            let record = cldr::number_symbols(locale)?;
+            if record.is_none() {
+                let carries = cldr::locales()?.join(", ");
+                return Err(FluentError::Cldr(format!(
+                    "no baked number symbols for locale {locale:?} (package carries: {carries})"
+                )));
+            }
+            record
+        }
+        None => None,
+    };
+    let symbol_set = |name: &str| -> String {
+        symbols
+            .as_ref()
+            .and_then(|record| record.get("symbols"))
+            .and_then(|set| set.get(name))
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or_else(|| match name {
+                "decimal" => ".",
+                "group" => ",",
+                "minusSign" => "-",
+                _ => "",
+            })
+            .to_string()
+    };
+    let width = match symbols.as_ref() {
+        Some(record) => {
+            let pattern = record
+                .get("decimal_pattern")
+                .and_then(serde_json::Value::as_str)
+                .unwrap_or("#,##0.###");
+            pattern
+                .split('.')
+                .next()
+                .unwrap_or("")
+                .rsplit(',')
+                .next()
+                .unwrap_or("")
+                .len()
+                .max(1)
+        }
+        None => 3,
+    };
+    let min_group_digits = symbols
+        .as_ref()
+        .and_then(|record| record.get("minimum_grouping_digits"))
+        .and_then(serde_json::Value::as_str)
+        .and_then(|value| value.parse::<usize>().ok())
+        .unwrap_or(1);
+    let sign: String = if sign_part == "-" && symbols.is_some() {
+        symbol_set("minusSign")
+    } else {
+        sign_part.to_string()
+    };
+    let decimal = symbol_set("decimal");
+    let group = symbol_set("group");
     let max_digits = option_digits(named, "maximumFractionDigits").unwrap_or(3);
     let min_digits = option_digits(named, "minimumFractionDigits").unwrap_or(0);
     let mut max_frac = max_digits.max(0) as usize;
@@ -389,24 +450,31 @@ pub fn number_function(
         .map(|value| value.to_lowercase())
         .unwrap_or_default();
     if grouping != "false" {
-        int_str = group_thousands(&int_str);
+        int_str = group_digits(&int_str, width, &group, min_group_digits);
     }
     Ok(format!(
-        "{sign_part}{int_str}{}",
+        "{sign}{int_str}{}",
         if frac_str.is_empty() {
             String::new()
         } else {
-            format!(".{frac_str}")
+            format!("{decimal}{frac_str}")
         }
     ))
 }
 
-fn group_thousands(digits: &str) -> String {
+/// Insert the group separator every `width` digits from the right
+/// when the integer part carries at least `width + min_group` digits
+/// (CLDR minimumGroupingDigits: a min2 locale keeps 4-digit integers
+/// ungrouped).
+fn group_digits(digits: &str, width: usize, separator: &str, min_group: usize) -> String {
+    if digits.len() < width + min_group {
+        return digits.to_string();
+    }
     let bytes = digits.as_bytes();
-    let mut grouped = String::with_capacity(digits.len() + digits.len() / 3);
+    let mut grouped = String::with_capacity(digits.len() + digits.len() / width);
     for (i, byte) in bytes.iter().enumerate() {
-        if i > 0 && (bytes.len() - i) % 3 == 0 {
-            grouped.push(',');
+        if i > 0 && (bytes.len() - i) % width == 0 {
+            grouped.push_str(separator);
         }
         grouped.push(*byte as char);
     }
@@ -2316,18 +2384,26 @@ impl Bundle {
     }
 
     pub fn add_resource(&mut self, source: &str) -> Result<&mut Self, FluentError> {
-        if let Store::Linear(resources) = &mut *self.store.borrow_mut() {
-            resources.push(parse_resource(source));
-        } else {
-            // An indexed bundle gains more resources: parse, then fold
-            // them in (insertion order keeps the last-wins overwrite
-            // semantics of the linear fold).
-            let resource = parse_resource(source);
-            if let Store::Indexed(index) = &mut *self.store.borrow_mut() {
-                for message in &resource.messages {
-                    let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
-                    index.insert(id.to_string(), materialize_message(&resource.text, message));
-                }
+        // Discriminant check first, borrow dropped before the mutable
+        // borrow — a bundle that format() already indexed (the lazy
+        // Linear→Indexed fold) must keep accepting resources.
+        let indexed = matches!(&*self.store.borrow(), Store::Indexed(_));
+        if !indexed {
+            if let Store::Linear(resources) = &mut *self.store.borrow_mut() {
+                resources.push(parse_resource(source));
+            } else {
+                unreachable!("not indexed above");
+            }
+            return Ok(self);
+        }
+        // An indexed bundle gains more resources: parse, then fold
+        // them in (insertion order keeps the last-wins overwrite
+        // semantics of the linear fold).
+        let resource = parse_resource(source);
+        if let Store::Indexed(index) = &mut *self.store.borrow_mut() {
+            for message in &resource.messages {
+                let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
+                index.insert(id.to_string(), materialize_message(&resource.text, message));
             }
         }
         Ok(self)
@@ -2903,8 +2979,8 @@ mod sha256;
 pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
-        calendar_symbols, list, list_patterns, load_cldr_data, locales, plural_rules,
-        release, rbnf, set_data_dir, spellout, verify,
+        calendar_symbols, list, list_patterns, load_cldr_data, locales, number_symbols,
+        plural_rules, release, rbnf, set_data_dir, spellout, verify,
     };
 }
 
@@ -2926,6 +3002,15 @@ pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, Flue
 /// dayPeriods — wide/abbreviated contexts under their CLDR keys.
 pub fn calendar_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::calendar_symbols(locale)
+}
+
+/// The number-symbol record for a locale (rhoella#25): decimal/group/
+/// plus/minus/percent signs, minimumGroupingDigits and the decimal
+/// pattern — the per-locale symbol set number formatting needs (the
+/// plurimath surface). `None` for locales the package lacks; CldrError
+/// when no package is installed.
+pub fn number_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::number_symbols(locale)
 }
 
 /// The CLDR plural category for a number in a locale (delegates to

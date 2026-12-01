@@ -1,0 +1,13 @@
+# The ISO authority (default for ALL ISO documents unless overridden):
+# comma in every language version (ISO/IEC Directives Part 2 §9.1),
+# threes from the decimal sign, hanging digit isolated.
+profile: iso-80000-1
+authority: ISO
+schema: 1
+sources:
+  - { std: "ISO/IEC Directives Part 2", clause: "9.1", edition: "2021" }
+  - { std: "ISO 80000-1", edition: "2022" }
+decimal: ","
+grouping:
+  integer:  { separator: " ", size: 3, hanging: isolate }
+  fraction: { separator: " ", size: 3, hanging: isolate }

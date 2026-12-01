@@ -58,6 +58,10 @@ pub enum FluentError {
     Cldr(String),
     /// Rule syntax beyond the RBNF evaluator's documented subset.
     UnsupportedRule(String),
+    /// The number profile system rejects a request (unknown
+    /// profile/format/language, schema violation, totality/cycle) —
+    /// loud, never silently defaulted (rhoella#30/#31).
+    Profile(String),
 }
 
 impl std::fmt::Display for FluentError {
@@ -67,6 +71,7 @@ impl std::fmt::Display for FluentError {
             FluentError::Resolution(m) => write!(f, "ResolutionError: {m}"),
             FluentError::Function(m) => write!(f, "FunctionError: {m}"),
             FluentError::Cldr(m) => write!(f, "CldrError: {m}"),
+            FluentError::Profile(m) => write!(f, "ProfileError: {m}"),
             FluentError::UnsupportedRule(m) => write!(f, "UnsupportedRuleError: {m}"),
         }
     }
@@ -83,6 +88,7 @@ impl FluentError {
             FluentError::Resolution(_) => "ResolutionError",
             FluentError::Function(_) => "FunctionError",
             FluentError::Cldr(_) => "CldrError",
+            FluentError::Profile(_) => "ProfileError",
             FluentError::UnsupportedRule(_) => "UnsupportedRuleError",
         }
     }
@@ -2972,6 +2978,9 @@ impl<'a, 'v> Formatter<'a, 'v> {
 // ---------------------------------------------------------------------------
 
 mod cldr;
+mod number_profiles;
+
+pub use number_profiles::{render_number, resolve, set_profiles_data_dir};
 mod plural_rules;
 mod rbnf;
 mod sha256;

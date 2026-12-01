@@ -1,0 +1,16 @@
+# The neutral structure root (SPEC §2): TOTAL over structure keys.
+# Symbol keys (decimal, grouping) live in the language profiles — the
+# partitions are disjoint so composition cannot cancel accidentally.
+profile: base
+authority: METANORMA
+schema: 1
+sources:
+  - std: "Metanorma number formatting"
+    note: "the de-facto standard (metanorma.org author docs; semantic-elements #numbers)"
+rounding:     { strategy: round, tie: away }
+precision:    { policy: exact, count: null }
+notation:     { primary: basic, flip: null }
+exponent:     { glyph: "E", times: "×", sign: none }
+signs:        { negative: "-", positive: null }
+leading_zero: true
+radix:        { base: 10, case: lower, prefix: auto, postfix: null }

@@ -1,0 +1,6 @@
+profile: language-fr
+schema: 1
+decimal: ","
+grouping:
+  integer:  { separator: " ", size: 3, hanging: isolate }
+  fraction: { separator: null, size: 3, hanging: isolate }

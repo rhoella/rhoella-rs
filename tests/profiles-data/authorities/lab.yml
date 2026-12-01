@@ -1,0 +1,28 @@
+# The engine's test profile: the spec-suite formats (not an authority).
+profile: lab
+authority: RHOELLA
+schema: 1
+formats:
+  sig6:  { precision: { policy: significant, count: 6 } }
+  frac6: { precision: { policy: fractional, count: 6 } }
+  frac2: { precision: { policy: fractional, count: 2 } }
+  frac0-away: { precision: { policy: fractional, count: 0 } }
+  frac0-even: { precision: { policy: fractional, count: 0 }, rounding: { tie: even } }
+  tot5:  { precision: { policy: total, count: 5 } }
+  tot8:  { precision: { policy: total, count: 8 } }
+  sci:     { notation: { primary: scientific } }
+  sciPlus: { notation: { primary: scientific }, exponent: { sign: plus } }
+  eng:     { notation: { primary: engineering } }
+  eDef:    { notation: { primary: e } }
+  eLow:    { notation: { primary: e }, exponent: { glyph: "e" } }
+  carryE:  { precision: { policy: total, count: 5 }, notation: { primary: e } }
+  flipE:   { notation: { primary: basic, flip: [{ above: "1e6", use: e }] } }
+  hex:  { radix: { base: 16 } }
+  hexU: { radix: { base: 16, case: upper } }
+  hexN: { radix: { base: 16, prefix: null } }
+  hexH: { radix: { base: 16, prefix: null, postfix: "h" } }
+  bin:  { radix: { base: 2 } }
+  oct:  { radix: { base: 8 } }
+  grpIso:  { decimal: ",", grouping: { integer: { separator: " ", size: 3, hanging: isolate } } }
+  grpFold: { decimal: ",", grouping: { integer: { separator: " ", size: 3, hanging: fold } } }
+  iso-5-tight: { extends: { profile: iso-2533, format: iso-5 }, exponent: { glyph: "E" } }

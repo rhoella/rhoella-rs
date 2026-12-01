@@ -1,6 +1,6 @@
 [package]
 name = "rhoella"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2021"
 description = "Rhoella — a minimal Fluent (FTL) engine for Metanorma (from the Greek rhoia: the flow)"
 license = "BSD-2-Clause"

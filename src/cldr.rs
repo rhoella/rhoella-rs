@@ -49,6 +49,7 @@ struct State {
     manifest: Option<Manifest>,
     artifacts: HashMap<String, Value>,
     groups: HashMap<String, Group>,
+    collation: Option<std::sync::Arc<crate::collation::Collation>>,
 }
 
 fn state() -> std::sync::MutexGuard<'static, State> {
@@ -73,6 +74,7 @@ pub fn set_data_dir(dir: Option<PathBuf>) {
     state.manifest = None;
     state.artifacts.clear();
     state.groups.clear();
+    state.collation = None;
 }
 
 /// Points the loader at an explicit rhoella-cldr data directory and
@@ -442,6 +444,56 @@ pub fn rbnf(locale: &str) -> Result<Option<Value>, FluentError> {
         return Ok(None);
     };
     Ok(Some(load_artifact(&format!("rbnf/{key}.json"))?))
+}
+
+// -- collation (rhoella#27): the UTS#10 comparator over the sealed
+//    root table; the seal-verified artifact parses once and serves
+//    shared ---------------------------------------------------------------
+
+fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, FluentError> {
+    {
+        let state = state();
+        if let Some(cached) = &state.collation {
+            return Ok(cached.clone());
+        }
+    }
+    let value = load_artifact("collation/root.json")?;
+    let root: crate::collation::RootData = serde_json::from_value(value)
+        .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
+    let table = std::sync::Arc::new(crate::collation::Collation::from_root(root));
+    state().collation = Some(table.clone());
+    Ok(table)
+}
+
+fn collation_cps(input: &str) -> Vec<u32> {
+    input.chars().map(|c| c as u32).collect()
+}
+
+/// The UCA sort key bytes for one string (the root collation — no
+/// locale tailoring yet). Requires the collation artifact in the
+/// loaded package.
+pub fn collation_sort_key(input: &str) -> Result<Vec<u8>, FluentError> {
+    let table = collation_table()?;
+    Ok(table.sort_key(&collation_cps(input)))
+}
+
+/// Byte-level collation of two strings: Less / Equal / Greater per
+/// the root table.
+pub fn collation_compare(a: &str, b: &str) -> Result<std::cmp::Ordering, FluentError> {
+    let table = collation_table()?;
+    Ok(table.compare(&collation_cps(a), &collation_cps(b)))
+}
+
+/// The codepoint-array surface (the gate path — arrays may carry
+/// unassigned codepoints a &str cannot).
+pub fn collation_sort_key_cps(cps: &[u32]) -> Result<Vec<u8>, FluentError> {
+    let table = collation_table()?;
+    Ok(table.sort_key(cps))
+}
+
+pub fn collation_compare_cps(a: &[u32], b: &[u32]) -> Result<std::cmp::Ordering, FluentError> {
+    let table = collation_table()?;
+    Ok(table.compare(a, b))
 }
 
 /// Verify every artifact in the seal (CI gate — no network, no

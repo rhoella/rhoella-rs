@@ -218,6 +218,28 @@ fn totalize(rules: &Yaml, lang: &str) -> Result<(), FluentError> {
 
 /// The resolved rules: base ⊕ language ⊕ authority ⊕ format (SPEC §2).
 pub fn resolve(profile: &str, format: Option<&str>, lang: &str) -> Result<Yaml, FluentError> {
+    let mut rules = resolve_chain(profile, format, lang)?;
+    totalize(&mut rules, lang)?;
+    Ok(rules)
+}
+
+/// Resolve a profile chain with an INLINE format delta merged last
+/// (plurimath#652: runtime callers carry option hashes, not named
+/// profiles). The delta follows the same algebra as every other
+/// operand — deep per-node, nil = present-but-null removal — so an
+/// inline delta can never do more than a named format could.
+pub fn resolve_with_delta(
+    profile: &str,
+    format: Option<&str>,
+    lang: &str,
+    delta: &Yaml,
+) -> Result<Yaml, FluentError> {
+    let mut rules = merge(&resolve_chain(profile, format, lang)?, delta);
+    totalize(&mut rules, lang)?;
+    Ok(rules)
+}
+
+fn resolve_chain(profile: &str, format: Option<&str>, lang: &str) -> Result<Yaml, FluentError> {
     let dir = data_dir()?;
     let mut rules = merge(&load_yaml(&dir, "base.yml")?, &language_rules(lang, &dir)?);
     rules = merge(&rules, &authority_rules(profile, &mut Vec::new())?);
@@ -230,7 +252,6 @@ pub fn resolve(profile: &str, format: Option<&str>, lang: &str) -> Result<Yaml, 
         };
         rules = merge(&rules, &format_rules(fmt_profile, fmt_name)?);
     }
-    totalize(&rules, lang)?;
     Ok(rules)
 }
 
@@ -245,7 +266,29 @@ pub fn render_number(
     format: Option<&str>,
     lang: &str,
 ) -> Result<String, FluentError> {
-    let rules = resolve(profile, format, lang)?;
+    render_rules(value_text, &resolve(profile, format, lang)?, lang)
+}
+
+/// Render a number under a profile with an INLINE format delta (YAML
+/// text, a mapping) merged over the resolved chain — the runtime-caller
+/// seam (plurimath#652): option hashes become deltas, never temp
+/// profiles.
+pub fn render_number_delta(
+    value_text: &str,
+    profile: &str,
+    format: Option<&str>,
+    lang: &str,
+    delta_yaml: &str,
+) -> Result<String, FluentError> {
+    let delta: Yaml = serde_yaml::from_str(delta_yaml)
+        .map_err(|e| profile_err(format!("malformed inline format delta: {e}")))?;
+    if !delta.is_mapping() {
+        return Err(profile_err("the inline format delta must be a mapping"));
+    }
+    render_rules(value_text, &resolve_with_delta(profile, format, lang, &delta)?, lang)
+}
+
+fn render_rules(value_text: &str, rules: &Yaml, lang: &str) -> Result<String, FluentError> {
     let original = value_text.trim();
     let value: Bd = original
         .parse()

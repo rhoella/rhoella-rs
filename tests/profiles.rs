@@ -152,3 +152,37 @@ fn profiles_sweep() {
         assert_eq!(render(v, "plain", Some("lab/hex"), "en"), want);
     }
 }
+
+#[test]
+fn inline_delta_renders_like_a_named_format() {
+    // plurimath#652: runtime callers carry option hashes — an inline
+    // delta must do exactly what the equivalent named format does
+    set_profiles_data_dir(Path::new(FIXTURES));
+    // grouping off (the plain profile's rule) via delta
+    assert_eq!(
+        rhoella::render_number_delta("60007.12345", "iso-80000-1", None, "en", "grouping: null")
+            .unwrap(),
+        "60007,12345"
+    );
+    // a different decimal glyph + threes
+    assert_eq!(
+        rhoella::render_number_delta(
+            "60007.12345",
+            "plain",
+            None,
+            "en",
+            "decimal: \",\"\ngrouping:\n  integer: { separator: \" \", size: 3 }"
+        )
+        .unwrap(),
+        "60 007,12345"
+    );
+    // precision via delta equals the named semantics
+    assert_eq!(
+        rhoella::render_number_delta("9.80616", "plain", None, "en", "precision: { policy: fractional, count: 2 }")
+            .unwrap(),
+        "9.81"
+    );
+    // a malformed delta fails loud, naming the cause
+    assert!(rhoella::render_number_delta("1", "plain", None, "en", "not a mapping").is_err());
+    assert!(rhoella::render_number_delta("1", "plain", None, "en", "- a\n- list").is_err());
+}

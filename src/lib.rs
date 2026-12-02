@@ -2982,7 +2982,7 @@ mod collation;
 mod number_profiles;
 
 pub use collation::Collation;
-pub use number_profiles::{render_number, resolve, set_profiles_data_dir};
+pub use number_profiles::{render_number, render_number_delta, resolve, set_profiles_data_dir};
 mod plural_rules;
 mod rbnf;
 mod sha256;

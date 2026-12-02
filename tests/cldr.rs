@@ -68,7 +68,7 @@ fn present_state() {
         "49.0.0"
     );
     let locales = rhoella::cldr_data::locales().expect("locales");
-    assert_eq!(locales.len(), 38);
+    assert_eq!(locales.len(), 96);
     assert!(locales.contains(&"en".to_string()));
     assert!(locales.contains(&"zh-Hant".to_string()));
     assert!(rhoella::cldr_data::verify().expect("verifies"));

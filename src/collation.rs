@@ -368,7 +368,7 @@ impl Collation {
                         key.push(0xFF);
                         key.push((w & 0xFF) as u8);
                     } else {
-                        key.push((((w >> 8) as u8).wrapping_add(1)));
+                        key.push(((w >> 8) as u8).wrapping_add(1));
                         key.push((w & 0xFF) as u8);
                     }
                 } else {

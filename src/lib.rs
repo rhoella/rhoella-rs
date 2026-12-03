@@ -2982,6 +2982,9 @@ mod collation;
 mod number_profiles;
 
 pub use collation::Collation;
+// deprecated with the functions themselves (rhoella#36); the re-export
+// stays for the deprecation cycle so the path does not break
+#[allow(deprecated)]
 pub use number_profiles::{render_number, render_number_delta, resolve, set_profiles_data_dir};
 mod plural_rules;
 mod rbnf;
@@ -2991,8 +2994,8 @@ pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
-        collation_sort_key_cps, list, list_patterns, load_cldr_data, locales, number_symbols,
-        plural_rules, release, rbnf, set_data_dir, spellout, verify,
+        collation_sort_key_cps, list, list_patterns, load_cldr_data, locales, number_format,
+        number_symbols, plural_rules, release, rbnf, set_data_dir, spellout, verify,
     };
 }
 
@@ -3023,6 +3026,15 @@ pub fn calendar_symbols(locale: &str) -> Result<Option<serde_json::Value>, Fluen
 /// when no package is installed.
 pub fn number_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::number_symbols(locale)
+}
+
+/// The number config for a locale (rhoella#35): the symbol record plus
+/// "patterns" (the decimal pattern) and "grouping" (primary / secondary
+/// sizes read off it) with minimumGroupingDigits as an integer — the
+/// l10n config the number renderer (plurimath) consumes. `None` for
+/// locales the package lacks; CldrError when no package is installed.
+pub fn number_format(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::number_format(locale)
 }
 
 /// The CLDR plural category for a number in a locale (delegates to

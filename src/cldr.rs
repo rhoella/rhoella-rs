@@ -256,6 +256,64 @@ pub fn number_symbols(locale: &str) -> Result<Option<Value>, FluentError> {
     Ok(records.get(&key).cloned())
 }
 
+/// The number config for a locale (rhoella#35 — the one number surface
+/// the engine keeps; numbers render in plurimath): the record above with
+/// the decimal pattern under "patterns" and the grouping sizes read off
+/// it — primary is the rightmost group, secondary the one before it when
+/// it is a fixed size ("#,##,##0.###" → 3 / 2; "#,##0.###" → 3 / null) —
+/// and minimumGroupingDigits as an integer. `None` for locales the
+/// package lacks.
+pub fn number_format(locale: &str) -> Result<Option<Value>, FluentError> {
+    let Some(record) = number_symbols(locale)? else {
+        return Ok(None);
+    };
+    let pattern = record
+        .get("decimal_pattern")
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let minimum = record
+        .get("minimum_grouping_digits")
+        .and_then(|value| {
+            value
+                .as_str()
+                .and_then(|text| text.parse::<i64>().ok())
+                .or_else(|| value.as_i64())
+        });
+    let Value::Object(object) = record else {
+        return Ok(Some(record));
+    };
+    let mut object = object;
+    object.remove("decimal_pattern");
+    if let Some(minimum) = minimum {
+        object.insert(
+            "minimum_grouping_digits".to_string(),
+            Value::from(minimum),
+        );
+    }
+    object.insert(
+        "patterns".to_string(),
+        serde_json::json!({ "decimal": pattern }),
+    );
+    object.insert(
+        "grouping".to_string(),
+        grouping_sizes(pattern.as_deref().unwrap_or("")),
+    );
+    Ok(Some(Value::Object(object)))
+}
+
+fn grouping_sizes(pattern: &str) -> Value {
+    let integer = pattern.split('.').next().unwrap_or("");
+    let runs: Vec<usize> = integer
+        .split(',')
+        .map(|run| run.chars().filter(|c| *c == '#' || *c == '0').count())
+        .collect();
+    let secondary = match runs.len() {
+        n if n > 1 && runs[n - 2] > 1 => Some(runs[n - 2]),
+        _ => None,
+    };
+    serde_json::json!({ "primary": runs.last().copied(), "secondary": secondary })
+}
+
 fn list_locale_keys() -> Result<Vec<String>, FluentError> {
     Ok(list_patterns()?
         .as_object()

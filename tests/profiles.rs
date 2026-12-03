@@ -1,6 +1,8 @@
 //! The number profile vector corpus + property sweep (rhoella#32):
 //! the audited goldens and SPEC §6 properties, byte-identical to the
 //! ruby engine suite — the Rust core IS the engine the bindings call.
+//! The surface is deprecated (rhoella#36) and these vectors retire with it.
+#![allow(deprecated)]
 
 use rhoella::{render_number, set_profiles_data_dir};
 use std::path::Path;

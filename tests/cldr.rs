@@ -104,6 +104,39 @@ fn present_state() {
     );
     assert!(rhoella::number_symbols("xx").expect("xx").is_none());
 
+    // numberFormat (rhoella#35): the config with the grouping read off the
+    // pattern — the same shape the Ruby reference serves.
+    let en_format = rhoella::number_format("en").expect("format").expect("en");
+    assert_eq!(
+        en_format,
+        serde_json::json!({
+            "cldr_release": "49.0.0",
+            "locale": "en",
+            "default_numbering_system": "latn",
+            "symbols": {
+                "decimal": ".", "group": ",", "plusSign": "+",
+                "minusSign": "-", "percentSign": "%",
+            },
+            "minimum_grouping_digits": 1,
+            "patterns": { "decimal": "#,##0.###" },
+            "grouping": { "primary": 3, "secondary": null },
+        })
+    );
+    let grouping = |locale: &str| {
+        rhoella::number_format(locale)
+            .expect("format")
+            .and_then(|record| record.get("grouping").cloned())
+            .expect("grouping")
+    };
+    assert_eq!(grouping("hi"), serde_json::json!({ "primary": 3, "secondary": 2 }));
+    assert_eq!(grouping("en-IN"), serde_json::json!({ "primary": 3, "secondary": 2 }));
+    assert_eq!(grouping("es"), serde_json::json!({ "primary": 3, "secondary": null }));
+    assert_eq!(
+        rhoella::number_format("es").expect("format").expect("es")["minimum_grouping_digits"],
+        serde_json::json!(2)
+    );
+    assert!(rhoella::number_format("xx").expect("xx").is_none());
+
     // The surface, sanity-pinned (the oracle below carries the volume).
     assert_eq!(
         rhoella::spellout(42, "en-US", "spellout-cardinal").expect("spellout"),

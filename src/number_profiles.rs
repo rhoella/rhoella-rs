@@ -31,6 +31,10 @@ const AUTO_PREFIX: &str = "auto";
 const DEFAULT_PREFIXES: [(i64, &str); 3] = [(2, "0b"), (8, "0o"), (16, "0x")];
 
 /// Point the loader at a profile directory (the explicit-path seam).
+#[deprecated(
+    since = "0.2.2",
+    note = "number rendering lives in plurimath; rhoella keeps number_format(locale) (rhoella#36)"
+)]
 pub fn set_profiles_data_dir(path: impl Into<PathBuf>) {
     *DATA_DIR.lock().unwrap() = Some(path.into());
 }
@@ -217,6 +221,10 @@ fn totalize(rules: &Yaml, lang: &str) -> Result<(), FluentError> {
 }
 
 /// The resolved rules: base ⊕ language ⊕ authority ⊕ format (SPEC §2).
+#[deprecated(
+    since = "0.2.2",
+    note = "number rendering lives in plurimath; rhoella keeps number_format(locale) (rhoella#36)"
+)]
 pub fn resolve(profile: &str, format: Option<&str>, lang: &str) -> Result<Yaml, FluentError> {
     let mut rules = resolve_chain(profile, format, lang)?;
     totalize(&mut rules, lang)?;
@@ -228,6 +236,10 @@ pub fn resolve(profile: &str, format: Option<&str>, lang: &str) -> Result<Yaml, 
 /// profiles). The delta follows the same algebra as every other
 /// operand — deep per-node, nil = present-but-null removal — so an
 /// inline delta can never do more than a named format could.
+#[deprecated(
+    since = "0.2.2",
+    note = "number rendering lives in plurimath; rhoella keeps number_format(locale) (rhoella#36)"
+)]
 pub fn resolve_with_delta(
     profile: &str,
     format: Option<&str>,
@@ -260,6 +272,11 @@ fn resolve_chain(profile: &str, format: Option<&str>, lang: &str) -> Result<Yaml
 
 /// Render a number under a profile: render_number("60007.12345",
 /// "iso-80000-1", None, "en") → "60 007,123 45".
+#[deprecated(
+    since = "0.2.2",
+    note = "number rendering lives in plurimath; rhoella keeps number_format(locale) (rhoella#36)"
+)]
+#[allow(deprecated)] // the renderer's own chain, retired together
 pub fn render_number(
     value_text: &str,
     profile: &str,
@@ -273,6 +290,11 @@ pub fn render_number(
 /// text, a mapping) merged over the resolved chain — the runtime-caller
 /// seam (plurimath#652): option hashes become deltas, never temp
 /// profiles.
+#[deprecated(
+    since = "0.2.2",
+    note = "number rendering lives in plurimath; rhoella keeps number_format(locale) (rhoella#36)"
+)]
+#[allow(deprecated)] // the renderer's own chain, retired together
 pub fn render_number_delta(
     value_text: &str,
     profile: &str,

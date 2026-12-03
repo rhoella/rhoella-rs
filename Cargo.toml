@@ -1,8 +1,8 @@
 [package]
 name = "rhoella"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
-description = "Rhoella — the localization engine for normative publishing: Fluent + sealed locale data + number profiles + UCA collation (the Rust core; rhoella#31)"
+description = "Rhoella — the localization engine for normative publishing: Fluent + sealed locale data + the CLDR number config + UCA collation (the Rust core)"
 license = "BSD-2-Clause"
 repository = "https://github.com/rhoella/rhoella-rs"
 homepage = "https://www.rhoella.org"

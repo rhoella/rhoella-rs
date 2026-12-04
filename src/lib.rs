@@ -3042,8 +3042,9 @@ pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
-        collation_sort_key_cps, list, list_patterns, load_cldr_data, locales, number_format,
-        number_symbols, plural_rules, release, rbnf, set_data_dir, spellout, verify,
+        collation_sort_key_cps, display_name, list, list_patterns, load_cldr_data, locales,
+        number_format, number_symbols, plural_rules, release, rbnf, set_data_dir, spellout,
+        verify,
     };
 }
 
@@ -3059,6 +3060,13 @@ pub fn spellout(number: i128, locale: &str, ruleset: &str) -> Result<String, Flu
 /// "first".
 pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
     cldr::ordinal(number, locale, ruleset)
+}
+
+/// The display name for a code (language, script or territory) in a
+/// locale (rhoella#39): display_name("de", "fr", "language") →
+/// Some("allemand"). None for a code or locale the package lacks.
+pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
+    cldr::display_name(code, locale, kind)
 }
 
 /// The gregorian calendar symbol tables for a locale: months, days,

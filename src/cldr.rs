@@ -609,6 +609,38 @@ fn collation_for(
     Ok(table)
 }
 
+/// The display name for a code (language, script or territory) in a
+/// locale (rhoella#39): the CLDR localenames tables in the sealed
+/// package. `kind` is "language" / "script" / "territory" (the CLDR
+/// plural table names are accepted too). `None` for a code or locale
+/// the package lacks — the locale-function fallback law.
+pub fn display_name(
+    code: &str,
+    locale: &str,
+    kind: &str,
+) -> Result<Option<String>, FluentError> {
+    let table = match kind {
+        "language" | "languages" => "languages",
+        "script" | "scripts" => "scripts",
+        "territory" | "territories" => "territories",
+        other => {
+            return Err(cldr_error(format!(
+                "unknown display-name kind {other:?} (language, script, territory)"
+            )))
+        }
+    };
+    let keys = artifact_locale_keys("display-names")?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("display-names/{key}.json"))?;
+    Ok(artifact
+        .get(table)
+        .and_then(|entries| entries.get(code))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
 /// Verify every artifact in the seal (CI gate — no network, no
 /// re-bake; also exercised on every load).
 pub fn verify() -> Result<bool, FluentError> {

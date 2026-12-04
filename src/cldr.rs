@@ -641,6 +641,121 @@ pub fn display_name(
         .map(str::to_string))
 }
 
+/// The unit display name for a CLDR unit id in a locale and form
+/// (rhoella#40): unit_name("length-kilometer", "fr", "long") →
+/// Some("kilomètres"); form is "long" / "short" / "narrow". A unit
+/// missing its display name in the package raises CldrError — never an
+/// English fallback; None for locales the package lacks.
+pub fn unit_name(unit: &str, locale: &str, form: &str) -> Result<Option<String>, FluentError> {
+    let Some(record) = unit_record(unit, locale, form)? else {
+        return Ok(None);
+    };
+    match record.get("displayName").and_then(Value::as_str) {
+        Some(name) => Ok(Some(name.to_string())),
+        None => Err(cldr_error(format!(
+            "no display name for unit {unit:?} (form {form:?})"
+        ))),
+    }
+}
+
+/// The pluralized unit pattern for a count (rhoella#40): the pattern
+/// with the {0} placeholder, keyed by the count's CLDR plural category
+/// in the locale. A unit the package does not carry raises CldrError —
+/// never an English fallback; None for locales the package lacks.
+pub fn unit_pattern(
+    unit: &str,
+    count: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    let Some(record) = unit_record(unit, locale, form)? else {
+        return Ok(None);
+    };
+    let category = crate::plural_rules::category(count, locale, "cardinal")?;
+    let pattern = record
+        .get("patterns")
+        .and_then(|patterns| patterns.get(&category).or_else(|| patterns.get("other")))
+        .and_then(Value::as_str);
+    match pattern {
+        Some(pattern) => Ok(Some(pattern.to_string())),
+        None => Err(cldr_error(format!(
+            "no unit pattern for unit {unit:?} (category {category:?}, form {form:?})"
+        ))),
+    }
+}
+
+/// The compound unit pattern for a form (rhoella#40): kind is "per",
+/// "times", "power2" or "power3". A kind the form lacks raises
+/// CldrError; None for locales the package lacks.
+pub fn unit_compound_pattern(
+    kind: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    let form_key = unit_form(form)?;
+    let Some(artifact) = unit_artifact(locale)? else {
+        return Ok(None);
+    };
+    let compound = artifact
+        .get("compound")
+        .and_then(|compound| compound.get(form_key));
+    match compound.and_then(|table| table.get(kind)).and_then(Value::as_str) {
+        Some(pattern) => Ok(Some(pattern.to_string())),
+        None => {
+            let available = compound
+                .and_then(Value::as_object)
+                .map(|table| table.keys().cloned().collect::<Vec<_>>().join(", "))
+                .unwrap_or_default();
+            Err(cldr_error(format!(
+                "no compound unit pattern {kind:?} (available: {available})"
+            )))
+        }
+    }
+}
+
+fn unit_form(form: &str) -> Result<&'static str, FluentError> {
+    match form {
+        "long" => Ok("long"),
+        "short" => Ok("short"),
+        "narrow" => Ok("narrow"),
+        other => Err(cldr_error(format!("unknown unit form {other:?}"))),
+    }
+}
+
+fn unit_locales() -> Result<Vec<String>, FluentError> {
+    let mut keys = artifact_locale_keys("units")?;
+    keys.retain(|key| key != "manifest");
+    Ok(keys)
+}
+
+fn unit_artifact(locale: &str) -> Result<Option<Value>, FluentError> {
+    let Some(key) = resolve(locale, &unit_locales()?) else {
+        return Ok(None);
+    };
+    load_artifact(&format!("units/{key}.json")).map(Some)
+}
+
+/// The unit record for a locale and form; None for an unknown locale,
+/// loud CldrError for a unit the package does not carry.
+fn unit_record(unit: &str, locale: &str, form: &str) -> Result<Option<Value>, FluentError> {
+    let form_key = unit_form(form)?;
+    let Some(key) = resolve(locale, &unit_locales()?) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    let record = artifact
+        .get("forms")
+        .and_then(|forms| forms.get(form_key))
+        .and_then(|table| table.get(unit))
+        .cloned();
+    match record {
+        Some(record) => Ok(Some(record)),
+        None => Err(cldr_error(format!(
+            "the package carries no unit {unit:?} (form {form_key:?}, locale {key:?})"
+        ))),
+    }
+}
+
 /// Verify every artifact in the seal (CI gate — no network, no
 /// re-bake; also exercised on every load).
 pub fn verify() -> Result<bool, FluentError> {

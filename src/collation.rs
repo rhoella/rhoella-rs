@@ -109,6 +109,43 @@ struct Match {
     skipped: Vec<u32>,
 }
 
+/// The sealed per-locale tailoring payload (rhoella#38): compiled CLDR
+/// rules over the root table — 7-field weight deltas
+/// [p, ps, s, ss, t, ts, v], prefix contextual rules, the script
+/// permutation, backwards secondary, caseFirst, alternate shifted, and
+/// suppressed contractions.
+#[derive(Deserialize, Default, Clone)]
+pub struct TailoringData {
+    #[serde(default)]
+    pub weights: HashMap<String, Vec<Vec<u32>>>,
+    #[serde(default)]
+    pub prefixes: HashMap<String, HashMap<String, Vec<Vec<u32>>>>,
+    #[serde(default)]
+    pub reorder_map: Vec<Vec<i64>>,
+    #[serde(default)]
+    pub backwards_secondary: bool,
+    #[serde(default)]
+    pub case_first: Option<String>,
+    #[serde(default)]
+    pub alternate: Option<String>,
+    #[serde(default)]
+    pub suppress_contractions: Vec<String>,
+}
+
+#[derive(Clone, Copy)]
+struct Seven(pub [u32; 7]);
+
+struct Tailoring {
+    weights: HashMap<String, Vec<Seven>>,
+    prefixes: HashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>>,
+    reorder_map: Vec<(u32, u32, i64)>,
+    backwards_secondary: bool,
+    case_first_upper: bool,
+    alternate_shifted: bool,
+    suppress: std::collections::HashSet<u32>,
+    sequences: HashMap<u32, Vec<(Vec<u32>, String)>>,
+}
+
 pub struct Collation {
     uca_version: String,
     weights: HashMap<String, Vec<Element>>,
@@ -116,6 +153,7 @@ pub struct Collation {
     sequences: HashMap<u32, Vec<(Vec<u32>, String)>>,
     ccc_table: HashMap<u32, u8>,
     assigned_ranges: Vec<(u32, u32)>,
+    tailoring: Option<Tailoring>,
 }
 
 impl Collation {
@@ -124,6 +162,17 @@ impl Collation {
     }
 
     pub fn from_root(root: RootData) -> Self {
+        Collation::with_tailoring(root, None)
+    }
+
+    /// The comparator for a locale: the root table plus the locale's
+    /// baked tailoring (rhoella#38). `None` tailoring = the root
+    /// comparator (byte-identical keys with the pre-tailoring engine).
+    pub fn with_tailoring(root: RootData, tailoring: Option<TailoringData>) -> Self {
+        let mut single: HashMap<u32, Vec<Element>> = HashMap::new();
+        let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
+        let tailoring = tailoring.map(|t| build_tailoring(&root.weights, &t));
+        let suppress = tailoring.as_ref().map(|t| t.suppress.clone());
         let mut single: HashMap<u32, Vec<Element>> = HashMap::new();
         let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
         for (key, els) in &root.weights {
@@ -134,6 +183,11 @@ impl Collation {
             if seq.len() == 1 {
                 single.insert(seq[0], els.clone());
             } else {
+                if let Some(s) = &suppress {
+                    if seq.iter().any(|cp| s.contains(cp)) {
+                        continue;
+                    }
+                }
                 let bucket = sequences.entry(seq[0]).or_default();
                 bucket.push((seq, key.clone()));
             }
@@ -154,6 +208,7 @@ impl Collation {
             sequences,
             ccc_table,
             assigned_ranges: root.assigned_ranges,
+            tailoring,
         }
     }
 
@@ -341,7 +396,13 @@ impl Collation {
     /// The UCA sort key: primaries | separator | secondaries |
     /// separator | tertiaries | variable tiebreak — byte-identical to
     /// the Ruby reference harness's encoding.
+    /// The UCA sort key bytes for one string: the tailored fixed-width
+    /// encoding when a tailoring is loaded, the legacy variable-length
+    /// encoding otherwise (root keys stay byte-identical).
     pub fn sort_key(&self, cps: &[u32]) -> Vec<u8> {
+        if self.tailoring.is_some() {
+            return self.sort_key_tailored(cps);
+        }
         let els = self.elements(cps);
         let mut key: Vec<u8> = Vec::with_capacity(els.len() * 3 + 8);
         for level in 0..3usize {
@@ -388,6 +449,11 @@ impl Collation {
     /// >= 0xFF00 (the shifted form wraps at 0xFF+1), so keys serve the
     /// API only; pairwise order always goes through the elements.
     pub fn compare(&self, a: &[u32], b: &[u32]) -> Ordering {
+        if self.tailoring.is_some() {
+            let ea = self.elements_seven(a);
+            let eb = self.elements_seven(b);
+            return self.compare_streams(&ea, &eb);
+        }
         let ea = self.elements(a);
         let eb = self.elements(b);
         for level in 0..3usize {
@@ -406,5 +472,318 @@ impl Collation {
             }
         }
         ea.iter().map(|el| el.v).sum::<u32>().cmp(&eb.iter().map(|el| el.v).sum::<u32>())
+    }
+}
+
+// ---------------------------------------------------------------------------
+// tailored mode (rhoella#38): 7-field elements [p, ps, s, ss, t, ts, v],
+// mirroring the Ruby reference exactly — prefix rules, reorder map,
+// backwards secondary, caseFirst case-band ranking, alternate shifted,
+// and the fixed-width sort-key encoding.
+// ---------------------------------------------------------------------------
+
+fn hex_seq(key: &str) -> Vec<u32> {
+    key.split(' ')
+        .map(|h| u32::from_str_radix(h, 16).expect("baked hex key"))
+        .collect()
+}
+
+fn build_tailoring(
+    root_weights: &HashMap<String, Vec<Element>>,
+    data: &TailoringData,
+) -> Tailoring {
+    let mut weights: HashMap<String, Vec<Seven>> = HashMap::new();
+    for (key, els) in root_weights {
+        weights.insert(
+            key.clone(),
+            els.iter().map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v])).collect(),
+        );
+    }
+    for (key, els) in &data.weights {
+        weights.insert(
+            key.clone(),
+            els.iter().map(|el| Seven([el[0], el[1], el[2], el[3], el[4], el[5], el[6]]))
+                .collect(),
+        );
+    }
+
+    let suppress: std::collections::HashSet<u32> = data
+        .suppress_contractions
+        .iter()
+        .filter_map(|h| u32::from_str_radix(h, 16).ok())
+        .collect();
+
+    let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
+    for (key, _) in &weights {
+        if !key.contains(' ') {
+            continue;
+        }
+        let seq = hex_seq(key);
+        if seq.iter().any(|cp| suppress.contains(cp)) {
+            continue;
+        }
+        let bucket = sequences.entry(seq[0]).or_default();
+        bucket.push((seq, key.clone()));
+    }
+    for bucket in sequences.values_mut() {
+        bucket.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    }
+
+    let mut prefixes: HashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>> = HashMap::new();
+    for (target_key, rules) in &data.prefixes {
+        let seq = hex_seq(target_key);
+        let entries: Vec<(Vec<u32>, Vec<Seven>)> = rules
+            .iter()
+            .map(|(prefix_key, els)| {
+                (
+                    hex_seq(prefix_key),
+                    els.iter()
+                        .map(|el| Seven([el[0], el[1], el[2], el[3], el[4], el[5], el[6]]))
+                        .collect(),
+                )
+            })
+            .collect();
+        prefixes.entry(seq[0]).or_default().push((seq, entries));
+    }
+
+    Tailoring {
+        weights,
+        prefixes,
+        reorder_map: data
+            .reorder_map
+            .iter()
+            .filter_map(|r| {
+                if r.len() == 3 {
+                    Some((r[0] as u32, r[1] as u32, r[2]))
+                } else {
+                    None
+                }
+            })
+            .collect(),
+        backwards_secondary: data.backwards_secondary,
+        case_first_upper: data.case_first.as_deref() == Some("upper"),
+        alternate_shifted: data.alternate.as_deref() == Some("shifted"),
+        suppress,
+        sequences,
+    }
+}
+
+impl Collation {
+    /// The seven-field element stream (tailored mode)
+    pub fn elements_seven(&self, input: &[u32]) -> Vec<Seven> {
+        let tailoring = self.tailoring.as_ref().expect("tailored mode");
+        let mut els: Vec<Seven> = Vec::new();
+        let mut cps: Vec<u32> =
+            input.iter().flat_map(|&cp| Collation::decompose(cp)).collect();
+        let mut i = 0usize;
+        while i < cps.len() {
+            let mut j = i + 1;
+            while j < cps.len() && self.ccc(cps[j]) != 0 {
+                j += 1;
+            }
+            let head_is_mark = self.ccc(cps[i]) != 0;
+            let lo = if head_is_mark { i } else { i + 1 };
+            if j > lo {
+                cps[lo..j].sort_by_key(|&cp| self.ccc(cp)); // stable
+            }
+
+            let mut matched = false;
+            // prefix contextual rules first (X|Y: Y weighted after the
+            // preceding context X — the prefix is already emitted, only
+            // the target consumes input)
+            if !head_is_mark {
+                if let Some(rules) = tailoring.prefixes.get(&cps[i]) {
+                    for (target, prefix_rules) in rules {
+                        if cps[i..].starts_with(target) {
+                            let mut hit: Option<&Vec<Seven>> = None;
+                            for (prefix, rule_els) in prefix_rules {
+                                if i >= prefix.len() && cps[i - prefix.len()..i] == prefix[..] {
+                                    hit = Some(rule_els);
+                                    break;
+                                }
+                            }
+                            if let Some(rule_els) = hit {
+                                els.extend(rule_els.iter().copied());
+                                i += target.len();
+                                matched = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if !matched {
+                for (_, key) in tailoring
+                    .sequences
+                    .get(&cps[i])
+                    .map(|b| b.as_slice())
+                    .unwrap_or(&[])
+                {
+                    if let Some(consumed) = self.match_contraction(key, &cps, i, cps.len()) {
+                        self.emit_matched_seven(&mut els, tailoring, &consumed);
+                        i = consumed.pos;
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+            if !matched {
+                if !head_is_mark {
+                    self.emit_own_seven(&mut els, tailoring, cps[i]);
+                }
+                let mut rewalk_end = j;
+                if j > lo {
+                    let mut m = lo;
+                    while m < j {
+                        let mut consumed: Option<Match> = None;
+                        for (_, key) in tailoring
+                            .sequences
+                            .get(&cps[m])
+                            .map(|b| b.as_slice())
+                            .unwrap_or(&[])
+                        {
+                            if let Some(c) = self.match_contraction(key, &cps, m, cps.len()) {
+                                consumed = Some(c);
+                                break;
+                            }
+                        }
+                        match consumed {
+                            Some(c) => {
+                                self.emit_matched_seven(&mut els, tailoring, &c);
+                                if c.pos > rewalk_end {
+                                    rewalk_end = c.pos;
+                                }
+                                m = c.pos;
+                            }
+                            None => {
+                                self.emit_own_seven(&mut els, tailoring, cps[m]);
+                                m += 1;
+                            }
+                        }
+                    }
+                }
+                i = rewalk_end;
+            }
+        }
+        els
+    }
+
+    fn implicit_seven(&self, cp: u32) -> Vec<Seven> {
+        let assigned = self.assigned(cp);
+        let (aaaa, bbbb) = implicit_primaries(cp, assigned);
+        vec![
+            Seven([aaaa, 0, 0x0020, 0, 0x0002, 0, 0]),
+            Seven([bbbb, 0, 0, 0, 0, 0, 0]),
+        ]
+    }
+
+    fn emit_own_seven(&self, els: &mut Vec<Seven>, tailoring: &Tailoring, cp: u32) {
+        match tailoring.weights.get(&format!("{cp:x}")) {
+            Some(entry) => els.extend(entry.iter().copied()),
+            None => els.extend(self.implicit_seven(cp)),
+        }
+    }
+
+    fn emit_matched_seven(&self, els: &mut Vec<Seven>, tailoring: &Tailoring, matched: &Match) {
+        if let Some(entry) = tailoring.weights.get(&matched.key) {
+            els.extend(entry.iter().copied());
+        }
+        for c in &matched.skipped {
+            self.emit_own_seven(els, tailoring, *c);
+        }
+    }
+
+    /// The (base, sub) stream for one level: primaries reordered by the
+    /// script map, secondaries reversed under [backwards 2], tertiaries
+    /// case-ranked under caseFirst=upper; zero pairs are ignorable at
+    /// that level and emit nothing.
+    fn pair_stream(&self, tailoring: &Tailoring, els: &[Seven], level: usize) -> Vec<(u32, u32)> {
+        let mut pairs: Vec<(u32, u32)> = els
+            .iter()
+            .filter_map(|el| {
+                let base = el.0[level];
+                let sub = el.0[level + 1];
+                if base == 0 && sub == 0 {
+                    return None;
+                }
+                if level < 4 && tailoring.alternate_shifted && el.0[6] == 1 {
+                    return None;
+                }
+                let base = if level == 0 && !tailoring.reorder_map.is_empty() {
+                    reorder_primary(tailoring, base)
+                } else if level == 4 && tailoring.case_first_upper {
+                    (u64::from(case_rank(base) as u32) << 16) as u32 | base
+                } else {
+                    base
+                };
+                Some((base, sub))
+            })
+            .collect();
+        if level == 2 && tailoring.backwards_secondary {
+            pairs.reverse();
+        }
+        pairs
+    }
+
+    /// The tailored sort key: fixed-width 8-byte weights (base u32 BE,
+    /// sub u32 BE) per element per level, levels separated by a 4-byte
+    /// zero (every emitted element has a nonzero base), the variable
+    /// tiebreak last.
+    pub fn sort_key_tailored(&self, cps: &[u32]) -> Vec<u8> {
+        let tailoring = self.tailoring.as_ref().expect("tailored mode");
+        let els = self.elements_seven(cps);
+        let mut key: Vec<u8> = Vec::with_capacity(els.len() * 24 + 13);
+        for level in [0usize, 2, 4] {
+            for (base, sub) in self.pair_stream(tailoring, &els, level) {
+                key.extend_from_slice(&base.to_be_bytes());
+                key.extend_from_slice(&sub.to_be_bytes());
+            }
+            key.extend_from_slice(&0u32.to_be_bytes());
+        }
+        let v: u32 = els.iter().map(|el| el.0[6]).sum();
+        key.push(v as u8);
+        key
+    }
+
+    /// The tailored comparison: level by level over the (base, sub)
+    /// streams, the variable tiebreak last.
+    pub fn compare_streams(&self, ea: &[Seven], eb: &[Seven]) -> Ordering {
+        let tailoring = self.tailoring.as_ref().expect("tailored mode");
+        for level in [0usize, 2, 4] {
+            let wa = self.pair_stream(tailoring, ea, level);
+            let wb = self.pair_stream(tailoring, eb, level);
+            if wa != wb {
+                return wa.cmp(&wb);
+            }
+        }
+        ea.iter()
+            .map(|el| el.0[6])
+            .sum::<u32>()
+            .cmp(&eb.iter().map(|el| el.0[6]).sum::<u32>())
+    }
+}
+
+/// [reorder ...]: a primary inside a [lo, hi] range shifts by its delta
+/// (constant per block, so each script's internal order is preserved).
+fn reorder_primary(tailoring: &Tailoring, p: u32) -> u32 {
+    for &(lo, hi, delta) in &tailoring.reorder_map {
+        if p >= lo && p <= hi {
+            return (i64::from(p) + delta) as u32;
+        }
+    }
+    p
+}
+
+/// caseFirst=upper ranks every element's tertiary by its DUCET case
+/// band: uppercase (8..13) first, then the caseless/other bands, then
+/// lowercase (2..7, and 25 — the final-sigma variant); the weight
+/// itself orders within a band.
+fn case_rank(t: u32) -> u8 {
+    if (8..=13).contains(&t) {
+        0
+    } else if (2..=7).contains(&t) || t == 25 {
+        2
+    } else {
+        1
     }
 }

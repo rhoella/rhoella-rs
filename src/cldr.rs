@@ -50,6 +50,9 @@ struct State {
     artifacts: HashMap<String, Value>,
     groups: HashMap<String, Group>,
     collation: Option<std::sync::Arc<crate::collation::Collation>>,
+    /// Per-locale tailored comparators (rhoella#38), keyed by the
+    /// resolved locale ("root" for the untailored comparator).
+    tailored: HashMap<String, std::sync::Arc<crate::collation::Collation>>,
 }
 
 fn state() -> std::sync::MutexGuard<'static, State> {
@@ -75,6 +78,7 @@ pub fn set_data_dir(dir: Option<PathBuf>) {
     state.artifacts.clear();
     state.groups.clear();
     state.collation = None;
+    state.tailored.clear();
 }
 
 /// Points the loader at an explicit rhoella-cldr data directory and
@@ -527,31 +531,82 @@ fn collation_cps(input: &str) -> Vec<u32> {
     input.chars().map(|c| c as u32).collect()
 }
 
-/// The UCA sort key bytes for one string (the root collation — no
-/// locale tailoring yet). Requires the collation artifact in the
+/// The UCA sort key bytes for one string under the locale's collation
+/// (root when `locale` is None). Requires the collation artifact in the
 /// loaded package.
-pub fn collation_sort_key(input: &str) -> Result<Vec<u8>, FluentError> {
-    let table = collation_table()?;
+pub fn collation_sort_key(input: &str, locale: Option<&str>) -> Result<Vec<u8>, FluentError> {
+    let table = collation_for(locale)?;
     Ok(table.sort_key(&collation_cps(input)))
 }
 
-/// Byte-level collation of two strings: Less / Equal / Greater per
-/// the root table.
-pub fn collation_compare(a: &str, b: &str) -> Result<std::cmp::Ordering, FluentError> {
-    let table = collation_table()?;
+/// Byte-level collation of two strings: Less / Equal / Greater under
+/// the locale's collation (root when `locale` is None).
+pub fn collation_compare(
+    a: &str,
+    b: &str,
+    locale: Option<&str>,
+) -> Result<std::cmp::Ordering, FluentError> {
+    let table = collation_for(locale)?;
     Ok(table.compare(&collation_cps(a), &collation_cps(b)))
 }
 
 /// The codepoint-array surface (the gate path — arrays may carry
 /// unassigned codepoints a &str cannot).
-pub fn collation_sort_key_cps(cps: &[u32]) -> Result<Vec<u8>, FluentError> {
-    let table = collation_table()?;
+pub fn collation_sort_key_cps(
+    cps: &[u32],
+    locale: Option<&str>,
+) -> Result<Vec<u8>, FluentError> {
+    let table = collation_for(locale)?;
     Ok(table.sort_key(cps))
 }
 
-pub fn collation_compare_cps(a: &[u32], b: &[u32]) -> Result<std::cmp::Ordering, FluentError> {
-    let table = collation_table()?;
+pub fn collation_compare_cps(
+    a: &[u32],
+    b: &[u32],
+    locale: Option<&str>,
+) -> Result<std::cmp::Ordering, FluentError> {
+    let table = collation_for(locale)?;
     Ok(table.compare(a, b))
+}
+
+/// The comparator for a locale (rhoella#38): the root table plus the
+/// locale's baked tailoring, resolved through the subtag ladder
+/// (fallback = root). Loud only when a baked tailoring is corrupt (the
+/// seal check in `load_artifact`).
+fn collation_for(
+    locale: Option<&str>,
+) -> Result<std::sync::Arc<crate::collation::Collation>, FluentError> {
+    let key = match locale {
+        Some(locale) => {
+            let keys = artifact_locale_keys("collation")?;
+            resolve(locale, &keys).unwrap_or_else(|| "root".to_string())
+        }
+        None => "root".to_string(),
+    };
+    {
+        let state = state();
+        if let Some(cached) = state.tailored.get(&key) {
+            return Ok(cached.clone());
+        }
+    }
+    let root = collation_table()?;
+    let table = if key == "root" {
+        root
+    } else {
+        let value = load_artifact(&format!("collation/{key}.json"))?;
+        let tailoring: crate::collation::TailoringData = serde_json::from_value(value)
+            .map_err(|error| cldr_error(format!("malformed collation/{key}.json: {error}")))?;
+        let root_data = serde_json::from_value::<crate::collation::RootData>(
+            load_artifact("collation/root.json")?,
+        )
+        .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
+        std::sync::Arc::new(crate::collation::Collation::with_tailoring(
+            root_data,
+            Some(tailoring),
+        ))
+    };
+    state().tailored.insert(key, table.clone());
+    Ok(table)
 }
 
 /// Verify every artifact in the seal (CI gate — no network, no

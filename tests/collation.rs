@@ -8,7 +8,7 @@ use rhoella::Collation;
 use std::cmp::Ordering;
 
 fn collation() -> Collation {
-    let text = std::fs::read_to_string("tests/cldr-data/collation-root.json")
+    let text = std::fs::read_to_string("tests/cldr-data/collation/root.json")
         .expect("collation root fixture");
     Collation::from_json(&text).expect("fixture parses")
 }

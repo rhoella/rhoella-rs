@@ -3039,7 +3039,7 @@ pub mod cldr_data {
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
         collation_sort_key_cps, display_name, list, list_patterns, load_cldr_data, locales,
         number_format, number_symbols, plural_rules, release, rbnf, set_data_dir, spellout,
-        verify,
+        unit_compound_pattern, unit_name, unit_pattern, verify,
     };
 }
 
@@ -3062,6 +3062,39 @@ pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, Flue
 /// Some("allemand"). None for a code or locale the package lacks.
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     cldr::display_name(code, locale, kind)
+}
+
+/// The unit display name for a CLDR unit id in a locale and form
+/// (rhoella#40): unit_name("length-kilometer", "fr", "long") →
+/// Some("kilomètres"). A unit missing its display name raises
+/// CldrError — never an English fallback; None for locales the package
+/// lacks.
+pub fn unit_name(unit: &str, locale: &str, form: &str) -> Result<Option<String>, FluentError> {
+    cldr::unit_name(unit, locale, form)
+}
+
+/// The pluralized unit pattern for a count (rhoella#40): the pattern
+/// with the {0} placeholder, keyed by the count's CLDR plural
+/// category. A unit the package does not carry raises CldrError — never
+/// an English fallback; None for locales the package lacks.
+pub fn unit_pattern(
+    unit: &str,
+    count: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::unit_pattern(unit, count, locale, form)
+}
+
+/// The compound unit pattern for a form (rhoella#40): kind is "per",
+/// "times", "power2" or "power3". A kind the form lacks raises
+/// CldrError; None for locales the package lacks.
+pub fn unit_compound_pattern(
+    kind: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::unit_compound_pattern(kind, locale, form)
 }
 
 /// The gregorian calendar symbol tables for a locale: months, days,

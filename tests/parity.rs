@@ -59,19 +59,6 @@ const CORE_RESOURCES: &[(&str, &str)] = &[
     ("cldr-ordinal-fallback", "testsuite/semantics/resources/cldr.ftl"),
 ];
 
-// Explicit skip class (the behavior runners' law: skipped vectors are
-// documented, never silent): the rhoella/rhoella#21 registry-wave
-// vectors — the plural-category SELECTORS (a numeric selector falling
-// back to the CLDR category). NUMBER is registered (the func-number
-// vectors run), the null-value ruling landed (the null vectors run),
-// and select-plural-exact runs on exact matching; the three
-// category-matching selectors wait for that wave.
-const PENDING_WAVE_VECTORS: &[&str] = &[
-    "select-plural-one",
-    "select-plural-other",
-    "select-plural-decimal",
-];
-
 // Mirrors tools/gen_vectors.rb ERROR_CASES.
 const ERROR_RESOURCES: &[(&str, &str)] = &[
     ("unknown-message", "testsuite/semantics/resources/core.ftl"),
@@ -140,17 +127,12 @@ fn run(resource: &str, expected: &serde_json::Value) {
 fn parity() {
     attach_cldr_data();
     let mut total = 0;
-    let mut skipped = 0;
     let core: serde_json::Map<String, serde_json::Value> = serde_json::from_str(
         &std::fs::read_to_string(format!("{ROOT}/testsuite/semantics/expected/core.json"))
             .expect("vectors"),
     )
     .expect("parse");
     for (case_id, expected) in &core {
-        if PENDING_WAVE_VECTORS.contains(&case_id.as_str()) {
-            skipped += 1;
-            continue;
-        }
         let resource = CORE_RESOURCES
             .iter()
             .find(|(c, _)| c == case_id)
@@ -173,10 +155,7 @@ fn parity() {
         run(resource, expected);
         total += 1;
     }
-    println!(
-        "rhoella rust parity: {total} cases green, {skipped} skipped \
-         (rhoella/rhoella#21 registry wave pending)"
-    );
+    println!("rhoella rust parity: {total} cases green");
 }
 
 #[test]

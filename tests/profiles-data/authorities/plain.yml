@@ -1,8 +1,0 @@
-# The flavor-less rendering surface (metanorma.org option examples):
-# the language's decimal passes through; the language grouping is
-# REMOVED — nil is the removal marker (SPEC §1), so an authority can
-# switch a symbol surface off, not only override it.
-profile: plain
-authority: METANORMA
-schema: 1
-grouping: null

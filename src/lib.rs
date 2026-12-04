@@ -3027,13 +3027,8 @@ impl<'a, 'v> Formatter<'a, 'v> {
 
 mod cldr;
 mod collation;
-mod number_profiles;
 
 pub use collation::Collation;
-// deprecated with the functions themselves (rhoella#36); the re-export
-// stays for the deprecation cycle so the path does not break
-#[allow(deprecated)]
-pub use number_profiles::{render_number, render_number_delta, resolve, set_profiles_data_dir};
 mod plural_rules;
 mod rbnf;
 mod sha256;

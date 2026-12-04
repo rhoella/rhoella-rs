@@ -11,6 +11,7 @@ use rhoella::Bundle;
 use serde::Deserialize;
 use serde_yaml::Value;
 use std::collections::HashMap;
+use std::path::Path;
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"));
 const BEHAVIOR_DIR: &str = "testsuite/upstream/behavior";
@@ -35,16 +36,6 @@ const SKIPPED_SUITES: &[&str] = &[
     "bomb",
     "context",
     "values_format",
-];
-
-// Asserts whose matching relies on CLDR plural categories: a number
-// selector matching [one] (or ["one"]) needs plural rules, which the
-// minimal engine does not implement — exact matches still run.
-const PLURAL_SKIP_MARKERS: &[&str] = &[
-    "matches plural categories",
-    "matches the plural category",
-    "can match plural categories",
-    "the plural category forms",
 ];
 
 // Registered-builtin cases (IDENTITY/CONCAT/NUMBER with a function
@@ -72,9 +63,17 @@ struct BehaviorDoc {
     suites: Vec<Suite>,
 }
 
+#[derive(Deserialize, Default, Clone)]
+struct BundleConfig {
+    #[serde(default)]
+    locales: Option<Vec<String>>,
+}
+
 #[derive(Deserialize)]
 struct Suite {
     name: String,
+    #[serde(default)]
+    bundles: Vec<BundleConfig>,
     #[serde(default)]
     resources: Vec<Resource>,
     #[serde(default)]
@@ -169,29 +168,45 @@ fn skip_assert(path: &str, test_name: &str, assert: &Assert) -> bool {
         return true;
     }
     let down = test_name.to_lowercase();
-    PLURAL_SKIP_MARKERS
+    BUILTIN_SKIP_MARKERS
         .iter()
-        .chain(BUILTIN_SKIP_MARKERS)
         .chain(NULL_VALUE_SKIP_MARKERS)
         .any(|marker| down.contains(marker))
-        || path.to_lowercase().contains("plural categor")
 }
 
-// Suites nest (suite → suites → ... → resources/tests); collect leaves.
-fn each_leaf(suite: &Suite, path: &str, visit: &mut impl FnMut(&Suite, &str)) {
+// Suites nest (suite → suites → ... → resources/tests); collect leaves,
+// merging each scope's bundle config (a suite's `bundles` first entry
+// overrides its parent's).
+fn each_leaf(
+    suite: &Suite,
+    path: &str,
+    config: &BundleConfig,
+    visit: &mut impl FnMut(&Suite, &str, &BundleConfig),
+) {
     let path = format!("{path}/{}", suite.name);
+    let mut merged = config.clone();
+    if let Some(first) = suite.bundles.first() {
+        if first.locales.is_some() {
+            merged.locales = first.locales.clone();
+        }
+    }
     match &suite.suites {
         Some(children) => {
             for child in children {
-                each_leaf(child, &path, visit);
+                each_leaf(child, &path, &merged, visit);
             }
         }
-        None => visit(suite, &path),
+        None => visit(suite, &path, &merged),
     }
 }
 
 #[test]
 fn upstream_behavior() {
+    // The plural arm reads the sealed package: attach the fixture copy
+    // (the same dev/test bytes tools/run_behavior.rb points the loader at).
+    rhoella::load_cldr_data(Path::new(&format!("{ROOT}/tests/cldr-data")))
+        .expect("the sealed cldr fixtures verify");
+
     let mut files: Vec<std::path::PathBuf> = std::fs::read_dir(format!("{ROOT}/{BEHAVIOR_DIR}"))
         .expect("behavior fixture directory")
         .map(|entry| entry.expect("directory entry").path())
@@ -208,13 +223,16 @@ fn upstream_behavior() {
         let text = std::fs::read_to_string(file).expect("fixture readable");
         let doc: BehaviorDoc = serde_yaml::from_str(&text).expect("fixture parses");
         for suite in &doc.suites {
-            each_leaf(suite, &suite_name, &mut |leaf, path| {
+            each_leaf(suite, &suite_name, &BundleConfig::default(), &mut |leaf, path, config| {
                 // Upstream semantics: each test formats against a
                 // fresh bundle of the suite-level resources plus its
-                // own; leaves whose fixtures carry per-test resources
-                // and no suite-level ones must still be visited.
+                // own; the fixture's effective bundle config drives
+                // the plural-category locale.
                 for test in &leaf.tests {
                     let mut bundle = Bundle::new();
+                    if let Some(locale) = config.locales.as_ref().and_then(|l| l.first()) {
+                        bundle.set_locale(locale);
+                    }
                     for resource in leaf.resources.iter().chain(test.resources.iter()) {
                         bundle
                             .add_resource(&resource.source)

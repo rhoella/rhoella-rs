@@ -251,6 +251,10 @@ pub struct Bundle {
     /// the default registry (constructed lazily, so Bundle
     /// construction stays allocation-free — the bench gate).
     functions: Option<std::sync::Arc<FunctionMap>>,
+    /// The bundle locale: the CLDR plural-category source for the
+    /// numeric SELECT arm (the reference's `locales.first`). `None`
+    /// means the default `en-US`.
+    locale: Option<std::sync::Arc<str>>,
 }
 
 /// A registered function callable (the reference:
@@ -285,6 +289,19 @@ impl Bundle {
     /// supplied or registered into).
     pub fn functions(&self) -> &FunctionMap {
         self.functions.as_deref().unwrap_or_else(|| default_functions())
+    }
+
+    /// The bundle locale (the plural-category lookup for the numeric
+    /// SELECT arm); `en-US` unless `set_locale` replaced it.
+    pub fn locale(&self) -> &str {
+        self.locale.as_deref().unwrap_or("en-US")
+    }
+
+    /// Sets the bundle locale — the CLDR plural category source for
+    /// the numeric SELECT arm (the reference's `locales.first`).
+    pub fn set_locale(&mut self, locale: impl Into<String>) -> &mut Self {
+        self.locale = Some(std::sync::Arc::from(locale.into().as_str()));
+        self
     }
 
     /// Register a function callable. Registered functions participate
@@ -2511,6 +2528,7 @@ impl Bundle {
             term_scope: false,
             budget: &budget,
             functions: self.functions(),
+            locale: self.locale(),
         };
         formatter.format_pattern(pattern, &mut scope, out)?;
         Ok(Some(out.len() - before))
@@ -2536,6 +2554,7 @@ pub fn format(
         term_scope: false,
         budget: &budget,
         functions: default_functions(),
+        locale: "en-US",
     };
     let mut out = String::new();
     let mut scope = Scope {
@@ -2596,6 +2615,21 @@ impl<'s> Scope<'s> {
     }
 }
 
+/// The CLDR plural category for a numeric selector value (an integer or
+/// decimal string); `None` for anything else — a non-numeric selector
+/// goes straight to the default arm.
+fn selector_plural_category(value: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    let body = value.strip_prefix('-').unwrap_or(value);
+    let (int, frac) = body.split_once('.').map_or((body, None), |(i, f)| (i, Some(f)));
+    let numeric = !int.is_empty()
+        && int.bytes().all(|b| b.is_ascii_digit())
+        && frac.map_or(true, |f| !f.is_empty() && f.bytes().all(|b| b.is_ascii_digit()));
+    if !numeric {
+        return Ok(None);
+    }
+    plural_rules::category(value, locale, "cardinal").map(Some)
+}
+
 struct Formatter<'a, 'v> {
     messages: &'a HashMap<String, Message>,
     /// The outer variable bag — ignored inside a term scope.
@@ -2610,6 +2644,9 @@ struct Formatter<'a, 'v> {
     /// The bundle's function registry (the ONLY source of function
     /// behavior).
     functions: &'a FunctionMap,
+    /// The bundle locale: the CLDR plural category source for the
+    /// numeric SELECT arm.
+    locale: &'a str,
 }
 
 impl<'a, 'v> Formatter<'a, 'v> {
@@ -2784,6 +2821,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             term_scope: true,
             budget: self.budget,
             functions: self.functions,
+            locale: self.locale,
         }
         .format_pattern(pattern, scope, out);
         scope.pop();
@@ -2826,6 +2864,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             term_scope: true,
             budget: self.budget,
             functions: self.functions,
+            locale: self.locale,
         }
         .format_pattern(elements, scope, out);
         scope.pop();
@@ -2911,7 +2950,16 @@ impl<'a, 'v> Formatter<'a, 'v> {
     {
         let mut value = String::new();
         self.render_arg(selector, scope, &mut value)?;
-        let arm = variants.iter().find(|(key, _)| *key == value);
+        // Select matching mirrors the reference: exact string equality
+        // first; then a numeric selector value falls back to the CLDR
+        // plural category for the bundle locale ([one]/[other]-style
+        // keys); the default arm is mandatory and matches last.
+        let mut arm = variants.iter().find(|(key, _)| *key == value);
+        if arm.is_none() {
+            if let Some(category) = selector_plural_category(&value, self.locale)? {
+                arm = variants.iter().find(|(key, _)| *key == category);
+            }
+        }
         let elements = match arm {
             Some((_, elements)) => elements,
             None => &variants[default].1,

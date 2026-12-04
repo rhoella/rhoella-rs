@@ -1,6 +1,6 @@
 [package]
 name = "rhoella"
-version = "0.2.4"
+version = "0.3.0"
 edition = "2021"
 description = "Rhoella — the localization engine for normative publishing: Fluent + sealed locale data + the CLDR number config + UCA collation (the Rust core)"
 license = "BSD-2-Clause"
@@ -18,8 +18,6 @@ path = "src/lib.rs"
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-serde_yaml = "0.9"
-bigdecimal = "0.4"
 # canonical decomposition for the collation comparator (UTS#15 NFD)
 unicode-normalization = "0.1"
 

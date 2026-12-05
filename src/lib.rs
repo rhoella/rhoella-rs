@@ -2529,6 +2529,7 @@ impl Bundle {
             budget: &budget,
             functions: self.functions(),
             locale: self.locale(),
+            use_isolating: false,
         };
         formatter.format_pattern(pattern, &mut scope, out)?;
         Ok(Some(out.len() - before))
@@ -2554,6 +2555,18 @@ pub fn format_with_locale(
     messages: &HashMap<String, Message>,
     locale: &str,
 ) -> Result<String, FluentError> {
+    format_with_options(pattern, vars, messages, locale, false)
+}
+
+/// The raw-pattern entry point with the full option set: the host locale
+/// for builtin functions and fluent isolation marks.
+pub fn format_with_options(
+    pattern: &str,
+    vars: &HashMap<String, String>,
+    messages: &HashMap<String, Message>,
+    locale: &str,
+    use_isolating: bool,
+) -> Result<String, FluentError> {
     let bytes = pattern.as_bytes();
     let elements =
         parse_pattern_public(bytes).map_err(|fail| FluentError::Parse(fail.render(bytes)))?;
@@ -2566,6 +2579,7 @@ pub fn format_with_locale(
         budget: &budget,
         functions: default_functions(),
         locale,
+        use_isolating,
     };
     let mut out = String::new();
     let mut scope = Scope {
@@ -2658,6 +2672,8 @@ struct Formatter<'a, 'v> {
     /// The bundle locale: the CLDR plural category source for the
     /// numeric SELECT arm.
     locale: &'a str,
+    /// Wrap placeables in U+2068/U+2069 (fluent-rs isolation).
+    use_isolating: bool,
 }
 
 impl<'a, 'v> Formatter<'a, 'v> {
@@ -2696,7 +2712,17 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'a: 's,
         'v: 's,
     {
+        let isolate = self.use_isolating && elements.len() > 1;
         for element in elements {
+            let isolate_this = isolate
+                && !matches!(
+                    element,
+                    Element::Text(_)
+                        | Element::Str(_)
+                        | Element::MessageRef(_)
+                        | Element::TermRef { .. }
+                );
+            let start = out.len();
             match element {
                 Element::Text(text) => out.push_str(text),
                 Element::Str(text) => out.push_str(text),
@@ -2725,6 +2751,10 @@ impl<'a, 'v> Formatter<'a, 'v> {
                     variants,
                     default,
                 } => self.format_select(selector, variants, *default, scope, out)?,
+            }
+            if isolate_this {
+                out.insert(start, '\u{2068}');
+                out.push('\u{2069}');
             }
         }
         Ok(())
@@ -2833,6 +2863,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             budget: self.budget,
             functions: self.functions,
             locale: self.locale,
+            use_isolating: self.use_isolating,
         }
         .format_pattern(pattern, scope, out);
         scope.pop();
@@ -2876,6 +2907,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             budget: self.budget,
             functions: self.functions,
             locale: self.locale,
+            use_isolating: self.use_isolating,
         }
         .format_pattern(elements, scope, out);
         scope.pop();

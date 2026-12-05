@@ -2543,6 +2543,17 @@ pub fn format(
     vars: &HashMap<String, String>,
     messages: &HashMap<String, Message>,
 ) -> Result<String, FluentError> {
+    format_with_locale(pattern, vars, messages, "en-US")
+}
+
+/// The locale-aware raw-pattern entry point: the host passes its locale
+/// for the builtin functions (NUMBER/SPELLOUT/LIST).
+pub fn format_with_locale(
+    pattern: &str,
+    vars: &HashMap<String, String>,
+    messages: &HashMap<String, Message>,
+    locale: &str,
+) -> Result<String, FluentError> {
     let bytes = pattern.as_bytes();
     let elements =
         parse_pattern_public(bytes).map_err(|fail| FluentError::Parse(fail.render(bytes)))?;
@@ -2554,7 +2565,7 @@ pub fn format(
         term_scope: false,
         budget: &budget,
         functions: default_functions(),
-        locale: "en-US",
+        locale,
     };
     let mut out = String::new();
     let mut scope = Scope {

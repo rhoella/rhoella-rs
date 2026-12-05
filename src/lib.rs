@@ -144,6 +144,9 @@ pub struct Message {
     /// raises.
     pub pattern: Option<Vec<Element>>,
     pub attributes: HashMap<String, Vec<Element>>,
+    /// The message and term ids the value pattern references, in first
+    /// occurrence order (the Ruby reference's Message#references).
+    pub references: Vec<String>,
 }
 
 /// Zero-copy pattern element: names and text are byte ranges into the
@@ -1858,17 +1861,53 @@ fn materialize_message(text: &str, message: &SpanMessage) -> Message {
         let end = base as usize + r.1 as usize;
         &text[start..end]
     };
+    let pattern = message
+        .value
+        .as_ref()
+        .map(|pattern| materialize_pattern(text, pattern));
+    let mut references = Vec::new();
+    if let Some(elements) = &pattern {
+        collect_references(elements, &mut references);
+    }
     Message {
         id: range(0, message.id).to_string(),
-        pattern: message
-            .value
-            .as_ref()
-            .map(|pattern| materialize_pattern(text, pattern)),
+        pattern,
         attributes: message
             .attrs
             .iter()
             .map(|(name, pattern)| (range(0, *name).to_string(), materialize_pattern(text, pattern)))
             .collect(),
+        references,
+    }
+}
+
+/// Collect message and term ids referenced by a value pattern, recursing
+/// through selectors, arms and the default arm. Attributes are excluded,
+/// matching the Ruby reference.
+fn collect_references(elements: &[Element], refs: &mut Vec<String>) {
+    fn add(id: &str, refs: &mut Vec<String>) {
+        if !refs.iter().any(|existing| existing == id) {
+            refs.push(id.to_string());
+        }
+    }
+    for element in elements {
+        match element {
+            Element::MessageRef(id)
+            | Element::MessageAttr { id, .. }
+            | Element::TermRef { id, .. }
+            | Element::TermAttr { id, .. } => add(id, refs),
+            Element::Select {
+                selector,
+                variants,
+                default,
+            } => {
+                collect_references(std::slice::from_ref(selector), refs);
+                for (_, arm) in variants {
+                    collect_references(arm, refs);
+                }
+            }
+            _ => {}
+        }
     }
 }
 

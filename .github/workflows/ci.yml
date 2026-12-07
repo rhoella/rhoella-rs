@@ -17,14 +17,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Clone the testsuite (rhoella/rhoella-testsuite) at $TESTSUITE_REF
         run: |
           git clone https://github.com/rhoella/rhoella-testsuite.git ../rhoella-testsuite
           git -C ../rhoella-testsuite checkout --detach "$TESTSUITE_REF"
       - name: Verify the vendored testsuite matches the testsuite repo
         run: diff -r -x .git testsuite ../rhoella-testsuite
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - run: cargo test
       # Layer 2: the fluent-rs behavior fixtures against the crate
       # engine (tests/behavior.rs), counted against the Ruby reference

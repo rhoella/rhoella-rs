@@ -69,13 +69,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          {
-            echo "## Benchmark deltas vs `main`"
-            echo
-            echo '```'
-            cat bench-compare.txt
-            echo '```'
-            echo
-            echo "The gate fails beyond +25% (runner noise makes tighter gates false-positive); 10-25% is a watch."
-          } > bench-comment.md
+          # quoted heredoc: the backticks are markdown, never command
+          # substitution (the unquoted form ran `main` as a command)
+          cat > bench-comment.md <<'COMMENT_EOF'
+          ## Benchmark deltas vs the main baseline
+
+          ```
+          COMMENT_EOF
+          cat bench-compare.txt >> bench-comment.md
+          cat >> bench-comment.md <<'COMMENT_EOF'
+          ```
+
+          The gate fails beyond +25% against the main baseline (runner noise makes tighter gates false-positive); 10-25% is a watch.
+          COMMENT_EOF
           gh pr comment "${{ github.event.pull_request.number }}" --body-file bench-comment.md

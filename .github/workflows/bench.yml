@@ -54,7 +54,7 @@ jobs:
           # the gate arms on the next main push
           if ! critcmp --list-baselines 2> /dev/null | grep -q '^main$'; then
             echo "::notice::no main baseline yet — the gate arms on the next main push; this run only reports"
-            critcmp --list-baselines 2> /dev/null || true
+            echo "(no main baseline yet — the gate arms on the next push to main)" > bench-compare.txt
             exit 0
           fi
           critcmp main pull-request | tee bench-compare.txt

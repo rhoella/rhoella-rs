@@ -6,7 +6,7 @@ description = "Rhoella — the localization engine for normative publishing: Flu
 license = "BSD-2-Clause"
 repository = "https://github.com/rhoella/rhoella-rs"
 homepage = "https://www.rhoella.org"
-exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**"]
+exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**"]
 
 [lib]
 path = "src/lib.rs"
@@ -27,3 +27,13 @@ serde_json = "1"
 # The upstream behavior fixtures are YAML (aliases/anchors within a
 # document) — see testsuite/upstream/behavior/IMPORT.md.
 serde_yaml = "0.9"
+
+[[bench]]
+name = "fluent"
+harness = false
+
+# criterion benches (benches/fluent.rs, rhoella#15): publish keeps the
+# source out of the crate — CI benches from the repository.
+[dev-dependencies.criterion]
+version = "0.5"
+features = ["cargo_bench_support"]

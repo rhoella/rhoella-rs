@@ -40,14 +40,23 @@ jobs:
         run: cargo install critcmp --locked
       - name: Run the benches
         run: |
+          # --bench fluent only: plain `cargo bench` also runs the lib's
+          # test harness, which rejects criterion's options
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            cargo bench -- --save-baseline pull-request
+            cargo bench --bench fluent -- --save-baseline pull-request
           else
-            cargo bench -- --save-baseline main
+            cargo bench --bench fluent -- --save-baseline main
           fi
       - name: Compare against the main baseline
         if: github.event_name == 'pull_request'
         run: |
+          # the first PR after bench.yml lands has no main baseline yet —
+          # the gate arms on the next main push
+          if ! critcmp --list-baselines 2> /dev/null | grep -q '^main$'; then
+            echo "::notice::no main baseline yet — the gate arms on the next main push; this run only reports"
+            critcmp --list-baselines 2> /dev/null || true
+            exit 0
+          fi
           critcmp main pull-request | tee bench-compare.txt
           regressions=$(awk '{ for (i = 1; i <= NF; i++) if ($i ~ /^\+[0-9]+\.[0-9]+%$/) { v = substr($i, 2, index($i, "%") - 2) + 0; if (v > 25) { print; break } } }' bench-compare.txt)
           if [ -n "$regressions" ]; then

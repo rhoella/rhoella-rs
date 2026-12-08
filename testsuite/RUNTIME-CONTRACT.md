@@ -107,11 +107,11 @@ the classes:
 5. Whole suites `bomb`, `context` and `values_format` exercise error
    shape and bundle API surface outside the minimal subset.
 
-At the `v0.1.2` snapshot and later the reference runner counts 149
-asserts passing, 30 skipped (builtins, plural, isolation and
-null-value resolved to zero; whole-suite transform/bomb/context plus
-the upstream fixture skip flags carry the remainder). Every port
-runner must report the same counts against the same pinned snapshot.
+At the `v0.1.7` snapshot and later the reference runner counts 154
+asserts passing, 25 skipped (builtins, plural, isolation, null-value
+and transform resolved to zero; whole-suite bomb/context plus the
+upstream fixture skip flags carry the remainder). Every port runner
+must report the same counts against the same pinned snapshot.
 
 ## Parity vectors (`semantics/expected/`)
 
@@ -168,7 +168,7 @@ it. Enumerated public surface:
 |---|---|---|
 | `Rhoella.format(pattern, vars = {}, messages = {}, options = {})` | returns String | ad-hoc formatting of a raw pattern; `messages` maps ids to raw pattern strings; `options` carries `use_isolating` (default FALSE — normative publication, no display marks) and `locale` (default "en-US") as a final hash, keeping the vars bag a trailing literal |
 | `Rhoella::Error`, `::ParseError`, `::ResolutionError`, `::FunctionError` | error classes | malformed raw patterns raise `ParseError`; unknown messages/attributes and resolution failures raise `ResolutionError`; invalid registered-function arguments raise `FunctionError` (rendered as the `FN()` fallback); the sealed package cannot serve a request → `CldrError`; rule syntax beyond the RBNF subset → `Rhoella::Rbnf::UnsupportedRuleError` (both propagate — loud, never silently wrong) |
-| `Bundle.new(locales: ["en-US"], functions: Functions::DEFAULT.dup, use_isolating: false)` / `Bundle#add_resource(source)` | returns self | re-adding an id overwrites — last resource wins |
+| `Bundle.new(locales: ["en-US"], functions: Functions::DEFAULT.dup, use_isolating: false, transform: nil)` / `Bundle#add_resource(source)` | returns self | re-adding an id overwrites — last resource wins. `transform` is fluent-rs's bundle-level transform option: a callable applied to the pattern's TEXT elements at format time — never to string literals, number literals, variables, function results or variant keys (the merged text run carries literal spans; only the text spans transform) |
 | `Bundle#messages` | attr_reader | Hash id → Message |
 | `Bundle#register(name, callable)` | returns self | registers a function callable (rendered positional args + named options as strings in, rendered string out); the registry is the only source of function behavior — no hard-coded builtins |
 | `Bundle#functions`, `#locales`, `#use_isolating` | attr_readers | the registry starts as `Functions::DEFAULT` (`{"NUMBER" => …}`); locales drive the CLDR plural lookup; isolation defaults OFF (0.1.4: this engine feeds normative publication — see Bundle) |
@@ -188,7 +188,7 @@ it. Enumerated public surface:
 | `Parser.new(raw)#references` | array of String | static analysis: message ids bare, term ids with their leading dash, member attributes stripped; selectors walked (selector expression, every arm, fallback); variables and function names excluded; first-appearance order, duplicates collapsed |
 | `Parser.new(raw)#parse_elements(stop: nil)` | element list | the AST of a raw pattern (`stop: :arm` halts at variant boundaries) |
 | `Parser.decode_units(units)` | String | UTF-16 code units → string; surrogate pairs recombine, lone surrogates decode to U+FFFD |
-| Element AST | arrays | `[:text, s]`, `[:units, [int]]` (transient — adjacent-text merge removes it), `[:var, name]`, `[:message_ref, id]`, `[:message_attr, id, attr]`, `[:term_ref, id, args]`, `[:term_attr, id, attr, args]`, `[:func_ref, name, args]`, `[:select, selector, [[key, elements]...], default]`; call-argument expressions additionally carry `[:message_attr, …]` and nested `[:func_ref, …]` |
+| Element AST | arrays | `[:text, s]` (or `[:text, s, spans]` when a merged run carries string-literal segments — spans are `[char_start, char_len, literal?]` triples in decoded-char space; only non-literal spans transform), `[:units, [int]]` (transient — the adjacent-text merge folds it into the run, including across string-literal boundaries, so a surrogate pair may straddle them), `[:var, name]`, `[:message_ref, id]`, `[:message_attr, id, attr]`, `[:term_ref, id, args]`, `[:term_attr, id, attr, args]`, `[:func_ref, name, args]`, `[:select, selector, [[key, elements]...], default]`; call-argument expressions additionally carry `[:message_attr, …]` and nested `[:func_ref, …]` |
 | Call arguments | `{named:, positional:}` | `named` maps name → element; `positional` is an element list |
 | `Budget` | `LIMIT = 1000` | bounds placeable resolutions per format; `#spend` raises `ResolutionError` past the limit |
 

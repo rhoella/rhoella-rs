@@ -1,0 +1,570 @@
+{
+  "aliases": [
+    "zh-Hant-HK",
+    "zh-HK"
+  ],
+  "countryCode": "HK",
+  "default_variant": "chinese_traditional",
+  "languageCode": "zho",
+  "locale": "zho-Hant-HK",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Hant",
+  "variants": {
+    "chinese_traditional": {
+      "constructs": {
+        "boundary_spacing": {
+          "numeral_group_separator": {
+            "note": "not prescribed — the number renderer owns it"
+          },
+          "rules": [
+            {
+              "between": [
+                "cjk",
+                "fullwidth_mark"
+              ],
+              "gap": "none"
+            }
+          ]
+        },
+        "dash": {
+          "authority": "CSB 附錄一 §5–6 — the form is stated, not referenced",
+          "cells": 2,
+          "census": "the manual: 20 U+2500, 0 U+2014 — GB/T's —— is not the house form",
+          "mark": "──",
+          "not_brackets": "破折號帶出的註釋較重要，是正文的一部分；括號內的資料則是補充說明，可刪",
+          "unbreakable": true,
+          "uses": [
+            "annotation_before_or_around",
+            "subtitle",
+            "attribution_after_quotation"
+          ]
+        },
+        "ellipsis": {
+          "authority": "CSB 附錄一 §9–12",
+          "cells": 2,
+          "deng_as_generalizer_not_replaceable": "用「等」來總括一類事物時，省略號不能取代「等」",
+          "english_form": "…",
+          "mark": "……",
+          "same_role_as_deng": "表示列舉未盡與「等」相同 — the ellipsis and 等 must not be used together",
+          "unbreakable": true
+        },
+        "emphasis": {
+          "authority": "GB/T 15834 4.14 (by reference)",
+          "mark": "．",
+          "positional": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "CSB 附錄一 §7–8",
+          "colon": "：",
+          "house_artifact": "the manual's own labels write ︰ U+FE30 twenty times beside ： — attested, not prescribed",
+          "no_two_in_one_sentence": "避免一句之內有兩個冒號 — the first gives way to a comma",
+          "scope_to_sentence_end": "冒號的提示範圍不能過寬或過窄，一般應包括至句末",
+          "uses": [
+            "introducing",
+            "summarizing",
+            "direct_quotation",
+            "salutation",
+            "labelled_fields"
+          ]
+        },
+        "list_marker": {
+          "authority": "GB/T 15834 4.5.3.3, 4.9.3.1 c, 4.6.3.3 (by reference)",
+          "item_separator": "；",
+          "latin_letter_items": "(a) …；(b) …；以及 (d)",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{hanzi_numeral}、"
+            },
+            {
+              "depth": 2,
+              "pattern": "（{hanzi_numeral}）"
+            },
+            {
+              "depth": 3,
+              "pattern": "{digit}、"
+            },
+            {
+              "depth": 4,
+              "pattern": "（{digit}）"
+            }
+          ],
+          "stem_branch_ordinal": "{stem}、"
+        },
+        "parenthetical": {
+          "authority": "GB/T 15834 4.9 (by reference)",
+          "corpus": "（附圖） in press release headlines",
+          "default_form": "parens",
+          "forms": {
+            "parens": {
+              "levels": [
+                {
+                  "close": "）",
+                  "open": "（",
+                  "role": "default"
+                }
+              ],
+              "uses": [
+                "annotation_or_supplement",
+                "correction_or_insertion",
+                "ordinal",
+                "quotation_source"
+              ]
+            }
+          }
+        },
+        "pause": {
+          "authority": "CSB 附錄一 §2；GB/T 15834 4.4–4.6 (by reference)",
+          "clause": "，",
+          "clause_separator": "；",
+          "connective_takes_no_mark": "並列詞語之間如有「和」、「及」、「與」等連詞，連詞之前不能再用標點符號",
+          "layered_parallelism": "如並列詞語內再有並列詞語，某些用頓號的地方可改用逗號，分清層次",
+          "long_phrases_upgrade": "如並列的詞組較長，則改用逗號",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "clause_separator",
+            "parallel_clauses": "clause_separator",
+            "word_boundary": "word"
+          },
+          "word": "、",
+          "word_mark_omitted_between": [
+            "quoted_item",
+            "titled_item"
+          ]
+        },
+        "position": {
+          "line_end_compression": "by the referenced GB/T 5.1.10 — the CSB does not restate it",
+          "marks_may_not_open_line": [
+            "clause",
+            "declarative"
+          ],
+          "opening_may_not_end_line": [
+            "quote",
+            "parenthetical"
+          ],
+          "two_cell_marks_unbreakable": [
+            "ellipsis",
+            "dash"
+          ]
+        },
+        "proper_name": {
+          "authority": "GB/T 15834 4.16 (by reference)",
+          "mark": "_",
+          "positional": true
+        },
+        "quote": {
+          "authority": "CSB 附錄一 §4 — four forms; corner is the Traditional style (owner ruling 2026-12-08)",
+          "default_form": "corner",
+          "forms": {
+            "corner": {
+              "corpus": "press releases 2026-12-07/08: 14 pairs, no curly pair; event names 「陝港攜手‧揚帆啟航」",
+              "levels": [
+                {
+                  "close": "」",
+                  "open": "「",
+                  "role": "outer"
+                },
+                {
+                  "close": "』",
+                  "open": "『",
+                  "role": "inner"
+                }
+              ],
+              "nesting_rule": "單引號在外，雙引號在內 — the Traditional nesting, as Taiwan",
+              "note": "the manual notes 直角引號多用於直書文字 — the vertical-writing habit; the prose corpus keeps them in horizontal titles and speech"
+            },
+            "curly": {
+              "corpus": "the CSB manual itself: 101 “” pairs against one 「」 pair",
+              "label": "english_influenced",
+              "levels": [
+                {
+                  "close": "”",
+                  "open": "“",
+                  "role": "outer"
+                },
+                {
+                  "close": "’",
+                  "open": "‘",
+                  "role": "inner"
+                }
+              ],
+              "nesting_rule": "外面一層用雙引號，裏面一層用單引號 (GB/T 4.8.3.4, by reference)",
+              "provenance": "current_flavour"
+            }
+          },
+          "uses": [
+            "quotation",
+            "emphasis",
+            "special_terms",
+            "nickname_or_colloquialism"
+          ]
+        },
+        "range": {
+          "authority": "GB/T 15834 4.13 (by reference)",
+          "default_form": "wave",
+          "forms": {
+            "one_char": {
+              "label": "一字線",
+              "mark": "—"
+            },
+            "short": {
+              "label": "短橫線",
+              "mark": "-"
+            },
+            "wave": {
+              "label": "浪紋線",
+              "mark": "～"
+            }
+          },
+          "roles": {
+            "compound_or_number": "short",
+            "numeric_range": "wave",
+            "related_item_span": "one_char"
+          }
+        },
+        "reference": {
+          "note": "the manual prescribes marks, not citation grammar; ordinance citations follow 律政司《電子版香港法例》 forms"
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "GB/T 15834—2011 4.1–4.3, 5.1.1–5.1.2 (by reference); CSB para 14 line rules",
+          "line_rules": "有些標點符號不應置於行首（例如逗號和句號）",
+          "marks": {
+            "declarative": "。",
+            "exclamatory": "！",
+            "interrogative": "？"
+          },
+          "position": "by the referenced GB/T clause 5.1 — the CSB does not restate cell placement"
+        },
+        "separator": {
+          "authority": "GB/T 15834 4.12 (by reference)",
+          "corpus": "official titles write ‧ U+2027 — attested in the press corpus, not prescribed",
+          "mark": "·",
+          "uses": [
+            "foreign_name_internal",
+            "title_and_chapter",
+            "heading_parallel_words",
+            "month_day_event"
+          ]
+        },
+        "slash": {
+          "authority": "GB/T 15834 4.17 (by reference)",
+          "mark": "/"
+        },
+        "title": {
+          "authority": "CSB 附錄一 §3",
+          "default_form": "angle_brackets",
+          "forms": {
+            "angle_brackets": {
+              "levels": [
+                {
+                  "close": "》",
+                  "open": "《",
+                  "role": "book_or_document_or_ordinance"
+                },
+                {
+                  "close": "〉",
+                  "open": "〈",
+                  "role": "article"
+                }
+              ],
+              "nesting_rule": "《〈長遠房屋策略〉2017年周年進度報告》 — the single form nests inside the double"
+            }
+          },
+          "uses": [
+            "book",
+            "document",
+            "newspaper",
+            "article",
+            "ordinance",
+            "artwork"
+          ]
+        },
+        "unused_marks": []
+      },
+      "label": "香港中文繁體引號式 — 「」『』，單引號在外",
+      "provenance": "prescribed",
+      "source": "公務員事務局法定語文事務部《政府公文寫作手冊》(第三版) 總論 (2019-05)，附錄一；引號系統承繁體中文通例，政府新聞公報全用「」"
+    },
+    "english_influenced": {
+      "constructs": {
+        "boundary_spacing": {
+          "numeral_group_separator": {
+            "note": "not prescribed — the number renderer owns it"
+          },
+          "rules": [
+            {
+              "between": [
+                "cjk",
+                "fullwidth_mark"
+              ],
+              "gap": "none"
+            }
+          ]
+        },
+        "dash": {
+          "authority": "CSB 附錄一 §5–6",
+          "cells": 2,
+          "mark": "──",
+          "not_brackets": "破折號帶出的註釋是正文的一部分；括號內是可刪的補充說明",
+          "unbreakable": true,
+          "uses": [
+            "annotation_before_or_around",
+            "subtitle",
+            "attribution_after_quotation"
+          ]
+        },
+        "ellipsis": {
+          "authority": "CSB 附錄一 §9–12",
+          "cells": 2,
+          "deng_as_generalizer_not_replaceable": "用「等」來總括一類事物時，省略號不能取代「等」",
+          "english_form": "…",
+          "mark": "……",
+          "same_role_as_deng": "表示列舉未盡與「等」相同 — not used together",
+          "unbreakable": true
+        },
+        "emphasis": {
+          "authority": "GB/T 15834 4.14 (by reference)",
+          "mark": "．",
+          "positional": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "CSB 附錄一 §7–8",
+          "colon": "：",
+          "house_artifact": "the manual's own labels write ︰ U+FE30 — attested, not prescribed",
+          "no_two_in_one_sentence": "避免一句之內有兩個冒號",
+          "scope_to_sentence_end": "冒號的提示範圍一般應包括至句末",
+          "uses": [
+            "introducing",
+            "summarizing",
+            "direct_quotation",
+            "salutation",
+            "labelled_fields"
+          ]
+        },
+        "list_marker": {
+          "authority": "GB/T 15834 4.5.3.3, 4.9.3.1 c, 4.6.3.3 (by reference)",
+          "item_separator": "；",
+          "latin_letter_items": "(a) …；(b) …；以及 (d)",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{hanzi_numeral}、"
+            },
+            {
+              "depth": 2,
+              "pattern": "（{hanzi_numeral}）"
+            },
+            {
+              "depth": 3,
+              "pattern": "{digit}、"
+            },
+            {
+              "depth": 4,
+              "pattern": "（{digit}）"
+            }
+          ],
+          "stem_branch_ordinal": "{stem}、"
+        },
+        "parenthetical": {
+          "authority": "GB/T 15834 4.9 (by reference)",
+          "default_form": "parens",
+          "forms": {
+            "parens": {
+              "levels": [
+                {
+                  "close": "）",
+                  "open": "（",
+                  "role": "default"
+                }
+              ],
+              "uses": [
+                "annotation_or_supplement",
+                "correction_or_insertion",
+                "ordinal",
+                "quotation_source"
+              ]
+            }
+          }
+        },
+        "pause": {
+          "authority": "CSB 附錄一 §2；GB/T 15834 4.4–4.6 (by reference)",
+          "clause": "，",
+          "clause_separator": "；",
+          "connective_takes_no_mark": "並列詞語之間如有「和」、「及」、「與」等連詞，連詞之前不能再用標點符號",
+          "layered_parallelism": "如並列詞語內再有並列詞語，某些用頓號的地方可改用逗號，分清層次",
+          "long_phrases_upgrade": "如並列的詞組較長，則改用逗號",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "clause_separator",
+            "parallel_clauses": "clause_separator",
+            "word_boundary": "word"
+          },
+          "word": "、",
+          "word_mark_omitted_between": [
+            "bound_compound",
+            "quoted_item",
+            "titled_item"
+          ]
+        },
+        "position": {
+          "line_end_compression": "by the referenced GB/T 5.1.10",
+          "marks_may_not_open_line": [
+            "clause",
+            "declarative"
+          ],
+          "opening_may_not_end_line": [
+            "quote",
+            "parenthetical"
+          ],
+          "two_cell_marks_unbreakable": [
+            "ellipsis",
+            "dash"
+          ]
+        },
+        "proper_name": {
+          "authority": "GB/T 15834 4.16 (by reference)",
+          "mark": "_",
+          "positional": true
+        },
+        "quote": {
+          "authority": "CSB 附錄一 §4 — the manual's prose style",
+          "default_form": "curly",
+          "forms": {
+            "corner": {
+              "corpus": "press releases 2026-12-07/08: 14 pairs",
+              "label": "chinese_traditional",
+              "levels": [
+                {
+                  "close": "」",
+                  "open": "「",
+                  "role": "outer"
+                },
+                {
+                  "close": "』",
+                  "open": "『",
+                  "role": "inner"
+                }
+              ],
+              "nesting_rule": "單引號在外，雙引號在內 — the Traditional nesting",
+              "provenance": "prescribed"
+            },
+            "curly": {
+              "corpus": "the CSB manual: 孔子說：“學而時習之，不亦說乎？”；nested ‘學然後知不足’ inside “…”",
+              "levels": [
+                {
+                  "close": "”",
+                  "open": "“",
+                  "role": "outer"
+                },
+                {
+                  "close": "’",
+                  "open": "‘",
+                  "role": "inner"
+                }
+              ],
+              "nesting_rule": "外面一層用雙引號，裏面一層用單引號"
+            }
+          },
+          "uses": [
+            "quotation",
+            "emphasis",
+            "special_terms",
+            "nickname_or_colloquialism"
+          ]
+        },
+        "range": {
+          "authority": "GB/T 15834 4.13 (by reference)",
+          "default_form": "wave",
+          "forms": {
+            "one_char": {
+              "label": "一字線",
+              "mark": "—"
+            },
+            "short": {
+              "label": "短橫線",
+              "mark": "-"
+            },
+            "wave": {
+              "label": "浪紋線",
+              "mark": "～"
+            }
+          },
+          "roles": {
+            "compound_or_number": "short",
+            "numeric_range": "wave",
+            "related_item_span": "one_char"
+          }
+        },
+        "reference": {
+          "note": "the manual prescribes marks, not citation grammar"
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "GB/T 15834—2011 4.1–4.3, 5.1.1–5.1.2 (by reference); CSB para 14 line rules",
+          "line_rules": "有些標點符號不應置於行首（例如逗號和句號）",
+          "marks": {
+            "declarative": "。",
+            "exclamatory": "！",
+            "interrogative": "？"
+          },
+          "position": "by the referenced GB/T clause 5.1"
+        },
+        "separator": {
+          "authority": "GB/T 15834 4.12 (by reference)",
+          "corpus": "official titles write ‧ U+2027 — attested, not prescribed",
+          "mark": "·",
+          "uses": [
+            "foreign_name_internal",
+            "title_and_chapter",
+            "heading_parallel_words",
+            "month_day_event"
+          ]
+        },
+        "slash": {
+          "authority": "GB/T 15834 4.17 (by reference)",
+          "mark": "/"
+        },
+        "title": {
+          "authority": "CSB 附錄一 §3",
+          "default_form": "angle_brackets",
+          "forms": {
+            "angle_brackets": {
+              "levels": [
+                {
+                  "close": "》",
+                  "open": "《",
+                  "role": "book_or_document_or_ordinance"
+                },
+                {
+                  "close": "〉",
+                  "open": "〈",
+                  "role": "article"
+                }
+              ],
+              "nesting_rule": "《〈長遠房屋策略〉2017年周年進度報告》"
+            }
+          },
+          "uses": [
+            "book",
+            "document",
+            "newspaper",
+            "article",
+            "ordinance",
+            "artwork"
+          ]
+        },
+        "unused_marks": []
+      },
+      "label": "香港政府公文英文式引號 — “”‘’，the CSB manual's own prose",
+      "provenance": "current_flavour",
+      "source": "公務員事務局法定語文事務部《政府公文寫作手冊》(第三版) 總論 (2019-05) — the manual's prose style (101 “” pairs)"
+    }
+  }
+}

@@ -10,6 +10,17 @@
       "variants": [
         "gbt15834"
       ]
+    },
+    "zho-Hant-HK": {
+      "variants": [
+        "chinese_traditional",
+        "english_influenced"
+      ]
+    },
+    "zho-Hant-TW": {
+      "variants": [
+        "moe"
+      ]
     }
   },
   "lookups": {

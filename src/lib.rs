@@ -3144,7 +3144,7 @@ pub mod punctuation_data {
     //! `Rhoella::Punctuation`).
     pub use crate::punctuation::{
         canonical_json, locales, profile, profile_digest, variants, verify, JA_JSON, MANIFEST_JSON,
-        ZH_CN_JSON,
+        ZHO_HANT_HK_JSON, ZHO_HANT_TW_JSON, ZH_CN_JSON,
     };
 }
 

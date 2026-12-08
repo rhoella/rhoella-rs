@@ -24,6 +24,8 @@ use crate::FluentError;
 pub const MANIFEST_JSON: &str = include_str!("punctuation_data/manifest.json");
 pub const JA_JSON: &str = include_str!("punctuation_data/ja.json");
 pub const ZH_CN_JSON: &str = include_str!("punctuation_data/zh-CN.json");
+pub const ZHO_HANT_TW_JSON: &str = include_str!("punctuation_data/zho-Hant-TW.json");
+pub const ZHO_HANT_HK_JSON: &str = include_str!("punctuation_data/zho-Hant-HK.json");
 
 /// The schema tag a profile file must carry.
 const SCHEMA: &str = "rhoella.punctuation/v1";
@@ -102,6 +104,8 @@ fn raw_for(locale: &str) -> Option<&'static str> {
     match locale {
         "ja" => Some(JA_JSON),
         "zh-CN" => Some(ZH_CN_JSON),
+        "zho-Hant-TW" => Some(ZHO_HANT_TW_JSON),
+        "zho-Hant-HK" => Some(ZHO_HANT_HK_JSON),
         _ => None,
     }
 }

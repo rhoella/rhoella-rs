@@ -54,7 +54,9 @@ fn absent_state() {
         .add_resource("hello = Hello {$name}")
         .expect("parses");
     assert_eq!(
-        bundle.format("hello", &vars([("name", "world")]), None).expect("formats"),
+        bundle
+            .format("hello", &vars([("name", "world")]), None)
+            .expect("formats"),
         Some("Hello world".to_string())
     );
 }
@@ -63,10 +65,7 @@ fn present_state() {
     rhoella::load_cldr_data(Path::new(&format!("{ROOT}/{FIXTURES}")))
         .expect("the sealed fixtures verify");
 
-    assert_eq!(
-        rhoella::cldr_data::release().expect("release"),
-        "49.0.0"
-    );
+    assert_eq!(rhoella::cldr_data::release().expect("release"), "49.0.0");
     let locales = rhoella::cldr_data::locales().expect("locales");
     assert_eq!(locales.len(), 96);
     assert!(locales.contains(&"en".to_string()));
@@ -87,19 +86,29 @@ fn present_state() {
     assert_eq!(symbol(&en_symbols, "group"), ",");
     assert_eq!(symbol(&en_symbols, "percentSign"), "%");
     assert_eq!(
-        en_symbols.get("decimal_pattern").and_then(serde_json::Value::as_str),
+        en_symbols
+            .get("decimal_pattern")
+            .and_then(serde_json::Value::as_str),
         Some("#,##0.###")
     );
     let de = rhoella::number_symbols("de").expect("symbols").expect("de");
     assert_eq!(symbol(&de, "decimal"), ",");
     assert_eq!(symbol(&de, "group"), ".");
-    let de_ch = rhoella::number_symbols("de-CH").expect("symbols").expect("de-CH");
+    let de_ch = rhoella::number_symbols("de-CH")
+        .expect("symbols")
+        .expect("de-CH");
     assert_eq!(symbol(&de_ch, "group"), "'");
-    let pt_pt = rhoella::number_symbols("pt-PT").expect("symbols").expect("pt-PT");
+    let pt_pt = rhoella::number_symbols("pt-PT")
+        .expect("symbols")
+        .expect("pt-PT");
     assert_eq!(symbol(&pt_pt, "group"), "\u{a0}");
-    let en_us = rhoella::number_symbols("en-US").expect("symbols").expect("en-US");
+    let en_us = rhoella::number_symbols("en-US")
+        .expect("symbols")
+        .expect("en-US");
     assert_eq!(
-        en_us.get("inherited_from").and_then(serde_json::Value::as_str),
+        en_us
+            .get("inherited_from")
+            .and_then(serde_json::Value::as_str),
         Some("en")
     );
     assert!(rhoella::number_symbols("xx").expect("xx").is_none());
@@ -128,9 +137,18 @@ fn present_state() {
             .and_then(|record| record.get("grouping").cloned())
             .expect("grouping")
     };
-    assert_eq!(grouping("hi"), serde_json::json!({ "primary": 3, "secondary": 2 }));
-    assert_eq!(grouping("en-IN"), serde_json::json!({ "primary": 3, "secondary": 2 }));
-    assert_eq!(grouping("es"), serde_json::json!({ "primary": 3, "secondary": null }));
+    assert_eq!(
+        grouping("hi"),
+        serde_json::json!({ "primary": 3, "secondary": 2 })
+    );
+    assert_eq!(
+        grouping("en-IN"),
+        serde_json::json!({ "primary": 3, "secondary": 2 })
+    );
+    assert_eq!(
+        grouping("es"),
+        serde_json::json!({ "primary": 3, "secondary": null })
+    );
     assert_eq!(
         rhoella::number_format("es").expect("format").expect("es")["minimum_grouping_digits"],
         serde_json::json!(2)
@@ -209,7 +227,8 @@ fn present_state() {
         Some("January")
     );
     assert_eq!(
-        cal.pointer("/months/format/abbreviated/12").and_then(Value::as_str),
+        cal.pointer("/months/format/abbreviated/12")
+            .and_then(Value::as_str),
         Some("Dec")
     );
     assert_eq!(
@@ -217,15 +236,12 @@ fn present_state() {
         Some("Monday")
     );
     assert_eq!(
-        cal.pointer("/days/format/abbreviated/sat").and_then(Value::as_str),
+        cal.pointer("/days/format/abbreviated/sat")
+            .and_then(Value::as_str),
         Some("Sat")
     );
     assert!(cal.pointer("/dayPeriods/format/wide/am").is_some());
-    assert!(
-        rhoella::calendar_symbols("xx")
-            .expect("loads")
-            .is_none()
-    );
+    assert!(rhoella::calendar_symbols("xx").expect("loads").is_none());
 
     // Loud failures: an unknown ruleset and an unknown locale.
     let error = rhoella::spellout(1, "xx", "spellout-cardinal").unwrap_err();
@@ -248,7 +264,9 @@ fn present_state() {
     std::fs::write(&victim, content.replace("January", "JanuarX")).expect("victim writes");
     let error = rhoella::load_cldr_data(&corrupt_dir).expect_err("mismatch");
     assert_eq!(error.kind(), "CldrError");
-    assert!(error.to_string().contains(r#"checksum mismatch for "calendars/en.json""#));
+    assert!(error
+        .to_string()
+        .contains(r#"checksum mismatch for "calendars/en.json""#));
     let _ = std::fs::remove_dir_all(&corrupt_dir);
     // Reattach the clean fixture copy (the loader reset its caches).
     rhoella::load_cldr_data(Path::new(&format!("{ROOT}/{FIXTURES}")))
@@ -271,19 +289,27 @@ fn present_state() {
         )
         .expect("parses");
     assert_eq!(
-        bundle.format("clause", &vars([("n", "42")]), None).expect("renders"),
+        bundle
+            .format("clause", &vars([("n", "42")]), None)
+            .expect("renders"),
         Some("Clause forty-two".to_string())
     );
     assert_eq!(
-        bundle.format("clause", &vars([("n", "soon")]), None).expect("renders"),
+        bundle
+            .format("clause", &vars([("n", "soon")]), None)
+            .expect("renders"),
         Some("Clause SPELLOUT()".to_string())
     );
     assert_eq!(
-        bundle.format("clause", &vars([("n", "1.5")]), None).expect("renders"),
+        bundle
+            .format("clause", &vars([("n", "1.5")]), None)
+            .expect("renders"),
         Some("Clause SPELLOUT()".to_string())
     );
     assert_eq!(
-        bundle.format("numbered", &vars([("n", "3")]), None).expect("renders"),
+        bundle
+            .format("numbered", &vars([("n", "3")]), None)
+            .expect("renders"),
         Some("N 3.00".to_string())
     );
     // NUMBER locale: (rhoella#26): the signs come from the sealed
@@ -296,19 +322,27 @@ fn present_state() {
         )
         .expect("parses");
     assert_eq!(
-        bundle.format("de", &vars([("n", "1234.5")]), None).expect("renders"),
+        bundle
+            .format("de", &vars([("n", "1234.5")]), None)
+            .expect("renders"),
         Some("D 1.234,5".to_string())
     );
     assert_eq!(
-        bundle.format("dech", &vars([("n", "1234567.25")]), None).expect("renders"),
+        bundle
+            .format("dech", &vars([("n", "1234567.25")]), None)
+            .expect("renders"),
         Some("D 1'234'567.25".to_string())
     );
     assert_eq!(
-        bundle.format("es", &vars([("n", "9999")]), None).expect("renders"),
+        bundle
+            .format("es", &vars([("n", "9999")]), None)
+            .expect("renders"),
         Some("D 9999".to_string())
     );
     assert_eq!(
-        bundle.format("es", &vars([("n", "10000")]), None).expect("renders"),
+        bundle
+            .format("es", &vars([("n", "10000")]), None)
+            .expect("renders"),
         Some("D 10.000".to_string())
     );
     bundle.register(
@@ -318,7 +352,9 @@ fn present_state() {
         }),
     );
     assert_eq!(
-        bundle.format("custom", &vars([("word", "go")]), None).expect("renders"),
+        bundle
+            .format("custom", &vars([("word", "go")]), None)
+            .expect("renders"),
         Some("C GO!".to_string())
     );
 
@@ -329,7 +365,8 @@ fn present_state() {
     bare.add_resource("x = { LIST($items) } { NOSUCH($v) }")
         .expect("parses");
     assert_eq!(
-        bare.format("x", &vars([("items", "a, b")]), None).expect("renders"),
+        bare.format("x", &vars([("items", "a, b")]), None)
+            .expect("renders"),
         Some("{LIST()} {NOSUCH()}".to_string())
     );
     let mut shouty = Bundle::default();
@@ -358,12 +395,40 @@ fn present_state() {
              f = { NUMBER($n) }\n",
         )
         .expect("parses");
-    assert_eq!(numbered.format("a", &vars([("n", "1234.5")]), None).expect("a"), Some("1,234.5".into()));
-    assert_eq!(numbered.format("b", &vars([("n", "3")]), None).expect("b"), Some("3.00".into()));
-    assert_eq!(numbered.format("c", &vars([("n", "1.005")]), None).expect("c"), Some("1.01".into()));
-    assert_eq!(numbered.format("d", &vars([("n", "1234.5")]), None).expect("d"), Some("1234.5".into()));
-    assert_eq!(numbered.format("e", &vars([("n", "0.5")]), None).expect("e"), Some("1".into()));
-    assert_eq!(numbered.format("f", &vars([("n", "soon")]), None).expect("f"), Some("NUMBER()".into()));
+    assert_eq!(
+        numbered
+            .format("a", &vars([("n", "1234.5")]), None)
+            .expect("a"),
+        Some("1,234.5".into())
+    );
+    assert_eq!(
+        numbered.format("b", &vars([("n", "3")]), None).expect("b"),
+        Some("3.00".into())
+    );
+    assert_eq!(
+        numbered
+            .format("c", &vars([("n", "1.005")]), None)
+            .expect("c"),
+        Some("1.01".into())
+    );
+    assert_eq!(
+        numbered
+            .format("d", &vars([("n", "1234.5")]), None)
+            .expect("d"),
+        Some("1234.5".into())
+    );
+    assert_eq!(
+        numbered
+            .format("e", &vars([("n", "0.5")]), None)
+            .expect("e"),
+        Some("1".into())
+    );
+    assert_eq!(
+        numbered
+            .format("f", &vars([("n", "soon")]), None)
+            .expect("f"),
+        Some("NUMBER()".into())
+    );
 }
 
 fn oracle() {
@@ -433,7 +498,11 @@ fn oracle() {
         let actual = rhoella::calendar_symbols(locale)
             .expect("calendar loads")
             .filter(|value| !value.is_null());
-        let expected = if table.is_null() { None } else { Some(table.clone()) };
+        let expected = if table.is_null() {
+            None
+        } else {
+            Some(table.clone())
+        };
         assert_eq!(actual, expected, "calendar {locale}");
         cases += 1;
     }
@@ -452,7 +521,11 @@ fn oracle() {
     println!("rhoella rust cldr oracle: {cases} cases green");
 }
 
-fn assert_oracle_case(label: &str, run: impl FnOnce() -> Result<String, FluentError>, expected: &Value) {
+fn assert_oracle_case(
+    label: &str,
+    run: impl FnOnce() -> Result<String, FluentError>,
+    expected: &Value,
+) {
     if let Some(expected) = expected.as_str() {
         assert_eq!(run().expect(label), expected, "{label}");
     } else {

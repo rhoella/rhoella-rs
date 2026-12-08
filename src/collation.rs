@@ -240,17 +240,15 @@ impl Collation {
 
     /// the UCD assignment check over the baked sorted range list
     fn assigned(&self, cp: u32) -> bool {
-        match self
-            .assigned_ranges
-            .binary_search_by(|&(lo, hi)| {
-                if hi < cp {
-                    std::cmp::Ordering::Less
-                } else if lo > cp {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            }) {
+        match self.assigned_ranges.binary_search_by(|&(lo, hi)| {
+            if hi < cp {
+                std::cmp::Ordering::Less
+            } else if lo > cp {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        }) {
             Ok(_) => true,
             Err(0) => false,
             Err(idx) => {
@@ -319,7 +317,10 @@ impl Collation {
     /// The collation elements for one codepoint array.
     pub fn elements(&self, input: &[u32]) -> Vec<Element> {
         let mut els: Vec<Element> = Vec::new();
-        let mut cps: Vec<u32> = input.iter().flat_map(|&cp| Collation::decompose(cp)).collect();
+        let mut cps: Vec<u32> = input
+            .iter()
+            .flat_map(|&cp| Collation::decompose(cp))
+            .collect();
         let mut i = 0usize;
         while i < cps.len() {
             // the combining cluster: the head (a ccc-0 starter, or a
@@ -339,7 +340,12 @@ impl Collation {
             }
 
             let mut matched: Option<Match> = None;
-            for (_, key) in self.sequences.get(&cps[i]).map(|b| b.as_slice()).unwrap_or(&[]) {
+            for (_, key) in self
+                .sequences
+                .get(&cps[i])
+                .map(|b| b.as_slice())
+                .unwrap_or(&[])
+            {
                 if let Some(consumed) = self.match_contraction(key, &cps, i, cps.len()) {
                     matched = Some(consumed);
                     break;
@@ -363,8 +369,11 @@ impl Collation {
                         let mut m = lo;
                         while m < j {
                             let mut consumed: Option<Match> = None;
-                            for (_, key) in
-                                self.sequences.get(&cps[m]).map(|b| b.as_slice()).unwrap_or(&[])
+                            for (_, key) in self
+                                .sequences
+                                .get(&cps[m])
+                                .map(|b| b.as_slice())
+                                .unwrap_or(&[])
                             {
                                 if let Some(c) = self.match_contraction(key, &cps, m, cps.len()) {
                                     consumed = Some(c);
@@ -471,7 +480,10 @@ impl Collation {
                 return wa.cmp(&wb);
             }
         }
-        ea.iter().map(|el| el.v).sum::<u32>().cmp(&eb.iter().map(|el| el.v).sum::<u32>())
+        ea.iter()
+            .map(|el| el.v)
+            .sum::<u32>()
+            .cmp(&eb.iter().map(|el| el.v).sum::<u32>())
     }
 }
 
@@ -496,13 +508,16 @@ fn build_tailoring(
     for (key, els) in root_weights {
         weights.insert(
             key.clone(),
-            els.iter().map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v])).collect(),
+            els.iter()
+                .map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v]))
+                .collect(),
         );
     }
     for (key, els) in &data.weights {
         weights.insert(
             key.clone(),
-            els.iter().map(|el| Seven([el[0], el[1], el[2], el[3], el[4], el[5], el[6]]))
+            els.iter()
+                .map(|el| Seven([el[0], el[1], el[2], el[3], el[4], el[5], el[6]]))
                 .collect(),
         );
     }
@@ -573,8 +588,10 @@ impl Collation {
     pub fn elements_seven(&self, input: &[u32]) -> Vec<Seven> {
         let tailoring = self.tailoring.as_ref().expect("tailored mode");
         let mut els: Vec<Seven> = Vec::new();
-        let mut cps: Vec<u32> =
-            input.iter().flat_map(|&cp| Collation::decompose(cp)).collect();
+        let mut cps: Vec<u32> = input
+            .iter()
+            .flat_map(|&cp| Collation::decompose(cp))
+            .collect();
         let mut i = 0usize;
         while i < cps.len() {
             let mut j = i + 1;

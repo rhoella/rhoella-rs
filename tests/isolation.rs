@@ -13,13 +13,7 @@ fn isolation_wraps_placeables_only() {
         .expect("format");
     assert_eq!(plain, "Hi, X!");
 
-    let literal = rhoella::format_with_options(
-        "{\"a\"}",
-        &vars,
-        &messages,
-        "en-US",
-        true,
-    )
-    .expect("format");
+    let literal =
+        rhoella::format_with_options("{\"a\"}", &vars, &messages, "en-US", true).expect("format");
     assert_eq!(literal, "a");
 }

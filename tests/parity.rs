@@ -17,46 +17,118 @@ fn attach_cldr_data() {
 const CORE_RESOURCES: &[(&str, &str)] = &[
     ("term-param", "testsuite/semantics/resources/features.ftl"),
     ("msg-attr-ref", "testsuite/semantics/resources/features.ftl"),
-    ("term-attr-ref", "testsuite/semantics/resources/features.ftl"),
-    ("attr-selector", "testsuite/semantics/resources/features.ftl"),
-    ("missing-attr-ref", "testsuite/semantics/resources/features.ftl"),
+    (
+        "term-attr-ref",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "attr-selector",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "missing-attr-ref",
+        "testsuite/semantics/resources/features.ftl",
+    ),
     ("func-unknown", "testsuite/semantics/resources/features.ftl"),
-    ("func-missing-var", "testsuite/semantics/resources/features.ftl"),
+    (
+        "func-missing-var",
+        "testsuite/semantics/resources/features.ftl",
+    ),
     ("func-number", "testsuite/semantics/resources/features.ftl"),
-    ("func-number-fraction", "testsuite/semantics/resources/features.ftl"),
-    ("func-number-grouping", "testsuite/semantics/resources/features.ftl"),
-    ("select-plural-one", "testsuite/semantics/resources/features.ftl"),
-    ("select-plural-other", "testsuite/semantics/resources/features.ftl"),
-    ("select-plural-decimal", "testsuite/semantics/resources/features.ftl"),
-    ("select-plural-exact", "testsuite/semantics/resources/features.ftl"),
-    ("null-value-direct", "testsuite/semantics/resources/features.ftl"),
-    ("unicode-U-escape", "testsuite/semantics/resources/features.ftl"),
-    ("unicode-u-escape", "testsuite/semantics/resources/features.ftl"),
+    (
+        "func-number-fraction",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "func-number-grouping",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "select-plural-one",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "select-plural-other",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "select-plural-decimal",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "select-plural-exact",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "null-value-direct",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "unicode-U-escape",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "unicode-u-escape",
+        "testsuite/semantics/resources/features.ftl",
+    ),
     ("deep-chain", "testsuite/semantics/resources/depth.ftl"),
     ("term-shadow", "testsuite/semantics/resources/features.ftl"),
-    ("attr-args-placeable", "testsuite/semantics/resources/features.ftl"),
-    ("nested-placeable", "testsuite/semantics/resources/features.ftl"),
-    ("literal-string-selector", "testsuite/semantics/resources/features.ftl"),
-    ("literal-number-selector", "testsuite/semantics/resources/features.ftl"),
-    ("null-value-ref", "testsuite/semantics/resources/features.ftl"),
-    ("attr-self-ref", "testsuite/semantics/resources/features.ftl"),
+    (
+        "attr-args-placeable",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "nested-placeable",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "literal-string-selector",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "literal-number-selector",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "null-value-ref",
+        "testsuite/semantics/resources/features.ftl",
+    ),
+    (
+        "attr-self-ref",
+        "testsuite/semantics/resources/features.ftl",
+    ),
     ("cldr-clause", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-clause-ja", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-clause-zh", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-clause-big", "testsuite/semantics/resources/cldr.ftl"),
-    ("cldr-clause-negative", "testsuite/semantics/resources/cldr.ftl"),
+    (
+        "cldr-clause-negative",
+        "testsuite/semantics/resources/cldr.ftl",
+    ),
     ("cldr-annex", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-annex-de", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-annex-ja", "testsuite/semantics/resources/cldr.ftl"),
-    ("cldr-annex-hundred", "testsuite/semantics/resources/cldr.ftl"),
+    (
+        "cldr-annex-hundred",
+        "testsuite/semantics/resources/cldr.ftl",
+    ),
     ("cldr-refs", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-refs-or", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-refs-ja", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-refs-zh", "testsuite/semantics/resources/cldr.ftl"),
     ("cldr-refs-single", "testsuite/semantics/resources/cldr.ftl"),
-    ("cldr-refs-unknown-locale", "testsuite/semantics/resources/cldr.ftl"),
-    ("cldr-spellout-fallback", "testsuite/semantics/resources/cldr.ftl"),
-    ("cldr-ordinal-fallback", "testsuite/semantics/resources/cldr.ftl"),
+    (
+        "cldr-refs-unknown-locale",
+        "testsuite/semantics/resources/cldr.ftl",
+    ),
+    (
+        "cldr-spellout-fallback",
+        "testsuite/semantics/resources/cldr.ftl",
+    ),
+    (
+        "cldr-ordinal-fallback",
+        "testsuite/semantics/resources/cldr.ftl",
+    ),
 ];
 
 // Mirrors tools/gen_vectors.rb ERROR_CASES.
@@ -107,7 +179,10 @@ fn run(resource: &str, expected: &serde_json::Value) {
     let mut got = serde_json::Map::new();
     got.insert("message".into(), serde_json::Value::String(message.into()));
     got.insert("vars".into(), expected["vars"].clone());
-    match bundle.add_resource(&text).and_then(|b| b.format(message, &vars, None)) {
+    match bundle
+        .add_resource(&text)
+        .and_then(|b| b.format(message, &vars, None))
+    {
         Ok(Some(rendered)) => {
             got.insert("expected".into(), serde_json::Value::String(rendered));
         }
@@ -165,10 +240,8 @@ fn upstream_conformance() {
     )
     .expect("parse");
     for (name, entry) in &manifest {
-        let text = std::fs::read_to_string(format!(
-            "{ROOT}/testsuite/upstream/fixtures/{name}"
-        ))
-        .expect("fixture");
+        let text = std::fs::read_to_string(format!("{ROOT}/testsuite/upstream/fixtures/{name}"))
+            .expect("fixture");
         let mut bundle = Bundle::new();
         let ours = match bundle.add_resource(&text) {
             Ok(_) => "accept",
@@ -180,5 +253,8 @@ fn upstream_conformance() {
             "{name}: classification drift"
         );
     }
-    println!("rhoella rust upstream conformance: {} fixtures match", manifest.len());
+    println!(
+        "rhoella rust upstream conformance: {} fixtures match",
+        manifest.len()
+    );
 }

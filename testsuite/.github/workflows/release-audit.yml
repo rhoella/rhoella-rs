@@ -1,0 +1,29 @@
+name: release-audit
+
+# Registry truth as a gate: for every leg, the version each registry serves
+# must equal the version of the leg's latest GitHub Release — and for the
+# rhoella gem the whole platform set must be on rubygems.org, every
+# platform variant published before the `ruby` variant (rhoella#74). Runs
+# daily and on demand; a dispatch right after a publish waits out the
+# registries' caches through the script's retries.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
+        with:
+          ruby-version: "3.4"
+      - name: Audit every leg's registry truth
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ruby tools/release_audit.rb

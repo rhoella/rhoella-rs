@@ -1,0 +1,349 @@
+{
+  "aliases": [
+    "zh",
+    "zh-Hans",
+    "zh-Hans-CN",
+    "zh-SG"
+  ],
+  "default_variant": "gbt15834",
+  "locale": "zh-CN",
+  "schema": "rhoella.punctuation/v1",
+  "variants": {
+    "gbt15834": {
+      "constructs": {
+        "boundary_spacing": {
+          "numeral_group_separator": {
+            "note": "not prescribed by GB/T 15834 — the number renderer owns it"
+          },
+          "rules": [
+            {
+              "authority": "5.1.1, 5.1.2, 5.1.3",
+              "between": [
+                "cjk",
+                "fullwidth_mark"
+              ],
+              "gap": "none"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "evidence": "25～30 g in 4.13.3.2 shows a space, but it is an example, not a rule",
+              "gap": "unspecified"
+            },
+            {
+              "authority": "4.12.3.5",
+              "between": [
+                "arabic_numeral",
+                "interpunct"
+              ],
+              "gap": "none"
+            }
+          ]
+        },
+        "dash": {
+          "authority": "4.10.2, 5.1.4",
+          "doubled_is_standard": true,
+          "mark": "——",
+          "unbreakable": true
+        },
+        "ellipsis": {
+          "authority": "4.11.2, 5.1.5",
+          "doubled_is_standard": true,
+          "mark": "……",
+          "two_consecutive_cells": 4,
+          "unbreakable": true
+        },
+        "emphasis": {
+          "authority": "4.14.2, 5.1.7",
+          "mark": "．",
+          "positional": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "4.7",
+          "colon": "：",
+          "no_nesting": "一个句子内部一般不应套用冒号。在列举式或条文式表述中，如不得不套用冒号时，宜另起段落来显示各个层次。",
+          "uses": [
+            "introducing",
+            "summarizing",
+            "annotation",
+            "salutation"
+          ]
+        },
+        "list_marker": {
+          "authority": "4.5.3.3, 4.9.3.1 c, 4.6.3.3",
+          "item_separator": "；",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n:k}、"
+            },
+            {
+              "depth": 2,
+              "pattern": "（{n:k}）"
+            },
+            {
+              "depth": 3,
+              "pattern": "{n}、"
+            },
+            {
+              "depth": 4,
+              "pattern": "（{n}）"
+            }
+          ],
+          "stem_branch_ordinal": "{stem}、"
+        },
+        "parenthetical": {
+          "authority": "4.9.2, 4.9.3, 5.1.3",
+          "default_bracket_uses": [
+            "annotation_or_supplement",
+            "correction_or_insertion",
+            "ordinal",
+            "quotation_source",
+            "pinyin"
+          ],
+          "levels": [
+            {
+              "close": "）",
+              "open": "（",
+              "role": "default"
+            }
+          ],
+          "nesting_avoided": true,
+          "nesting_example": "〔茸（róng）毛〕",
+          "nesting_rule": "different_forms_combined",
+          "reuse_same_form": false,
+          "roles": [
+            {
+              "alternatives": "六角括号",
+              "close": "］",
+              "for": [
+                "author_nationality_or_dynasty",
+                "annotated_headword"
+              ],
+              "open": "［"
+            },
+            {
+              "close": "〕",
+              "example": "国发〔2011〕3号文件",
+              "for": [
+                "author_nationality_or_dynasty",
+                "document_number_year",
+                "annotated_headword"
+              ],
+              "open": "〔"
+            },
+            {
+              "close": "】",
+              "example": "【新华社南京消息】",
+              "for": [
+                "news_dateline"
+              ],
+              "open": "【"
+            }
+          ]
+        },
+        "pause": {
+          "approximate_number": "no_word_mark",
+          "authority": "4.4, 4.5, 4.6",
+          "clause": "，",
+          "clause_separator": "；",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "clause_separator",
+            "ordinal_after": "word",
+            "parallel_clauses": "clause_separator",
+            "word_boundary": "word"
+          },
+          "word": "、",
+          "word_mark_omitted_between": [
+            "quoted_item",
+            "titled_item"
+          ],
+          "word_mark_omitted_note": "若有其他成分插在并列的引号之间或并列的书名号之间（如引语或书名号之后还有括注），宜用顿号。"
+        },
+        "position": {
+          "authority": "5.1",
+          "closing_may_not_open_line": [
+            "quote",
+            "parenthetical",
+            "title"
+          ],
+          "line_end_compression": "标点符号排在一行末尾时，若为全角字符则应占半角字符的宽度（即半个字位置），以使视觉效果更美观。",
+          "marks_may_not_open_line": [
+            "declarative",
+            "interrogative",
+            "exclamatory",
+            "clause",
+            "word",
+            "clause_separator",
+            "colon"
+          ],
+          "opening_may_not_end_line": [
+            "quote",
+            "parenthetical",
+            "title"
+          ],
+          "vertical_writing": {
+            "authority": "5.2",
+            "dash_ellipsis_connector_interpunct_separator": "below_center",
+            "emphasis": "below_right",
+            "parenthetical": {
+              "marks": [
+                "︵",
+                "︶"
+              ]
+            },
+            "proper_name": "below_left",
+            "quote": {
+              "double": [
+                "﹁",
+                "﹂"
+              ],
+              "single": [
+                "﹃",
+                "﹄"
+              ]
+            },
+            "title": {
+              "wave_form": "﹏"
+            },
+            "句读_marks": "below_right"
+          },
+          "widths": {
+            "dash": 2,
+            "ellipsis": 2,
+            "interpunct": 0.5,
+            "one_char_connector": 1,
+            "quote_parenthesis_title": 1,
+            "separator_slash": 0.5,
+            "short_connector": 0.5,
+            "wave_connector": 1,
+            "句读_marks": 1,
+            "问号_叹号": 1
+          }
+        },
+        "proper_name": {
+          "authority": "4.16.2, 5.1.7",
+          "mark": "_",
+          "positional": true
+        },
+        "quote": {
+          "authority": "4.8.2, 4.8.3.4, 4.8.3.5, 5.1.3",
+          "levels": [
+            {
+              "close": "”",
+              "open": "“",
+              "role": "default"
+            },
+            {
+              "close": "’",
+              "open": "‘",
+              "role": "nested"
+            }
+          ],
+          "nesting_rule": "当引号中还需要使用引号时，外面一层用双引号，里面一层用单引号。",
+          "paragraph_span": {
+            "multi_paragraph": "opening_each_paragraph_closing_once",
+            "single_paragraph": "both_ends"
+          },
+          "position": {
+            "cells_per_half": 1,
+            "closing_not_at_line_start": true,
+            "opening_not_at_line_end": true
+          }
+        },
+        "range": {
+          "alternative": "—",
+          "authority": "4.13.2, 4.13.3",
+          "forms": {
+            "one_char": "—",
+            "short": "-",
+            "wave": "～"
+          },
+          "mark": "～",
+          "roles": {
+            "compound_name": "short",
+            "compound_noun": "short",
+            "number_concatenation": "short",
+            "numeric_range": "wave",
+            "product_model": "short",
+            "related_item_span": "one_char",
+            "word_internal_join": "short"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "GB/T 15834 prescribes marks, not citation grammar; a citation style owns the reference forms and reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "4.1.2, 4.2.2, 4.3.2, 5.1.1, 5.1.2",
+          "marks": {
+            "declarative": "。",
+            "exclamatory": "！",
+            "interrogative": "？"
+          },
+          "position": "lower_left",
+          "stacking": {
+            "interrogative_exclamatory": "？！",
+            "max_repeat": 3,
+            "widths": {
+              "one": 1,
+              "three": 2,
+              "two": 1
+            }
+          }
+        },
+        "separator": {
+          "authority": "4.12",
+          "mark": "·",
+          "uses": [
+            "foreign_name_internal",
+            "title_and_chapter",
+            "tune_or_genre_and_title",
+            "heading_parallel_words",
+            "month_day_event"
+          ]
+        },
+        "slash": {
+          "authority": "4.17.2, 5.1.8",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "authority": "4.15.2, 5.1.3, 5.2.4",
+          "levels": [
+            {
+              "close": "》",
+              "open": "《",
+              "role": "default"
+            },
+            {
+              "close": "〉",
+              "open": "〈",
+              "role": "nested"
+            }
+          ],
+          "position": {
+            "cells_per_half": 1,
+            "closing_not_at_line_start": true,
+            "opening_not_at_line_end": true
+          },
+          "vertical_form": "﹏"
+        },
+        "unused_marks": []
+      },
+      "label": "GB/T 15834—2011 标点符号用法",
+      "provenance": "prescribed",
+      "source": "GB/T 15834—2011, clauses 4 (定义，形式及基本用法) and 5 (位置和书写形式)"
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "aliases": [
+    "zh-Hant-TW",
+    "zh-TW"
+  ],
+  "countryCode": "TW",
+  "default_variant": "moe",
+  "languageCode": "zho",
+  "locale": "zho-Hant-TW",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Hant",
+  "variants": {
+    "moe": {
+      "constructs": {
+        "boundary_spacing": {
+          "numeral_group_separator": {
+            "note": "not prescribed by the handbook — the number renderer owns it"
+          },
+          "rules": [
+            {
+              "authority": "占一個字的位置",
+              "between": [
+                "cjk",
+                "fullwidth_mark"
+              ],
+              "gap": "none"
+            }
+          ]
+        },
+        "dash": {
+          "authority": "破折號",
+          "cells": 2,
+          "mark": "──",
+          "position": "占行中二格",
+          "uses": [
+            "meaning_turn",
+            "sound_continuation",
+            "supplementary_after_pause"
+          ]
+        },
+        "ellipsis": {
+          "authority": "刪節號",
+          "cells": 2,
+          "mark": "……",
+          "position": "占行中二格",
+          "uses": [
+            "omission",
+            "unfinished_sentence",
+            "intermittent_speech"
+          ]
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "冒號",
+          "colon": "：",
+          "uses": [
+            "introducing_list_or_quotation",
+            "examples_after",
+            "title_prefix",
+            "salutation"
+          ]
+        },
+        "list_marker": {
+          "alternative": {
+            "cells": 0,
+            "name": "beside_ordinal_dot",
+            "pattern": "{digit}."
+          },
+          "authority": "頓號 — 標示條列次序的文字之後",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{hanzi_numeral}、"
+            },
+            {
+              "depth": 1,
+              "pattern": "{stem}、"
+            },
+            {
+              "depth": 1,
+              "pattern": "{fullwidth_digit}、"
+            }
+          ]
+        },
+        "parenthetical": {
+          "authority": "夾注號 — 甲、乙式可自由選用",
+          "default_form": "parens",
+          "evidence_bytes": "census ─ 40（20 pairs）— the 乙式 halves are U+2500, never U+2014",
+          "forms": {
+            "dash_pair": {
+              "cells_per_half": 2,
+              "label": "乙式",
+              "levels": [
+                {
+                  "close": "──",
+                  "open": "──",
+                  "role": "default"
+                }
+              ]
+            },
+            "parens": {
+              "cells_per_half": 1,
+              "label": "甲式",
+              "levels": [
+                {
+                  "close": "）",
+                  "open": "（",
+                  "role": "default"
+                }
+              ]
+            }
+          },
+          "position": "前半不出現在一行之末，後半不出現在一行之首"
+        },
+        "pause": {
+          "authority": "逗號、頓號、分號",
+          "clause": "，",
+          "clause_separator": "；",
+          "quoted_items_take_word_mark": true,
+          "roles": {
+            "clause_boundary": "clause",
+            "ordinal_after": "word",
+            "parallel_clauses": "clause_separator",
+            "word_boundary": "word"
+          },
+          "word": "、",
+          "word_mark_alternative": {
+            "cells": 0,
+            "mark": ".",
+            "name": "beside_ordinal_dot"
+          }
+        },
+        "position": {
+          "closing_not_at_line_start": true,
+          "lone_sentence_period_never_a_line": "原則上單一句號不成行",
+          "opening_not_at_line_end": true,
+          "quote_halves": "居左上、右下角",
+          "single_cell_marks": "居正中（centered in the cell）— GB/T's lower-left placement does not apply"
+        },
+        "proper_name": {
+          "authority": "專名號",
+          "form": "直行標在專名左旁，橫行標在專名之下",
+          "positional": true,
+          "uses": [
+            "person",
+            "tribe",
+            "country",
+            "place",
+            "route",
+            "institution",
+            "school_of_thought",
+            "building",
+            "era",
+            "mountain_river_lake"
+          ]
+        },
+        "quote": {
+          "authority": "引號",
+          "default_form": "corner",
+          "forms": {
+            "corner": {
+              "levels": [
+                {
+                  "close": "」",
+                  "open": "「",
+                  "role": "outer"
+                },
+                {
+                  "close": "』",
+                  "open": "『",
+                  "role": "inner"
+                }
+              ],
+              "nesting_rule": "通常先用單引號，如果有需要，單引號內再用雙引號"
+            }
+          },
+          "no_mark_before_closing_quote": "引文用作全句結構中的一部分，其下引號之前，通常不加標點符號",
+          "terminal_inside_quotes": "一般引文的句尾符號標在引號之內",
+          "uses": [
+            "speech",
+            "quotation",
+            "special_designation",
+            "emphasis"
+          ],
+          "western_text": "引用西文時，依照西文標點符號用法"
+        },
+        "range": {
+          "authority": "連接號（修訂版新增）— 甲、乙式可自由選用",
+          "cells": 1,
+          "census": "—7（連接號甲式及 531—？）／～5／－1（一例作 1－1.6，U+FF0D）",
+          "default_form": "em_dash",
+          "forms": {
+            "em_dash": {
+              "label": "甲式",
+              "mark": "—"
+            },
+            "welle": {
+              "label": "乙式",
+              "mark": "～"
+            }
+          },
+          "position": "居正中",
+          "uses": [
+            "time_or_place_span",
+            "quantity_range",
+            "page_range"
+          ]
+        },
+        "reference": {
+          "note": "the handbook prescribes marks, not citation grammar; a citation style owns the reference forms and reads the marks from this profile"
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "句號、問號、驚嘆號",
+          "lone_period_never_a_line": "原則上單一句號不成行。",
+          "marks": {
+            "declarative": "。",
+            "exclamatory": "！",
+            "interrogative": "？"
+          },
+          "uses": {
+            "declarative": [
+              "complete_sentence_end"
+            ],
+            "exclamatory": [
+              "interjection",
+              "exclamation",
+              "command",
+              "strong_request",
+              "strong_rhetorical",
+              "emphasis"
+            ],
+            "interrogative": [
+              "question",
+              "unknown_date"
+            ]
+          }
+        },
+        "separator": {
+          "also_integer_fraction_boundary": "國字整數與小數分界處也可使用間隔號，如：「三．五公里」。",
+          "authority": "間隔號（原「音界號」之改稱）",
+          "cells": 1,
+          "mark": "．",
+          "position": "居正中",
+          "uses": [
+            "book_and_chapter",
+            "set_and_volume",
+            "indigenous_name",
+            "foreign_given_and_surname"
+          ]
+        },
+        "slash": {
+          "unused": true
+        },
+        "title": {
+          "authority": "書名號 — 甲、乙式可自由選用",
+          "book_and_article_join": "．",
+          "cover_and_heading_exempt": "書刊的題簽、文章的標題、報刊雜誌的刊頭或宣傳海報等，不必用書名號",
+          "default_form": "angle_brackets",
+          "forms": {
+            "angle_brackets": {
+              "cells_per_half": 1,
+              "label": "乙式",
+              "levels": [
+                {
+                  "close": "》",
+                  "open": "《",
+                  "role": "book"
+                },
+                {
+                  "close": "〉",
+                  "open": "〈",
+                  "role": "article"
+                }
+              ],
+              "position": "前半不出現在一行之末，後半不出現在一行之首"
+            },
+            "positional": {
+              "form": "underline_or_wavy_line",
+              "label": "甲式",
+              "positional": true
+            }
+          },
+          "uses": [
+            "book",
+            "article",
+            "song",
+            "film_or_play",
+            "document_or_file",
+            "painting",
+            "newspaper_or_magazine",
+            "chart"
+          ]
+        },
+        "unused_marks": [
+          {
+            "evidence": "not among the fifteen marks; census 0 in the handbook",
+            "mark": "［"
+          },
+          {
+            "evidence": "not among the fifteen marks; census 0 in the handbook",
+            "mark": "］"
+          },
+          {
+            "evidence": "the handbook's quotes are 「」『』 only; Western text follows Western usage",
+            "mark": "“"
+          },
+          {
+            "evidence": "the handbook's quotes are 「」『』 only",
+            "mark": "”"
+          },
+          {
+            "evidence": "vertical forms are not part of the handbook's horizontal inventory",
+            "mark": "﹁"
+          }
+        ]
+      },
+      "label": "教育部《重訂標點符號手冊》修訂版（民國97年12月）",
+      "provenance": "prescribed",
+      "source": "教育部國語推行委員會《重訂標點符號手冊》修訂版，中華民國97年12月"
+    }
+  }
+}

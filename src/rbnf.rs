@@ -117,8 +117,11 @@ impl Rule {
                 1
             };
             let div = self.radix.pow(exp);
-            self.divisor_cache
-                .set(Some(if div > number { self.radix.pow(exp - 1) } else { div }));
+            self.divisor_cache.set(Some(if div > number {
+                self.radix.pow(exp - 1)
+            } else {
+                div
+            }));
         }
         self.divisor_cache.get().expect("divisor cache")
     }
@@ -133,8 +136,7 @@ fn count_substitutions(tree: &[RbnfNode]) -> usize {
         .map(|node| match node {
             RbnfNode::Sub(_) => 1,
             RbnfNode::Optional { left, right } => {
-                count_substitutions(left)
-                    + right.as_ref().map_or(0, |r| count_substitutions(r))
+                count_substitutions(left) + right.as_ref().map_or(0, |r| count_substitutions(r))
             }
             RbnfNode::Text(_) => 0,
         })
@@ -362,7 +364,9 @@ pub(crate) fn tokenize(text: &str) -> Result<Vec<RbnfNode>, FluentError> {
             Some((tok, end)) => {
                 if !literal.is_empty() {
                     push_done(
-                        &mut root, &mut arena, &mut stack,
+                        &mut root,
+                        &mut arena,
+                        &mut stack,
                         RbnfNode::Text(std::mem::take(&mut literal)),
                     );
                 }
@@ -401,11 +405,11 @@ fn current_arm<'a>(
         Some(Frame::Open(index, arm)) => match arena.get_mut(*index) {
             Some(Pending::Open { left, right }) => match arm {
                 Arm::Left => Ok(Target::Arm(left)),
-                Arm::Right => Ok(Target::Arm(
-                    right.as_mut().ok_or_else(|| {
+                Arm::Right => {
+                    Ok(Target::Arm(right.as_mut().ok_or_else(|| {
                         unsupported("| outside brackets in rbnf rule")
-                    })?,
-                )),
+                    })?))
+                }
             },
             _ => unreachable!("an open frame always has its arena slot"),
         },
@@ -413,12 +417,7 @@ fn current_arm<'a>(
     }
 }
 
-fn push_done(
-    root: &mut Vec<NodeRef>,
-    arena: &mut [Pending],
-    stack: &mut [Frame],
-    node: RbnfNode,
-) {
+fn push_done(root: &mut Vec<NodeRef>, arena: &mut [Pending], stack: &mut [Frame], node: RbnfNode) {
     match current_arm(root, arena, stack) {
         Ok(Target::Root(arm)) | Ok(Target::Arm(arm)) => arm.push(NodeRef::Done(node)),
         Err(_) => unreachable!("pushes only happen with the root frame present"),
@@ -439,9 +438,7 @@ fn emit(
             });
             let index = arena.len() - 1;
             match current_arm(root, arena, stack) {
-                Ok(Target::Root(arm)) | Ok(Target::Arm(arm)) => {
-                    arm.push(NodeRef::Idx(index))
-                }
+                Ok(Target::Root(arm)) | Ok(Target::Arm(arm)) => arm.push(NodeRef::Idx(index)),
                 Err(_) => unreachable!("the root frame never pops"),
             }
             stack.push(Frame::Open(index, Arm::Left));
@@ -467,9 +464,7 @@ fn emit(
                 stack.push(Frame::Open(index, Arm::Right));
                 Ok(())
             }
-            Some(Frame::Open(_, Arm::Right)) => {
-                Err(unsupported("nested | in rbnf rule"))
-            }
+            Some(Frame::Open(_, Arm::Right)) => Err(unsupported("nested | in rbnf rule")),
             _ => Err(unsupported("| outside brackets in rbnf rule")),
         },
         Tok::LArrow => {
@@ -485,7 +480,12 @@ fn emit(
             Ok(())
         }
         Tok::RRef(name) => {
-            push_done(root, arena, stack, RbnfNode::Sub(SubKind::Right(Some(name))));
+            push_done(
+                root,
+                arena,
+                stack,
+                RbnfNode::Sub(SubKind::Right(Some(name))),
+            );
             Ok(())
         }
         Tok::ERef(name) => {
@@ -497,7 +497,12 @@ fn emit(
             Ok(())
         }
         Tok::Plural { ptype, cases } => {
-            push_done(root, arena, stack, RbnfNode::Sub(SubKind::Plural(ptype, cases)));
+            push_done(
+                root,
+                arena,
+                stack,
+                RbnfNode::Sub(SubKind::Plural(ptype, cases)),
+            );
             Ok(())
         }
         Tok::Pattern(value) => {
@@ -518,16 +523,14 @@ fn materialize(node_ref: NodeRef, arena: &mut Vec<Pending>) -> RbnfNode {
             match taken {
                 Pending::Open { left, right } => RbnfNode::Optional {
                     left: left.into_iter().map(|r| materialize(r, arena)).collect(),
-                    right: right.map(|refs| {
-                        refs.into_iter().map(|r| materialize(r, arena)).collect()
-                    }),
+                    right: right
+                        .map(|refs| refs.into_iter().map(|r| materialize(r, arena)).collect()),
                 },
                 Pending::Taken => unreachable!("each arena slot materializes once"),
             }
         }
     }
 }
-
 
 // ---------------------------------------------------------------------------
 // Selection and rendering
@@ -561,9 +564,8 @@ impl RuleView {
     /// rule surfaces `UnsupportedRuleError` (loud, never silently
     /// wrong).
     fn divisor(&self) -> Result<i128, FluentError> {
-        self.divisor.ok_or_else(|| {
-            unsupported("the divisor of a special rule (numeric rules only)")
-        })
+        self.divisor
+            .ok_or_else(|| unsupported("the divisor of a special rule (numeric rules only)"))
     }
 }
 
@@ -666,11 +668,7 @@ impl Group {
         })
     }
 
-    pub fn format_number(
-        &mut self,
-        number: i128,
-        set_name: &str,
-    ) -> Result<String, FluentError> {
+    pub fn format_number(&mut self, number: i128, set_name: &str) -> Result<String, FluentError> {
         let stripped = strip_name(set_name);
         let Some(set) = self.sets.get_mut(&stripped) else {
             return Err(unsupported(format!(
@@ -678,9 +676,7 @@ impl Group {
             )));
         };
         let Some(index) = set.rule_index_for(number) else {
-            return Err(unsupported(format!(
-                "no rule for {number} in {set_name}"
-            )));
+            return Err(unsupported(format!("no rule for {number} in {set_name}")));
         };
         let view = RuleView::of(&mut set.rules[index]);
         if view.negative {
@@ -829,9 +825,7 @@ impl Group {
             Some(name) => {
                 let stripped = strip_name(name);
                 if !self.sets.contains_key(&stripped) {
-                    return Err(unsupported(format!(
-                        "unknown ruleset reference {name:?}"
-                    )));
+                    return Err(unsupported(format!("unknown ruleset reference {name:?}")));
                 }
                 stripped
             }
@@ -840,10 +834,7 @@ impl Group {
         // Select in the target set, snapshot the rule view, drop the
         // borrow, then recurse.
         let view = {
-            let set = self
-                .sets
-                .get_mut(&target_name)
-                .expect("verified above");
+            let set = self.sets.get_mut(&target_name).expect("verified above");
             let index = set
                 .rule_index_for(value)
                 .ok_or_else(|| unsupported(format!("no rule for {value}")))?;

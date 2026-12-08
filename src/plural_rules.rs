@@ -20,8 +20,7 @@ use crate::cldr;
 /// pin or patch a locale without re-baking —
 /// `plural_rules::rule_overrides().write().unwrap().insert(...)`.
 pub fn rule_overrides() -> &'static RwLock<HashMap<String, HashMap<String, String>>> {
-    static OVERRIDES: OnceLock<RwLock<HashMap<String, HashMap<String, String>>>> =
-        OnceLock::new();
+    static OVERRIDES: OnceLock<RwLock<HashMap<String, HashMap<String, String>>>> = OnceLock::new();
     OVERRIDES.get_or_init(Default::default)
 }
 
@@ -115,7 +114,9 @@ fn package_rules(
 ) -> Result<Option<Vec<(String, String)>>, crate::FluentError> {
     let overrides = rule_overrides().read().unwrap();
     if let Some(table) = overrides.get(language) {
-        return Ok(Some(table.iter().map(|(k, v)| (k.clone(), v.clone())).collect()));
+        return Ok(Some(
+            table.iter().map(|(k, v)| (k.clone(), v.clone())).collect(),
+        ));
     }
     drop(overrides);
     cldr::plural_rules(language, plural_type)
@@ -329,8 +330,7 @@ fn range_list(text: &str) -> Vec<RangeBound> {
     for part in text.split(',') {
         let part = part.trim();
         if let Some((begin, end)) = part.split_once("..") {
-            if let (Some(b), Some(e)) = (Decimal::parse(begin.trim()), Decimal::parse(end.trim()))
-            {
+            if let (Some(b), Some(e)) = (Decimal::parse(begin.trim()), Decimal::parse(end.trim())) {
                 bounds.push(RangeBound::Range(b, e));
             }
         } else if let Some(value) = Decimal::parse(part) {

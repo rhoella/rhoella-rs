@@ -1,0 +1,541 @@
+{
+  "aliases": [
+    "ja-JP"
+  ],
+  "default_variant": "jis",
+  "locale": "ja",
+  "schema": "rhoella.punctuation/v1",
+  "variants": {
+    "jis": {
+      "constructs": {
+        "boundary_spacing": {
+          "numeral_group_separator": {
+            "authority": "9.2.2",
+            "forbidden": "，",
+            "mark": " ",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only."
+          },
+          "rules": [
+            {
+              "authority": "9.2.7",
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 mm",
+              "gap": "space"
+            },
+            {
+              "authority": "9.2.7",
+              "between": [
+                "numeral",
+                "plane_angle_symbol"
+              ],
+              "gap": "none"
+            },
+            {
+              "authority": "9.5.2",
+              "between": [
+                "numeral",
+                "kanji_unit"
+              ],
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "cjk_label"
+              ],
+              "evidence": "the standard's own text sets the numeral off (図 2, 箇条 9, 附属書 B); no clause prescribes the gap — the numbering clauses prescribe the form only, and the explicit space rules cover unit symbols (rhoella#93 ruled negative)",
+              "gap": "aki"
+            },
+            {
+              "between": [
+                "cjk",
+                "fullwidth_mark"
+              ],
+              "evidence": "attested throughout; both Japanese traditions agree",
+              "gap": "none"
+            }
+          ]
+        },
+        "dash": {
+          "unused": true
+        },
+        "ellipsis": {
+          "authority": "H.4.6",
+          "doubled": false,
+          "mark": "…"
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [
+          {
+            "authority": "H.4.2.1",
+            "mark": "；",
+            "note": "セミコロン\"；\"は，用いない。"
+          },
+          {
+            "authority": "H.4.3",
+            "mark": "「",
+            "note": "かぎ括弧\"「 」\"は，用いない。"
+          },
+          {
+            "authority": "H.4.3",
+            "mark": "」",
+            "note": "かぎ括弧\"「 」\"は，用いない。"
+          }
+        ],
+        "label": {
+          "authority": "H.4.2.5",
+          "colon": "：",
+          "note": "式，図，表又は文章中に用いる用語・記号を説明する場合に，その用語・記号の後ろに付けて用いる。"
+        },
+        "list_marker": {
+          "authority": "23.3",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{letter})",
+              "sequence_examples": [
+                "a)",
+                "z)",
+                "aa)",
+                "ab)"
+              ]
+            },
+            {
+              "depth": 2,
+              "pattern": "{digit})"
+            }
+          ],
+          "no_repeat_in_clause": "同じ箇条（細分箇条があれば細分箇条）内では，同じラテン文字の細別符号を繰り返して用いない。",
+          "unnumbered": [
+            "－",
+            "・"
+          ]
+        },
+        "parenthetical": {
+          "authority": "H.4.7",
+          "levels": [
+            {
+              "close": "）",
+              "open": "（",
+              "role": "default"
+            },
+            {
+              "close": "］",
+              "open": "［",
+              "role": "nests_default"
+            },
+            {
+              "close": "〕",
+              "open": "〔",
+              "role": "nests_square"
+            }
+          ],
+          "purpose": "括弧の前に記載した事項に対する条件，選択，限定，補足などを表す場合に用いてもよい。",
+          "reuse_same_form": false
+        },
+        "pause": {
+          "authority": "H.4.2.1, H.4.2.3, H.4.2.4",
+          "clause": "，",
+          "roles": {
+            "clause_boundary": "clause",
+            "word_boundary": "word"
+          },
+          "word": "・",
+          "word_mark_notes": {
+            "no_conjunction_after_word_mark": true,
+            "no_trailing_etc_after_word_mark": true
+          },
+          "word_separator_is_not_a_word_space": true
+        },
+        "position": {
+          "unused": true
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "H.4.3",
+          "levels": [
+            {
+              "close": "”",
+              "open": "“"
+            }
+          ],
+          "note": "語句，文章などを引用・参照して記載する場合，又は文字，記号，用語などを特に明らかにする必要がある場合に用いる。"
+        },
+        "range": {
+          "authority": "H.4.4",
+          "inclusive": true,
+          "mark": "～",
+          "note": "連続符号で表す範囲には，前後の数値などを含める。単位を示す必要がある数値の場合には，いずれの数値の後にも単位記号を表記する。",
+          "unit_repeated": true
+        },
+        "reference": {
+          "authority": "10.3, 10.6",
+          "bibliography": {
+            "note": "参考文献一覧で付番した場合には，本文の該当箇所に，その番号を角括弧に入れて表記するのがよい。",
+            "number_brackets": [
+              "[",
+              "]"
+            ]
+          },
+          "in_document": {
+            "annex_subclause": "{n} によって",
+            "clause": "箇条 {n} による。",
+            "formula": "式({n})によって",
+            "see_annex": "附属書 {letter} 参照。",
+            "see_figure": "（図 {n} 参照）",
+            "see_note": "図 {n} の注 {marker}参照。",
+            "see_subclause": "（{n} 参照）",
+            "subclause": "{n} によって"
+          },
+          "page": {
+            "allowed": false
+          },
+          "standard": {
+            "number_year_separator": ":"
+          }
+        },
+        "repetition": {
+          "authority": "H.4.5",
+          "mark": "々"
+        },
+        "sentence": {
+          "authority": "H.4.2.2",
+          "marks": {
+            "declarative": "。"
+          },
+          "omitted_in": [
+            "list_item",
+            "example_heading",
+            "parallel_names"
+          ],
+          "omitted_in_note": "句点を表記しなければ分かりにくい場合などには，用いてもよい。"
+        },
+        "separator": {
+          "authority": "H.4.2.4",
+          "mark": "・",
+          "uses": [
+            "parallel_nouns",
+            "heading_and_table_layout",
+            "eponymous_terms"
+          ]
+        },
+        "slash": {
+          "authority": "H.4.2.1",
+          "mark": "／",
+          "note": "通常，\"及び／又は\"などを表記する場合に用いる。"
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          {
+            "evidence": "census 0 in the semantic XML; 12 in the presentation XML, every one a quoted symbol",
+            "mark": "、"
+          },
+          {
+            "evidence": "census 0 in the semantic XML",
+            "mark": "〜"
+          }
+        ]
+      },
+      "label": "JIS Z 8301:2019 — the standards tradition",
+      "provenance": "prescribed",
+      "source": "JIS Z 8301:2019 附属書 H 文章の書き方並びに用字，用語，記述符号及び数字 (規定)"
+    },
+    "koumbun": {
+      "constructs": {
+        "boundary_spacing": {
+          "hyphen": {
+            "authority": "Ⅰ-5(2) イ",
+            "examples": [
+              "〒100‐8959",
+              "03‐5253‐****"
+            ],
+            "mark": "‐"
+          },
+          "numeral_group_separator": {
+            "authority": "Ⅰ-4 イ",
+            "example": "62,250 円; 1,254,372 人",
+            "mark": ",",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only."
+          },
+          "rules": [
+            {
+              "between": [
+                "numeral",
+                "fullwidth_unit_sign"
+              ],
+              "evidence": "解説 Ⅰ-4 ア: 72％; Ⅰ-5(2) エ lists ℃、％、￥、＄",
+              "gap": "none",
+              "signs": [
+                "％",
+                "℃",
+                "￥",
+                "＄"
+              ]
+            },
+            {
+              "between": [
+                "numeral",
+                "kanji_unit"
+              ],
+              "evidence": "解説 Ⅰ-4 ア, イ",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "cjk",
+                "fullwidth_mark"
+              ],
+              "evidence": "attested throughout",
+              "gap": "none"
+            },
+            {
+              "between": [
+                "numeral",
+                "cjk_label"
+              ],
+              "evidence": "attested in the 解説's own text",
+              "gap": "aki"
+            }
+          ]
+        },
+        "dash": {
+          "authority": "Ⅰ-5(2) イ",
+          "doubled": "optional",
+          "mark": "―"
+        },
+        "ellipsis": {
+          "authority": "Ⅰ-5(2) イ",
+          "doubled": "optional",
+          "mark": "…"
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "Ⅰ-5(2) イ",
+          "colon": "：",
+          "examples": [
+            "住所：東京都千代田区…",
+            "電話：03‐5253‐****"
+          ]
+        },
+        "list_marker": {
+          "authority": "Ⅰ-6 ウ",
+          "horizontal": [
+            {
+              "depth": 1,
+              "pattern": "第{n}"
+            },
+            {
+              "depth": 2,
+              "pattern": "{n}"
+            },
+            {
+              "depth": 3,
+              "pattern": "（{n}）"
+            },
+            {
+              "depth": 4,
+              "pattern": "{katakana}"
+            },
+            {
+              "depth": 5,
+              "pattern": "（{katakana}）"
+            }
+          ],
+          "note": "項目の細別と階層は，例えば次のような順序を用いる。数字や記号等は，必ずしもこれに従う必要はない。",
+          "vertical": [
+            {
+              "depth": 1,
+              "pattern": "第{n:k}"
+            },
+            {
+              "depth": 2,
+              "pattern": "{n:k}"
+            },
+            {
+              "depth": 3,
+              "pattern": "{n}"
+            },
+            {
+              "depth": 4,
+              "pattern": "（{n:k}）"
+            },
+            {
+              "depth": 5,
+              "pattern": "{katakana}"
+            }
+          ]
+        },
+        "parenthetical": {
+          "authority": "Ⅰ-5(1) ウ",
+          "levels": [
+            {
+              "close": "）",
+              "open": "（",
+              "role": "default"
+            }
+          ],
+          "nesting_example": "（平成 26（2014）年）",
+          "others_restrained": true,
+          "reuse_same_form": true,
+          "roles": [
+            {
+              "close": "】",
+              "example": "【会場】文部科学省講堂",
+              "open": "【",
+              "role": "item_and_emphasis"
+            }
+          ],
+          "terminator": {
+            "bracket_at_sentence_end": {
+              "multiple_sentences": "inside",
+              "partial_annotation": "outside",
+              "whole_text_annotation": "inside"
+            },
+            "exceptions": [
+              "quotation",
+              "non_sentence_noun",
+              "word_as_word",
+              "emphasis",
+              "date",
+              "noun_ending_sentence"
+            ],
+            "sentence_ends_inside": "inside"
+          }
+        },
+        "pause": {
+          "authority": "Ⅰ-5(1) ア, イ",
+          "clause": "、",
+          "horizontal_alternative": "，",
+          "horizontal_alternative_rule": "ただし，一つの文書内でどちらかに統一する。",
+          "roles": {
+            "clause_boundary": "clause",
+            "foreign_name_separator": "word",
+            "list_item_open": "word",
+            "word_boundary": "word"
+          },
+          "word": "・"
+        },
+        "position": {
+          "unused": true
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "Ⅰ-5(1) ウ",
+          "levels": [
+            {
+              "close": "」",
+              "open": "「",
+              "role": "default"
+            },
+            {
+              "close": "』",
+              "open": "『",
+              "role": "quote_within_quote",
+              "scope": "explanatory_and_publicity_only"
+            }
+          ],
+          "nesting_example": "「「異字同訓」の漢字の使い分け例」",
+          "reuse_same_form": true
+        },
+        "range": {
+          "authority": "Ⅰ-5(2) イ",
+          "examples": [
+            "10 時～12 時",
+            "東京～京都",
+            "価格：3,000 円～",
+            "～10 月 4 日"
+          ],
+          "inclusive": true,
+          "mark": "～"
+        },
+        "reference": {
+          "authority": "Ⅰ 表記の原則 > 5. 告示・通知等",
+          "bibliography": {
+            "note": "not a bibliography standard; references are made in prose"
+          },
+          "page": {
+            "allowed": true,
+            "brackets": [
+              "〔",
+              "〕"
+            ],
+            "form": "〔p.{first}～{last} 参照〕",
+            "prefix": "p.",
+            "range_mark": "～",
+            "separator": " ",
+            "single_page_form": "〔p.{n} 参照〕",
+            "word": "参照"
+          }
+        },
+        "repetition": {
+          "authority": "Ⅰ-6 イ",
+          "mark": "々",
+          "note": "２字以上の繰り返しはそのまま書く。"
+        },
+        "sentence": {
+          "authority": "Ⅰ-5(1) ア",
+          "marks": {
+            "declarative": "。"
+          },
+          "stacking": {
+            "exclamatory": "！",
+            "interrogative": "？",
+            "scope": "explanatory_and_publicity_only"
+          }
+        },
+        "separator": {
+          "authority": "Ⅰ-5(1) イ",
+          "mark": "・"
+        },
+        "slash": {
+          "alt": "/",
+          "authority": "Ⅰ-5(2) イ",
+          "mark": "／",
+          "uses": [
+            "quotation_line_break",
+            "word_division",
+            "contrast"
+          ]
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          {
+            "evidence": "census 0",
+            "mark": "；"
+          },
+          {
+            "evidence": "census 0",
+            "mark": "［"
+          },
+          {
+            "evidence": "census 0",
+            "mark": "］"
+          },
+          {
+            "evidence": "census 0",
+            "mark": "〜"
+          }
+        ]
+      },
+      "label": "公用文作成の考え方（建議） — the government-document tradition",
+      "provenance": "prescribed",
+      "source": "文化審議会「公用文作成の考え方（建議）」令和4年1月7日, 第1 表記の原則, 及び 解説"
+    }
+  }
+}

@@ -41,18 +41,34 @@ fn uca_file_fact_pairs() {
     let c = collation();
     let facts: &[(&str, Vec<u32>, Vec<u32>)] = &[
         // й contraction across a lower-ccc mark (skipped, elements after)
-        ("y-across", vec![0x439, 0x61], vec![0x438, 0x591, 0x306, 0x61]),
+        (
+            "y-across",
+            vec![0x439, 0x61],
+            vec![0x438, 0x591, 0x306, 0x61],
+        ),
         // l· starter-tail contraction must NOT cross a higher-ccc mark
-        ("l-dot", vec![0x6C, 0x1D165, 0x387, 0x61], vec![0x4C, 0x1, 0xB7, 0x61]),
+        (
+            "l-dot",
+            vec![0x6C, 0x1D165, 0x387, 0x61],
+            vec![0x4C, 0x1, 0xB7, 0x61],
+        ),
         // a ccc-0 control blocks the contraction match
         ("ctrl", vec![0x418, 0x1, 0x306, 0x61], vec![0x4E5, 0x61]),
         // reorder-then-contraction across a ccc-1 overlay
         ("y-334", vec![0xA646, 0x62], vec![0x438, 0x306, 0x334]),
         // canonical-equivalent vowel-sign clusters
-        ("bengali", vec![0x9C7, 0x1D165, 0x9BE, 0x61], vec![0x9C7, 0x1, 0x9D7, 0x61]),
+        (
+            "bengali",
+            vec![0x9C7, 0x1D165, 0x9BE, 0x61],
+            vec![0x9C7, 0x1, 0x9D7, 0x61],
+        ),
         ("telugu", vec![0xC46, 0x1, 0xC56, 0x61], vec![0xC47, 0x21]),
         // Tibetan subjoined clusters: mark-head reorder-rewalk
-        ("tibetan", vec![0xFB2, 0x591, 0xF71, 0xF80, 0x61], vec![0xFB2, 0x591, 0xF81, 0x61]),
+        (
+            "tibetan",
+            vec![0xFB2, 0x591, 0xF71, 0xF80, 0x61],
+            vec![0xFB2, 0x591, 0xF81, 0x61],
+        ),
         ("arabic", vec![0xFD3D, 0x41], vec![0x627, 0x1, 0x653, 0x61]),
         // Tangut: one-stage implicit primaries
         ("tangut", vec![0x17000, 0x62], vec![0x17001, 0x21]),
@@ -103,8 +119,17 @@ fn uca_collation_test_non_ignorable() {
             if c.compare(previous, &cps) == Ordering::Greater {
                 fails += 1;
                 if fails <= 5 {
-                    let hex = |v: &[u32]| v.iter().map(|x| format!("{x:x}")).collect::<Vec<_>>().join(" ");
-                    eprintln!("FAIL at {checked}: ({}) after ({})", hex(previous), hex(&cps));
+                    let hex = |v: &[u32]| {
+                        v.iter()
+                            .map(|x| format!("{x:x}"))
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    };
+                    eprintln!(
+                        "FAIL at {checked}: ({}) after ({})",
+                        hex(previous),
+                        hex(&cps)
+                    );
                 }
             }
         }

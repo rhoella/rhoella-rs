@@ -62,6 +62,11 @@ pub enum FluentError {
     /// profile/format/language, schema violation, totality/cycle) —
     /// loud, never silently defaulted (rhoella#30/#31).
     Profile(String),
+    /// The punctuation profiles cannot serve a request (a locale or
+    /// variant they lack, a broken or missing seal, a shape that
+    /// violates the fixed construct inventory) — loud, never a silent
+    /// fallback to another locale's punctuation (rhoella#90/#93).
+    Punctuation(String),
 }
 
 impl std::fmt::Display for FluentError {
@@ -73,6 +78,7 @@ impl std::fmt::Display for FluentError {
             FluentError::Cldr(m) => write!(f, "CldrError: {m}"),
             FluentError::Profile(m) => write!(f, "ProfileError: {m}"),
             FluentError::UnsupportedRule(m) => write!(f, "UnsupportedRuleError: {m}"),
+            FluentError::Punctuation(m) => write!(f, "PunctuationError: {m}"),
         }
     }
 }
@@ -90,6 +96,7 @@ impl FluentError {
             FluentError::Cldr(_) => "CldrError",
             FluentError::Profile(_) => "ProfileError",
             FluentError::UnsupportedRule(_) => "UnsupportedRuleError",
+            FluentError::Punctuation(_) => "PunctuationError",
         }
     }
 }
@@ -112,14 +119,23 @@ pub enum Element {
     Str(String),
     Var(String),
     MessageRef(String),
-    MessageAttr { id: String, attr: String },
-    TermRef { id: String, args: Option<CallArgs> },
+    MessageAttr {
+        id: String,
+        attr: String,
+    },
+    TermRef {
+        id: String,
+        args: Option<CallArgs>,
+    },
     TermAttr {
         id: String,
         attr: String,
         args: Option<CallArgs>,
     },
-    FuncRef { name: String, args: CallArgs },
+    FuncRef {
+        name: String,
+        args: CallArgs,
+    },
     Select {
         selector: Box<Element>,
         variants: Vec<(String, Vec<Element>)>,
@@ -291,7 +307,9 @@ impl Bundle {
     /// The bundle's registry (the default registry when none was
     /// supplied or registered into).
     pub fn functions(&self) -> &FunctionMap {
-        self.functions.as_deref().unwrap_or_else(|| default_functions())
+        self.functions
+            .as_deref()
+            .unwrap_or_else(|| default_functions())
     }
 
     /// The bundle locale (the plural-category lookup for the numeric
@@ -453,7 +471,11 @@ pub fn number_function(
     let keep = int_part.len() + max_frac;
     let dropped = all.as_bytes().get(keep).map(|b| b - b'0');
     let kept = all[..keep.min(all.len())].trim_start_matches('0');
-    let mut scaled: i128 = if kept.is_empty() { 0 } else { kept.parse().unwrap_or(0) };
+    let mut scaled: i128 = if kept.is_empty() {
+        0
+    } else {
+        kept.parse().unwrap_or(0)
+    };
     if dropped.is_some_and(|digit| digit >= 5) {
         scaled += 1;
     }
@@ -469,7 +491,9 @@ pub fn number_function(
     if frac_str.len() < min_frac {
         frac_str = format!("{frac_str:0<width$}", width = min_frac);
     }
-    let min_int = option_digits(named, "minimumIntegerDigits").unwrap_or(1).max(0) as usize;
+    let min_int = option_digits(named, "minimumIntegerDigits")
+        .unwrap_or(1)
+        .max(0) as usize;
     int_str = format!("{int_str:0>width$}", width = min_int);
     let grouping = named
         .get("useGrouping")
@@ -518,7 +542,10 @@ pub fn spellout_function(
     named: &HashMap<String, String>,
 ) -> Result<String, FluentError> {
     let value = positional.first().map(String::as_str).unwrap_or("");
-    let locale = named.get("locale").cloned().unwrap_or_else(|| "en-US".into());
+    let locale = named
+        .get("locale")
+        .cloned()
+        .unwrap_or_else(|| "en-US".into());
     let ruleset = named
         .get("ruleset")
         .cloned()
@@ -533,7 +560,10 @@ pub fn ordinal_function(
     named: &HashMap<String, String>,
 ) -> Result<String, FluentError> {
     let value = positional.first().map(String::as_str).unwrap_or("");
-    let locale = named.get("locale").cloned().unwrap_or_else(|| "en-US".into());
+    let locale = named
+        .get("locale")
+        .cloned()
+        .unwrap_or_else(|| "en-US".into());
     let ruleset = named
         .get("ruleset")
         .cloned()
@@ -571,9 +601,15 @@ pub fn list_function(
     } else {
         value.split(", ").collect()
     };
-    let locale = named.get("locale").cloned().unwrap_or_else(|| "en-US".into());
+    let locale = named
+        .get("locale")
+        .cloned()
+        .unwrap_or_else(|| "en-US".into());
     let conj = named.get("conj").cloned().unwrap_or_else(|| "and".into());
-    let style = named.get("style").cloned().unwrap_or_else(|| "standard".into());
+    let style = named
+        .get("style")
+        .cloned()
+        .unwrap_or_else(|| "standard".into());
     cldr::list(&items, &locale, &conj, &style)
 }
 
@@ -667,7 +703,11 @@ impl<'a> Block<'a> {
     /// (HashMap last-wins semantics preserved at materialization).
     fn open_attr(&mut self, name: (u32, u32), value: &'a str) {
         self.scan(value);
-        match self.attrs.iter_mut().find(|(existing, _)| *existing == name) {
+        match self
+            .attrs
+            .iter_mut()
+            .find(|(existing, _)| *existing == name)
+        {
             Some((_, lines)) => *lines = Lines::One(value),
             None => self.attrs.push((name, Lines::One(value))),
         }
@@ -802,8 +842,7 @@ fn ident(raw: &[u8], pos: &mut usize) -> PResult<String> {
     let start = *pos;
     if start < raw.len() && (raw[start].is_ascii_alphabetic() || raw[start] == b'-') {
         let mut i = start + 1;
-        while i < raw.len()
-            && (raw[i].is_ascii_alphanumeric() || raw[i] == b'_' || raw[i] == b'-')
+        while i < raw.len() && (raw[i].is_ascii_alphanumeric() || raw[i] == b'_' || raw[i] == b'-')
         {
             i += 1;
         }
@@ -842,11 +881,7 @@ fn at(raw: &[u8], pos: usize, text: &[u8]) -> bool {
     raw.get(pos..pos + text.len()) == Some(text)
 }
 
-fn parse_elements(
-    raw: &[u8],
-    pos: &mut usize,
-    stop_arm: bool,
-) -> PResult<Vec<Element>> {
+fn parse_elements(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<Vec<Element>> {
     let mut elements: Vec<Element> = Vec::with_capacity(4);
     let mut run = String::new();
     // A pending high surrogate: a string literal's trailing high
@@ -858,7 +893,8 @@ fn parse_elements(
     while *pos < raw.len() {
         if stop_arm {
             let mut scan = *pos;
-            while scan < raw.len() && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
+            while scan < raw.len()
+                && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
             {
                 scan += 1;
             }
@@ -871,14 +907,7 @@ fn parse_elements(
         if ch == b'{' {
             flush_run(&mut run, &mut carry, &mut elements);
             *pos += 1;
-            match parse_placeable(
-                raw,
-                pos,
-                stop_arm,
-                &mut run,
-                &mut carry,
-                &mut scratch,
-            )? {
+            match parse_placeable(raw, pos, stop_arm, &mut run, &mut carry, &mut scratch)? {
                 Piece::Merged => {}
                 Piece::Element(element) => elements.push(element),
             }
@@ -982,7 +1011,8 @@ fn text_run_end(raw: &[u8], start: usize, stop_arm: bool) -> usize {
         }
         if stop_arm {
             let mut scan = end;
-            while scan < raw.len() && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
+            while scan < raw.len()
+                && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
             {
                 scan += 1;
             }
@@ -1080,12 +1110,7 @@ fn parse_placeable(
 /// (uppercase callee and parentheses required; a lowercase/message
 /// callee with parentheses, or a call on a variable, is Junk per the
 /// grammar).
-fn parse_reference(
-    raw: &[u8],
-    pos: &mut usize,
-    name: &str,
-    _stop: bool,
-) -> PResult<Piece> {
+fn parse_reference(raw: &[u8], pos: &mut usize, name: &str, _stop: bool) -> PResult<Piece> {
     let mut attribute: Option<String> = None;
     if *pos < raw.len() && raw[*pos] == b'.' {
         *pos += 1;
@@ -1162,7 +1187,10 @@ fn parse_reference(
     if at(raw, *pos, b"->") {
         *pos += 2;
         let element = match attribute {
-            Some(attr) => Element::MessageAttr { id: name.to_string(), attr },
+            Some(attr) => Element::MessageAttr {
+                id: name.to_string(),
+                attr,
+            },
             None => Element::MessageRef(name.to_string()),
         };
         return parse_select(raw, pos, element).map(Piece::Element);
@@ -1227,7 +1255,10 @@ fn scan_named(raw: &[u8], start: usize) -> Option<(String, usize)> {
         while k < raw.len() && (raw[k] == b' ' || raw[k] == b'\t') {
             k += 1;
         }
-        return Some((String::from_utf8_lossy(&raw[start..i]).into_owned(), k - start));
+        return Some((
+            String::from_utf8_lossy(&raw[start..i]).into_owned(),
+            k - start,
+        ));
     }
     None
 }
@@ -1326,8 +1357,7 @@ fn parse_string_literal(
                         let hex = std::str::from_utf8(&raw[*pos + 2..*pos + 6])
                             .map_err(|_| Fail::BadUnicodeEscape)?;
                         units.push(
-                            u32::from_str_radix(hex, 16)
-                                .map_err(|_| Fail::BadUnicodeEscape)?,
+                            u32::from_str_radix(hex, 16).map_err(|_| Fail::BadUnicodeEscape)?,
                         );
                         *pos += 6;
                     } else {
@@ -1341,8 +1371,7 @@ fn parse_string_literal(
                         let hex = std::str::from_utf8(&raw[*pos + 2..*pos + 8])
                             .map_err(|_| Fail::BadUnicodeEscape)?;
                         units.push(
-                            u32::from_str_radix(hex, 16)
-                                .map_err(|_| Fail::BadUnicodeEscape)?,
+                            u32::from_str_radix(hex, 16).map_err(|_| Fail::BadUnicodeEscape)?,
                         );
                         *pos += 8;
                     } else {
@@ -1516,11 +1545,7 @@ fn flush_run_span(
 
 /// Span mirror of parse_elements: identical structure, spans instead
 /// of owned text.
-fn parse_elements_span(
-    raw: &[u8],
-    pos: &mut usize,
-    stop_arm: bool,
-) -> PResult<Vec<SpanElement>> {
+fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<Vec<SpanElement>> {
     // Most patterns carry one or two elements; SpanElement is ~48
     // bytes, so capacity 2 halves the allocation class.
     let mut elements: Vec<SpanElement> = Vec::with_capacity(2);
@@ -1534,7 +1559,8 @@ fn parse_elements_span(
     while *pos < raw.len() {
         if stop_arm {
             let mut scan = *pos;
-            while scan < raw.len() && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
+            while scan < raw.len()
+                && (raw[scan] == b' ' || raw[scan] == b'\t' || raw[scan] == b'\n')
             {
                 scan += 1;
             }
@@ -1598,8 +1624,7 @@ fn parse_placeable_span(
         if at(raw, *pos, b"->") {
             *pos += 2;
             let selector = decode_units(scratch);
-            return parse_select_span(raw, pos, SpanElement::Str(selector))
-                .map(SpanPiece::Element);
+            return parse_select_span(raw, pos, SpanElement::Str(selector)).map(SpanPiece::Element);
         }
         push_decoded(pending, parts, carry, scratch);
         expect(raw, pos, b'}')?;
@@ -1626,7 +1651,8 @@ fn parse_placeable_span(
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            return parse_select_span(raw, pos, SpanElement::Var(name.0, name.1)).map(SpanPiece::Element);
+            return parse_select_span(raw, pos, SpanElement::Var(name.0, name.1))
+                .map(SpanPiece::Element);
         }
         expect(raw, pos, b'}')?;
         return Ok(SpanPiece::Element(SpanElement::Var(name.0, name.1)));
@@ -1667,13 +1693,21 @@ fn parse_reference_span(
             return parse_select_span(
                 raw,
                 pos,
-                SpanElement::TermAttr { id: name, attr, args },
+                SpanElement::TermAttr {
+                    id: name,
+                    attr,
+                    args,
+                },
             )
             .map(SpanPiece::Element);
         }
         expect(raw, pos, b'}')?;
         return Ok(SpanPiece::Element(match attribute {
-            Some(attr) => SpanElement::TermAttr { id: name, attr, args },
+            Some(attr) => SpanElement::TermAttr {
+                id: name,
+                attr,
+                args,
+            },
             None => SpanElement::TermRef { id: name, args },
         }));
     }
@@ -1795,8 +1829,7 @@ fn ident_span(raw: &[u8], pos: &mut usize) -> PResult<(u32, u32)> {
     let start = *pos;
     if start < raw.len() && (raw[start].is_ascii_alphabetic() || raw[start] == b'-') {
         let mut i = start + 1;
-        while i < raw.len()
-            && (raw[i].is_ascii_alphanumeric() || raw[i] == b'_' || raw[i] == b'-')
+        while i < raw.len() && (raw[i].is_ascii_alphanumeric() || raw[i] == b'_' || raw[i] == b'-')
         {
             i += 1;
         }
@@ -1807,11 +1840,7 @@ fn ident_span(raw: &[u8], pos: &mut usize) -> PResult<(u32, u32)> {
 }
 
 /// Span mirror of parse_select.
-fn parse_select_span(
-    raw: &[u8],
-    pos: &mut usize,
-    selector: SpanElement,
-) -> PResult<SpanElement> {
+fn parse_select_span(raw: &[u8], pos: &mut usize, selector: SpanElement) -> PResult<SpanElement> {
     let mut variants: Vec<(String, Vec<SpanElement>)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
@@ -1875,7 +1904,12 @@ fn materialize_message(text: &str, message: &SpanMessage) -> Message {
         attributes: message
             .attrs
             .iter()
-            .map(|(name, pattern)| (range(0, *name).to_string(), materialize_pattern(text, pattern)))
+            .map(|(name, pattern)| {
+                (
+                    range(0, *name).to_string(),
+                    materialize_pattern(text, pattern),
+                )
+            })
             .collect(),
         references,
     }
@@ -2005,11 +2039,7 @@ fn materialize_args(text: &str, base: u32, args: &SpanCallArgs) -> CallArgs {
 
 /// SelectExpression := expression "->" variants; the default arm is
 /// mandatory. Variant keys are matched as raw strings.
-fn parse_select(
-    raw: &[u8],
-    pos: &mut usize,
-    selector: Element,
-) -> PResult<Element> {
+fn parse_select(raw: &[u8], pos: &mut usize, selector: Element) -> PResult<Element> {
     let mut variants: Vec<(String, Vec<Element>)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
@@ -2073,7 +2103,9 @@ struct DraftMessage {
 /// the entry is dropped. An attributes-only message has no value
 /// (upstream NoValue).
 fn build<'a>(block: Block<'a>, text: &str) -> Option<DraftMessage> {
-    let Block { id, value, attrs, .. } = block;
+    let Block {
+        id, value, attrs, ..
+    } = block;
     let value = value.as_slice();
     let mut value_pattern = Some(parse_section_span(text, value)?);
     if value.iter().all(|l| is_blank(l)) {
@@ -2101,7 +2133,11 @@ fn parse_section_span(text: &str, lines: &[&str]) -> Option<DraftPattern> {
     if lines.len() == 1 {
         // Single line: spans point into the line's own bytes inside
         // `text`; the prefix strip is a slice of the same line.
-        let line = if prefix == 0 { lines[0] } else { skip_chars(lines[0], prefix) };
+        let line = if prefix == 0 {
+            lines[0]
+        } else {
+            skip_chars(lines[0], prefix)
+        };
         let base = (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
         let bytes = line.as_bytes();
         let mut pos = 0;
@@ -2237,11 +2273,7 @@ fn attr_line(stripped: &str) -> Option<((u32, u32), &str)> {
 
 /// Folds a closed block into the draft list; a failed pattern drops
 /// the entry (Junk).
-fn close_block<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    text: &str,
-) {
+fn close_block<'a>(block: &mut Option<Block<'a>>, drafts: &mut Vec<DraftMessage>, text: &str) {
     if let Some(block) = block.take() {
         if let Some(draft) = build(block, text) {
             drafts.push(draft);
@@ -2281,23 +2313,16 @@ fn parse_resource(source: &str) -> Resource {
                         if let Some((name, value)) = attr_line(stripped) {
                             // The name range indexes the stripped
                             // line; shift it into text coordinates.
-                            let shift = (stripped.as_ptr() as usize
-                                - text.as_ptr() as usize)
-                                as u32;
+                            let shift =
+                                (stripped.as_ptr() as usize - text.as_ptr() as usize) as u32;
                             let name = (name.0 + shift, name.1 + shift);
                             current.open_attr(name, value);
                         } else {
                             // Continuation: indented lines.
                             current.push_line(line);
                         }
-                    } else if block
-                        .as_ref()
-                        .map_or(false, |current| current.unbalanced())
-                    {
-                        block
-                            .as_mut()
-                            .expect("block checked above")
-                            .push_line(line);
+                    } else if block.as_ref().map_or(false, |current| current.unbalanced()) {
+                        block.as_mut().expect("block checked above").push_line(line);
                     }
                     // else: junk outside any message — consumed.
                 }
@@ -2306,8 +2331,7 @@ fn parse_resource(source: &str) -> Resource {
                         close_block(&mut block, &mut drafts, &text);
                         // The id range indexes the line; shift into
                         // text coordinates.
-                        let shift =
-                            (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
+                        let shift = (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
                         let id = (id.0 + shift, id.1 + shift);
                         block = Some(Block::new(id, head));
                     } else {
@@ -2362,17 +2386,12 @@ fn close_or_continue<'a>(
             }
         }
         match found {
-            Some(next) => {
-                next.starts_with(' ') || next.starts_with('\t') || current.unbalanced()
-            }
+            Some(next) => next.starts_with(' ') || next.starts_with('\t') || current.unbalanced(),
             None => false,
         }
     };
     if interior {
-        block
-            .as_mut()
-            .expect("block checked above")
-            .push_line("");
+        block.as_mut().expect("block checked above").push_line("");
     } else {
         close_block(block, drafts, text);
     }
@@ -2390,10 +2409,7 @@ fn continue_or_close<'a>(
     if block.as_ref().map_or(false, |current| current.unbalanced()) {
         // While the pattern has unbalanced braces, unindented lines
         // continue it too (a placeable stays open).
-        block
-            .as_mut()
-            .expect("block checked above")
-            .push_line(line);
+        block.as_mut().expect("block checked above").push_line(line);
     } else if block.is_some() {
         close_block(block, drafts, text);
     }
@@ -2667,7 +2683,9 @@ impl<'s> Scope<'s> {
         if self.root == Some((id, attr)) {
             return true;
         }
-        self.stack.iter().any(|&(key, slot)| key == id && slot == attr)
+        self.stack
+            .iter()
+            .any(|&(key, slot)| key == id && slot == attr)
     }
 
     fn push(&mut self, frame: (&'s str, Option<&'s str>)) {
@@ -2684,10 +2702,14 @@ impl<'s> Scope<'s> {
 /// goes straight to the default arm.
 fn selector_plural_category(value: &str, locale: &str) -> Result<Option<String>, FluentError> {
     let body = value.strip_prefix('-').unwrap_or(value);
-    let (int, frac) = body.split_once('.').map_or((body, None), |(i, f)| (i, Some(f)));
+    let (int, frac) = body
+        .split_once('.')
+        .map_or((body, None), |(i, f)| (i, Some(f)));
     let numeric = !int.is_empty()
         && int.bytes().all(|b| b.is_ascii_digit())
-        && frac.map_or(true, |f| !f.is_empty() && f.bytes().all(|b| b.is_ascii_digit()));
+        && frac.map_or(true, |f| {
+            !f.is_empty() && f.bytes().all(|b| b.is_ascii_digit())
+        });
     if !numeric {
         return Ok(None);
     }
@@ -3115,14 +3137,34 @@ mod plural_rules;
 mod rbnf;
 mod sha256;
 
+mod punctuation;
+
+pub mod punctuation_data {
+    //! The construct-typed punctuation profiles (the reference's
+    //! `Rhoella::Punctuation`).
+    pub use crate::punctuation::{
+        canonical_json, locales, profile, profile_digest, variants, verify, JA_JSON, MANIFEST_JSON,
+        ZHO_HANT_HK_JSON, ZHO_HANT_TW_JSON, ZH_CN_JSON,
+    };
+}
+
 pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
         collation_sort_key_cps, display_name, list, list_patterns, load_cldr_data, locales,
-        number_format, number_symbols, plural_rules, release, rbnf, set_data_dir, spellout,
-        verify,
+        number_format, number_symbols, plural_rules, rbnf, release, set_data_dir, spellout, verify,
     };
+}
+
+/// The punctuation profile for a locale (rhoella#90): the construct-typed
+/// l10n config — marks, terminator placement, nesting by content,
+/// boundary-class spacing. `variant` selects one of the locale's
+/// traditions; the default is the profile's own default variant. Raises
+/// PunctuationError for a locale or variant the profiles lack, naming
+/// what is available. Config only: the renderer realizes the text.
+pub fn punctuation(locale: &str, variant: Option<&str>) -> Result<serde_json::Value, FluentError> {
+    punctuation_data::profile(locale, variant)
 }
 
 /// RBNF-backed number spelling: spellout(42, "ja", "spellout-cardinal")
@@ -3184,12 +3226,7 @@ pub fn plural_category(
 
 /// Join already-localized items with the locale's baked listPattern
 /// (the host localizes; rhoella only joins).
-pub fn list(
-    items: &[&str],
-    locale: &str,
-    conj: &str,
-    style: &str,
-) -> Result<String, FluentError> {
+pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
     cldr::list(items, locale, conj, style)
 }
 

@@ -223,83 +223,89 @@ fn upstream_behavior() {
         let text = std::fs::read_to_string(file).expect("fixture readable");
         let doc: BehaviorDoc = serde_yaml::from_str(&text).expect("fixture parses");
         for suite in &doc.suites {
-            each_leaf(suite, &suite_name, &BundleConfig::default(), &mut |leaf, path, config| {
-                // Upstream semantics: each test formats against a
-                // fresh bundle of the suite-level resources plus its
-                // own; the fixture's effective bundle config drives
-                // the plural-category locale.
-                for test in &leaf.tests {
-                    let mut bundle = Bundle::new();
-                    if let Some(locale) = config.locales.as_ref().and_then(|l| l.first()) {
-                        bundle.set_locale(locale);
-                    }
-                    for resource in leaf.resources.iter().chain(test.resources.iter()) {
-                        bundle
-                            .add_resource(&resource.source)
-                            .expect("resource parses (the reference runner would raise too)");
-                    }
-                    {
-                        for assert in &test.asserts {
-                            let assert_path = format!("{path}/{}", test.name);
-                            if skip_assert(&assert_path, &test.name, assert) {
-                                skipped += 1;
-                                continue;
-                            }
-
-                            let mut vars = HashMap::new();
-                            if let Some(args) = &assert.args {
-                                for (name, value) in args {
-                                    vars.insert(name.clone(), var_string(value));
+            each_leaf(
+                suite,
+                &suite_name,
+                &BundleConfig::default(),
+                &mut |leaf, path, config| {
+                    // Upstream semantics: each test formats against a
+                    // fresh bundle of the suite-level resources plus its
+                    // own; the fixture's effective bundle config drives
+                    // the plural-category locale.
+                    for test in &leaf.tests {
+                        let mut bundle = Bundle::new();
+                        if let Some(locale) = config.locales.as_ref().and_then(|l| l.first()) {
+                            bundle.set_locale(locale);
+                        }
+                        for resource in leaf.resources.iter().chain(test.resources.iter()) {
+                            bundle
+                                .add_resource(&resource.source)
+                                .expect("resource parses (the reference runner would raise too)");
+                        }
+                        {
+                            for assert in &test.asserts {
+                                let assert_path = format!("{path}/{}", test.name);
+                                if skip_assert(&assert_path, &test.name, assert) {
+                                    skipped += 1;
+                                    continue;
                                 }
-                            }
-                            let expected = render_expected(&assert.value);
-                            // A resolution error maps to `nil` (the Ruby
-                            // runner rescues ResolutionError into nil).
-                            let actual = bundle
-                                .format(&assert.id, &vars, assert.attribute.as_deref())
-                                .map_err(|error| {
-                                    // Anything but a resolution failure
-                                    // would crash the reference runner.
-                                    assert_eq!(
-                                        error.kind(),
-                                        "ResolutionError",
-                                        "{assert_path}: unexpected {error}"
-                                    );
-                                    error
-                                })
-                                .ok()
-                                .flatten();
 
-                            match expected {
-                                // Error assert: pass iff the fixture
-                                // records errors (the reference runner
-                                // checks the errors list, not the raise).
-                                None => {
-                                    if assert.errors.as_ref().map_or(false, |e| !e.is_empty()) {
-                                        passed += 1;
-                                    } else {
-                                        failures
-                                            .push(format!("{assert_path}: expected error, engine resolved"));
+                                let mut vars = HashMap::new();
+                                if let Some(args) = &assert.args {
+                                    for (name, value) in args {
+                                        vars.insert(name.clone(), var_string(value));
                                     }
                                 }
-                                Some(expected) => {
-                                    if actual.as_deref() == Some(expected.as_str()) {
-                                        passed += 1;
-                                    } else {
-                                        let got = actual
-                                            .as_deref()
-                                            .map(|text| format!("{text:?}"))
-                                            .unwrap_or_else(|| "nil".to_string());
-                                        failures.push(format!(
-                                            "{assert_path}: expected {expected:?}, got {got}"
-                                        ));
+                                let expected = render_expected(&assert.value);
+                                // A resolution error maps to `nil` (the Ruby
+                                // runner rescues ResolutionError into nil).
+                                let actual = bundle
+                                    .format(&assert.id, &vars, assert.attribute.as_deref())
+                                    .map_err(|error| {
+                                        // Anything but a resolution failure
+                                        // would crash the reference runner.
+                                        assert_eq!(
+                                            error.kind(),
+                                            "ResolutionError",
+                                            "{assert_path}: unexpected {error}"
+                                        );
+                                        error
+                                    })
+                                    .ok()
+                                    .flatten();
+
+                                match expected {
+                                    // Error assert: pass iff the fixture
+                                    // records errors (the reference runner
+                                    // checks the errors list, not the raise).
+                                    None => {
+                                        if assert.errors.as_ref().map_or(false, |e| !e.is_empty()) {
+                                            passed += 1;
+                                        } else {
+                                            failures.push(format!(
+                                                "{assert_path}: expected error, engine resolved"
+                                            ));
+                                        }
+                                    }
+                                    Some(expected) => {
+                                        if actual.as_deref() == Some(expected.as_str()) {
+                                            passed += 1;
+                                        } else {
+                                            let got = actual
+                                                .as_deref()
+                                                .map(|text| format!("{text:?}"))
+                                                .unwrap_or_else(|| "nil".to_string());
+                                            failures.push(format!(
+                                                "{assert_path}: expected {expected:?}, got {got}"
+                                            ));
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                }
-            });
+                },
+            );
         }
     }
 

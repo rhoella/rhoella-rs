@@ -1,0 +1,93 @@
+{
+  "profiles": {
+    "ja": {
+      "variants": [
+        "jis",
+        "koumbun"
+      ]
+    },
+    "zh-CN": {
+      "variants": [
+        "gbt15834"
+      ]
+    },
+    "zho-Hant-HK": {
+      "variants": [
+        "chinese_traditional",
+        "english_influenced"
+      ]
+    },
+    "zho-Hant-TW": {
+      "variants": [
+        "moe"
+      ]
+    }
+  },
+  "lookups": {
+    "ja-default": {
+      "locale": "ja",
+      "variant": null,
+      "profile": "5da0c2df0111f81b9b5c2342e38489ca9d649db32b6776882b2b361d9aa2d407"
+    },
+    "ja-jp-alias": {
+      "locale": "ja-JP",
+      "variant": null,
+      "profile": "5da0c2df0111f81b9b5c2342e38489ca9d649db32b6776882b2b361d9aa2d407"
+    },
+    "ja-jis": {
+      "locale": "ja",
+      "variant": "jis",
+      "profile": "5da0c2df0111f81b9b5c2342e38489ca9d649db32b6776882b2b361d9aa2d407"
+    },
+    "ja-koumbun": {
+      "locale": "ja",
+      "variant": "koumbun",
+      "profile": "b72bdc1443c862914e379c00239dcdacb4926c1459655ba258fb0085c941fcae"
+    },
+    "ja-u-extension": {
+      "locale": "ja-JP-u-ca-japanese",
+      "variant": null,
+      "profile": "5da0c2df0111f81b9b5c2342e38489ca9d649db32b6776882b2b361d9aa2d407"
+    },
+    "zh-default": {
+      "locale": "zh-CN",
+      "variant": null,
+      "profile": "99198882b6b4e11ae6a838999d431c9ed0cf67f15dc78aa3c2f9fca3ed28333d"
+    },
+    "zh-alias": {
+      "locale": "zh",
+      "variant": null,
+      "profile": "99198882b6b4e11ae6a838999d431c9ed0cf67f15dc78aa3c2f9fca3ed28333d"
+    },
+    "zh-hans-ladder": {
+      "locale": "zh-Hans-CN",
+      "variant": null,
+      "profile": "99198882b6b4e11ae6a838999d431c9ed0cf67f15dc78aa3c2f9fca3ed28333d"
+    },
+    "zh-underscore": {
+      "locale": "zh_CN",
+      "variant": null,
+      "profile": "99198882b6b4e11ae6a838999d431c9ed0cf67f15dc78aa3c2f9fca3ed28333d"
+    },
+    "unknown-locale": {
+      "locale": "en",
+      "variant": null,
+      "error": "unknown-locale"
+    },
+    "unknown-locale-us": {
+      "locale": "en-US",
+      "variant": null,
+      "error": "unknown-locale"
+    },
+    "unknown-variant": {
+      "locale": "ja",
+      "variant": "bogus",
+      "error": "unknown-variant"
+    },
+    "variant-on-zh": {
+      "locale": "zh-CN",
+      "variant": "koumbun",
+      "error": "unknown-variant"
+    }
+  }
+}

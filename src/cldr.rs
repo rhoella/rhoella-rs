@@ -113,9 +113,10 @@ fn manifest(state: &mut State) -> Result<&Manifest, FluentError> {
                 cldr_error(format!("cannot read manifest.json from {dir:?}: {error}"))
             })?
         };
-        state.manifest = Some(serde_json::from_str::<Manifest>(&text).map_err(|error| {
-            cldr_error(format!("malformed manifest.json: {error}"))
-        })?);
+        state.manifest = Some(
+            serde_json::from_str::<Manifest>(&text)
+                .map_err(|error| cldr_error(format!("malformed manifest.json: {error}")))?,
+        );
     }
     Ok(state.manifest.as_ref().expect("manifest set above"))
 }
@@ -216,7 +217,10 @@ pub fn plural_rules(
                 .expect("a plural rule table is an object")
                 .iter()
                 .map(|(category, rule)| {
-                    (category.clone(), rule.as_str().expect("rule text").to_string())
+                    (
+                        category.clone(),
+                        rule.as_str().expect("rule text").to_string(),
+                    )
                 })
                 .collect()
         })
@@ -275,24 +279,19 @@ pub fn number_format(locale: &str) -> Result<Option<Value>, FluentError> {
         .get("decimal_pattern")
         .and_then(Value::as_str)
         .map(str::to_string);
-    let minimum = record
-        .get("minimum_grouping_digits")
-        .and_then(|value| {
-            value
-                .as_str()
-                .and_then(|text| text.parse::<i64>().ok())
-                .or_else(|| value.as_i64())
-        });
+    let minimum = record.get("minimum_grouping_digits").and_then(|value| {
+        value
+            .as_str()
+            .and_then(|text| text.parse::<i64>().ok())
+            .or_else(|| value.as_i64())
+    });
     let Value::Object(object) = record else {
         return Ok(Some(record));
     };
     let mut object = object;
     object.remove("decimal_pattern");
     if let Some(minimum) = minimum {
-        object.insert(
-            "minimum_grouping_digits".to_string(),
-            Value::from(minimum),
-        );
+        object.insert("minimum_grouping_digits".to_string(), Value::from(minimum));
     }
     object.insert(
         "patterns".to_string(),
@@ -329,12 +328,7 @@ fn list_locale_keys() -> Result<Vec<String>, FluentError> {
 /// (start/middle/end/"2" composition). Locales or types the package
 /// lacks fall back to the bare ", " join — the same fallback law as
 /// plurals.
-pub fn list(
-    items: &[&str],
-    locale: &str,
-    conj: &str,
-    style: &str,
-) -> Result<String, FluentError> {
+pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
     if style != "standard" {
         return Err(cldr_error(format!("unknown list style {style:?}")));
     }
@@ -346,18 +340,17 @@ pub fn list(
         return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
     };
     let keys = list_locale_keys()?;
-    let patterns = resolve(locale, &keys)
-        .and_then(|key| {
-            list_patterns()
-                .ok()
-                .and_then(|patterns| {
-                    patterns.get(&key).and_then(|locale_table| {
-                        locale_table.get("types").and_then(|types| {
-                            types.get(list_type).and_then(|table| table.as_object().cloned())
-                        })
-                    })
+    let patterns = resolve(locale, &keys).and_then(|key| {
+        list_patterns().ok().and_then(|patterns| {
+            patterns.get(&key).and_then(|locale_table| {
+                locale_table.get("types").and_then(|types| {
+                    types
+                        .get(list_type)
+                        .and_then(|table| table.as_object().cloned())
                 })
-        });
+            })
+        })
+    });
     let Some(patterns) = patterns else {
         return Ok(items.join(", "));
     };
@@ -371,11 +364,7 @@ fn compose_list(items: &[&str], patterns: &serde_json::Map<String, Value>) -> St
     match items.len() {
         0 => String::new(),
         1 => items[0].to_string(),
-        _ => build_list_level(
-            items,
-            patterns,
-            if items.len() == 2 { "2" } else { "end" },
-        ),
+        _ => build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" }),
     }
 }
 
@@ -392,14 +381,14 @@ fn build_list_level(
         patterns,
         if items.len() == 3 { "start" } else { "middle" },
     );
-    format_pair(&head, items[items.len() - 1], &pattern_for(patterns, level, "middle"))
+    format_pair(
+        &head,
+        items[items.len() - 1],
+        &pattern_for(patterns, level, "middle"),
+    )
 }
 
-fn pattern_for(
-    patterns: &serde_json::Map<String, Value>,
-    level: &str,
-    fallback: &str,
-) -> String {
+fn pattern_for(patterns: &serde_json::Map<String, Value>, level: &str, fallback: &str) -> String {
     patterns
         .get(level)
         .and_then(|value| value.as_str())
@@ -423,9 +412,7 @@ fn format_rbnf(
     ruleset: &str,
     role: &str,
 ) -> Result<String, FluentError> {
-    let artifact = rbnf(locale)?.ok_or_else(|| {
-        cldr_error(no_locale_message(locale, "rbnf"))
-    })?;
+    let artifact = rbnf(locale)?.ok_or_else(|| cldr_error(no_locale_message(locale, "rbnf")))?;
     let path = roles_and_groups(&artifact, ruleset, role)?;
     let (group_name, set_name) = path.split_once('/').expect("a role path");
     let cache_key = format!("{locale}/{group_name}");
@@ -445,10 +432,7 @@ fn format_rbnf(
             state.groups.insert(cache_key.clone(), group);
         }
     }
-    let mut group = state()
-        .groups
-        .remove(&cache_key)
-        .expect("inserted above");
+    let mut group = state().groups.remove(&cache_key).expect("inserted above");
     let rendered = group.format_number(number, set_name);
     state().groups.insert(cache_key, group);
     rendered
@@ -552,10 +536,7 @@ pub fn collation_compare(
 
 /// The codepoint-array surface (the gate path — arrays may carry
 /// unassigned codepoints a &str cannot).
-pub fn collation_sort_key_cps(
-    cps: &[u32],
-    locale: Option<&str>,
-) -> Result<Vec<u8>, FluentError> {
+pub fn collation_sort_key_cps(cps: &[u32], locale: Option<&str>) -> Result<Vec<u8>, FluentError> {
     let table = collation_for(locale)?;
     Ok(table.sort_key(cps))
 }
@@ -596,9 +577,9 @@ fn collation_for(
         let value = load_artifact(&format!("collation/{key}.json"))?;
         let tailoring: crate::collation::TailoringData = serde_json::from_value(value)
             .map_err(|error| cldr_error(format!("malformed collation/{key}.json: {error}")))?;
-        let root_data = serde_json::from_value::<crate::collation::RootData>(
-            load_artifact("collation/root.json")?,
-        )
+        let root_data = serde_json::from_value::<crate::collation::RootData>(load_artifact(
+            "collation/root.json",
+        )?)
         .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
         std::sync::Arc::new(crate::collation::Collation::with_tailoring(
             root_data,
@@ -614,11 +595,7 @@ fn collation_for(
 /// package. `kind` is "language" / "script" / "territory" (the CLDR
 /// plural table names are accepted too). `None` for a code or locale
 /// the package lacks — the locale-function fallback law.
-pub fn display_name(
-    code: &str,
-    locale: &str,
-    kind: &str,
-) -> Result<Option<String>, FluentError> {
+pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     let table = match kind {
         "language" | "languages" => "languages",
         "script" | "scripts" => "scripts",

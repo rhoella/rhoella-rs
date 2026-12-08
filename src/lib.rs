@@ -113,6 +113,15 @@ pub struct CallArgs {
 pub enum Element {
     /// Literal pattern text.
     Text(String),
+    /// A text run carrying string-literal segments: `spans` are
+    /// [char_start, char_len, literal] triples in decoded-char space —
+    /// only the non-literal spans transform (rhoella#93's transform
+    /// option). A surrogate pair straddling a text↔literal boundary
+    /// belongs to the span it starts in.
+    TextTagged {
+        text: String,
+        spans: Vec<(usize, usize, bool)>,
+    },
     /// A string literal, decoded (surrogates already reconciled).
     /// Patterns merge literals into `Text`; this variant only arises
     /// as a call argument or a select selector.
@@ -173,9 +182,11 @@ pub struct Message {
 enum SpanElement {
     /// One contiguous text run.
     Text(u32, u32),
-    /// A decoded run (string-literal units, number literals) that
-    /// carries no source bytes.
+    /// A decoded run (text escapes) that carries no source bytes.
     TextDecoded(String),
+    /// A string literal's decoded run — the bundle transform never
+    /// touches it (rhoella#93).
+    TextLiteral(String),
     /// A run interleaving spans and decoded pieces, in order.
     TextMixed(Vec<SpanRunPart>),
     /// A decoded string literal (select selectors, call arguments).
@@ -208,6 +219,10 @@ enum SpanElement {
 enum SpanRunPart {
     Span(u32, u32),
     Decoded(String),
+    /// A string literal's decoded units: the bundle transform never
+    /// touches them (rhoella#93), so they are distinct from escaped
+    /// text.
+    Literal(String),
 }
 
 /// Call arguments over span elements (names are ranges).
@@ -265,6 +280,10 @@ impl Default for Store {
 #[derive(Default, Clone)]
 pub struct Bundle {
     store: std::cell::RefCell<Store>,
+    /// The bundle transform (rhoella#93): a callable applied to the
+    /// pattern's TEXT at format time — never to string literals, number
+    /// literals, variables, function results or variant keys.
+    transform: Option<std::sync::Arc<dyn Fn(&str) -> String>>,
     /// The function registry: the ONLY source of function behavior —
     /// an unregistered name keeps the `{FN()}` fallback. `None` means
     /// the default registry (constructed lazily, so Bundle
@@ -1498,6 +1517,52 @@ fn push_decoded(
     *pending = Some(SpanRunPart::Decoded(text));
 }
 
+/// Merges a string literal's units into the run as a LITERAL segment:
+/// the bundle transform never touches it (rhoella#93). The carry still
+/// crosses (a pair may straddle literals).
+fn push_literal(
+    pending: &mut Option<SpanRunPart>,
+    parts: &mut Vec<SpanRunPart>,
+    carry: &mut Option<u32>,
+    units: &[u32],
+) {
+    let extends = matches!(pending, Some(SpanRunPart::Literal(_)));
+    if extends {
+        if let Some(SpanRunPart::Literal(text)) = pending {
+            push_units(text, carry, units);
+        }
+        return;
+    }
+    if let Some(done) = pending.take() {
+        parts.push(done);
+    }
+    let mut text = String::new();
+    push_units(&mut text, carry, units);
+    *pending = Some(SpanRunPart::Literal(text));
+}
+
+/// Merges already-decoded bytes (a number literal) as a LITERAL
+/// segment (rhoella#93).
+fn push_literal_str(
+    pending: &mut Option<SpanRunPart>,
+    parts: &mut Vec<SpanRunPart>,
+    carry: &mut Option<u32>,
+    text: String,
+) {
+    settle_carry(pending, parts, carry);
+    let extends = matches!(pending, Some(SpanRunPart::Literal(_)));
+    if extends {
+        if let Some(SpanRunPart::Literal(decoded)) = pending {
+            decoded.push_str(&text);
+        }
+        return;
+    }
+    if let Some(done) = pending.take() {
+        parts.push(done);
+    }
+    *pending = Some(SpanRunPart::Literal(text));
+}
+
 /// Merges already-decoded bytes (a number literal) into the run.
 fn push_decoded_str(
     pending: &mut Option<SpanRunPart>,
@@ -1537,6 +1602,7 @@ fn flush_run_span(
         1 => match parts.pop().expect("one part checked above") {
             SpanRunPart::Span(a, b) => elements.push(SpanElement::Text(a, b)),
             SpanRunPart::Decoded(text) => elements.push(SpanElement::TextDecoded(text)),
+            SpanRunPart::Literal(text) => elements.push(SpanElement::TextLiteral(text)),
         },
         _ => elements.push(SpanElement::TextMixed(std::mem::take(parts))),
     }
@@ -1626,7 +1692,7 @@ fn parse_placeable_span(
             let selector = decode_units(scratch);
             return parse_select_span(raw, pos, SpanElement::Str(selector)).map(SpanPiece::Element);
         }
-        push_decoded(pending, parts, carry, scratch);
+        push_literal(pending, parts, carry, scratch);
         expect(raw, pos, b'}')?;
         return Ok(SpanPiece::Merged);
     }
@@ -1640,7 +1706,7 @@ fn parse_placeable_span(
                 return parse_select_span(raw, pos, SpanElement::TextDecoded(text))
                     .map(SpanPiece::Element);
             }
-            push_decoded_str(pending, parts, carry, text);
+            push_literal_str(pending, parts, carry, text);
             expect(raw, pos, b'}')?;
             return Ok(SpanPiece::Merged);
         }
@@ -1962,15 +2028,47 @@ fn materialize_element(text: &str, base: u32, element: &SpanElement) -> Element 
     match element {
         SpanElement::Text(a, b) => Element::Text(slice((*a, *b)).to_string()),
         SpanElement::TextDecoded(decoded) => Element::Text(decoded.clone()),
+        SpanElement::TextLiteral(decoded) => Element::TextTagged {
+            text: decoded.clone(),
+            spans: vec![(0, decoded.chars().count(), true)],
+        },
         SpanElement::TextMixed(parts) => {
             let mut out = String::new();
+            let mut spans: Vec<(usize, usize, bool)> = Vec::new();
             for part in parts {
                 match part {
-                    SpanRunPart::Span(a, b) => out.push_str(slice((*a, *b))),
-                    SpanRunPart::Decoded(decoded) => out.push_str(decoded),
+                    SpanRunPart::Span(a, b) => {
+                        let piece = slice((*a, *b));
+                        let chars = piece.chars().count();
+                        let start = out.chars().count();
+                        if chars > 0 {
+                            spans.push((start, chars, false));
+                        }
+                        out.push_str(piece);
+                    }
+                    SpanRunPart::Decoded(decoded) => {
+                        let chars = decoded.chars().count();
+                        let start = out.chars().count();
+                        if chars > 0 {
+                            spans.push((start, chars, false));
+                        }
+                        out.push_str(decoded);
+                    }
+                    SpanRunPart::Literal(decoded) => {
+                        let chars = decoded.chars().count();
+                        let start = out.chars().count();
+                        if chars > 0 {
+                            spans.push((start, chars, true));
+                        }
+                        out.push_str(decoded);
+                    }
                 }
             }
-            Element::Text(out)
+            if spans.iter().any(|(_, _, literal)| *literal) {
+                Element::TextTagged { text: out, spans }
+            } else {
+                Element::Text(out)
+            }
         }
         SpanElement::Str(text) => Element::Str(text.clone()),
         SpanElement::Var(r, s) => Element::Var(slice((*r, *s)).to_string()),
@@ -2461,6 +2559,15 @@ impl Bundle {
         Self::default()
     }
 
+    /// The bundle transform (rhoella#93): fluent-rs's transform option —
+    /// a callable applied to the pattern's TEXT elements at format time.
+    /// The native lanes do not carry it (a transformed bundle runs the
+    /// pure engine), mirroring the host-callable rule for `register`.
+    pub fn with_transform(mut self, transform: std::sync::Arc<dyn Fn(&str) -> String>) -> Self {
+        self.transform = Some(transform);
+        self
+    }
+
     pub fn add_resource(&mut self, source: &str) -> Result<&mut Self, FluentError> {
         // Discriminant check first, borrow dropped before the mutable
         // borrow — a bundle that format() already indexed (the lazy
@@ -2585,6 +2692,7 @@ impl Bundle {
             functions: self.functions(),
             locale: self.locale(),
             use_isolating: false,
+            transform: self.transform.clone(),
         };
         formatter.format_pattern(pattern, &mut scope, out)?;
         Ok(Some(out.len() - before))
@@ -2635,6 +2743,7 @@ pub fn format_with_options(
         functions: default_functions(),
         locale,
         use_isolating,
+        transform: None,
     };
     let mut out = String::new();
     let mut scope = Scope {
@@ -2735,6 +2844,10 @@ struct Formatter<'a, 'v> {
     locale: &'a str,
     /// Wrap placeables in U+2068/U+2069 (fluent-rs isolation).
     use_isolating: bool,
+    /// The bundle transform (rhoella#93): applied to TEXT only — never
+    /// to string literals, number literals, variables, function results
+    /// or variant keys (the tagged runs' literal spans gate it).
+    transform: Option<std::sync::Arc<dyn Fn(&str) -> String>>,
 }
 
 impl<'a, 'v> Formatter<'a, 'v> {
@@ -2779,13 +2892,43 @@ impl<'a, 'v> Formatter<'a, 'v> {
                 && !matches!(
                     element,
                     Element::Text(_)
+                        | Element::TextTagged { .. }
                         | Element::Str(_)
                         | Element::MessageRef(_)
                         | Element::TermRef { .. }
                 );
             let start = out.len();
             match element {
-                Element::Text(text) => out.push_str(text),
+                Element::Text(text) => {
+                    if let Some(transform) = self.transform.clone() {
+                        out.push_str(&transform(text));
+                    } else {
+                        out.push_str(text);
+                    }
+                }
+                Element::TextTagged { text, spans } => {
+                    if let Some(transform) = self.transform.clone() {
+                        let mut pos = 0;
+                        for (start, length, literal) in spans {
+                            if *start > pos {
+                                out.push_str(&text[pos..*start]);
+                            }
+                            let slice = &text[*start..*start + *length];
+                            if *literal {
+                                out.push_str(slice);
+                            } else {
+                                let transformed = transform(slice);
+                                out.push_str(&transformed);
+                            }
+                            pos = *start + *length;
+                        }
+                        if pos < text.len() {
+                            out.push_str(&text[pos..]);
+                        }
+                    } else {
+                        out.push_str(text);
+                    }
+                }
                 Element::Str(text) => out.push_str(text),
                 Element::Var(name) => {
                     self.budget.spend()?;
@@ -2916,6 +3059,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         };
         let local = self.render_named_args(args, scope)?;
         scope.push((id, None));
+        let transform = self.transform.clone();
         let resolved = Formatter {
             messages: self.messages,
             vars: self.vars,
@@ -2925,6 +3069,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             functions: self.functions,
             locale: self.locale,
             use_isolating: self.use_isolating,
+            transform: transform,
         }
         .format_pattern(pattern, scope, out);
         scope.pop();
@@ -2960,6 +3105,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         }
         let local = self.render_named_args(args, scope)?;
         scope.push((id, Some(attr)));
+        let transform = self.transform.clone();
         let resolved = Formatter {
             messages: self.messages,
             vars: self.vars,
@@ -2969,6 +3115,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
             functions: self.functions,
             locale: self.locale,
             use_isolating: self.use_isolating,
+            transform: transform,
         }
         .format_pattern(elements, scope, out);
         scope.pop();

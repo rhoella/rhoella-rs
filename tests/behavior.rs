@@ -4,7 +4,7 @@
 //! engine. Port of the Ruby reference runner
 //! rhoella/tools/run_behavior.rb — the same fixtures, the same skip
 //! semantics and the same `actual == expected.to_s` comparison, so the
-//! pass/skip counts match the reference exactly (115 pass, 51 skipped
+//! pass/skip counts track the reference's subset (133 pass, 46 skipped
 //! at the pinned SSOT ref).
 
 use rhoella::Bundle;
@@ -20,7 +20,6 @@ const BEHAVIOR_DIR: &str = "testsuite/upstream/behavior";
 // * functions_runtime — requires REGISTERED builtins (IDENTITY, NUMBER,
 //   CONCAT); rhoella registers none
 // * isolating — U+2068/U+2069 placeable isolation
-// * transform — case transform function
 // * bomb — partial render + TooManyPlaceables error shape (rhoella
 //   bounds placeables by raising)
 // * context — bundle API surface (hasMessage, Overriding errors)
@@ -29,10 +28,17 @@ const BEHAVIOR_DIR: &str = "testsuite/upstream/behavior";
 // * select_expression / literals / primitives — plural-category
 //   matching cases (one/other as CLDR categories) are skipped
 //   individually below; exact-match cases run.
+// fluent-rs's test harness maps a bundle config's named transform to a
+// probe: the suite's "example" transform replaces every lowercase 'a'
+// with 'A'. The transform applies to text elements only — never to
+// string literals, number literals, variables, function results or
+// variant keys (the tagged runs' literal spans gate it).
+const TRANSFORM_PROBES: &[(&str, fn(&str) -> String)] =
+    &[("example", |text: &str| text.replace('a', "A"))];
+
 const SKIPPED_SUITES: &[&str] = &[
     "functions_runtime",
     "isolating",
-    "transform",
     "bomb",
     "context",
     "values_format",
@@ -67,6 +73,9 @@ struct BehaviorDoc {
 struct BundleConfig {
     #[serde(default)]
     locales: Option<Vec<String>>,
+    // The suite's named transform (the harness probe: "example").
+    #[serde(default)]
+    transform: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -189,6 +198,9 @@ fn each_leaf(
         if first.locales.is_some() {
             merged.locales = first.locales.clone();
         }
+        if first.transform.is_some() {
+            merged.transform = first.transform.clone();
+        }
     }
     match &suite.suites {
         Some(children) => {
@@ -236,6 +248,13 @@ fn upstream_behavior() {
                         let mut bundle = Bundle::new();
                         if let Some(locale) = config.locales.as_ref().and_then(|l| l.first()) {
                             bundle.set_locale(locale);
+                        }
+                        if let Some((_, probe)) = config
+                            .transform
+                            .as_deref()
+                            .and_then(|name| TRANSFORM_PROBES.iter().find(|(n, _)| *n == name))
+                        {
+                            bundle = bundle.with_transform(std::sync::Arc::new(probe));
                         }
                         for resource in leaf.resources.iter().chain(test.resources.iter()) {
                             bundle

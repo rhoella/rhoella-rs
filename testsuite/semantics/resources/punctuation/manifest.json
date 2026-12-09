@@ -21,5 +21,14 @@
       "file": "zho-Hant-TW.json",
       "sha256": "8f8eb7278ffb51541f1d4250a56f1749850fcde4ba640b81a0500e2c4998c244"
     }
+  },
+  "legacy": {
+    "ja": "jpn-Jpan",
+    "zh": "zho-Hans",
+    "zh-CN": "zho-Hans",
+    "zh-Hans": "zho-Hans",
+    "zh-Hans-CN": "zho-Hans",
+    "zh-Hans-SG": "zho-Hans",
+    "zh-SG": "zho-Hans"
   }
 }

@@ -3299,8 +3299,9 @@ pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
-        collation_sort_key_cps, display_name, list, list_patterns, load_cldr_data, locales,
-        number_format, number_symbols, plural_rules, rbnf, release, set_data_dir, spellout, verify,
+        collation_sort_key_cps, delimiters, display_name, list, list_patterns, load_cldr_data,
+        locales, number_format, number_symbols, plural_rules, rbnf, release, set_data_dir,
+        spellout, verify,
     };
 }
 
@@ -3343,6 +3344,14 @@ pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<Strin
 /// dayPeriods — wide/abbreviated contexts under their CLDR keys.
 pub fn calendar_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::calendar_symbols(locale)
+}
+
+/// The per-locale CLDR delimiters (rhoella-cldr >= 0.2.7, rhoella#93):
+/// quotation_start/end and alternate_quotation_start/end — the
+/// punctuation profiles' quotes basis. None for locales the package
+/// lacks.
+pub fn delimiters(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::delimiters(locale)
 }
 
 /// The number-symbol record for a locale (rhoella#25): decimal/group/

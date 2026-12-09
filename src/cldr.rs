@@ -238,6 +238,19 @@ pub fn calendar_symbols(locale: &str) -> Result<Option<Value>, FluentError> {
     Ok(artifact.get("gregorian").cloned())
 }
 
+/// The per-locale CLDR delimiters (rhoella-cldr >= 0.2.7, rhoella#93):
+/// quotation_start/end and alternate_quotation_start/end — the
+/// punctuation profiles' quotes basis. None for locales the package
+/// lacks (the fallback law, like plurals and number symbols).
+pub fn delimiters(locale: &str) -> Result<Option<Value>, FluentError> {
+    let keys = artifact_locale_keys("delimiters")?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("delimiters/{key}.json"))?;
+    Ok(artifact.get("delimiters").cloned())
+}
+
 /// The baked listPattern tables ({locale => {"types" => …}}) — the
 /// catalog-addressable data surface behind [`list`].
 pub fn list_patterns() -> Result<Value, FluentError> {

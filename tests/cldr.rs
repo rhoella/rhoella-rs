@@ -563,3 +563,31 @@ fn copy_dir(from: &Path, to: &Path) {
         }
     }
 }
+
+#[test]
+fn delimiters_reads_the_sealed_family() {
+    let data = std::env::var("RHOELLA_CLDR_DATA").unwrap_or_default();
+    if data.is_empty() {
+        return; // the fixture-less runs skip the package surfaces
+    }
+    let d = rhoella::cldr_data::delimiters("en").expect("en resolves");
+    let d = d.expect("en carries delimiters");
+    assert_eq!(
+        d.get("quotation_start").and_then(|v| v.as_str()),
+        Some("\u{201C}")
+    );
+    assert_eq!(
+        d.get("quotation_end").and_then(|v| v.as_str()),
+        Some("\u{201D}")
+    );
+    assert_eq!(
+        d.get("alternate_quotation_start").and_then(|v| v.as_str()),
+        Some("\u{2018}")
+    );
+    assert_eq!(
+        d.get("alternate_quotation_end").and_then(|v| v.as_str()),
+        Some("\u{2019}")
+    );
+    // a locale the package lacks is None — the fallback law
+    assert!(rhoella::cldr_data::delimiters("xx-YY").unwrap().is_none());
+}

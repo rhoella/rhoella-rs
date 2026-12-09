@@ -1,0 +1,220 @@
+{
+  "aliases": [
+    "en",
+    "en-US",
+    "en-GB",
+    "en-150",
+    "en-001",
+    "eng"
+  ],
+  "default_variant": "default",
+  "languageCode": "eng",
+  "locale": "eng-Latn",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Latn",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "the engines' current en bytes; ISO House Style (the census pending — the values here are the current-flavour baseline)",
+          "numeral_group_separator": {
+            "forbidden": "，",
+            "mark": ",",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — Directives Part 2:2021's decimal-comma rule is document style data (standoc-models en-iso), and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "ends. Next",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 mm",
+              "gap": "space"
+            },
+            {
+              "example": "(text) “quoted”",
+              "gap": "none",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "ISO House Style: the em dash unspaced in running text",
+          "doubled_is_standard": false,
+          "mark": "—",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "the engines' current en bytes",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "ISO House Style (cross-references: 'Clause 3', 'Table 3')",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "ISO/IEC Directives Part 2:2021 lists: lower-case Latin letters a), b); arabic numerals 1), 2); lower-case roman i), ii)",
+          "item_separator": ",",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n})"
+            },
+            {
+              "depth": 2,
+              "pattern": "{letter_lower})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ]
+        },
+        "parenthetical": {
+          "authority": "the engines' current en bytes (i18n-en.yaml brackets)",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "the engines' current en bytes; ISO House Style",
+          "clause": ";",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": ","
+        },
+        "position": {
+          "authority": "conventional English typography",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/en.json); the engines' current en bytes agree",
+          "levels": [
+            {
+              "close": "”",
+              "open": "“",
+              "role": "default"
+            },
+            {
+              "close": "’",
+              "open": "‘",
+              "role": "nested"
+            }
+          ],
+          "nesting_rule": "double outside, single inside (CLDR alternate quotations)"
+        },
+        "range": {
+          "authority": "ISO House Style: ranges take the en dash with NO spaces",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "ISO/IEC Directives Part 2 prescribes citation grammar; a citation style owns the reference forms and reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "the engines' current en bytes; ISO House Style",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "?"
+          },
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "ISO House Style: the interpunct separates compound standard identifiers' parts in running text",
+          "mark": "·",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "conventional English",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "English — the engines' current bytes and the ISO House Style",
+      "provenance": "current_flavour",
+      "source": "isodoc lib/isodoc-yaml/i18n-en.yaml (the engines' current en bytes) and the ISO House Style; the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/en.json — CLDR 49)"
+    }
+  }
+}

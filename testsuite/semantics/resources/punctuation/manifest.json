@@ -1,13 +1,17 @@
 {
   "schema": "rhoella.punctuation/v1",
   "profiles": {
-    "ja": {
-      "file": "ja.json",
-      "sha256": "7c98e2d4493e25360cf3be2d898af904e5b1832148b869f33ea4556ef66223c9"
+    "eng-Latn": {
+      "file": "eng-Latn.json",
+      "sha256": "6b8035797f527f1e172d628f447bf5cbba8539840820de82d5a4980d8ace819a"
     },
-    "zh-CN": {
-      "file": "zh-CN.json",
-      "sha256": "5162c9df7e5b029db0957eacd602a88e5ab649bc4811aa570e1f1d33c180565a"
+    "jpn-Jpan": {
+      "file": "jpn-Jpan.json",
+      "sha256": "d5484e81a23fdf25415fd64ad8eca5632e92f5b0bef435dec4b64add67983c17"
+    },
+    "zho-Hans": {
+      "file": "zho-Hans.json",
+      "sha256": "4d640a7aa47845101544ce9bd4b8008e9a79b52d8e5eb7434baf5f9f2e738a01"
     },
     "zho-Hant-HK": {
       "file": "zho-Hant-HK.json",

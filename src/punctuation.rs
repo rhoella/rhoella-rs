@@ -17,13 +17,14 @@
 use std::collections::{BTreeMap, HashMap};
 use std::sync::{Mutex, OnceLock};
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 
 use crate::FluentError;
 
 pub const MANIFEST_JSON: &str = include_str!("punctuation_data/manifest.json");
-pub const JA_JSON: &str = include_str!("punctuation_data/ja.json");
-pub const ZH_CN_JSON: &str = include_str!("punctuation_data/zh-CN.json");
+pub const JPN_JPAN_JSON: &str = include_str!("punctuation_data/jpn-Jpan.json");
+pub const ZHO_HANS_JSON: &str = include_str!("punctuation_data/zho-Hans.json");
+pub const ENG_LATN_JSON: &str = include_str!("punctuation_data/eng-Latn.json");
 pub const ZHO_HANT_TW_JSON: &str = include_str!("punctuation_data/zho-Hant-TW.json");
 pub const ZHO_HANT_HK_JSON: &str = include_str!("punctuation_data/zho-Hant-HK.json");
 
@@ -102,10 +103,11 @@ fn load_family() -> Result<Family, String> {
 
 fn raw_for(locale: &str) -> Option<&'static str> {
     match locale {
-        "ja" => Some(JA_JSON),
-        "zh-CN" => Some(ZH_CN_JSON),
+        "jpn-Jpan" => Some(JPN_JPAN_JSON),
+        "zho-Hans" => Some(ZHO_HANS_JSON),
         "zho-Hant-TW" => Some(ZHO_HANT_TW_JSON),
         "zho-Hant-HK" => Some(ZHO_HANT_HK_JSON),
+        "eng-Latn" => Some(ENG_LATN_JSON),
         _ => None,
     }
 }
@@ -138,6 +140,7 @@ fn load_profile(locale: &str) -> Result<&'static Value, FluentError> {
     let data: Value = serde_json::from_str(raw)
         .map_err(|e| FluentError::Punctuation(format!("profile {file:?} does not parse: {e}")))?;
     validate(&data, locale)?;
+    let data = materialize(data, locale)?;
     let leaked: &'static Value = Box::leak(Box::new(data));
     if let Ok(mut cache) = family.profiles.lock() {
         cache.insert(locale.to_string(), leaked);
@@ -158,6 +161,24 @@ fn validate(data: &Value, locale: &str) -> Result<(), FluentError> {
     if data.get("locale").and_then(Value::as_str) != Some(locale) {
         return Err(bad(format!(
             "profile {locale:?} does not name its own locale"
+        )));
+    }
+    let language_code = data.get("languageCode").and_then(Value::as_str);
+    let script_code = data.get("scriptCode").and_then(Value::as_str);
+    if language_code.map_or(true, str::is_empty) {
+        return Err(bad(format!("profile {locale:?} carries no languageCode")));
+    }
+    if script_code.map_or(true, str::is_empty) {
+        return Err(bad(format!("profile {locale:?} carries no scriptCode")));
+    }
+    let identity = format!(
+        "{}-{}",
+        language_code.unwrap_or_default(),
+        script_code.unwrap_or_default()
+    );
+    if !locale.starts_with(&identity) {
+        return Err(bad(format!(
+            "profile {locale:?} does not start with its own identity {identity}"
         )));
     }
     let variants = data
@@ -195,6 +216,61 @@ fn validate(data: &Value, locale: &str) -> Result<(), FluentError> {
         }
     }
     Ok(())
+}
+
+/// A construct that declares named alternatives (default_form + forms,
+/// the 甲式/乙式 shape) materializes its DEFAULT form onto the construct:
+/// every construct carries its active shape directly, `selected_form`
+/// records the choice for the override tier, and the forms map survives
+/// beside it for the override validation (rhoella#103).
+fn materialize(mut data: Value, locale: &str) -> Result<Value, FluentError> {
+    let bad = |what: String| FluentError::Punctuation(what);
+    let Some(variants) = data.get_mut("variants").and_then(Value::as_object_mut) else {
+        return Ok(data);
+    };
+    for (variant_name, variant) in variants.iter_mut() {
+        let Some(constructs) = variant.get_mut("constructs").and_then(Value::as_object_mut) else {
+            continue;
+        };
+        for (name, construct) in constructs.iter_mut() {
+            let (Some(forms), Some(default)) = (
+                construct.get("forms").and_then(Value::as_object).cloned(),
+                construct
+                    .get("default_form")
+                    .and_then(Value::as_str)
+                    .map(str::to_string),
+            ) else {
+                continue; // forbidden_marks/unused_marks are plain lists
+            };
+            let Some(selected) = forms.get(&default) else {
+                return Err(bad(format!(
+                    "construct {name:?} names default form {default:?}, which its forms do not carry"
+                )));
+            };
+            let mut merged = deep_merge(
+                &Value::Object(
+                    construct
+                        .as_object()
+                        .map(|o| {
+                            o.iter()
+                                .filter(|(k, _)| k.as_str() != "forms")
+                                .map(|(k, v)| (k.clone(), v.clone()))
+                                .collect::<Map<String, Value>>()
+                        })
+                        .unwrap_or_default(),
+                ),
+                selected,
+            );
+            if let Value::Object(merged_obj) = &mut merged {
+                merged_obj.insert("selected_form".to_string(), Value::String(default.clone()));
+                merged_obj.insert("forms".to_string(), Value::Object(forms.clone()));
+            }
+            *construct = merged;
+        }
+        let _ = variant_name;
+    }
+    let _ = locale;
+    Ok(data)
 }
 
 fn aliases_of(profile: &Value) -> Vec<String> {
@@ -276,7 +352,11 @@ fn resolved(locale: &str) -> Result<String, FluentError> {
 
 /// The profile for a locale and optional variant — the locale's default
 /// variant by default. Config data only; the renderer realizes the text.
-pub fn profile(locale: &str, variant: Option<&str>) -> Result<Value, FluentError> {
+pub fn profile(
+    locale: &str,
+    variant: Option<&str>,
+    overrides: Option<&Value>,
+) -> Result<Value, FluentError> {
     let key = resolved(locale)?;
     let data = load_profile(&key)?;
     let variants = data
@@ -291,12 +371,103 @@ pub fn profile(locale: &str, variant: Option<&str>) -> Result<Value, FluentError
             .unwrap_or_default()
             .to_string(),
     };
-    variants.get(&name).cloned().ok_or_else(|| {
+    let found = variants.get(&name).cloned().ok_or_else(|| {
         FluentError::Punctuation(format!(
             "no punctuation variant {name:?} for {key:?} (carries: {})",
             variants.keys().cloned().collect::<Vec<_>>().join(", ")
         ))
-    })
+    })?;
+
+    match overrides {
+        None => Ok(found),
+        Some(overrides) => {
+            let resolved = resolve_overrides(&found, overrides, &key, &name)?;
+            let mut constructs = Map::new();
+            constructs.insert("constructs".to_string(), Value::Object(resolved));
+            Ok(deep_merge(&found, &Value::Object(constructs)))
+        }
+    }
+}
+
+/// The override resolution (rhoella#103): see [`profile`].
+fn resolve_overrides(
+    variant: &Value,
+    overrides: &Value,
+    key: &str,
+    name: &str,
+) -> Result<Map<String, Value>, FluentError> {
+    let bad = |what: String| FluentError::Punctuation(what);
+    let overrides = overrides
+        .as_object()
+        .ok_or_else(|| bad(format!("the overrides for {key}/{name} must be an object")))?;
+    let mut out = Map::new();
+    for (construct, value) in overrides {
+        if !CONSTRUCTS.contains(&construct.as_str()) {
+            return Err(bad(format!(
+                "override {construct:?} for {key}/{name} names no construct (the inventory carries: {})",
+                CONSTRUCTS.join(", ")
+            )));
+        }
+        let construct_data = variant.get(construct).cloned().unwrap_or(Value::Null);
+        let forms = construct_data.get("forms").and_then(Value::as_object);
+        match value {
+            Value::String(selected) => {
+                let form = forms.ok_or_else(|| {
+                    bad(format!(
+                        "override {construct:?} for {key}/{name} names no form the profile carries (forms: none)"
+                    ))
+                })?.get(selected).ok_or_else(|| {
+                    bad(format!(
+                        "override {construct:?} for {key}/{name} names no form the profile carries (forms: {})",
+                        forms.map(|f| f.keys().cloned().collect::<Vec<_>>().join(", ")).unwrap_or_default()
+                    ))
+                })?;
+                let base = construct_data
+                    .as_object()
+                    .map(|o| {
+                        o.iter()
+                            .filter(|(k, _)| k.as_str() != "forms" && k.as_str() != "default_form")
+                            .map(|(k, v)| (k.clone(), v.clone()))
+                            .collect::<Map<String, Value>>()
+                    })
+                    .unwrap_or_default();
+                let mut merged = deep_merge(&Value::Object(base), form);
+                if let Value::Object(merged_obj) = &mut merged {
+                    merged_obj.insert("selected_form".to_string(), Value::String(selected.clone()));
+                }
+                out.insert(construct.clone(), merged);
+            }
+            Value::Object(structural) => {
+                out.insert(construct.clone(), deep_merge(&construct_data, value));
+            }
+            other => {
+                return Err(bad(format!(
+                    "override {construct:?} for {key}/{name} is {other} — name a form the profile carries or merge a structure; the profile does not accept prose"
+                )));
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// The structural deep-merge (the override tier's Hash case).
+fn deep_merge(base: &Value, override_v: &Value) -> Value {
+    match (base, override_v) {
+        (Value::Object(base_map), Value::Object(override_map)) => {
+            let mut out = base_map.clone();
+            for (key, value) in override_map {
+                let merged = match out.get(key) {
+                    Some(existing) if existing.is_object() && value.is_object() => {
+                        deep_merge(existing, value)
+                    }
+                    _ => value.clone(),
+                };
+                out.insert(key.clone(), merged);
+            }
+            Value::Object(out)
+        }
+        (_, other) => other.clone(),
+    }
 }
 
 /// Verify every profile against the seal (the reference's `verify!`).

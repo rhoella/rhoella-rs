@@ -38,7 +38,7 @@ fn the_lookup_vectors_reproduce_from_the_bundled_profiles() {
             .and_then(serde_json::Value::as_str)
             .expect("locale");
         let variant = want.get("variant").and_then(serde_json::Value::as_str);
-        match rhoella::punctuation(locale, variant) {
+        match rhoella::punctuation(locale, variant, None) {
             Ok(profile) => {
                 let got = rhoella::punctuation_data::profile_digest(&profile);
                 assert_eq!(
@@ -93,8 +93,17 @@ fn verify_passes_and_the_family_matches_the_vendored_suite() {
     rhoella::punctuation_data::verify().expect("the seal verifies");
     for (locale, raw) in [
         ("manifest.json", rhoella::punctuation_data::MANIFEST_JSON),
-        ("ja.json", rhoella::punctuation_data::JA_JSON),
-        ("zh-CN.json", rhoella::punctuation_data::ZH_CN_JSON),
+        ("eng-Latn.json", rhoella::punctuation_data::ENG_LATN_JSON),
+        ("jpn-Jpan.json", rhoella::punctuation_data::JPN_JPAN_JSON),
+        ("zho-Hans.json", rhoella::punctuation_data::ZHO_HANS_JSON),
+        (
+            "zho-Hant-TW.json",
+            rhoella::punctuation_data::ZHO_HANT_TW_JSON,
+        ),
+        (
+            "zho-Hant-HK.json",
+            rhoella::punctuation_data::ZHO_HANT_HK_JSON,
+        ),
         (
             "zho-Hant-TW.json",
             rhoella::punctuation_data::ZHO_HANT_TW_JSON,
@@ -117,7 +126,8 @@ fn verify_passes_and_the_family_matches_the_vendored_suite() {
 
 #[test]
 fn the_canonical_json_is_the_compact_sorted_form() {
-    let profile = rhoella::punctuation("ja", Some("jis")).expect("the ja profile resolves");
+    let profile =
+        rhoella::punctuation("jpn-Jpan", Some("jis"), None).expect("the ja profile resolves");
     let canonical = rhoella::punctuation_data::canonical_json(&profile);
     // The compact form carries no whitespace and sorts the top-level keys.
     assert!(

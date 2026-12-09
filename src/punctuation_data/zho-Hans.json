@@ -1,13 +1,16 @@
 {
   "aliases": [
     "zh",
+    "zh-CN",
     "zh-Hans",
     "zh-Hans-CN",
     "zh-SG"
   ],
   "default_variant": "gbt15834",
-  "locale": "zh-CN",
+  "languageCode": "zho",
+  "locale": "zho-Hans",
   "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Hans",
   "variants": {
     "gbt15834": {
       "constructs": {

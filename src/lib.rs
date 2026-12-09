@@ -3290,8 +3290,8 @@ pub mod punctuation_data {
     //! The construct-typed punctuation profiles (the reference's
     //! `Rhoella::Punctuation`).
     pub use crate::punctuation::{
-        canonical_json, locales, profile, profile_digest, variants, verify, JA_JSON, MANIFEST_JSON,
-        ZHO_HANT_HK_JSON, ZHO_HANT_TW_JSON, ZH_CN_JSON,
+        canonical_json, locales, profile, profile_digest, variants, verify, ENG_LATN_JSON,
+        JPN_JPAN_JSON, MANIFEST_JSON, ZHO_HANS_JSON, ZHO_HANT_HK_JSON, ZHO_HANT_TW_JSON,
     };
 }
 
@@ -3310,8 +3310,12 @@ pub mod cldr_data {
 /// traditions; the default is the profile's own default variant. Raises
 /// PunctuationError for a locale or variant the profiles lack, naming
 /// what is available. Config only: the renderer realizes the text.
-pub fn punctuation(locale: &str, variant: Option<&str>) -> Result<serde_json::Value, FluentError> {
-    punctuation_data::profile(locale, variant)
+pub fn punctuation(
+    locale: &str,
+    variant: Option<&str>,
+    overrides: Option<&serde_json::Value>,
+) -> Result<serde_json::Value, FluentError> {
+    punctuation_data::profile(locale, variant, overrides)
 }
 
 /// RBNF-backed number spelling: spellout(42, "ja", "spellout-cardinal")

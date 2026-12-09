@@ -1,10 +1,13 @@
 {
   "aliases": [
+    "ja",
     "ja-JP"
   ],
   "default_variant": "jis",
-  "locale": "ja",
+  "languageCode": "jpn",
+  "locale": "jpn-Jpan",
   "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Jpan",
   "variants": {
     "jis": {
       "constructs": {

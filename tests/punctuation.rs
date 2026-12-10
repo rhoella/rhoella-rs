@@ -104,14 +104,6 @@ fn verify_passes_and_the_family_matches_the_vendored_suite() {
             "zho-Hant-HK.json",
             rhoella::punctuation_data::ZHO_HANT_HK_JSON,
         ),
-        (
-            "zho-Hant-TW.json",
-            rhoella::punctuation_data::ZHO_HANT_TW_JSON,
-        ),
-        (
-            "zho-Hant-HK.json",
-            rhoella::punctuation_data::ZHO_HANT_HK_JSON,
-        ),
     ] {
         let vendored = std::fs::read_to_string(suite_path(&format!(
             "semantics/resources/punctuation/{locale}"

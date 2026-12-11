@@ -123,7 +123,7 @@
           "unused": true
         },
         "quote": {
-          "authority": "the Rules (§ quotes); CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/ru.json) agree — ёлочки primary, лапки nested",
+          "authority": "the Rules § 193 (orthographia.ru / gramota.ru): the mostly-used marks are «ёлочки» in printed texts, „лапки“ as a rule in handwritten texts; CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/ru.json) carry the pair inventory",
           "levels": [
             {
               "close": "»",
@@ -136,7 +136,7 @@
               "role": "nested"
             }
           ],
-          "nesting_rule": "outer ёлочки (« … »), inner лапки („ … “); inside лапки the ёлочки return — the ranks alternate outward-in"
+          "nesting_rule": "printed texts: outer ёлочки (« … »), inner лапки („ … “); inside лапки the ёлочки return — the ranks alternate outward-in. Per the Rules, лапки are the handwritten-text convention, recorded as the alternate form"
         },
         "range": {
           "authority": "Russian practice: ranges take the en dash without spaces (10–20) or « от … до … » in running text",

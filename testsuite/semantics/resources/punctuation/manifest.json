@@ -7,7 +7,7 @@
     },
     "deu-Latn": {
       "file": "deu-Latn.json",
-      "sha256": "732e4b0ee53aaa44c24222586710def68ad5c7d21337ba42012f84c16066f72f"
+      "sha256": "2681cfa2853d87740b6dd7356d6b772eba104952737b2040153fc41848effcd6"
     },
     "eng-Latn": {
       "file": "eng-Latn.json",
@@ -15,7 +15,7 @@
     },
     "est-Latn": {
       "file": "est-Latn.json",
-      "sha256": "225a26ac126461505e11ab1645f07f073f90eea81cb566f8d3c01b2983ce4734"
+      "sha256": "005b27424f7f62ff2860d008711972ffc2c25c819087711866f5b4cf2c90d296"
     },
     "fra-Latn": {
       "file": "fra-Latn.json",
@@ -27,7 +27,7 @@
     },
     "rus-Cyrl": {
       "file": "rus-Cyrl.json",
-      "sha256": "beb1f64d3d431f7afef16abc4100c54ca906faffa4411ddcec231bc8f08b0716"
+      "sha256": "5c6f9f3c4bb3ef32b5482c4ff6aa721dcad31956ddc949461ed3de583b012a2f"
     },
     "spa-Latn": {
       "file": "spa-Latn.json",

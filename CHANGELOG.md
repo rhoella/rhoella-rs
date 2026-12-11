@@ -4,6 +4,14 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.11](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.11) — 2026-12-11
+
+The audit corrections wave: the re-embedded `deu-Latn`, `est-Latn` and `rus-Cyrl` profiles carry the 2026-12-11 source audit's four corrections — the deu separator's fabricated DIN section number removed, the deu number-grouping note recording DIN's spaces-for-quantities / points-for-money practice beside the CLDR point, the est profile dropping the false engine-overlay baseline (no i18n-et exists; prescribed from ÕS/EKI), and the rus quote note carrying the Rules § 193 handwritten-vs-printed nuance. Vendors the testsuite snapshot v0.1.11; no API change.
+
+## [v0.3.10](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.10) — 2026-12-11
+
+The eleven-profile punctuation wave: `deu-Latn` and the ITU official languages (`ara-Arab`, `fra-Latn`, `rus-Cyrl`, `spa-Latn`) and `est-Latn` join the embedded family — the full 20-construct inventory with per-construct authorities, and the lookup vectors at 47 lanes verified against the vendored snapshot v0.1.10. The family manifest's legacy projection is restored and guarded.
+
 ## [v0.3.9](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.9) — 2026-12-11
 
 The Rust leg of the context wave (#25): `Bundle::has_message` (public messages only; junk and the degenerate no-value shapes never count; a message whose broken attribute was dropped still does), the Overriding ruling (a duplicate message id or function registration records an error and the first definition wins — recorded at the id-index fold, so `add_resource` stays hash-free for the parse profile), Parser error records with attribute-level recovery, and `set_isolating` for the isolation fixtures.

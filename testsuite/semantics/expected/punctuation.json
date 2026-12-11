@@ -142,32 +142,32 @@
     "deu-exact": {
       "locale": "deu-Latn",
       "variant": null,
-      "profile": "5643879363606ec54bde2cfa44d8cc89cc1d22d0f1c0140e9539002b7fde5aca"
+      "profile": "99b5ab071952c230a54a08d59c10a3d4e72bb1833509547469053d9b01a024ef"
     },
     "de-structured": {
       "locale": "de",
       "variant": null,
-      "profile": "5643879363606ec54bde2cfa44d8cc89cc1d22d0f1c0140e9539002b7fde5aca"
+      "profile": "99b5ab071952c230a54a08d59c10a3d4e72bb1833509547469053d9b01a024ef"
     },
     "de-de-structured": {
       "locale": "de-DE",
       "variant": null,
-      "profile": "5643879363606ec54bde2cfa44d8cc89cc1d22d0f1c0140e9539002b7fde5aca"
+      "profile": "99b5ab071952c230a54a08d59c10a3d4e72bb1833509547469053d9b01a024ef"
     },
     "de-at-structured": {
       "locale": "de-AT",
       "variant": null,
-      "profile": "5643879363606ec54bde2cfa44d8cc89cc1d22d0f1c0140e9539002b7fde5aca"
+      "profile": "99b5ab071952c230a54a08d59c10a3d4e72bb1833509547469053d9b01a024ef"
     },
     "de-ch-structured": {
       "locale": "de-CH",
       "variant": null,
-      "profile": "5643879363606ec54bde2cfa44d8cc89cc1d22d0f1c0140e9539002b7fde5aca"
+      "profile": "99b5ab071952c230a54a08d59c10a3d4e72bb1833509547469053d9b01a024ef"
     },
     "de-underscore-structured": {
       "locale": "de_DE",
       "variant": null,
-      "profile": "5643879363606ec54bde2cfa44d8cc89cc1d22d0f1c0140e9539002b7fde5aca"
+      "profile": "99b5ab071952c230a54a08d59c10a3d4e72bb1833509547469053d9b01a024ef"
     },
     "unknown-variant-on-deu": {
       "locale": "de-DE",
@@ -197,17 +197,17 @@
     "rus-exact": {
       "locale": "rus-Cyrl",
       "variant": null,
-      "profile": "a98984d55cb22eca18bc802b15646bea65952e1bd16a5c4c1920b870df6c50be"
+      "profile": "c7b5f6c8b8502d0252fb8c282102da79c82930739d2dd016a0ea7ee0f0a9e314"
     },
     "ru-structured": {
       "locale": "ru",
       "variant": null,
-      "profile": "a98984d55cb22eca18bc802b15646bea65952e1bd16a5c4c1920b870df6c50be"
+      "profile": "c7b5f6c8b8502d0252fb8c282102da79c82930739d2dd016a0ea7ee0f0a9e314"
     },
     "ru-underscore-structured": {
       "locale": "ru_RU",
       "variant": null,
-      "profile": "a98984d55cb22eca18bc802b15646bea65952e1bd16a5c4c1920b870df6c50be"
+      "profile": "c7b5f6c8b8502d0252fb8c282102da79c82930739d2dd016a0ea7ee0f0a9e314"
     },
     "spa-exact": {
       "locale": "spa-Latn",
@@ -242,17 +242,17 @@
     "est-exact": {
       "locale": "est-Latn",
       "variant": null,
-      "profile": "256bc076cd69c3ceef93dd42e1516162763d18f7ff4b358f8318658e6074b145"
+      "profile": "2d49471812862a9c6648bc3345105a96e0c34da78eb48e32946adee56c5f5cd2"
     },
     "et-structured": {
       "locale": "et",
       "variant": null,
-      "profile": "256bc076cd69c3ceef93dd42e1516162763d18f7ff4b358f8318658e6074b145"
+      "profile": "2d49471812862a9c6648bc3345105a96e0c34da78eb48e32946adee56c5f5cd2"
     },
     "et-ee-structured": {
       "locale": "et-EE",
       "variant": null,
-      "profile": "256bc076cd69c3ceef93dd42e1516162763d18f7ff4b358f8318658e6074b145"
+      "profile": "2d49471812862a9c6648bc3345105a96e0c34da78eb48e32946adee56c5f5cd2"
     },
     "bare-language": {
       "locale": "zho",

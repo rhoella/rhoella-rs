@@ -19,7 +19,7 @@
           "numeral_group_separator": {
             "forbidden": ",",
             "mark": ".",
-            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the German decimal comma is document style data (standoc-models de-bsh `numbers:`), and the choice stays overridable at the document level."
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only — the CLDR 49 de number symbols carry the point, and the administrative count convention writes it (62.250 Stück). DIN 5008's retrieved rule reproductions qualify the practice: quantities with decimals group with SPACES (24 298,412 56), money amounts with the POINT (51.397,30 €); the renderer follows CLDR, and the DIN nuance stays recorded here. The DECIMAL MARK IS NOT THIS PROFILE'S — the German decimal comma is document style data (standoc-models de-bsh `numbers:`), and the choice stays overridable at the document level."
           },
           "rules": [
             {
@@ -173,7 +173,7 @@
           "spacing": "after"
         },
         "separator": {
-          "authority": "German standards practice in running text: the Beistrich separates compound identifiers' parts („DIN 5008, Teil 1“); the enumeration comma is DIN 5008:2020 §5.2's Komma in Aufzählungen",
+          "authority": "German standards practice in running text: the Beistrich separates compound identifiers' parts and the enumeration comma closes an Aufzählung after a colon — DIN 5008's rule reproductions show „Kaufe: Holz, Leim, Schrauben“ (the section numbering varies by edition, so none is cited)",
           "mark": ",",
           "uses": "(compound_standard_identifier, title_and_chapter)"
         },

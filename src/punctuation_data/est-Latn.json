@@ -13,7 +13,7 @@
     "default": {
       "constructs": {
         "boundary_spacing": {
-          "authority": "ÕS; the engines' current et bytes",
+          "authority": "ÕS",
           "numeral_group_separator": {
             "forbidden": ",",
             "mark": " ",
@@ -68,7 +68,7 @@
           "uses": "(introducing, summarizing, salutation)"
         },
         "list_marker": {
-          "authority": "EVS standard practice (the ISO-style nesting); the engines' current et bytes",
+          "authority": "EVS standard practice (the ISO-style nesting)",
           "item_separator": ";",
           "levels": [
             {
@@ -87,7 +87,7 @@
           "note": "The unnumbered dash list (mõttekriips) is the ListHierarchy's unnumbered kind — DocumentStyle data, not a punctuation mark."
         },
         "parenthetical": {
-          "authority": "ÕS; the engines' current et bytes",
+          "authority": "ÕS",
           "levels": [
             {
               "close": ")",
@@ -103,7 +103,7 @@
           "nesting_avoided": false
         },
         "pause": {
-          "authority": "ÕS; the engines' current et bytes",
+          "authority": "ÕS",
           "clause": ";",
           "roles": {
             "clause_boundary": "clause",
@@ -161,7 +161,7 @@
           "unused": true
         },
         "sentence": {
-          "authority": "ÕS; the engines' current et bytes",
+          "authority": "ÕS",
           "marks": {
             "declarative": ".",
             "exclamatory": "!",
@@ -211,9 +211,9 @@
           "＿"
         ]
       },
-      "label": "Estonian — ÕS and EVS practice and the engines' current et bytes",
-      "provenance": "current_flavour",
-      "source": "the Orthography Dictionary (Õigekeelsussõnaraamat) punctuation chapter, EVS (Eesti Standardikeskus) standard practice, the Estonian flavour i18n overlays; the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/et.json — CLDR 49)"
+      "label": "Estonian — ÕS and EVS practice",
+      "provenance": "prescribed",
+      "source": "the Orthography Dictionary (Õigekeelsussõnaraamat) punctuation chapter, the EKI teatmik's extended spelling rules, EVS (Eesti Standardikeskus) standard practice; the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/et.json — CLDR 49). No engine overlay exists for Estonian; the authorities are the baseline."
     }
   }
 }

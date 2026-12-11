@@ -4,6 +4,14 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.11](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.11) — 2026-12-11
+
+The punctuation family carries the audit corrections of 2026-12-11. The deu-Latn separator authority no longer cites a fabricated DIN 5008 section number (the enumeration-comma rule stands verified without one); the deu-Latn number-grouping note now records the retrieved DIN practice — quantities with decimals group with spaces (`24 298,412 56`), money amounts with the point (`51.397,30 €`) — beside the CLDR 49 point the renderer follows. The est-Latn profile drops its false engine-overlay baseline: no i18n-et overlay exists in the engines, so the profile is prescribed from ÕS/EKI alone (provenance `prescribed`). The rus-Cyrl quote note records the Rules § 193 nuance: ёлочки are the printed-text marks; лапки are, as a rule, the handwritten convention, serving the nested level in print. The three profile JSONs, the family manifest and the affected lookup digests regenerate; no API change.
+
+## [v0.1.10](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.10) — 2026-12-11
+
+The punctuation family grows to **eleven profiles**: `deu-Latn` and the five ITU official languages beyond English (`ara-Arab`, `fra-Latn`, `rus-Cyrl`, `spa-Latn`) join, with `est-Latn`; the lookup table grows to 47 lanes covering the structured language+script+country resolution, the legacy map, and the named misses.
+
 ## [v0.1.9](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.9) — 2026-12-11
 
 The context suite closes at this snapshot: `Bundle#has_message?`, the construction-error list (Parser and Overriding records), attribute-level recovery, and the first-definition-wins rulings. The reference and every port runner count 172 passing, 7 skipped (the ruled bomb divergence plus the upstream fixture flags) — the single-digit target the roadmap set.

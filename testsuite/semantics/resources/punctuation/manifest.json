@@ -1,13 +1,37 @@
 {
   "schema": "rhoella.punctuation/v1",
   "profiles": {
+    "ara-Arab": {
+      "file": "ara-Arab.json",
+      "sha256": "8f661ad904786041059bda920a212e1ba2c3142f6cbf8178545adacc4d88e517"
+    },
+    "deu-Latn": {
+      "file": "deu-Latn.json",
+      "sha256": "732e4b0ee53aaa44c24222586710def68ad5c7d21337ba42012f84c16066f72f"
+    },
     "eng-Latn": {
       "file": "eng-Latn.json",
       "sha256": "6b8035797f527f1e172d628f447bf5cbba8539840820de82d5a4980d8ace819a"
     },
+    "est-Latn": {
+      "file": "est-Latn.json",
+      "sha256": "225a26ac126461505e11ab1645f07f073f90eea81cb566f8d3c01b2983ce4734"
+    },
+    "fra-Latn": {
+      "file": "fra-Latn.json",
+      "sha256": "3a345def9e396e27a4523c8c874e1395ee3faaa7e0b9c750e12a78eb531fb3a5"
+    },
     "jpn-Jpan": {
       "file": "jpn-Jpan.json",
       "sha256": "d5484e81a23fdf25415fd64ad8eca5632e92f5b0bef435dec4b64add67983c17"
+    },
+    "rus-Cyrl": {
+      "file": "rus-Cyrl.json",
+      "sha256": "beb1f64d3d431f7afef16abc4100c54ca906faffa4411ddcec231bc8f08b0716"
+    },
+    "spa-Latn": {
+      "file": "spa-Latn.json",
+      "sha256": "9e39659540a3f789f030efec04ad8764b844b7cd49ae1aed55d32aadba968518"
     },
     "zho-Hans": {
       "file": "zho-Hans.json",

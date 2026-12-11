@@ -93,8 +93,14 @@ fn verify_passes_and_the_family_matches_the_vendored_suite() {
     rhoella::punctuation_data::verify().expect("the seal verifies");
     for (locale, raw) in [
         ("manifest.json", rhoella::punctuation_data::MANIFEST_JSON),
+        ("ara-Arab.json", rhoella::punctuation_data::ARA_ARAB_JSON),
+        ("deu-Latn.json", rhoella::punctuation_data::DEU_LATN_JSON),
         ("eng-Latn.json", rhoella::punctuation_data::ENG_LATN_JSON),
+        ("est-Latn.json", rhoella::punctuation_data::EST_LATN_JSON),
+        ("fra-Latn.json", rhoella::punctuation_data::FRA_LATN_JSON),
         ("jpn-Jpan.json", rhoella::punctuation_data::JPN_JPAN_JSON),
+        ("rus-Cyrl.json", rhoella::punctuation_data::RUS_CYRL_JSON),
+        ("spa-Latn.json", rhoella::punctuation_data::SPA_LATN_JSON),
         ("zho-Hans.json", rhoella::punctuation_data::ZHO_HANS_JSON),
         (
             "zho-Hant-TW.json",

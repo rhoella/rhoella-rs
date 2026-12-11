@@ -1,0 +1,222 @@
+{
+  "aliases": [
+    "ar",
+    "ar-EG",
+    "ar-SA",
+    "ar-AE",
+    "ara"
+  ],
+  "default_variant": "default",
+  "direction": "rtl",
+  "languageCode": "ara",
+  "locale": "ara-Arab",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Arab",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "Arabic typographic practice; the engines' current ar bytes",
+          "numeral_group_separator": {
+            "forbidden": ",",
+            "mark": "٬",
+            "note": "The grouping ALGORITHM (sizes, budgets) and the digit set are the number renderer's (the CLDR number symbols); this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — it is document style data, and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "انتهى. ثم",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 مم",
+              "gap": "space"
+            },
+            {
+              "example": "(نص) ”اقتباس“",
+              "gap": "none",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "Arabic typographic practice: the em dash marks the parenthetic incise, spaced on both logical sides",
+          "doubled_is_standard": false,
+          "mark": "—",
+          "spacing": "both",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "Arabic typographic practice (علامة الحذف)",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "Arabic typographic practice (the colon introduces enumerations and explanations)",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "Arabic practice; the ITU-T editing corpus' structured enumerations",
+          "item_separator": "،",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n}."
+            },
+            {
+              "depth": 2,
+              "pattern": "{letter_lower_arabic})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ],
+          "note": "The unnumbered dash list (—) is the ListHierarchy's unnumbered kind — DocumentStyle data, not a punctuation mark."
+        },
+        "parenthetical": {
+          "authority": "Arabic typographic practice; the engines' current ar bytes",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "Arabic Language Academy practice; the engines' current ar bytes",
+          "clause": "؛",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": "،"
+        },
+        "position": {
+          "authority": "conventional Arabic typography (logical sides — the rules read by direction, never by byte side)",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "Arabic typographic practice; CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/ar.json) carry the RTL-rendered double ranks; « … » is the common Arabic print alternative",
+          "levels": [
+            {
+              "close": "“",
+              "open": "”",
+              "role": "default"
+            },
+            {
+              "close": "‘",
+              "open": "’",
+              "role": "nested"
+            }
+          ],
+          "nesting_rule": "outer the double ranks (” … “ rendered right-to-left), inner the single ranks; « … » is the permitted alternative form in Arabic print"
+        },
+        "range": {
+          "authority": "Arabic practice: ranges take the en dash without spaces (10–20) or « من … إلى … » in running text",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "Arabic citation grammar is owned by the citation style, which reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "Arabic Language Academy practice; the engines' current ar bytes",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "؟"
+          },
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "Arabic standards practice in running text: the Arabic comma (،) separates compound identifiers' parts and enumerations",
+          "mark": "،",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "Arabic practice: no spaces around the solidus in abbreviations and word joins",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "Arabic — Arabic Language Academy practice and the engines' current ar bytes",
+      "provenance": "current_flavour",
+      "source": "Arabic punctuation practice (the Arabic Language Academy guidance), the Arabic flavour i18n overlays, and the ITU-T editing corpus (an ITU official language); the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/ar.json — CLDR 49)"
+    }
+  }
+}

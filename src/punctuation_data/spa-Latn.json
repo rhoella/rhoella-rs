@@ -1,0 +1,231 @@
+{
+  "aliases": [
+    "es",
+    "es-ES",
+    "es-MX",
+    "es-AR",
+    "spa"
+  ],
+  "default_variant": "default",
+  "languageCode": "spa",
+  "locale": "spa-Latn",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Latn",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "the RAE Ortografía; the engines' current es bytes",
+          "numeral_group_separator": {
+            "forbidden": ",",
+            "mark": ".",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the Spanish decimal comma is document style data (standoc-models `numbers:`), and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "fin. Después",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 mm",
+              "gap": "space"
+            },
+            {
+              "example": "(texto) «cita»",
+              "gap": "none",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "the RAE Ortografía: the raya (U+2014) opens dialogue and marks the incise, spaced on both sides",
+          "doubled_is_standard": false,
+          "mark": "—",
+          "spacing": "both",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "the RAE Ortografía (puntos suspensivos)",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "the RAE Ortografía (the colon, no space before)",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "the RAE Ortografía; the ITU-T editing corpus' structured enumerations",
+          "item_separator": ";",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n}."
+            },
+            {
+              "depth": 2,
+              "pattern": "{letter_lower})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ],
+          "note": "The unnumbered dash list (raya) is the ListHierarchy's unnumbered kind — DocumentStyle data, not a punctuation mark."
+        },
+        "parenthetical": {
+          "authority": "the RAE Ortografía; the engines' current es bytes",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "the RAE Ortografía; the engines' current es bytes",
+          "clause": ";",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": ","
+        },
+        "position": {
+          "authority": "conventional Spanish typography",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "the RAE Ortografía: « comillas angulares » are the primary rank, « “ … ” » the second, « ' … ' » the third; NOTE the divergence from CLDR 49's es.json (which carries “ … ” as primary) — the authority wins, and this note documents it",
+          "levels": [
+            {
+              "close": "»",
+              "open": "«",
+              "role": "default"
+            },
+            {
+              "close": "”",
+              "open": "“",
+              "role": "nested"
+            },
+            {
+              "close": "'",
+              "open": "'",
+              "role": "third_rank"
+            }
+          ],
+          "nesting_rule": "the RAE ranks alternate outward-in: « … “ … ' … ' … ” … »"
+        },
+        "range": {
+          "authority": "Spanish practice: ranges take the en dash without spaces (10–20) or « de … a … » in running text",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "Spanish citation grammar (ISO 690 practice) is owned by the citation style, which reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "the RAE Ortografía; the engines' current es bytes",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "?"
+          },
+          "opening_marks": {
+            "exclamatory": "¡",
+            "interrogative": "¿"
+          },
+          "opening_note": "Spanish opens interrogative and exclamatory sentences with the inverted marks — the only Latin-script tradition that does",
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "Spanish standards practice in running text: the comma separates compound identifiers' parts (UNE, partes); the comma is the enumeration mark",
+          "mark": ",",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "the RAE Ortografía (barra): no spaces around the solidus in abbreviations and word joins",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "Spanish — the RAE Ortografía and the engines' current es bytes",
+      "provenance": "current_flavour",
+      "source": "the RAE Ortografía (the normative edition), the Spanish flavour i18n overlays, and the ITU-T editing corpus (an ITU official language); the quotes follow the RAE ranks and DOCUMENT the divergence from CLDR 49's es.json (see the divergence note above)"
+    }
+  }
+}

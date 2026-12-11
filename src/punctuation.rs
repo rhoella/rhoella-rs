@@ -22,9 +22,15 @@ use serde_json::{Map, Value};
 use crate::FluentError;
 
 pub const MANIFEST_JSON: &str = include_str!("punctuation_data/manifest.json");
-pub const JPN_JPAN_JSON: &str = include_str!("punctuation_data/jpn-Jpan.json");
-pub const ZHO_HANS_JSON: &str = include_str!("punctuation_data/zho-Hans.json");
+pub const ARA_ARAB_JSON: &str = include_str!("punctuation_data/ara-Arab.json");
+pub const DEU_LATN_JSON: &str = include_str!("punctuation_data/deu-Latn.json");
 pub const ENG_LATN_JSON: &str = include_str!("punctuation_data/eng-Latn.json");
+pub const EST_LATN_JSON: &str = include_str!("punctuation_data/est-Latn.json");
+pub const FRA_LATN_JSON: &str = include_str!("punctuation_data/fra-Latn.json");
+pub const JPN_JPAN_JSON: &str = include_str!("punctuation_data/jpn-Jpan.json");
+pub const RUS_CYRL_JSON: &str = include_str!("punctuation_data/rus-Cyrl.json");
+pub const SPA_LATN_JSON: &str = include_str!("punctuation_data/spa-Latn.json");
+pub const ZHO_HANS_JSON: &str = include_str!("punctuation_data/zho-Hans.json");
 pub const ZHO_HANT_TW_JSON: &str = include_str!("punctuation_data/zho-Hant-TW.json");
 pub const ZHO_HANT_HK_JSON: &str = include_str!("punctuation_data/zho-Hant-HK.json");
 
@@ -103,11 +109,17 @@ fn load_family() -> Result<Family, String> {
 
 fn raw_for(locale: &str) -> Option<&'static str> {
     match locale {
+        "ara-Arab" => Some(ARA_ARAB_JSON),
+        "deu-Latn" => Some(DEU_LATN_JSON),
+        "eng-Latn" => Some(ENG_LATN_JSON),
+        "est-Latn" => Some(EST_LATN_JSON),
+        "fra-Latn" => Some(FRA_LATN_JSON),
         "jpn-Jpan" => Some(JPN_JPAN_JSON),
+        "rus-Cyrl" => Some(RUS_CYRL_JSON),
+        "spa-Latn" => Some(SPA_LATN_JSON),
         "zho-Hans" => Some(ZHO_HANS_JSON),
         "zho-Hant-TW" => Some(ZHO_HANT_TW_JSON),
         "zho-Hant-HK" => Some(ZHO_HANT_HK_JSON),
-        "eng-Latn" => Some(ENG_LATN_JSON),
         _ => None,
     }
 }

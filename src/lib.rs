@@ -710,136 +710,110 @@ pub fn list_function(
     cldr::list(&items, &locale, &conj, &style)
 }
 
-/// A message block under construction: the id line plus its
-/// continuation and attribute sections. Lines borrow from the
-/// resource text (already owned by the parse); the brace balance is
-/// maintained incrementally — the reference rescans the joined block
-/// on every blank/unindented line, which is quadratic in junk-heavy
-/// input.
-struct Block<'a> {
+/// One pattern section under construction (a message value or an
+/// attribute): the head — the bytes after `id = ` / `.attr = ` — plus
+/// every line that joined it, all recorded as byte ranges into the
+/// resource source. The line machine never materializes line lists:
+/// the common-indent minimum folds in as lines join, and the join
+/// happens once, at close, straight into the resource text.
+struct Section {
+    /// The head's byte range (end-trimmed for attribute heads).
+    head: (u32, u32),
+    /// Where the head's source line ends (its '\n' position): the
+    /// continuation lines start after it.
+    head_line_end: u32,
+    /// End of the last line that joined (the head's end at first).
+    end: u32,
+    /// Whether any line follows the head — the single-line fast path
+    /// parses the head in place; a multi-line section joins at close.
+    multi: bool,
+    /// Min leading space/tab run over the section's non-empty lines
+    /// (`u32::MAX` while the set is empty — spelled 0 at use).
+    min_indent: u32,
+    /// Whether every joined line is blank (`close_block`'s all-blank
+    /// value check — O(1) here, a rescan in the reference).
+    blank_only: bool,
+}
+
+impl Section {
+    fn new(head: (u32, u32), head_line_end: u32, indent: u32, blank: bool) -> Self {
+        Section {
+            head,
+            head_line_end,
+            end: head.1,
+            multi: false,
+            min_indent: if head.1 > head.0 { indent } else { u32::MAX },
+            blank_only: blank,
+        }
+    }
+
+    /// A continuation line joins.
+    fn push_line(&mut self, line_end: u32, indent: u32, blank: bool, non_empty: bool) {
+        self.multi = true;
+        self.end = line_end;
+        if non_empty {
+            self.min_indent = self.min_indent.min(indent);
+        }
+        if !blank {
+            self.blank_only = false;
+        }
+    }
+
+    /// An interior blank run joins: its lines contribute the empty
+    /// lines of the join (the reference pushes them as "").
+    fn commit_blanks(&mut self, blank_run_end: u32) {
+        self.multi = true;
+        self.end = blank_run_end;
+    }
+
+    fn prefix(&self) -> u32 {
+        if self.min_indent == u32::MAX {
+            0
+        } else {
+            self.min_indent
+        }
+    }
+}
+
+/// The message block under construction: the id line plus its value
+/// and attribute sections. The brace balance is maintained
+/// incrementally as lines join — the reference rescans the joined
+/// block on every blank/unindented line, which is quadratic in
+/// junk-heavy input.
+struct OpenBlock {
     id: (u32, u32),
-    value: Lines<'a>,
-    attrs: Vec<((u32, u32), Lines<'a>)>,
-    current: Current,
-    /// Open-brace count over the block's lines so far (value plus
-    /// attribute sections, in insertion order), ignoring braces inside
-    /// string literals.
+    value: Section,
+    attrs: Vec<((u32, u32), Section)>,
+    /// The section continuation lines and blank runs join: `None` is
+    /// the value, `Some(i)` the attribute at index i.
+    current: Option<usize>,
+    /// Open-brace count over the lines that joined, ignoring braces
+    /// inside string literals.
     open: i32,
-    /// Whether the scan is currently inside a string literal.
+    /// Whether the block's scan sits inside a string literal.
     in_string: bool,
 }
 
-enum Current {
-    Value,
-    Attr((u32, u32)),
-}
-
-/// A section's lines: the overwhelmingly common single-line case
-/// stores the slice inline; only real continuations heap-allocate.
-enum Lines<'a> {
-    One(&'a str),
-    Many(Vec<&'a str>),
-}
-
-impl<'a> Lines<'a> {
-    fn push(&mut self, line: &'a str) {
-        match self {
-            Lines::One(_) => {
-                let previous = match std::mem::replace(self, Lines::Many(Vec::new())) {
-                    Lines::One(previous) => previous,
-                    Lines::Many(_) => unreachable!("replaced above"),
-                };
-                *self = Lines::Many(vec![previous, line]);
-            }
-            Lines::Many(lines) => lines.push(line),
-        }
-    }
-
-    fn as_slice(&self) -> &[&'a str] {
-        match self {
-            Lines::One(line) => std::slice::from_ref(line),
-            Lines::Many(lines) => lines,
-        }
-    }
-}
-
-impl<'a> Block<'a> {
-    fn new(id: (u32, u32), head: &'a str) -> Self {
-        let mut block = Block {
-            id,
-            value: Lines::One(head),
-            attrs: Vec::new(),
-            current: Current::Value,
-            open: 0,
-            in_string: false,
-        };
-        block.scan(head);
-        block
-    }
-
-    /// Folds a line into the cumulative brace-balance state (newline
-    /// separators are no-ops, so per-line folds equal the joined scan)
-    /// and appends it to the current section.
-    fn push_line(&mut self, line: &'a str) {
-        self.scan(line);
-        match &mut self.current {
-            Current::Value => self.value.push(line),
-            Current::Attr(name) => {
-                let current = self
-                    .attrs
-                    .iter_mut()
-                    .find(|(existing, _)| *existing == *name)
-                    .expect("attr section exists");
-                current.1.push(line);
-            }
-        }
-    }
-
-    /// An indented `.attr = value` line opens an attribute section of
-    /// the current message. A repeated name reopens its section
-    /// (HashMap last-wins semantics preserved at materialization).
-    fn open_attr(&mut self, name: (u32, u32), value: &'a str) {
-        self.scan(value);
-        match self
-            .attrs
-            .iter_mut()
-            .find(|(existing, _)| *existing == name)
-        {
-            Some((_, lines)) => *lines = Lines::One(value),
-            None => self.attrs.push((name, Lines::One(value))),
-        }
-        self.current = Current::Attr(name);
-    }
-
-    fn scan(&mut self, line: &str) {
-        // Braces and quotes are ASCII; byte iteration skips UTF-8
-        // decoding and is balance-equivalent.
-        for &byte in line.as_bytes() {
-            if self.in_string {
-                if byte == b'"' {
-                    self.in_string = false;
-                }
-            } else if byte == b'"' {
-                self.in_string = true;
-            } else if byte == b'{' {
-                self.open += 1;
-            } else if byte == b'}' {
-                self.open -= 1;
-            }
-        }
-    }
-
+impl OpenBlock {
     fn unbalanced(&self) -> bool {
         self.open > 0
     }
+
+    fn section(&mut self) -> &mut Section {
+        match self.current {
+            None => &mut self.value,
+            Some(i) => &mut self.attrs[i].1,
+        }
+    }
 }
 
-fn is_blank(line: &str) -> bool {
-    // Ruby String#strip's whitespace set: NUL, tab, LF, VT, FF, CR,
-    // space — pure ASCII, so byte iteration is equivalent (any other
-    // byte, including UTF-8 payload, is non-blank).
-    line.bytes()
-        .all(|c| matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
+/// The reference's blank set — Ruby String#strip's whitespace: NUL,
+/// tab, LF, VT, FF, CR, space. Pure ASCII, so byte iteration is
+/// equivalent (any other byte, including UTF-8 payload, is non-blank).
+fn is_blank_bytes(bytes: &[u8]) -> bool {
+    bytes
+        .iter()
+        .all(|&c| matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
 }
 
 fn ruby_strip(line: &str) -> &str {
@@ -855,6 +829,91 @@ fn ruby_strip(line: &str) -> &str {
         .rposition(|c| !matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
         .map_or(start, |end| end + 1);
     &line[start..end]
+}
+
+/// One pass over a line: its end, its leading indent, its blankness,
+/// and the brace/quote balance delta given the in-string state at its
+/// start. Braces, quotes and the blank set are ASCII, so byte
+/// iteration is balance- and blankness-equivalent.
+struct Scanned {
+    /// The line's end, exclusive of the '\n'.
+    line_end: usize,
+    /// The start of the next line (the '\n' skipped).
+    next: usize,
+    /// The leading space/tab run (the strip set).
+    indent: usize,
+    /// Whether the whole line sits in the reference's blank set.
+    blank: bool,
+    /// Net open braces outside string literals.
+    open_delta: i32,
+    /// The in-string state after the line.
+    in_string: bool,
+}
+
+fn scan_line(bytes: &[u8], start: usize, in_string: bool) -> Scanned {
+    let mut i = 0usize;
+    while i < bytes.len() && (bytes[i] == b' ' || bytes[i] == b'\t') {
+        i += 1;
+    }
+    let indent = i;
+    let mut blank = true;
+    let mut open_delta = 0i32;
+    let mut in_str = in_string;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'\n' => break,
+            b'"' => {
+                in_str = !in_str;
+                blank = false;
+            }
+            b'{' if !in_str => {
+                open_delta += 1;
+                blank = false;
+            }
+            b'}' if !in_str => {
+                open_delta -= 1;
+                blank = false;
+            }
+            b' ' | b'\t' | 0x0B | 0x0C | b'\r' | 0x00 => {}
+            _ => blank = false,
+        }
+        i += 1;
+    }
+    let line_end = start + i;
+    let next = if i < bytes.len() {
+        line_end + 1
+    } else {
+        line_end
+    };
+    Scanned {
+        line_end,
+        next,
+        indent,
+        blank,
+        open_delta,
+        in_string: in_str,
+    }
+}
+
+/// A section head's own metrics: its leading space/tab run and whether
+/// the head is blank (the value's first line — the bytes after `= `).
+fn head_metrics(bytes: &[u8]) -> (usize, bool) {
+    let mut i = 0usize;
+    while i < bytes.len() && (bytes[i] == b' ' || bytes[i] == b'\t') {
+        i += 1;
+    }
+    (i, is_blank_bytes(bytes))
+}
+
+/// The end of the line's non-blank prefix — the reference's trailing
+/// strip, which only attribute heads undergo (their value ends at the
+/// stripped end).
+fn stripped_end(bytes: &[u8], start: usize, end: usize) -> usize {
+    let mut e = end;
+    while e > start && is_blank_bytes(&bytes[e - 1..e]) {
+        e -= 1;
+    }
+    e
 }
 
 fn skip_placeable_spaces(raw: &[u8], mut pos: usize) -> usize {
@@ -2287,138 +2346,372 @@ fn parse_select(raw: &[u8], pos: &mut usize, selector: Element) -> PResult<Eleme
     }
 }
 
-/// A pattern under construction: single-line sections span their own
-/// bytes in place (the base offset is known immediately); multi-line
-/// sections parse over their joined bytes, appended to the resource
-/// text after the scan (the scan borrows the text, so it cannot grow
-/// under it).
-struct DraftPattern {
-    base: u32,
-    joined: Option<String>,
-    elements: Vec<SpanElement>,
+/// The resource parser: ONE pass over the source — every line is
+/// scanned once (end, indent, blankness and brace delta in the same
+/// loop), blocks and sections live as byte ranges, and each pattern
+/// parses at its close into spans over the resource text.
+struct Machine<'s, 'e> {
+    /// The read side: the source, CR-normalized when needed (the
+    /// common case borrows the caller's str — no copy).
+    src: &'s str,
+    /// The write side: the resource text the spans index into — the
+    /// source bytes, then each multi-line section's joined bytes,
+    /// appended in place as the section closes.
+    text: String,
+    messages: Vec<SpanMessage>,
+    errors: &'e mut Vec<BundleError>,
+    block: Option<OpenBlock>,
+    /// A blank line arrived inside an open block. Whether it is
+    /// interior is decided by the NEXT non-blank line — the reference
+    /// rescans forward per blank, which is quadratic on blank runs.
+    pending_blank: bool,
 }
 
-struct DraftMessage {
-    id: (u32, u32),
-    value: Option<DraftPattern>,
-    attrs: Vec<((u32, u32), DraftPattern)>,
-}
-
-/// A block closes into a message; junk (a value that fails to parse)
-/// drops the entry, a broken ATTRIBUTE drops just that attribute
-/// (upstream handles partial messages), and the degenerate shapes
-/// upstream rejects are kept but recorded.
-fn build<'a>(
-    block: Block<'a>,
-    text: &str,
-    errors: &mut Vec<BundleError>,
-) -> Option<DraftMessage> {
-    let Block {
-        id, value, attrs, ..
-    } = block;
-    let value = value.as_slice();
-    let id_text = &text[id.0 as usize..id.1 as usize];
-    let mut value_pattern = match parse_section_span(text, value) {
-        Some(pattern) => Some(pattern),
-        None => {
-            errors.push(BundleError::parser(format!("broken value on {id_text}")));
-            return None;
+impl<'s, 'e> Machine<'s, 'e> {
+    /// The single-pass line machine: a message block is its id line
+    /// plus the lines that follow it (indented lines, blank lines and —
+    /// while the pattern has unbalanced braces — any line at all).
+    /// Indented `.attr = value` lines open attribute sections. The
+    /// block ends at a comment or an id line; an unindented non-blank
+    /// line with balanced braces ends the block and becomes Junk.
+    fn run(mut self) -> Resource {
+        // The read side is a copy of the reference out of the struct:
+        // the slices below borrow `src`, never `self`, so `text` stays
+        // mutable while they are alive.
+        let src: &str = self.src;
+        let bytes = src.as_bytes();
+        let limit = bytes.len();
+        let mut pos = 0usize;
+        while pos < limit {
+            let first = bytes[pos];
+            // The brace delta is foldable in the same pass as the line
+            // scan: it is applied only to lines that join the block,
+            // and a line whose delta would corrupt a CLOSED block's
+            // successor never reaches one (id lines rescan fresh).
+            let in_string = self.block.as_ref().map_or(false, |b| b.in_string);
+            let scanned = scan_line(&bytes[pos..], pos, in_string);
+            let line_end = scanned.line_end;
+            match first {
+                b'#' => {
+                    // A comment ends the block; the blank run before it
+                    // was interior only while the pattern stayed
+                    // unbalanced.
+                    self.decide_pending(false, pos);
+                    self.close_block();
+                }
+                b' ' | b'\t' | b'\n' if scanned.blank => {
+                    if self.block.is_some() {
+                        self.pending_blank = true;
+                    }
+                }
+                b' ' | b'\t' => {
+                    // An indented non-blank line always continues an
+                    // open block: the pending blank run joins it.
+                    self.decide_pending(true, pos);
+                    if let Some(block) = self.block.as_mut() {
+                        let stripped_start = pos + scanned.indent;
+                        let stripped_end = stripped_end(bytes, pos, line_end);
+                        let head = attr_line(&src[stripped_start..stripped_end]);
+                        block.open += scanned.open_delta;
+                        block.in_string = scanned.in_string;
+                        match head {
+                            // `.attr = value` opens (or reopens — last
+                            // wins) an attribute section.
+                            Some((name, k)) => {
+                                let name = (
+                                    name.0 + stripped_start as u32,
+                                    name.1 + stripped_start as u32,
+                                );
+                                let head_start = stripped_start + k;
+                                let (indent, blank) =
+                                    head_metrics(&bytes[head_start..stripped_end]);
+                                let section = Section::new(
+                                    (head_start as u32, stripped_end as u32),
+                                    line_end as u32,
+                                    indent as u32,
+                                    blank,
+                                );
+                                match block
+                                    .attrs
+                                    .iter_mut()
+                                    .position(|(existing, _)| *existing == name)
+                                {
+                                    Some(i) => {
+                                        block.attrs[i].1 = section;
+                                        block.current = Some(i);
+                                    }
+                                    None => {
+                                        block.attrs.push((name, section));
+                                        block.current = Some(block.attrs.len() - 1);
+                                    }
+                                }
+                            }
+                            // Any other indented line continues the
+                            // current section.
+                            None => {
+                                block.section().push_line(
+                                    line_end as u32,
+                                    scanned.indent as u32,
+                                    false,
+                                    true,
+                                );
+                            }
+                        }
+                    } else {
+                        // Junk outside any message: consumed, recorded
+                        // (the line itself, no Debug formatting).
+                        self.errors.push(BundleError::parser(&src[pos..line_end]));
+                    }
+                }
+                c if c.is_ascii_alphabetic() || c == b'-' => {
+                    if let Some((id, k)) = id_line(&src[pos..line_end]) {
+                        self.decide_pending(false, pos);
+                        self.close_block();
+                        let id = (id.0 + pos as u32, id.1 + pos as u32);
+                        let head_start = pos + k;
+                        let (indent, blank) = head_metrics(&bytes[head_start..line_end]);
+                        // A new block starts outside any string: when
+                        // the previous block's scan sat inside one, the
+                        // fused delta is wrong for the fresh state and
+                        // the line is rescanned (rare — an unterminated
+                        // string right before an id line).
+                        let (open, in_string) = if in_string {
+                            let fresh = scan_line(&bytes[pos..], pos, false);
+                            (fresh.open_delta, fresh.in_string)
+                        } else {
+                            (scanned.open_delta, scanned.in_string)
+                        };
+                        self.block = Some(OpenBlock {
+                            id,
+                            value: Section::new(
+                                (head_start as u32, line_end as u32),
+                                line_end as u32,
+                                indent as u32,
+                                blank,
+                            ),
+                            attrs: Vec::new(),
+                            current: None,
+                            open,
+                            in_string,
+                        });
+                    } else {
+                        self.decide_pending(false, pos);
+                        self.continue_or_close(pos, line_end, &scanned);
+                    }
+                }
+                _ => {
+                    self.decide_pending(false, pos);
+                    self.continue_or_close(pos, line_end, &scanned);
+                }
+            }
+            pos = scanned.next;
         }
-    };
-    if value.iter().all(|l| is_blank(l)) {
-        value_pattern = None;
+        // End of input: a trailing blank run never joins (the
+        // reference's lookahead finds no following line).
+        self.close_block();
+        Resource {
+            text: self.text,
+            messages: self.messages,
+        }
     }
-    let mut attr_patterns = Vec::with_capacity(attrs.len());
-    for (name, lines) in &attrs {
-        match parse_section_span(text, lines.as_slice()) {
-            Some(pattern) => attr_patterns.push((*name, pattern)),
+
+    /// Resolves a pending blank run at the arrival of a non-blank line:
+    /// interior when the line is indented or the pattern is still
+    /// unbalanced (the blanks join the current section); otherwise the
+    /// block closes at its last content line.
+    fn decide_pending(&mut self, next_is_indented: bool, line_start: usize) {
+        if !self.pending_blank {
+            return;
+        }
+        self.pending_blank = false;
+        let interior = next_is_indented || self.block.as_ref().map_or(false, |b| b.unbalanced());
+        if interior {
+            if let Some(block) = &mut self.block {
+                // The blanks land between the section's content lines:
+                // their range joins, their bytes contribute empty lines.
+                block.section().commit_blanks(line_end_before(line_start));
+            }
+        } else {
+            self.close_block();
+        }
+    }
+
+    /// A non-blank, unindented line continues an unbalanced block, ends
+    /// a balanced one (the line itself is junk outside any message), or
+    /// is junk with no block at all.
+    fn continue_or_close(&mut self, line_start: usize, line_end: usize, scanned: &Scanned) {
+        let joins = self.block.as_ref().map_or(false, |b| b.unbalanced());
+        if joins {
+            // While the pattern has unbalanced braces, unindented lines
+            // continue it too (a placeable stays open).
+            let block = self.block.as_mut().expect("unbalanced checked above");
+            block.open += scanned.open_delta;
+            block.in_string = scanned.in_string;
+            block.section().push_line(
+                line_end as u32,
+                scanned.indent as u32,
+                scanned.blank,
+                line_end > line_start,
+            );
+        } else {
+            self.close_block();
+            // The desc keeps the line itself — no Debug formatting on
+            // the junk-heavy parse path.
+            self.errors
+                .push(BundleError::parser(&self.src[line_start..line_end]));
+        }
+    }
+
+    /// Folds a closed block into a message; junk (a value that fails to
+    /// parse) drops the entry, a broken ATTRIBUTE drops just that
+    /// attribute (upstream handles partial messages), and the
+    /// degenerate shapes upstream rejects are kept but recorded.
+    fn close_block(&mut self) {
+        self.pending_blank = false;
+        let Some(block) = self.block.take() else {
+            return;
+        };
+        let OpenBlock {
+            id, value, attrs, ..
+        } = block;
+        let (id_start, id_end) = (id.0 as usize, id.1 as usize);
+        let value_pattern = match self.parse_section(&value) {
+            Some(pattern) => Some(pattern),
             None => {
-                let attr_text = &text[name.0 as usize..name.1 as usize];
-                errors.push(BundleError::parser(format!(
-                    "broken attribute .{attr_text} on {id_text}"
-                )));
+                let desc = format!("broken value on {}", &self.src[id_start..id_end]);
+                self.errors.push(BundleError::parser(desc));
+                return;
+            }
+        };
+        let value_pattern = if value.blank_only {
+            None
+        } else {
+            value_pattern
+        };
+        let mut attr_patterns = Vec::with_capacity(attrs.len());
+        for (name, section) in &attrs {
+            match self.parse_section(section) {
+                Some(pattern) => attr_patterns.push((*name, pattern)),
+                None => {
+                    let desc = format!(
+                        "broken attribute .{} on {}",
+                        &self.src[name.0 as usize..name.1 as usize],
+                        &self.src[id_start..id_end]
+                    );
+                    self.errors.push(BundleError::parser(desc));
+                }
+            }
+        }
+        if value_pattern.is_none() && attr_patterns.is_empty() {
+            let desc = format!("no value on {}", &self.src[id_start..id_end]);
+            self.errors.push(BundleError::parser(desc));
+        } else if attr_patterns
+            .iter()
+            .any(|(_, pattern)| pattern.elements.is_empty())
+        {
+            let desc = format!("no attribute value on {}", &self.src[id_start..id_end]);
+            self.errors.push(BundleError::parser(desc));
+        }
+        self.messages.push(SpanMessage {
+            id,
+            value: value_pattern,
+            attrs: attr_patterns,
+        });
+    }
+
+    /// Parses one section into spans over the resource text. A
+    /// single-line section spans its own bytes in place; a multi-line
+    /// section joins its stripped lines straight into the resource text
+    /// (one copy — the joined bytes of a broken section are truncated
+    /// away again).
+    fn parse_section(&mut self, section: &Section) -> Option<SpanPattern> {
+        let prefix = section.prefix() as usize;
+        if !section.multi {
+            let base = section.head.0 as usize + prefix;
+            let raw = &self.src.as_bytes()[base..section.head.1 as usize];
+            let mut pos = 0;
+            let elements = parse_elements_span(raw, &mut pos, false).ok()?;
+            return Some(SpanPattern {
+                base: base as u32,
+                elements,
+            });
+        }
+        let base = self.text.len();
+        self.append_joined(section, prefix);
+        let raw = &self.text.as_bytes()[base..];
+        let mut pos = 0;
+        match parse_elements_span(raw, &mut pos, false) {
+            Ok(elements) => Some(SpanPattern {
+                base: base as u32,
+                elements,
+            }),
+            Err(_) => {
+                self.text.truncate(base);
+                None
             }
         }
     }
-    if value_pattern.is_none() && attr_patterns.is_empty() {
-        errors.push(BundleError::parser(format!("no value on {id_text}")));
-    } else if attr_patterns
-        .iter()
-        .any(|(_, pattern)| pattern.elements.is_empty())
-    {
-        errors.push(BundleError::parser(format!(
-            "no attribute value on {id_text}"
-        )));
-    }
-    Some(DraftMessage {
-        id,
-        value: value_pattern,
-        attrs: attr_patterns,
-    })
-}
 
-/// Parses one section into spans over the resource text.
-fn parse_section_span(text: &str, lines: &[&str]) -> Option<DraftPattern> {
-    let prefix = lines
-        .iter()
-        .filter(|l| !l.is_empty())
-        .map(|l| l.len() - l.trim_start_matches([' ', '\t']).len())
-        .min()
-        .unwrap_or(0);
-    if lines.len() == 1 {
-        // Single line: spans point into the line's own bytes inside
-        // `text`; the prefix strip is a slice of the same line.
-        let line = if prefix == 0 {
-            lines[0]
-        } else {
-            skip_chars(lines[0], prefix)
-        };
-        let base = (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
-        let bytes = line.as_bytes();
-        let mut pos = 0;
-        let elements = parse_elements_span(bytes, &mut pos, false).ok()?;
-        return Some(DraftPattern {
-            base,
-            joined: None,
-            elements,
-        });
-    }
-    // Multi-line: strip per line, skip leading blanks, join with the
-    // newline separators the reference joins with.
-    let stripped: Vec<&str> = lines.iter().map(|l| skip_chars(l, prefix)).collect();
-    let mut start = 0;
-    while stripped.len() - start > 1 && is_blank(stripped[start]) {
-        start += 1;
-    }
-    let stripped = &stripped[start..];
-    let mut joined = String::with_capacity(stripped.iter().map(|l| l.len() + 1).sum());
-    for (i, line) in stripped.iter().enumerate() {
-        if i > 0 {
-            joined.push('\n');
+    /// Joins a multi-line section: the common indent stripped per line,
+    /// leading blank lines skipped while more remain, the reference's
+    /// newline separators. The bytes go straight into the resource
+    /// text — no per-section buffer.
+    fn append_joined(&mut self, section: &Section, prefix: usize) {
+        let src = self.src;
+        let bytes = src.as_bytes();
+        let end = section.end as usize;
+        let mut emitted = false;
+        // Line 1: the head (the bytes after `= `, already offset). A
+        // multi-line section always has a following line, so the head
+        // is never the last. An empty head takes no prefix (the
+        // reference's skip_chars on "" is "") — the minimum ignores it.
+        let head_start = section.head.0 as usize + prefix;
+        let head_end = section.head.1 as usize;
+        if head_end >= head_start && !is_blank_bytes(&bytes[head_start..head_end]) {
+            emitted = true;
+            self.text.push_str(&src[head_start..head_end]);
         }
-        joined.push_str(line);
+        let mut start = section.head_line_end as usize + 1;
+        loop {
+            let mut e = start;
+            while e < end && bytes[e] != b'\n' {
+                e += 1;
+            }
+            let is_last = e >= end;
+            let line = &bytes[start..e];
+            // An interior blank run joins as empty lines: its bytes
+            // never enter the join. (A blank line pushed as a
+            // continuation — a VT-led oddity — keeps its bytes.)
+            let committed_blank =
+                is_blank_bytes(line) && (line.is_empty() || line[0] == b' ' || line[0] == b'\t');
+            let content: &str = if committed_blank {
+                ""
+            } else {
+                // prefix is the minimum over the section's non-empty
+                // lines, so every real line's leading run covers it.
+                &src[start + prefix..e]
+            };
+            let blank = is_blank_bytes(content.as_bytes());
+            if !emitted && blank && !is_last {
+                // A leading blank line: skipped while more remain.
+            } else {
+                if emitted {
+                    self.text.push('\n');
+                }
+                self.text.push_str(content);
+                emitted = true;
+            }
+            if is_last {
+                break;
+            }
+            start = e + 1;
+        }
     }
-    let bytes = joined.as_bytes();
-    let mut pos = 0;
-    let elements = parse_elements_span(bytes, &mut pos, false).ok()?;
-    Some(DraftPattern {
-        base: 0,
-        joined: Some(joined),
-        elements,
-    })
 }
 
-/// Moves a draft pattern's joined bytes into the resource text and
-/// fixes the span base.
-fn resolve_pattern(mut pattern: DraftPattern, text: &mut String) -> SpanPattern {
-    if let Some(joined) = pattern.joined.take() {
-        pattern.base = text.len() as u32;
-        text.push_str(&joined);
-    }
-    SpanPattern {
-        base: pattern.base,
-        elements: pattern.elements,
-    }
+/// The position of the '\n' that ends the line before `line_start`.
+fn line_end_before(line_start: usize) -> u32 {
+    (line_start - 1) as u32
 }
 
 /// Parses a raw pattern directly (the public pattern-format entry
@@ -2429,23 +2722,11 @@ fn parse_pattern_public(raw: &[u8]) -> PResult<Vec<Element>> {
     parse_elements(raw, &mut pos, false)
 }
 
-/// The remainder of `line` after its first `n` characters.
-fn skip_chars(line: &str, n: usize) -> &str {
-    // A leading run of ASCII spaces/tabs counts characters 1:1.
-    let leading = line.len() - line.trim_start_matches([' ', '\t']).len();
-    if leading >= n {
-        return &line[n..];
-    }
-    match line.char_indices().nth(n) {
-        Some((offset, _)) => &line[offset..],
-        None => "",
-    }
-}
-
 /// `id = pattern` / `-term = pattern`: ids are
 /// `-?[A-Za-z][A-Za-z0-9_-]*`, one optional space or tab after `=`.
-/// Returns the id's byte range and the head of the pattern.
-fn id_line(line: &str) -> Option<((u32, u32), &str)> {
+/// Returns the id's byte range (within the line) and the head of the
+/// pattern (its offset within the line).
+fn id_line(line: &str) -> Option<((u32, u32), usize)> {
     let bytes = line.as_bytes();
     let mut i = 0;
     if i < bytes.len() && bytes[i] == b'-' {
@@ -2469,15 +2750,15 @@ fn id_line(line: &str) -> Option<((u32, u32), &str)> {
         if k < bytes.len() && (bytes[k] == b' ' || bytes[k] == b'\t') {
             k += 1;
         }
-        return Some(((0, i as u32), &line[k..]));
+        return Some(((0, i as u32), k));
     }
     None
 }
 
 /// `.attr = value` — matched against the stripped line; only indented
 /// lines may open an attribute section. Returns the attribute name's
-/// byte range (within the stripped line) and the value head.
-fn attr_line(stripped: &str) -> Option<((u32, u32), &str)> {
+/// byte range (within the stripped line) and the value head's offset.
+fn attr_line(stripped: &str) -> Option<((u32, u32), usize)> {
     let bytes = stripped.as_bytes();
     if bytes.first() != Some(&b'.') {
         return None;
@@ -2501,192 +2782,33 @@ fn attr_line(stripped: &str) -> Option<((u32, u32), &str)> {
         if k < bytes.len() && (bytes[k] == b' ' || bytes[k] == b'\t') {
             k += 1;
         }
-        return Some(((1, i as u32), &stripped[k..]));
+        return Some(((1, i as u32), k));
     }
     None
 }
 
-/// Folds a closed block into the draft list; a failed pattern drops
-/// the entry (Junk) with a Parser error recorded.
-fn close_block<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    text: &str,
-    errors: &mut Vec<BundleError>,
-) {
-    if let Some(block) = block.take() {
-        if let Some(draft) = build(block, text, errors) {
-            drafts.push(draft);
-        }
-    }
-}
-
 /// Parses a full resource: the owned text (CR normalized when needed)
-/// plus span messages. Multi-line sections' joined bytes append to
-/// the text after the scan. Junk and degenerate entries record Parser
-/// errors into `errors`.
+/// plus span messages. Junk and degenerate entries record Parser errors
+/// into `errors`.
 fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
-    let mut text = if source.contains('\r') {
-        source.replace("\r\n", "\n").replace('\r', "\n")
+    // The read side: the common case borrows the caller's str; only a
+    // CR-carrying source normalizes into an owned buffer.
+    let normalized;
+    let src: &str = if source.contains('\r') {
+        normalized = source.replace("\r\n", "\n").replace('\r', "\n");
+        &normalized
     } else {
-        source.to_string()
+        source
     };
-    let mut drafts: Vec<DraftMessage> = Vec::with_capacity(64);
-    {
-        let mut block: Option<Block> = None;
-        let mut rest = text.as_str();
-        while let Some((line, remainder)) = next_line(rest) {
-            rest = remainder;
-            // First-byte dispatch: only an id-character line can be an
-            // id line, only a whitespace-led line can be blank or
-            // indented — everything else walks straight to the
-            // junk/continuation branches.
-            let bytes = line.as_bytes();
-            match bytes.first() {
-                None => close_or_continue(&mut block, &mut drafts, rest, text.as_str(), errors),
-                Some(&b'#') => close_block(&mut block, &mut drafts, &text, errors),
-                Some(&b' ') | Some(&b'\t') => {
-                    if is_blank(line) {
-                        close_or_continue(&mut block, &mut drafts, rest, text.as_str(), errors);
-                    } else if block.is_some() {
-                        let current = block.as_mut().expect("block checked above");
-                        let stripped = ruby_strip(line);
-                        if let Some((name, value)) = attr_line(stripped) {
-                            // The name range indexes the stripped
-                            // line; shift it into text coordinates.
-                            let shift =
-                                (stripped.as_ptr() as usize - text.as_ptr() as usize) as u32;
-                            let name = (name.0 + shift, name.1 + shift);
-                            current.open_attr(name, value);
-                        } else {
-                            // Continuation: indented lines.
-                            current.push_line(line);
-                        }
-                    } else if block.as_ref().map_or(false, |current| current.unbalanced()) {
-                        block.as_mut().expect("block checked above").push_line(line);
-                    } else {
-                        // Junk outside any message: consumed, recorded
-                        // (the line itself, no Debug formatting).
-                        errors.push(BundleError::parser(line));
-                    }
-                }
-                Some(&c) if c.is_ascii_alphabetic() || c == b'-' => {
-                    if let Some((id, head)) = id_line(line) {
-                        close_block(&mut block, &mut drafts, &text, errors);
-                        // The id range indexes the line; shift into
-                        // text coordinates.
-                        let shift = (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
-                        let id = (id.0 + shift, id.1 + shift);
-                        block = Some(Block::new(id, head));
-                    } else {
-                        continue_or_close(&mut block, &mut drafts, line, &text, errors);
-                    }
-                }
-                Some(_) => continue_or_close(&mut block, &mut drafts, line, &text, errors),
-            }
-        }
-        close_block(&mut block, &mut drafts, &text, errors);
+    Machine {
+        src,
+        text: src.to_string(),
+        messages: Vec::with_capacity(64),
+        errors,
+        block: None,
+        pending_blank: false,
     }
-    // Append pass: joined sections land at the end of the text.
-    let mut messages = Vec::with_capacity(drafts.len());
-    for draft in drafts {
-        let DraftMessage { id, value, attrs } = draft;
-        let value = value.map(|pattern| resolve_pattern(pattern, &mut text));
-        let attrs = attrs
-            .into_iter()
-            .map(|(name, pattern)| (name, resolve_pattern(pattern, &mut text)))
-            .collect();
-        messages.push(SpanMessage { id, value, attrs });
-    }
-    Resource { text, messages }
-}
-
-/// A blank line interior to a message block is pushed into it; a
-/// blank line with no block or no continuation closes the block.
-fn close_or_continue<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    rest: &str,
-    text: &str,
-    errors: &mut Vec<BundleError>,
-) {
-    if block.is_none() {
-        close_block(block, drafts, text, errors);
-        return;
-    }
-    // Lookahead: the blank line is interior to the block when a later
-    // line continues it (indented, or the pattern is still
-    // unbalanced); otherwise the message ends here. The scan borrows
-    // forward without consuming.
-    let interior = {
-        let current = block.as_ref().expect("block checked above");
-        let mut found = None;
-        let mut t = rest;
-        while let Some((next, tail)) = next_line(t) {
-            if is_blank(next) {
-                t = tail;
-            } else {
-                found = Some(next);
-                break;
-            }
-        }
-        match found {
-            Some(next) => next.starts_with(' ') || next.starts_with('\t') || current.unbalanced(),
-            None => false,
-        }
-    };
-    if interior {
-        block.as_mut().expect("block checked above").push_line("");
-    } else {
-        close_block(block, drafts, text, errors);
-    }
-}
-
-/// A non-blank, unindented line continues an unbalanced block, ends a
-/// balanced one (the line itself is junk outside any message), or is
-/// junk with no block at all.
-fn continue_or_close<'a>(
-    block: &mut Option<Block<'a>>,
-    drafts: &mut Vec<DraftMessage>,
-    line: &'a str,
-    text: &str,
-    errors: &mut Vec<BundleError>,
-) {
-    if block.as_ref().map_or(false, |current| current.unbalanced()) {
-        // While the pattern has unbalanced braces, unindented lines
-        // continue it too (a placeable stays open).
-        block.as_mut().expect("block checked above").push_line(line);
-    } else if block.is_some() {
-        close_block(block, drafts, text, errors);
-        // The desc keeps the line itself — no Debug formatting on the
-        // junk-heavy parse path.
-        errors.push(BundleError::parser(line));
-    } else {
-        // Junk outside any message: consumed, recorded.
-        errors.push(BundleError::parser(line));
-    }
-}
-
-/// The next line of `rest` and what follows it — a lazy `split('\n')`
-/// that never materializes the line vector (materializing it dominated
-/// the parse profile: ~970 fat-pointer pushes plus repeated growth).
-/// An exhausted `rest` yields no lines; a final line without a
-/// terminator yields itself and an empty tail.
-fn next_line(rest: &str) -> Option<(&str, &str)> {
-    if rest.is_empty() {
-        return None;
-    }
-    // Lines are short (this corpus averages ~17 bytes), so a plain
-    // byte scan beats memchr's setup per call.
-    let bytes = rest.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'\n' {
-            return Some((&rest[..i], &rest[i + 1..]));
-        }
-        i += 1;
-    }
-    Some((rest, ""))
+    .run()
 }
 
 /// Parser v3 line machine with junk recovery: a message block is its

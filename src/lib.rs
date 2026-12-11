@@ -2565,8 +2565,9 @@ fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
                     } else if block.as_ref().map_or(false, |current| current.unbalanced()) {
                         block.as_mut().expect("block checked above").push_line(line);
                     } else {
-                        // Junk outside any message: consumed, recorded.
-                        errors.push(BundleError::parser(format!("junk line {line:?}")));
+                        // Junk outside any message: consumed, recorded
+                        // (the line itself, no Debug formatting).
+                        errors.push(BundleError::parser(line));
                     }
                 }
                 Some(&c) if c.is_ascii_alphabetic() || c == b'-' => {
@@ -2657,10 +2658,12 @@ fn continue_or_close<'a>(
         block.as_mut().expect("block checked above").push_line(line);
     } else if block.is_some() {
         close_block(block, drafts, text, errors);
-        errors.push(BundleError::parser(format!("junk line {line:?}")));
+        // The desc keeps the line itself — no Debug formatting on the
+        // junk-heavy parse path.
+        errors.push(BundleError::parser(line));
     } else {
         // Junk outside any message: consumed, recorded.
-        errors.push(BundleError::parser(format!("junk line {line:?}")));
+        errors.push(BundleError::parser(line));
     }
 }
 

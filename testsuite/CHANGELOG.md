@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.12](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.12) — 2026-12-12
+
+The parse-error message vectors: `semantics/expected/parse-errors.json` — 40 self-contained raw-pattern cases carrying the reference's exact error text (the wording, the inspect form of an expected character, and the ten-back/twenty-forward CHARACTER context window, multibyte included) plus the argument-grammar value cases (`{ NUMBER(IDENTITY(1)) }` renders `NUMBER()`). The class-only error vectors let three legs drift to "near" where the reference says "at"; this artifact pins the text itself.
+
 ## [v0.1.11](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.11) — 2026-12-11
 
 The punctuation family carries the audit corrections of 2026-12-11. The deu-Latn separator authority no longer cites a fabricated DIN 5008 section number (the enumeration-comma rule stands verified without one); the deu-Latn number-grouping note now records the retrieved DIN practice — quantities with decimals group with spaces (`24 298,412 56`), money amounts with the point (`51.397,30 €`) — beside the CLDR 49 point the renderer follows. The est-Latn profile drops its false engine-overlay baseline: no i18n-et overlay exists in the engines, so the profile is prescribed from ÕS/EKI alone (provenance `prescribed`). The rus-Cyrl quote note records the Rules § 193 nuance: ёлочки are the printed-text marks; лапки are, as a rule, the handwritten convention, serving the nested level in print. The three profile JSONs, the family manifest and the affected lookup digests regenerate; no API change.

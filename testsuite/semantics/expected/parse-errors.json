@@ -1,0 +1,482 @@
+{
+  "nested-call-argument": {
+    "pattern": "{ NUMBER(IDENTITY(1)) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "NUMBER()"
+  },
+  "member-reference-argument": {
+    "pattern": "{ NUMBER($obj.attr) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected , or ) in call arguments at \"UMBER($obj.attr) }\""
+  },
+  "empty-placeable": {
+    "pattern": "{ }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported placeable at \"{ }\""
+  },
+  "number-placeable": {
+    "pattern": "{ 1 }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "1"
+  },
+  "bare-variable": {
+    "pattern": "{ $ }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "identifier expected at \"{ $ }\""
+  },
+  "bad-argument-star": {
+    "pattern": "{ NUMBER(*) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported argument at \"{ NUMBER(*) }\""
+  },
+  "selector-without-arms": {
+    "pattern": "{ $x -> }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "selector arm expected at \"{ $x -> }\""
+  },
+  "selector-unclosed-arm-key": {
+    "pattern": "{ $x -> [one }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unclosed arm key"
+  },
+  "term-dot-identifier": {
+    "pattern": "{ -t. }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "identifier expected at \"{ -t. }\""
+  },
+  "call-argument-missing": {
+    "pattern": "{ NUMBER( }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported argument at \"{ NUMBER( }\""
+  },
+  "call-argument-unterminated": {
+    "pattern": "{ NUMBER($x }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected , or ) in call arguments at \"NUMBER($x }\""
+  },
+  "call-argument-trailing-comma": {
+    "pattern": "{ NUMBER($x, }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported argument at \"UMBER($x, }\""
+  },
+  "call-argument-named-value-missing": {
+    "pattern": "{ NUMBER($x: 1) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected , or ) in call arguments at \" NUMBER($x: 1) }\""
+  },
+  "call-argument-two-positional": {
+    "pattern": "{ NUMBER(1 2) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected , or ) in call arguments at \" NUMBER(1 2) }\""
+  },
+  "call-argument-leading-comma": {
+    "pattern": "{ NUMBER(, ) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported argument at \"{ NUMBER(, ) }\""
+  },
+  "placeable-unclosed": {
+    "pattern": "{ NUMBER($x) ",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected \"}\" at \"UMBER($x) \""
+  },
+  "placeable-double-closed": {
+    "pattern": "{ NUMBER($x)) }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected \"}\" at \"NUMBER($x)) }\""
+  },
+  "variable-attribute-placeable": {
+    "pattern": "{ $x.attr }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected \"}\" at \"{ $x.attr }\""
+  },
+  "junk-in-placeable": {
+    "pattern": "{ foo bar }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected \"}\" at \"{ foo bar }\""
+  },
+  "empty-variant": {
+    "pattern": "{ $x -> *[one] { } }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported placeable at \" *[one] { } }\""
+  },
+  "attribute-access-placeable": {
+    "pattern": "{ .attr }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported placeable at \"{ .attr }\""
+  },
+  "attribute-assignment-placeable": {
+    "pattern": "{ .a = 1 }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported placeable at \"{ .a = 1 }\""
+  },
+  "nested-select-variant-key": {
+    "pattern": "{ $x -> *[one] { [two] b } }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unsupported placeable at \" *[one] { [two] b } \""
+  },
+  "unterminated-string": {
+    "pattern": "{ \"abc }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "unterminated string literal"
+  },
+  "bad-escape": {
+    "pattern": "{ \"a\\qb\" }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "bad escape in string literal"
+  },
+  "bad-unicode-escape-range": {
+    "pattern": "{ \"a\\u{110000}\" }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "bad unicode escape"
+  },
+  "bad-unicode-escape-short": {
+    "pattern": "{ \"a\\u00\" }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "bad unicode escape"
+  },
+  "selector-without-default": {
+    "pattern": "{ $x -> [one] a }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "selector without default arm"
+  },
+  "function-without-arguments": {
+    "pattern": "{ NUMBER }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "function reference requires call arguments"
+  },
+  "message-not-callable": {
+    "pattern": "{ foo() }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "message is not callable"
+  },
+  "term-value-selector": {
+    "pattern": "{ -t -> *[one] a }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "term value may not be a selector"
+  },
+  "multibyte-context": {
+    "pattern": "日本語 { $x -> }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "selector arm expected at \"語 { $x -> }\""
+  },
+  "long-prefix-context": {
+    "pattern": "0123456789abcdefghij { NUMBER($x }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "error": "expected , or ) in call arguments at \"NUMBER($x }\""
+  },
+  "message-reference": {
+    "pattern": "{ foo }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "F"
+  },
+  "term-reference": {
+    "pattern": "{ -t }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "T"
+  },
+  "message-attribute-missing": {
+    "pattern": "{ foo.attr }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "{foo.attr}"
+  },
+  "term-attribute-missing": {
+    "pattern": "{ -t.foo }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "{-t.foo}"
+  },
+  "bare-term-sign": {
+    "pattern": "{ - }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "{-}"
+  },
+  "selector-newline-arm": {
+    "pattern": "{ $x ->\n *[one] a }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "a"
+  },
+  "nested-select": {
+    "pattern": "{ $x -> [one] { $y -> *[other] inner } *[other] outer }",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "inner"
+  }
+}

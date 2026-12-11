@@ -104,14 +104,19 @@ the classes:
 4. **Null-value divergence** — direct format of a no-value message
    ("returns the null value" asserts): the minimal engine raises,
    fluent.js returns null, fluent-rs renders "Foo".
-5. Whole suites `bomb`, `context` and `values_format` exercise error
-   shape and bundle API surface outside the minimal subset.
+5. Whole suites `bomb` and `values_format` exercise error shape
+   outside the minimal subset (`bomb`: partial render + the
+   TooManyPlaceables error shape — rhoella bounds placeables by
+   raising). The `context` suite (bundle API surface: hasMessage,
+   `missing:` asserts, Overriding construction errors) is CLOSED —
+   `Bundle#has_message?`, the construction-error list, and the
+   first-definition-wins rulings below.
 
-At the `v0.1.7` snapshot and later the reference runner counts 154
-asserts passing, 25 skipped (builtins, plural, isolation, null-value
-and transform resolved to zero; whole-suite bomb/context plus the
-upstream fixture skip flags carry the remainder). Every port runner
-must report the same counts against the same pinned snapshot.
+At the `v0.1.9` snapshot and later the reference runner counts 172
+asserts passing, 7 skipped (builtins, plural, isolation, null-value
+and transform resolved to zero; whole-suite bomb plus the upstream
+fixture skip flags carry the remainder). Every port runner must
+report the same counts against the same pinned snapshot.
 
 ## Parity vectors (`semantics/expected/`)
 
@@ -168,9 +173,11 @@ it. Enumerated public surface:
 |---|---|---|
 | `Rhoella.format(pattern, vars = {}, messages = {}, options = {})` | returns String | ad-hoc formatting of a raw pattern; `messages` maps ids to raw pattern strings; `options` carries `use_isolating` (default FALSE — normative publication, no display marks) and `locale` (default "en-US") as a final hash, keeping the vars bag a trailing literal |
 | `Rhoella::Error`, `::ParseError`, `::ResolutionError`, `::FunctionError` | error classes | malformed raw patterns raise `ParseError`; unknown messages/attributes and resolution failures raise `ResolutionError`; invalid registered-function arguments raise `FunctionError` (rendered as the `FN()` fallback); the sealed package cannot serve a request → `CldrError`; rule syntax beyond the RBNF subset → `Rhoella::Rbnf::UnsupportedRuleError` (both propagate — loud, never silently wrong) |
-| `Bundle.new(locales: ["en-US"], functions: Functions::DEFAULT.dup, use_isolating: false, transform: nil)` / `Bundle#add_resource(source)` | returns self | re-adding an id overwrites — last resource wins. `transform` is fluent-rs's bundle-level transform option: a callable applied to the pattern's TEXT elements at format time — never to string literals, number literals, variables, function results or variant keys (the merged text run carries literal spans; only the text spans transform) |
+| `Bundle.new(locales: ["en-US"], functions: Functions::DEFAULT.dup, use_isolating: false, transform: nil)` / `Bundle#add_resource(source)` | returns self | a duplicate message id records an `Overriding` error and the FIRST definition wins (fluent-rs's allowOverrides=false default). `transform` is fluent-rs's bundle-level transform option: a callable applied to the pattern's TEXT elements at format time — never to string literals, number literals, variables, function results or variant keys (the merged text run carries literal spans; only the text spans transform) |
 | `Bundle#messages` | attr_reader | Hash id → Message |
-| `Bundle#register(name, callable)` | returns self | registers a function callable (rendered positional args + named options as strings in, rendered string out); the registry is the only source of function behavior — no hard-coded builtins |
+| `Bundle#register(name, callable)` | returns self | registers a function callable (rendered positional args + named options as strings in, rendered string out); the registry is the only source of function behavior — no hard-coded builtins. A duplicate registration records an `Overriding` error and keeps the first |
+| `Bundle#has_message?(id)` | returns Boolean | public messages only — terms, unknown ids, junk and the degenerate no-value shapes are never present; an entry counts when it carries a parsed value or at least one attribute with a parsed value (a message whose broken attribute was dropped still counts) |
+| `Bundle#errors` | returns Array<Error> | the construction-error list (fluent-rs's bundle errors): `Error(type:, desc:)` records with `type` `"Parser"` (junk lines/entries, broken values, broken attributes — the attribute is dropped, the message keeps its recoverable parts — and the degenerate no-value/no-attribute-value shapes) or `"Overriding"` (duplicate message ids and function registrations). Format-time reference failures are NOT recorded here — the engine falls back to the placeable source form |
 | `Bundle#functions`, `#locales`, `#use_isolating` | attr_readers | the registry starts as `Functions::DEFAULT` (`{"NUMBER" => …}`); locales drive the CLDR plural lookup; isolation defaults OFF (0.1.4: this engine feeds normative publication — see Bundle) |
 | `Rhoella::Functions` | module | `NUMBER` (grouping, half-up rounding, min/max fraction and integer digits — decimal-string math), `SPELLOUT`/`ORDINAL`/`LIST` (the sealed-package CLDR surfaces: RBNF spellout/ordinal, list conjunction) and `DEFAULT` (the default registry hash, all four) |
 | `Rhoella::PluralRules` | module | package-fed compact CLDR rule strings (the sealed data package, cardinal + ordinal tables), no ICU; `category(number, locale, type = :cardinal)` → "zero"/"one"/"two"/"few"/"many"/"other"; `RULES` is the locale-keyed OVERRIDE table (empty by default; an entry wins over the package) |

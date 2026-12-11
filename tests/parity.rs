@@ -258,3 +258,70 @@ fn upstream_conformance() {
         manifest.len()
     );
 }
+
+/// The parse-error message vectors (rhoella-testsuite
+/// semantics/expected/parse-errors.json): the reference's exact error
+/// text — the wording, the inspect form of an expected character, the
+/// ten-back/twenty-forward character window — plus the argument-grammar
+/// value cases. The class-only error vectors above let this core drift
+/// to "near" where the reference says "at" (rhoella-rs#35).
+#[test]
+fn parse_error_messages() {
+    attach_cldr_data();
+    let cases: serde_json::Map<String, serde_json::Value> = serde_json::from_str(
+        &std::fs::read_to_string(format!(
+            "{ROOT}/testsuite/semantics/expected/parse-errors.json"
+        ))
+        .expect("vectors"),
+    )
+    .expect("parse");
+    assert!(!cases.is_empty(), "no parse-error vectors found");
+    let strings = |key: &str, case: &serde_json::Map<String, serde_json::Value>| {
+        case[key]
+            .as_object()
+            .expect("a string map")
+            .iter()
+            .map(|(k, v)| (k.clone(), v.as_str().expect("a string").to_string()))
+            .collect::<HashMap<String, String>>()
+    };
+    for (case_id, case) in &cases {
+        let case = case.as_object().expect("a case");
+        let pattern = case["pattern"].as_str().expect("pattern");
+        // The vectors carry the ad-hoc catalog as raw pattern strings
+        // (the reference's Rhoella.format signature); the core's entry
+        // point takes typed messages, so each value parses as a
+        // one-message resource.
+        let messages: HashMap<String, rhoella::Message> =
+            strings("messages", case)
+                .into_iter()
+                .map(|(id, value)| {
+                    let parsed = rhoella::parse(&format!("{id} = {value}"))
+                        .expect("the vector's catalog values parse")
+                        .into_iter()
+                        .next()
+                        .expect("one message");
+                    (id, parsed)
+                })
+                .collect();
+        let got = match rhoella::format_with_options(
+            pattern,
+            &strings("vars", case),
+            &messages,
+            "en-US",
+            false,
+        ) {
+            Ok(rendered) => rendered,
+            Err(rhoella::FluentError::Parse(message)) => format!("error: {message}"),
+            Err(other) => format!("error: {other}"),
+        };
+        let want = match case.get("error") {
+            Some(error) => format!("error: {}", error.as_str().expect("error text")),
+            None => case["expected"].as_str().expect("rendered value").to_string(),
+        };
+        assert_eq!(got, want, "{case_id}");
+    }
+    println!(
+        "rhoella rust parse-error messages: {} cases match the reference",
+        cases.len()
+    );
+}

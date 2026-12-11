@@ -3,11 +3,12 @@
 //! projectfluent/fluent-rs @ 0f87afb) executed against this crate's
 //! engine. Port of the Ruby reference runner
 //! rhoella/tools/run_behavior.rb — the same fixtures, the same skip
-//! semantics and the same `actual == expected.to_s` comparison, so the
-//! pass/skip counts track the reference's subset (133 pass, 46 skipped
-//! at the pinned SSOT ref).
+//! semantics (the ruled `bomb` divergence plus the upstream fixture
+//! skip flags), the same harness function registry and the same
+//! construction-error check, so the pass/skip counts track the
+//! reference exactly (172 pass, 7 skipped at the v0.1.9 snapshot).
 
-use rhoella::Bundle;
+use rhoella::{Bundle, FluentError};
 use serde::Deserialize;
 use serde_yaml::Value;
 use std::collections::HashMap;
@@ -16,18 +17,11 @@ use std::path::Path;
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"));
 const BEHAVIOR_DIR: &str = "testsuite/upstream/behavior";
 
-// Suites (or suite paths) deliberately outside the minimal subset:
-// * functions_runtime — requires REGISTERED builtins (IDENTITY, NUMBER,
-//   CONCAT); rhoella registers none
-// * isolating — U+2068/U+2069 placeable isolation
-// * bomb — partial render + TooManyPlaceables error shape (rhoella
-//   bounds placeables by raising)
-// * context — bundle API surface (hasMessage, Overriding errors)
-// * values_format — direct attribute-format API variants and the
-//   "{???}" crash shape
-// * select_expression / literals / primitives — plural-category
-//   matching cases (one/other as CLDR categories) are skipped
-//   individually below; exact-match cases run.
+// The one suite deliberately outside the subset: bomb — partial
+// render + TooManyPlaceables error shape (rhoella bounds placeables
+// by raising; the ruling is recorded in RUNTIME-CONTRACT.md).
+const SKIPPED_SUITES: &[&str] = &["bomb"];
+
 // fluent-rs's test harness maps a bundle config's named transform to a
 // probe: the suite's "example" transform replaces every lowercase 'a'
 // with 'A'. The transform applies to text elements only — never to
@@ -36,32 +30,44 @@ const BEHAVIOR_DIR: &str = "testsuite/upstream/behavior";
 const TRANSFORM_PROBES: &[(&str, fn(&str) -> String)] =
     &[("example", |text: &str| text.replace('a', "A"))];
 
-const SKIPPED_SUITES: &[&str] = &[
-    "functions_runtime",
-    "isolating",
-    "bomb",
-    "context",
-    "values_format",
-];
-
-// Registered-builtin cases (IDENTITY/CONCAT/NUMBER with a function
-// registry) are out of the minimal subset: only the unregistered
-// fallback asserts run from the functions suites.
-const BUILTIN_SKIP_MARKERS: &[&str] = &[
-    "can be a positional argument",
-    "accepts strings",
-    "accepts numbers",
-    "accepts entities",
-    "accepts attributes",
-    "accepts variables",
-    "accepts function calls",
-    "the arity",
-];
-
-// Upstream divergence: a direct format of a no-value message raises in
-// the minimal engine, returns null in fluent.js, and renders "Foo" in
-// fluent-rs ("returns the null value").
-const NULL_VALUE_SKIP_MARKERS: &[&str] = &["returns the null value"];
+// The runtime-specific functions the fixtures declare in their bundle
+// config (`bundles: [functions: [...]]`), mirroring the Ruby runner's
+// HARNESS_FUNCTIONS and fluent-rs's test harness. NUMBER ships in the
+// engine's default registry, so a fixture declaring it needs no
+// harness entry (and re-registering would record an Overriding error
+// the fixture does not expect).
+fn harness_function(name: &str) -> Option<std::sync::Arc<rhoella::RhoellaFunction>> {
+    match name {
+        "CONCAT" => Some(std::sync::Arc::new(|args: &[String], _: &HashMap<String, String>| {
+            Ok(args.concat())
+        })),
+        "SUM" => Some(std::sync::Arc::new(|args: &[String], _: &HashMap<String, String>| {
+            let mut total = 0.0f64;
+            for arg in args {
+                match arg.trim().parse::<f64>() {
+                    Ok(number) => total += number,
+                    Err(_) => {
+                        return Err(FluentError::Function("SUM expects numbers".to_string()))
+                    }
+                }
+            }
+            Ok(if total.fract() == 0.0 {
+                format!("{}", total as i64)
+            } else {
+                format!("{total}")
+            })
+        })),
+        "IDENTITY" => Some(std::sync::Arc::new(|args: &[String], _: &HashMap<String, String>| {
+            if args.len() != 1 {
+                return Err(FluentError::Function(
+                    "IDENTITY takes exactly one argument".to_string(),
+                ));
+            }
+            Ok(args[0].clone())
+        })),
+        _ => None,
+    }
+}
 
 #[derive(Deserialize)]
 struct BehaviorDoc {
@@ -76,6 +82,20 @@ struct BundleConfig {
     // The suite's named transform (the harness probe: "example").
     #[serde(default)]
     transform: Option<String>,
+    #[serde(default, rename = "useIsolating")]
+    use_isolating: Option<bool>,
+    #[serde(default)]
+    functions: Vec<String>,
+    // The construction errors the fixture expects (compared as a
+    // multiset of types against `Bundle::errors`).
+    #[serde(default)]
+    errors: Vec<ErrorExpect>,
+}
+
+#[derive(Deserialize, Default, Clone)]
+struct ErrorExpect {
+    #[serde(default, rename = "type")]
+    error_type: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -97,17 +117,26 @@ struct Suite {
 #[derive(Deserialize)]
 struct Resource {
     source: String,
+    #[serde(default)]
+    errors: Vec<ErrorExpect>,
 }
 
 #[derive(Deserialize)]
 struct Test {
     name: String,
     // Some fixtures (literals, select_expression) carry resources per
-    // test and none at the suite level.
+    // test and none at the suite level; a test may also carry its own
+    // bundle config (functions, expected construction errors).
     #[serde(default)]
     resources: Vec<Resource>,
     #[serde(default)]
+    bundles: Vec<BundleConfig>,
+    #[serde(default)]
     asserts: Vec<Assert>,
+    // A test-level `skip:` is honored, exactly like the Ruby runner
+    // (the whole test — its construction check included — is skipped).
+    #[serde(default)]
+    skip: Option<Value>,
 }
 
 #[derive(Deserialize)]
@@ -121,9 +150,11 @@ struct Assert {
     // engine to raise); a present value is compared as a string.
     #[serde(default)]
     value: Value,
-    // Only the ASSERT-level skip is honored, exactly like the Ruby
-    // runner (test-level `skip:` keys in the fixtures are upstream
-    // authoring and are ignored by the runner).
+    // A `missing:` assert checks message presence through
+    // `has_message` (terms and junk are never present).
+    #[serde(default)]
+    missing: Option<bool>,
+    // The assert-level skip flag (upstream authoring).
     #[serde(default)]
     skip: Option<Value>,
     #[serde(default)]
@@ -169,23 +200,16 @@ fn var_string(value: &Value) -> String {
     }
 }
 
-fn skip_assert(path: &str, test_name: &str, assert: &Assert) -> bool {
+fn skip_assert(path: &str, test_skip: &Option<Value>, assert: &Assert) -> bool {
     if SKIPPED_SUITES.iter().any(|suite| path.contains(suite)) {
         return true;
     }
-    if is_truthy(&assert.skip) {
-        return true;
-    }
-    let down = test_name.to_lowercase();
-    BUILTIN_SKIP_MARKERS
-        .iter()
-        .chain(NULL_VALUE_SKIP_MARKERS)
-        .any(|marker| down.contains(marker))
+    is_truthy(test_skip) || is_truthy(&assert.skip)
 }
 
 // Suites nest (suite → suites → ... → resources/tests); collect leaves,
 // merging each scope's bundle config (a suite's `bundles` first entry
-// overrides its parent's).
+// overrides its parent's present fields).
 fn each_leaf(
     suite: &Suite,
     path: &str,
@@ -200,6 +224,15 @@ fn each_leaf(
         }
         if first.transform.is_some() {
             merged.transform = first.transform.clone();
+        }
+        if first.use_isolating.is_some() {
+            merged.use_isolating = first.use_isolating;
+        }
+        if !first.functions.is_empty() {
+            merged.functions = first.functions.clone();
+        }
+        if !first.errors.is_empty() {
+            merged.errors = first.errors.clone();
         }
     }
     match &suite.suites {
@@ -243,81 +276,165 @@ fn upstream_behavior() {
                     // Upstream semantics: each test formats against a
                     // fresh bundle of the suite-level resources plus its
                     // own; the fixture's effective bundle config drives
-                    // the plural-category locale.
+                    // the plural-category locale, the isolation marks,
+                    // the harness functions and the expected
+                    // construction errors. A test-level skip skips the
+                    // whole test (the Ruby runner's upstream class).
                     for test in &leaf.tests {
+                        let test_path = format!("{path}/{}", test.name);
+                        if is_truthy(&test.skip) {
+                            skipped += test.asserts.len();
+                            continue;
+                        }
+                        let mut test_config = config.clone();
+                        if let Some(first) = test.bundles.first() {
+                            if first.locales.is_some() {
+                                test_config.locales = first.locales.clone();
+                            }
+                            if first.transform.is_some() {
+                                test_config.transform = first.transform.clone();
+                            }
+                            if first.use_isolating.is_some() {
+                                test_config.use_isolating = first.use_isolating;
+                            }
+                            if !first.functions.is_empty() {
+                                test_config.functions = first.functions.clone();
+                            }
+                            if !first.errors.is_empty() {
+                                test_config.errors = first.errors.clone();
+                            }
+                        }
+
                         let mut bundle = Bundle::new();
-                        if let Some(locale) = config.locales.as_ref().and_then(|l| l.first()) {
+                        if let Some(locale) = test_config.locales.as_ref().and_then(|l| l.first()) {
                             bundle.set_locale(locale);
                         }
-                        if let Some((_, probe)) = config
+                        if let Some(flag) = test_config.use_isolating {
+                            bundle.set_isolating(flag);
+                        }
+                        for name in &test_config.functions {
+                            // A function the engine already carries is
+                            // declared, not registered — re-registering
+                            // would record an Overriding error.
+                            if bundle.functions().contains_key(name) {
+                                continue;
+                            }
+                            let implementation = harness_function(name)
+                                .unwrap_or_else(|| panic!("no implementation for fixture function {name}"));
+                            bundle.register(name.clone(), implementation);
+                        }
+                        if let Some((_, probe)) = test_config
                             .transform
                             .as_deref()
                             .and_then(|name| TRANSFORM_PROBES.iter().find(|(n, _)| *n == name))
                         {
                             bundle = bundle.with_transform(std::sync::Arc::new(probe));
                         }
-                        for resource in leaf.resources.iter().chain(test.resources.iter()) {
+                        let resources: Vec<&Resource> =
+                            leaf.resources.iter().chain(test.resources.iter()).collect();
+                        for resource in &resources {
                             bundle
                                 .add_resource(&resource.source)
                                 .expect("resource parses (the reference runner would raise too)");
                         }
-                        {
-                            for assert in &test.asserts {
-                                let assert_path = format!("{path}/{}", test.name);
-                                if skip_assert(&assert_path, &test.name, assert) {
-                                    skipped += 1;
-                                    continue;
-                                }
 
-                                let mut vars = HashMap::new();
-                                if let Some(args) = &assert.args {
-                                    for (name, value) in args {
-                                        vars.insert(name.clone(), var_string(value));
+                        // The construction-error list (fluent-rs's bundle
+                        // errors): the resource- and bundle-level
+                        // expectations, compared as a multiset of types.
+                        // A checked construction is not an assert.
+                        let mut expected_errors: Vec<String> = resources
+                            .iter()
+                            .flat_map(|r| {
+                                r.errors
+                                    .iter()
+                                    .map(|e| e.error_type.clone().unwrap_or_default())
+                            })
+                            .chain(
+                                test_config
+                                    .errors
+                                    .iter()
+                                    .map(|e| e.error_type.clone().unwrap_or_default()),
+                            )
+                            .collect();
+                        expected_errors.sort();
+                        let mut actual_errors: Vec<String> =
+                            bundle.errors().iter().map(|e| e.error_type.clone()).collect();
+                        actual_errors.sort();
+                        if actual_errors != expected_errors {
+                            failures.push(format!(
+                                "{test_path}: expected construction errors {expected_errors:?}, got {actual_errors:?}"
+                            ));
+                        }
+
+                        for assert in &test.asserts {
+                            let assert_path = test_path.clone();
+                            if skip_assert(&assert_path, &test.skip, assert) {
+                                skipped += 1;
+                                continue;
+                            }
+
+                            // A `missing:` assert checks message presence
+                            // through `has_message`.
+                            if let Some(missing) = assert.missing {
+                                let actual_missing = !bundle.has_message(&assert.id);
+                                if actual_missing == missing {
+                                    passed += 1;
+                                } else {
+                                    failures.push(format!(
+                                        "{assert_path}: expected missing={missing}, got {actual_missing}"
+                                    ));
+                                }
+                                continue;
+                            }
+
+                            let mut vars = HashMap::new();
+                            if let Some(args) = &assert.args {
+                                for (name, value) in args {
+                                    vars.insert(name.clone(), var_string(value));
+                                }
+                            }
+                            let expected = render_expected(&assert.value);
+                            // A resolution error maps to `nil` (the Ruby
+                            // runner rescues ResolutionError into nil).
+                            let actual = bundle
+                                .format(&assert.id, &vars, assert.attribute.as_deref())
+                                .map_err(|error| {
+                                    // Anything but a resolution failure
+                                    // would crash the reference runner.
+                                    assert_eq!(
+                                        error.kind(),
+                                        "ResolutionError",
+                                        "{assert_path}: unexpected {error}"
+                                    );
+                                    error
+                                })
+                                .ok()
+                                .flatten();
+
+                            match expected {
+                                // Error assert: pass iff the fixture
+                                // records errors (the reference runner
+                                // checks the errors list, not the raise).
+                                None => {
+                                    if assert.errors.as_ref().map_or(false, |e| !e.is_empty()) {
+                                        passed += 1;
+                                    } else {
+                                        failures.push(format!(
+                                            "{assert_path}: expected error, engine resolved"
+                                        ));
                                     }
                                 }
-                                let expected = render_expected(&assert.value);
-                                // A resolution error maps to `nil` (the Ruby
-                                // runner rescues ResolutionError into nil).
-                                let actual = bundle
-                                    .format(&assert.id, &vars, assert.attribute.as_deref())
-                                    .map_err(|error| {
-                                        // Anything but a resolution failure
-                                        // would crash the reference runner.
-                                        assert_eq!(
-                                            error.kind(),
-                                            "ResolutionError",
-                                            "{assert_path}: unexpected {error}"
-                                        );
-                                        error
-                                    })
-                                    .ok()
-                                    .flatten();
-
-                                match expected {
-                                    // Error assert: pass iff the fixture
-                                    // records errors (the reference runner
-                                    // checks the errors list, not the raise).
-                                    None => {
-                                        if assert.errors.as_ref().map_or(false, |e| !e.is_empty()) {
-                                            passed += 1;
-                                        } else {
-                                            failures.push(format!(
-                                                "{assert_path}: expected error, engine resolved"
-                                            ));
-                                        }
-                                    }
-                                    Some(expected) => {
-                                        if actual.as_deref() == Some(expected.as_str()) {
-                                            passed += 1;
-                                        } else {
-                                            let got = actual
-                                                .as_deref()
-                                                .map(|text| format!("{text:?}"))
-                                                .unwrap_or_else(|| "nil".to_string());
-                                            failures.push(format!(
-                                                "{assert_path}: expected {expected:?}, got {got}"
-                                            ));
-                                        }
+                                Some(expected) => {
+                                    if actual.as_deref() == Some(expected.as_str()) {
+                                        passed += 1;
+                                    } else {
+                                        let got = actual
+                                            .as_deref()
+                                            .map(|text| format!("{text:?}"))
+                                            .unwrap_or_else(|| "nil".to_string());
+                                        failures.push(format!(
+                                            "{assert_path}: expected {expected:?}, got {got}"
+                                        ));
                                     }
                                 }
                             }

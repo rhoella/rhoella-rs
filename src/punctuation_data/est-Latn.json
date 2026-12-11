@@ -1,0 +1,219 @@
+{
+  "aliases": [
+    "et",
+    "et-EE",
+    "est"
+  ],
+  "default_variant": "default",
+  "languageCode": "est",
+  "locale": "est-Latn",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Latn",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "ÕS; the engines' current et bytes",
+          "numeral_group_separator": {
+            "forbidden": ",",
+            "mark": " ",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the Estonian decimal comma is document style data (standoc-models `numbers:`), and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "lõpp. Järgmisena",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 mm",
+              "gap": "space"
+            },
+            {
+              "example": "(tekst) „tsitaat“",
+              "gap": "none",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "ÕS: the mõttekriips (U+2013, the thought dash) is spaced on both sides in running text; the sidekriips (the hyphen) joins compound words without spaces",
+          "doubled_is_standard": false,
+          "mark": "–",
+          "spacing": "both",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "ÕS (kolm punkti)",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "ÕS (the colon introduces enumerations and explanations)",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "EVS standard practice (the ISO-style nesting); the engines' current et bytes",
+          "item_separator": ";",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n}."
+            },
+            {
+              "depth": 2,
+              "pattern": "{letter_lower})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ],
+          "note": "The unnumbered dash list (mõttekriips) is the ListHierarchy's unnumbered kind — DocumentStyle data, not a punctuation mark."
+        },
+        "parenthetical": {
+          "authority": "ÕS; the engines' current et bytes",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "ÕS; the engines' current et bytes",
+          "clause": ";",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": ","
+        },
+        "position": {
+          "authority": "conventional Estonian typography",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "ÕS (tsitaadimärgid); CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/et.json) agree — the low-open, high-close German-style ranks",
+          "levels": [
+            {
+              "close": "“",
+              "open": "„",
+              "role": "default"
+            },
+            {
+              "close": "‘",
+              "open": "‚",
+              "role": "nested"
+            }
+          ],
+          "nesting_rule": "outer double („ … “), inner single (‚ … ‘); inside the innermost the doubles return — the ranks alternate"
+        },
+        "range": {
+          "authority": "Estonian practice: ranges take the en dash without spaces (10–20) or « … kuni … » in running text",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "Estonian citation grammar (EVS 831 practice, the references chapter) is owned by the citation style, which reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "ÕS; the engines' current et bytes",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "?"
+          },
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "Estonian standards practice in running text: the comma separates compound identifiers' parts (EVS, osad); the comma is the enumeration mark",
+          "mark": ",",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "Estonian practice (kaldkriips): no spaces around the solidus in abbreviations and word joins (ja/või)",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "Estonian — ÕS and EVS practice and the engines' current et bytes",
+      "provenance": "current_flavour",
+      "source": "the Orthography Dictionary (Õigekeelsussõnaraamat) punctuation chapter, EVS (Eesti Standardikeskus) standard practice, the Estonian flavour i18n overlays; the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/et.json — CLDR 49)"
+    }
+  }
+}

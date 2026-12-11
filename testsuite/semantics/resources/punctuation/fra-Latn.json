@@ -1,0 +1,232 @@
+{
+  "aliases": [
+    "fr",
+    "fr-FR",
+    "fr-CA",
+    "fr-BE",
+    "fr-CH",
+    "fra"
+  ],
+  "default_variant": "default",
+  "languageCode": "fra",
+  "locale": "fra-Latn",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Latn",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "the Journal officiel's espace-insécable rulings; the Lexique; the engines' current fr bytes",
+          "numeral_group_separator": {
+            "forbidden": ",",
+            "mark": " ",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the French decimal comma is document style data (standoc-models `numbers:`), and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "finit. Ensuite",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "word",
+                "high_point"
+              ],
+              "example": "vraiment ? — oui : certainement !",
+              "gap": "no_break_space"
+            },
+            {
+              "example": "« texte »",
+              "gap": "no_break_space",
+              "inside": [
+                "quote"
+              ]
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 mm",
+              "gap": "no_break_space"
+            },
+            {
+              "example": "( texte ) « citation »",
+              "gap": "space",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "the Lexique: the tiret cadratin (U+2014) opens dialogue and marks the incise; the tiret demi-cadratin (U+2013) nests inside it",
+          "doubled_is_standard": false,
+          "mark": "—",
+          "spacing": "both",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "the Lexique (points de suspension)",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "the Lexique (the colon takes a no-break space before it)",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "the Lexique; the ITU-T editing corpus' structured enumerations",
+          "item_separator": ";",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n}."
+            },
+            {
+              "depth": 2,
+              "pattern": "{letter_lower})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ],
+          "note": "The unnumbered dash list (tiret) is the ListHierarchy's unnumbered kind — DocumentStyle data, not a punctuation mark."
+        },
+        "parenthetical": {
+          "authority": "the Lexique; the engines' current fr bytes",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "the Lexique; the engines' current fr bytes",
+          "clause": ";",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": ","
+        },
+        "position": {
+          "authority": "conventional French typography",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "the Lexique (guillemets, espaces insécables à l'intérieur); CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/fr.json) agree",
+          "levels": [
+            {
+              "close": "»",
+              "open": "«",
+              "role": "default"
+            }
+          ],
+          "nesting_rule": "French nests the SAME guillemets abreast (« … « … » … ») per the Lexique; the English “ … ” pair is tolerated in informal electronic text, never in print"
+        },
+        "range": {
+          "authority": "the Lexique: ranges take the tiret demi-cadratin without spaces (10–20) or « de … à … » in running text",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "French citation grammar (NF ISO 690 practice) is owned by the citation style, which reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "the Lexique; the engines' current fr bytes",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "?"
+          },
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "French standards practice in running text: the virgule separates compound identifiers' parts (NF X 50-100, décembre 2019); the comma is the enumeration mark",
+          "mark": ",",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "the Lexique: the barre oblique joins without spaces in word joins and date shorthand (12/03/2024)",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "French — the Lexique and the engines' current fr bytes",
+      "provenance": "current_flavour",
+      "source": "the Lexique des règles typographiques en usage à l'Imprimerie nationale, the Journal officiel's espace-insécable rulings, the French flavour i18n overlays, and the ITU-T editing corpus (an ITU official language); the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/fr.json — CLDR 49)"
+    }
+  }
+}

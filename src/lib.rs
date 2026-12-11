@@ -3474,8 +3474,10 @@ pub mod punctuation_data {
     //! The construct-typed punctuation profiles (the reference's
     //! `Rhoella::Punctuation`).
     pub use crate::punctuation::{
-        canonical_json, locales, profile, profile_digest, variants, verify, ENG_LATN_JSON,
-        JPN_JPAN_JSON, MANIFEST_JSON, ZHO_HANS_JSON, ZHO_HANT_HK_JSON, ZHO_HANT_TW_JSON,
+        canonical_json, locales, profile, profile_digest, variants, verify, ARA_ARAB_JSON,
+        DEU_LATN_JSON, ENG_LATN_JSON, EST_LATN_JSON, FRA_LATN_JSON, JPN_JPAN_JSON,
+        MANIFEST_JSON, RUS_CYRL_JSON, SPA_LATN_JSON, ZHO_HANS_JSON, ZHO_HANT_HK_JSON,
+        ZHO_HANT_TW_JSON,
     };
 }
 

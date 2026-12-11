@@ -1,0 +1,221 @@
+{
+  "aliases": [
+    "de",
+    "de-DE",
+    "de-AT",
+    "de-CH",
+    "deu"
+  ],
+  "default_variant": "default",
+  "languageCode": "deu",
+  "locale": "deu-Latn",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Latn",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "DIN 5008:2020; the engines' current de bytes",
+          "numeral_group_separator": {
+            "forbidden": ",",
+            "mark": ".",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the German decimal comma is document style data (standoc-models de-bsh `numbers:`), and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "endet. Weiter",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 mm",
+              "gap": "space"
+            },
+            {
+              "example": "(Text) „Zitat“",
+              "gap": "none",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "DIN 5008:2020: the Gedankenstrich (Halbgeviertstrich) takes spaces on both sides in running text",
+          "doubled_is_standard": false,
+          "mark": "–",
+          "spacing": "both",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "DIN 5008:2020 (Auslassungspunkte)",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "DIN 5008:2020 (cross-references: „Abschnitt 3“, „Tabelle 3“)",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "DIN 5008:2020 6.5 enumerations; the nautical publications' structured blocks (typed a) … 1. … runs)",
+          "item_separator": ",",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{letter_lower})"
+            },
+            {
+              "depth": 2,
+              "pattern": "{n})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ],
+          "note": "The unnumbered dash list („–“) is the ListHierarchy's unnumbered kind — DocumentStyle data (standoc-models de-bsh), not a punctuation mark."
+        },
+        "parenthetical": {
+          "authority": "DIN 5008:2020; the engines' current de bytes",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "DIN 5008:2020; the engines' current de bytes",
+          "clause": ";",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": ","
+        },
+        "position": {
+          "authority": "conventional German typography",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "DIN 5008:2020 (Anführungszeichen); CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/de.json) agree",
+          "levels": [
+            {
+              "close": "“",
+              "open": "„",
+              "role": "default"
+            },
+            {
+              "close": "‘",
+              "open": "‚",
+              "role": "nested"
+            }
+          ],
+          "nesting_rule": "outer double („ … “), inner single (‚ … ‘); guillemets » … « are the permitted alternative form (DIN 5008)"
+        },
+        "range": {
+          "authority": "DIN 5008:2020: ranges take the Halbgeviertstrich without spaces („10–20“) or „bis“ with spaces („10 bis 20“)",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "German citation grammar (DIN ISO 690:2013 practice) is owned by the citation style, which reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "DIN 5008:2020; the engines' current de bytes",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "?"
+          },
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "German standards practice in running text: the Beistrich separates compound identifiers' parts („DIN 5008, Teil 1“); the enumeration comma is DIN 5008:2020 §5.2's Komma in Aufzählungen",
+          "mark": ",",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "conventional German (DIN 5008: no space around the Schrägstrich in word joins; spaces around it in place/date shorthand)",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "German — DIN 5008:2020 and the engines' current de bytes",
+      "provenance": "current_flavour",
+      "source": "DIN 5008:2020 (Schreib- und Gestaltungsregeln), DIN 1333 (boundary role), the German flavour i18n overlays, and the Nordsee-Handbuch 9. Auflage running text; the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/de.json — CLDR 49), which agrees with DIN 5008:2020"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "aliases": [
+    "ru",
+    "ru-RU",
+    "rus"
+  ],
+  "default_variant": "default",
+  "languageCode": "rus",
+  "locale": "rus-Cyrl",
+  "schema": "rhoella.punctuation/v1",
+  "scriptCode": "Cyrl",
+  "variants": {
+    "default": {
+      "constructs": {
+        "boundary_spacing": {
+          "authority": "the Rules; the engines' current ru bytes",
+          "numeral_group_separator": {
+            "forbidden": ",",
+            "mark": " ",
+            "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the Russian decimal comma is document style data (standoc-models `numbers:`), and the choice stays overridable at the document level."
+          },
+          "rules": [
+            {
+              "between": [
+                "sentence_mark",
+                "next_sentence"
+              ],
+              "example": "конец. Далее",
+              "gap": "space"
+            },
+            {
+              "between": [
+                "numeral",
+                "unit_symbol"
+              ],
+              "example": "25 мм",
+              "gap": "space"
+            },
+            {
+              "example": "(текст) «цитата»",
+              "gap": "none",
+              "inside": [
+                "parenthetical",
+                "quote"
+              ]
+            }
+          ]
+        },
+        "dash": {
+          "authority": "the Rules: the tire (U+2014) is the copula and incise mark, spaced on both sides in running text; dialogue opens with it at line start",
+          "doubled_is_standard": false,
+          "mark": "—",
+          "spacing": "both",
+          "unbreakable": false
+        },
+        "ellipsis": {
+          "authority": "the Rules (многоточие)",
+          "mark": "…",
+          "three_periods": "..."
+        },
+        "emphasis": {
+          "unused": true
+        },
+        "forbidden_marks": [],
+        "label": {
+          "authority": "the Rules (the colon introduces enumerations and explanations)",
+          "colon": ":",
+          "uses": "(introducing, summarizing, salutation)"
+        },
+        "list_marker": {
+          "authority": "the Rules; the ITU-T editing corpus' structured enumerations",
+          "item_separator": ";",
+          "levels": [
+            {
+              "depth": 1,
+              "pattern": "{n}."
+            },
+            {
+              "depth": 2,
+              "pattern": "{letter_lower})"
+            },
+            {
+              "depth": 3,
+              "pattern": "{roman_lower})"
+            }
+          ],
+          "note": "The unnumbered dash list (tire) is the ListHierarchy's unnumbered kind — DocumentStyle data, not a punctuation mark."
+        },
+        "parenthetical": {
+          "authority": "the Rules; the engines' current ru bytes",
+          "levels": [
+            {
+              "close": ")",
+              "open": "(",
+              "role": "default"
+            },
+            {
+              "close": "]",
+              "open": "[",
+              "role": "editorial_insertion"
+            }
+          ],
+          "nesting_avoided": false
+        },
+        "pause": {
+          "authority": "the Rules; the engines' current ru bytes",
+          "clause": ";",
+          "roles": {
+            "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "parallel_clauses": "clause",
+            "word_boundary": "word"
+          },
+          "spacing": "after",
+          "word": ","
+        },
+        "position": {
+          "authority": "conventional Russian typography",
+          "closing_may_not_open_line": "(quote, parenthetical)",
+          "opening_may_not_end_line": "(quote, parenthetical)"
+        },
+        "proper_name": {
+          "unused": true
+        },
+        "quote": {
+          "authority": "the Rules (§ quotes); CLDR 49 delimiters (rhoella-cldr >= 0.2.7 data/delimiters/ru.json) agree — ёлочки primary, лапки nested",
+          "levels": [
+            {
+              "close": "»",
+              "open": "«",
+              "role": "default"
+            },
+            {
+              "close": "“",
+              "open": "„",
+              "role": "nested"
+            }
+          ],
+          "nesting_rule": "outer ёлочки (« … »), inner лапки („ … “); inside лапки the ёлочки return — the ranks alternate outward-in"
+        },
+        "range": {
+          "authority": "Russian practice: ranges take the en dash without spaces (10–20) or « от … до … » in running text",
+          "forms": {
+            "one_char": "–",
+            "short": "-",
+            "wave": "~"
+          },
+          "mark": "–",
+          "roles": {
+            "compound_name": "hyphen",
+            "numeric_range": "en_dash_no_spaces",
+            "related_item_span": "en_dash_no_spaces",
+            "word_internal_join": "hyphen"
+          }
+        },
+        "reference": {
+          "authority": "not a citation standard",
+          "note": "Russian citation grammar (ГОСТ Р 7.0.5 practice) is owned by the citation style, which reads the marks from this profile."
+        },
+        "repetition": {
+          "unused": true
+        },
+        "sentence": {
+          "authority": "the Rules; the engines' current ru bytes",
+          "marks": {
+            "declarative": ".",
+            "exclamatory": "!",
+            "interrogative": "?"
+          },
+          "position": "baseline",
+          "spacing": "after"
+        },
+        "separator": {
+          "authority": "Russian standards practice in running text: the comma separates compound identifiers' parts (ГОСТ Р, разделы); the comma is the enumeration mark",
+          "mark": ",",
+          "uses": "(compound_standard_identifier, title_and_chapter)"
+        },
+        "slash": {
+          "authority": "Russian practice (дробь): no spaces around the solidus in abbreviations and word joins (и/или)",
+          "mark": "/",
+          "position": {
+            "not_at_line_end": true,
+            "not_at_line_start": true
+          }
+        },
+        "title": {
+          "unused": true
+        },
+        "unused_marks": [
+          "。",
+          "，",
+          "、",
+          "；",
+          "：",
+          "？",
+          "！",
+          "（",
+          "）",
+          "「",
+          "」",
+          "『",
+          "』",
+          "【",
+          "】",
+          "〔",
+          "〕",
+          "～",
+          "・",
+          "《",
+          "》",
+          "＿"
+        ]
+      },
+      "label": "Russian — the Rules and the engines' current ru bytes",
+      "provenance": "current_flavour",
+      "source": "the Rules of Russian Orthography and Punctuation (the complete academic edition), the Russian flavour i18n overlays, and the ITU-T editing corpus (an ITU official language); the quotes' basis is the sealed package (rhoella-cldr >= 0.2.7 data/delimiters/ru.json — CLDR 49)"
+    }
+  }
+}

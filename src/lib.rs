@@ -924,8 +924,30 @@ fn skip_placeable_spaces(raw: &[u8], mut pos: usize) -> usize {
 }
 
 fn context(raw: &[u8], pos: usize) -> String {
-    let start = pos.saturating_sub(10);
-    let end = (pos + 20).min(raw.len());
+    // The reference's window is `@raw[[pos - 10, 0].max, 20]`: ten
+    // CHARACTERS back from the position, twenty forward, on character
+    // boundaries — never a byte count (a multibyte context must open
+    // and close on the same characters the reference prints).
+    let pos = pos.min(raw.len());
+    let mut start = pos;
+    let mut back = 0;
+    while start > 0 && back < 10 {
+        start -= 1;
+        while start > 0 && (raw[start] & 0xC0) == 0x80 {
+            start -= 1;
+        }
+        back += 1;
+    }
+    let mut end = start;
+    let mut forward = 0;
+    while end < raw.len() && forward < 20 {
+        let mut step = 1;
+        while end + step < raw.len() && (raw[end + step] & 0xC0) == 0x80 {
+            step += 1;
+        }
+        end += step;
+        forward += 1;
+    }
     format!("{:?}", String::from_utf8_lossy(&raw[start..end]))
 }
 
@@ -938,25 +960,25 @@ fn context(raw: &[u8], pos: usize) -> String {
 /// (the public pattern-format entry point).
 #[derive(Debug, Clone, Copy)]
 enum Fail {
-    /// identifier expected near {}
+    /// identifier expected at {}
     Ident(usize),
-    /// expected {:?} near {}
+    /// expected "x" at {}
     Expected(u8, usize),
     UnterminatedString,
     BadUnicodeEscape,
     BadEscape,
-    /// unsupported placeable near {}
+    /// unsupported placeable at {}
     UnsupportedPlaceable(usize),
-    /// unsupported argument near {}
+    /// unsupported argument at {}
     UnsupportedArgument(usize),
-    /// selector arm expected near {}
+    /// selector arm expected at {}
     SelectorArm(usize),
     SelectorNoDefault,
     UnclosedArmKey,
     TermValueSelector,
     FuncRequiresArgs,
     MessageNotCallable,
-    /// expected , or ) in call arguments near {}
+    /// expected , or ) in call arguments at {}
     ExpectedCommaOrParen(usize),
 }
 
@@ -965,27 +987,27 @@ impl Fail {
     /// bytes the scan was running over.
     fn render(self, raw: &[u8]) -> String {
         match self {
-            Fail::Ident(pos) => format!("identifier expected near {}", context(raw, pos)),
+            Fail::Ident(pos) => format!("identifier expected at {}", context(raw, pos)),
             Fail::Expected(ch, pos) => {
-                format!("expected {:?} near {}", ch as char, context(raw, pos))
+                format!("expected \"{}\" at {}", ch as char, context(raw, pos))
             }
             Fail::UnterminatedString => "unterminated string literal".into(),
             Fail::BadUnicodeEscape => "bad unicode escape".into(),
             Fail::BadEscape => "bad escape in string literal".into(),
             Fail::UnsupportedPlaceable(pos) => {
-                format!("unsupported placeable near {}", context(raw, pos))
+                format!("unsupported placeable at {}", context(raw, pos))
             }
             Fail::UnsupportedArgument(pos) => {
-                format!("unsupported argument near {}", context(raw, pos))
+                format!("unsupported argument at {}", context(raw, pos))
             }
-            Fail::SelectorArm(pos) => format!("selector arm expected near {}", context(raw, pos)),
+            Fail::SelectorArm(pos) => format!("selector arm expected at {}", context(raw, pos)),
             Fail::SelectorNoDefault => "selector without default arm".into(),
             Fail::UnclosedArmKey => "unclosed arm key".into(),
             Fail::TermValueSelector => "term value may not be a selector".into(),
             Fail::FuncRequiresArgs => "function reference requires call arguments".into(),
             Fail::MessageNotCallable => "message is not callable".into(),
             Fail::ExpectedCommaOrParen(pos) => format!(
-                "expected , or ) in call arguments near {}",
+                "expected , or ) in call arguments at {}",
                 context(raw, pos)
             ),
         }

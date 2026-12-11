@@ -4,6 +4,12 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.12](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.12) — 2026-12-11
+
+The line machine parses in one pass (#33): every line is scanned once (its end, indent, blankness and the brace/quote delta in the same loop), blocks and sections live as byte ranges (no line lists), the common-indent minimum folds in as lines join, the interior-blank decision is deferred to the next non-blank line instead of rescanning forward, and each multi-line section's join appends straight into the resource text — one copy, truncated away again when the section fails to parse. The parse surface is byte-identical: the full suite stays green and an A/B dump over the 39-fixture corpus plus 25 edge cases matches the previous parser exactly.
+
+Measured on the upstream junk-heavy corpus (16.4 KB): ~120 → **~98 µs**; criterion `parse/small` 4.29 → **2.87 µs** and `parse/large-400-messages` 181 → **137 µs** (both p = 0.00); against fluent-rs in one process the residual is **~1.5×** (was 1.6×). No API change.
+
 ## [v0.3.11](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.11) — 2026-12-11
 
 The audit corrections wave: the re-embedded `deu-Latn`, `est-Latn` and `rus-Cyrl` profiles carry the 2026-12-11 source audit's four corrections — the deu separator's fabricated DIN section number removed, the deu number-grouping note recording DIN's spaces-for-quantities / points-for-money practice beside the CLDR point, the est profile dropping the false engine-overlay baseline (no i18n-et exists; prescribed from ÕS/EKI), and the rus quote note carrying the Rules § 193 handwritten-vs-printed nuance. Vendors the testsuite snapshot v0.1.11; no API change.

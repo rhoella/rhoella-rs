@@ -4,6 +4,12 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.13](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.13) — 2026-12-12
+
+The parse errors render with the reference's wording and window (#35): every positional message says `at` where the core said `near`, the expected-character message carries the reference's inspect form (`expected "}"`, not `expected '}'`), and the context is the reference's window — ten **characters** back from the position, twenty forward, on character boundaries — where the core opened a byte window ten back and twenty ahead. Day-one port drift, invisible because the error vectors pinned the class and never the message; the Ruby gem's native lane raised different text than its reference on the same malformed pattern.
+
+No behavior change beyond the message text; the Ruby gem's native parity probe (42 malformed-pattern cases against the arbiter through the magnus extension) reports no divergence left, and the message vectors land in the rhoella-testsuite snapshot next.
+
 ## [v0.3.12](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.12) — 2026-12-11
 
 The line machine parses in one pass (#33): every line is scanned once (its end, indent, blankness and the brace/quote delta in the same loop), blocks and sections live as byte ranges (no line lists), the common-indent minimum folds in as lines join, the interior-blank decision is deferred to the next non-blank line instead of rescanning forward, and each multi-line section's join appends straight into the resource text — one copy, truncated away again when the section fails to parse. The parse surface is byte-identical: the full suite stays green and an A/B dump over the 39-fixture corpus plus 25 edge cases matches the previous parser exactly.

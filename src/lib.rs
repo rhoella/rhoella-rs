@@ -277,6 +277,33 @@ impl Default for Store {
     }
 }
 
+/// A construction-error record (the reference's `Bundle::Error`,
+/// fluent-rs's bundle errors): `error_type` is `"Parser"` (junk and
+/// degenerate entries, recorded as the resource parses) or
+/// `"Overriding"` (a duplicate message or function registration — the
+/// first definition wins).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BundleError {
+    pub error_type: String,
+    pub desc: String,
+}
+
+impl BundleError {
+    fn parser(desc: impl Into<String>) -> Self {
+        Self {
+            error_type: "Parser".to_string(),
+            desc: desc.into(),
+        }
+    }
+
+    fn overriding(desc: impl Into<String>) -> Self {
+        Self {
+            error_type: "Overriding".to_string(),
+            desc: desc.into(),
+        }
+    }
+}
+
 #[derive(Default, Clone)]
 pub struct Bundle {
     store: std::cell::RefCell<Store>,
@@ -293,6 +320,16 @@ pub struct Bundle {
     /// numeric SELECT arm (the reference's `locales.first`). `None`
     /// means the default `en-US`.
     locale: Option<std::sync::Arc<str>>,
+    /// The construction-error list. Parser errors record as resources
+    /// parse; Overriding errors record when the id index resolves
+    /// duplicates (the lazy fold — hashing at `add_resource` time cost
+    /// a quarter of the parse profile, so `errors()` forces the fold
+    /// before reading).
+    errors: std::cell::RefCell<Vec<BundleError>>,
+    /// Whether placeables carry the U+2068/U+2069 isolation marks (the
+    /// reference's `use_isolating`, default FALSE — normative
+    /// publication).
+    use_isolating: bool,
 }
 
 /// A registered function callable (the reference:
@@ -345,15 +382,56 @@ impl Bundle {
     }
 
     /// Register a function callable. Registered functions participate
-    /// in call expressions `{ FN($x, opt: "v") }`.
+    /// in call expressions `{ FN($x, opt: "v") }`. A duplicate
+    /// registration records an Overriding error and keeps the first
+    /// definition (fluent-rs semantics).
     pub fn register(
         &mut self,
         name: impl Into<String>,
         callable: std::sync::Arc<RhoellaFunction>,
     ) -> &mut Self {
+        let name = name.into();
+        if self.functions().contains_key(&name) {
+            self.errors.borrow_mut().push(BundleError::overriding(format!(
+                "function {name} is already registered"
+            )));
+            return self;
+        }
         let mut map = self.functions().clone();
-        map.insert(name.into(), callable);
+        map.insert(name, callable);
         self.functions = Some(std::sync::Arc::new(map));
+        self
+    }
+
+    /// The construction-error list (the reference's `Bundle#errors`).
+    /// Reading it resolves the id index first, so a duplicate message
+    /// id is visible here without any format call.
+    pub fn errors(&self) -> std::cell::Ref<'_, Vec<BundleError>> {
+        self.indexed();
+        self.errors.borrow()
+    }
+
+    /// Whether a PUBLIC message is present (the reference's
+    /// `has_message?`, fluent-rs's `has_message`): terms never are, and
+    /// an entry counts only when it carries a parsed value or at least
+    /// one attribute with a parsed value.
+    pub fn has_message(&self, id: &str) -> bool {
+        if id.starts_with('-') {
+            return false;
+        }
+        match self.indexed().get(id) {
+            None => false,
+            Some(message) => {
+                message.pattern.as_ref().is_some_and(|p| !p.is_empty())
+                    || message.attributes.values().any(|p| !p.is_empty())
+            }
+        }
+    }
+
+    /// Sets whether placeables carry the U+2068/U+2069 isolation marks
+    /// (the reference's `use_isolating` option; default FALSE).
+    pub fn set_isolating(&mut self, use_isolating: bool) -> &mut Self {
+        self.use_isolating = use_isolating;
         self
     }
 
@@ -1282,8 +1360,9 @@ fn scan_named(raw: &[u8], start: usize) -> Option<(String, usize)> {
     None
 }
 
-/// Argument values: string/number literals, variables and message
-/// references — parsed to the same element shape as placeables.
+/// Argument values: string/number literals, variables, message
+/// references, member references and nested function calls — parsed to
+/// the same element shape as placeables.
 fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> PResult<Element> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
@@ -1303,6 +1382,18 @@ fn parse_arg_expression(raw: &[u8], pos: &mut usize) -> PResult<Element> {
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_alphabetic() || raw[*pos] == b'-') {
         let name = ident(raw, pos)?;
+        // Function calls nest in arguments ({ IDENTITY(IDENTITY(1)) });
+        // member references resolve ({ IDENTITY(foo.attr) }); a
+        // lowercase callee with parentheses stays Junk via the caller.
+        if is_uppercase(&name) && *pos < raw.len() && raw[*pos] == b'(' {
+            let args = parse_call_arguments(raw, pos)?;
+            return Ok(Element::FuncRef { name, args });
+        }
+        if *pos < raw.len() && raw[*pos] == b'.' {
+            *pos += 1;
+            let attr = ident(raw, pos)?;
+            return Ok(Element::MessageAttr { id: name, attr });
+        }
         return Ok(Element::MessageRef(name));
     }
     Err(Fail::UnsupportedArgument(*pos))
@@ -1864,7 +1955,9 @@ fn scan_named_span(raw: &[u8], start: usize) -> Option<((u32, u32), usize)> {
     None
 }
 
-/// Argument values (span mirror of parse_arg_expression).
+/// Argument values (span mirror of parse_arg_expression): literals,
+/// variables, message references, member references and nested
+/// function calls.
 fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
@@ -1885,6 +1978,21 @@ fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_alphabetic() || raw[*pos] == b'-') {
         let name = ident_span(raw, pos)?;
+        // Function calls nest in arguments ({ IDENTITY(IDENTITY(1)) });
+        // member references resolve ({ IDENTITY(foo.attr) }).
+        let text = &raw[name.0 as usize..name.1 as usize];
+        if is_uppercase(std::str::from_utf8(text).unwrap_or_default())
+            && *pos < raw.len()
+            && raw[*pos] == b'('
+        {
+            let args = parse_call_arguments_span(raw, pos)?;
+            return Ok(SpanElement::FuncRef { name, args });
+        }
+        if *pos < raw.len() && raw[*pos] == b'.' {
+            *pos += 1;
+            let attr = ident_span(raw, pos)?;
+            return Ok(SpanElement::MessageAttr(name.0, name.1, attr.0, attr.1));
+        }
         return Ok(SpanElement::MessageRef(name.0, name.1));
     }
     Err(Fail::UnsupportedArgument(*pos))
@@ -1999,7 +2107,7 @@ fn collect_references(elements: &[Element], refs: &mut Vec<String>) {
             Element::Select {
                 selector,
                 variants,
-                default,
+                default: _,
             } => {
                 collect_references(std::slice::from_ref(selector), refs);
                 for (_, arm) in variants {
@@ -2196,22 +2304,51 @@ struct DraftMessage {
     attrs: Vec<((u32, u32), DraftPattern)>,
 }
 
-/// A block closes into a message when its patterns (value and every
-/// attribute section) parse; a pattern that fails to parse is Junk —
-/// the entry is dropped. An attributes-only message has no value
-/// (upstream NoValue).
-fn build<'a>(block: Block<'a>, text: &str) -> Option<DraftMessage> {
+/// A block closes into a message; junk (a value that fails to parse)
+/// drops the entry, a broken ATTRIBUTE drops just that attribute
+/// (upstream handles partial messages), and the degenerate shapes
+/// upstream rejects are kept but recorded.
+fn build<'a>(
+    block: Block<'a>,
+    text: &str,
+    errors: &mut Vec<BundleError>,
+) -> Option<DraftMessage> {
     let Block {
         id, value, attrs, ..
     } = block;
     let value = value.as_slice();
-    let mut value_pattern = Some(parse_section_span(text, value)?);
+    let id_text = &text[id.0 as usize..id.1 as usize];
+    let mut value_pattern = match parse_section_span(text, value) {
+        Some(pattern) => Some(pattern),
+        None => {
+            errors.push(BundleError::parser(format!("broken value on {id_text}")));
+            return None;
+        }
+    };
     if value.iter().all(|l| is_blank(l)) {
         value_pattern = None;
     }
     let mut attr_patterns = Vec::with_capacity(attrs.len());
     for (name, lines) in &attrs {
-        attr_patterns.push((*name, parse_section_span(text, lines.as_slice())?));
+        match parse_section_span(text, lines.as_slice()) {
+            Some(pattern) => attr_patterns.push((*name, pattern)),
+            None => {
+                let attr_text = &text[name.0 as usize..name.1 as usize];
+                errors.push(BundleError::parser(format!(
+                    "broken attribute .{attr_text} on {id_text}"
+                )));
+            }
+        }
+    }
+    if value_pattern.is_none() && attr_patterns.is_empty() {
+        errors.push(BundleError::parser(format!("no value on {id_text}")));
+    } else if attr_patterns
+        .iter()
+        .any(|(_, pattern)| pattern.elements.is_empty())
+    {
+        errors.push(BundleError::parser(format!(
+            "no attribute value on {id_text}"
+        )));
     }
     Some(DraftMessage {
         id,
@@ -2370,10 +2507,15 @@ fn attr_line(stripped: &str) -> Option<((u32, u32), &str)> {
 }
 
 /// Folds a closed block into the draft list; a failed pattern drops
-/// the entry (Junk).
-fn close_block<'a>(block: &mut Option<Block<'a>>, drafts: &mut Vec<DraftMessage>, text: &str) {
+/// the entry (Junk) with a Parser error recorded.
+fn close_block<'a>(
+    block: &mut Option<Block<'a>>,
+    drafts: &mut Vec<DraftMessage>,
+    text: &str,
+    errors: &mut Vec<BundleError>,
+) {
     if let Some(block) = block.take() {
-        if let Some(draft) = build(block, text) {
+        if let Some(draft) = build(block, text, errors) {
             drafts.push(draft);
         }
     }
@@ -2381,8 +2523,9 @@ fn close_block<'a>(block: &mut Option<Block<'a>>, drafts: &mut Vec<DraftMessage>
 
 /// Parses a full resource: the owned text (CR normalized when needed)
 /// plus span messages. Multi-line sections' joined bytes append to
-/// the text after the scan.
-fn parse_resource(source: &str) -> Resource {
+/// the text after the scan. Junk and degenerate entries record Parser
+/// errors into `errors`.
+fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
     let mut text = if source.contains('\r') {
         source.replace("\r\n", "\n").replace('\r', "\n")
     } else {
@@ -2400,11 +2543,11 @@ fn parse_resource(source: &str) -> Resource {
             // junk/continuation branches.
             let bytes = line.as_bytes();
             match bytes.first() {
-                None => close_or_continue(&mut block, &mut drafts, rest, text.as_str()),
-                Some(&b'#') => close_block(&mut block, &mut drafts, &text),
+                None => close_or_continue(&mut block, &mut drafts, rest, text.as_str(), errors),
+                Some(&b'#') => close_block(&mut block, &mut drafts, &text, errors),
                 Some(&b' ') | Some(&b'\t') => {
                     if is_blank(line) {
-                        close_or_continue(&mut block, &mut drafts, rest, text.as_str());
+                        close_or_continue(&mut block, &mut drafts, rest, text.as_str(), errors);
                     } else if block.is_some() {
                         let current = block.as_mut().expect("block checked above");
                         let stripped = ruby_strip(line);
@@ -2421,25 +2564,27 @@ fn parse_resource(source: &str) -> Resource {
                         }
                     } else if block.as_ref().map_or(false, |current| current.unbalanced()) {
                         block.as_mut().expect("block checked above").push_line(line);
+                    } else {
+                        // Junk outside any message: consumed, recorded.
+                        errors.push(BundleError::parser(format!("junk line {line:?}")));
                     }
-                    // else: junk outside any message — consumed.
                 }
                 Some(&c) if c.is_ascii_alphabetic() || c == b'-' => {
                     if let Some((id, head)) = id_line(line) {
-                        close_block(&mut block, &mut drafts, &text);
+                        close_block(&mut block, &mut drafts, &text, errors);
                         // The id range indexes the line; shift into
                         // text coordinates.
                         let shift = (line.as_ptr() as usize - text.as_ptr() as usize) as u32;
                         let id = (id.0 + shift, id.1 + shift);
                         block = Some(Block::new(id, head));
                     } else {
-                        continue_or_close(&mut block, &mut drafts, line, &text);
+                        continue_or_close(&mut block, &mut drafts, line, &text, errors);
                     }
                 }
-                Some(_) => continue_or_close(&mut block, &mut drafts, line, &text),
+                Some(_) => continue_or_close(&mut block, &mut drafts, line, &text, errors),
             }
         }
-        close_block(&mut block, &mut drafts, &text);
+        close_block(&mut block, &mut drafts, &text, errors);
     }
     // Append pass: joined sections land at the end of the text.
     let mut messages = Vec::with_capacity(drafts.len());
@@ -2462,9 +2607,10 @@ fn close_or_continue<'a>(
     drafts: &mut Vec<DraftMessage>,
     rest: &str,
     text: &str,
+    errors: &mut Vec<BundleError>,
 ) {
     if block.is_none() {
-        close_block(block, drafts, text);
+        close_block(block, drafts, text, errors);
         return;
     }
     // Lookahead: the blank line is interior to the block when a later
@@ -2491,7 +2637,7 @@ fn close_or_continue<'a>(
     if interior {
         block.as_mut().expect("block checked above").push_line("");
     } else {
-        close_block(block, drafts, text);
+        close_block(block, drafts, text, errors);
     }
 }
 
@@ -2503,15 +2649,19 @@ fn continue_or_close<'a>(
     drafts: &mut Vec<DraftMessage>,
     line: &'a str,
     text: &str,
+    errors: &mut Vec<BundleError>,
 ) {
     if block.as_ref().map_or(false, |current| current.unbalanced()) {
         // While the pattern has unbalanced braces, unindented lines
         // continue it too (a placeable stays open).
         block.as_mut().expect("block checked above").push_line(line);
     } else if block.is_some() {
-        close_block(block, drafts, text);
+        close_block(block, drafts, text, errors);
+        errors.push(BundleError::parser(format!("junk line {line:?}")));
+    } else {
+        // Junk outside any message: consumed, recorded.
+        errors.push(BundleError::parser(format!("junk line {line:?}")));
     }
-    // else: junk outside any message — consumed, parsing continues.
 }
 
 /// The next line of `rest` and what follows it — a lazy `split('\n')`
@@ -2546,7 +2696,8 @@ fn next_line(rest: &str) -> Option<(&str, &str)> {
 /// Parses into the zero-copy span representation, then materializes
 /// the owned `Message` tree (the public contract) in one pass.
 pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
-    let resource = parse_resource(source);
+    let mut sink = Vec::new();
+    let resource = parse_resource(source, &mut sink);
     let mut messages = Vec::with_capacity(resource.messages.len());
     for message in &resource.messages {
         messages.push(materialize_message(&resource.text, message));
@@ -2574,21 +2725,37 @@ impl Bundle {
         // Linear→Indexed fold) must keep accepting resources.
         let indexed = matches!(&*self.store.borrow(), Store::Indexed(_));
         if !indexed {
+            let resource = {
+                let mut errors = self.errors.borrow_mut();
+                parse_resource(source, &mut errors)
+            };
             if let Store::Linear(resources) = &mut *self.store.borrow_mut() {
-                resources.push(parse_resource(source));
+                resources.push(resource);
             } else {
                 unreachable!("not indexed above");
             }
             return Ok(self);
         }
-        // An indexed bundle gains more resources: parse, then fold
-        // them in (insertion order keeps the last-wins overwrite
-        // semantics of the linear fold).
-        let resource = parse_resource(source);
+        // An indexed bundle gains more resources: parse, then fold them
+        // in with the Overriding ruling — the first definition wins, a
+        // duplicate id records an error.
+        let resource = {
+            let mut errors = self.errors.borrow_mut();
+            parse_resource(source, &mut errors)
+        };
         if let Store::Indexed(index) = &mut *self.store.borrow_mut() {
             for message in &resource.messages {
                 let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
-                index.insert(id.to_string(), materialize_message(&resource.text, message));
+                match index.entry(id.to_string()) {
+                    std::collections::hash_map::Entry::Occupied(_) => {
+                        self.errors.borrow_mut().push(BundleError::overriding(format!(
+                            "message {id} is already defined"
+                        )));
+                    }
+                    std::collections::hash_map::Entry::Vacant(slot) => {
+                        slot.insert(materialize_message(&resource.text, message));
+                    }
+                }
             }
         }
         Ok(self)
@@ -2596,17 +2763,31 @@ impl Bundle {
 
     /// The id-keyed index, built from the linear store on first use:
     /// span messages materialize into the owned `Message` tree here.
+    /// The fold applies the Overriding ruling — the first definition
+    /// wins and a duplicate id records an error (resources fold in
+    /// insertion order, so the winner is the same one `add_resource`
+    /// would have kept).
     fn indexed(&self) -> std::cell::Ref<'_, HashMap<String, Message>> {
         {
             let mut store = self.store.borrow_mut();
             if let Store::Linear(resources) = &mut *store {
                 let count: usize = resources.iter().map(|r| r.messages.len()).sum();
                 let mut index = HashMap::with_capacity(count);
+                let mut errors = self.errors.borrow_mut();
                 for resource in resources.drain(..) {
                     let Resource { text, messages } = resource;
                     for message in &messages {
                         let id = &text[message.id.0 as usize..message.id.1 as usize];
-                        index.insert(id.to_string(), materialize_message(&text, message));
+                        match index.entry(id.to_string()) {
+                            std::collections::hash_map::Entry::Occupied(_) => {
+                                errors.push(BundleError::overriding(format!(
+                                    "message {id} is already defined"
+                                )));
+                            }
+                            std::collections::hash_map::Entry::Vacant(slot) => {
+                                slot.insert(materialize_message(&text, message));
+                            }
+                        }
                     }
                 }
                 *store = Store::Indexed(index);
@@ -2691,7 +2872,7 @@ impl Bundle {
             budget: &budget,
             functions: self.functions(),
             locale: self.locale(),
-            use_isolating: false,
+            use_isolating: self.use_isolating,
             transform: self.transform.clone(),
         };
         formatter.format_pattern(pattern, &mut scope, out)?;

@@ -169,8 +169,6 @@ impl Collation {
     /// baked tailoring (rhoella#38). `None` tailoring = the root
     /// comparator (byte-identical keys with the pre-tailoring engine).
     pub fn with_tailoring(root: RootData, tailoring: Option<TailoringData>) -> Self {
-        let mut single: HashMap<u32, Vec<Element>> = HashMap::new();
-        let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
         let tailoring = tailoring.map(|t| build_tailoring(&root.weights, &t));
         let suppress = tailoring.as_ref().map(|t| t.suppress.clone());
         let mut single: HashMap<u32, Vec<Element>> = HashMap::new();

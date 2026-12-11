@@ -273,54 +273,137 @@ fn materialize(mut data: Value, locale: &str) -> Result<Value, FluentError> {
     Ok(data)
 }
 
-fn aliases_of(profile: &Value) -> Vec<String> {
-    profile
-        .get("aliases")
-        .and_then(Value::as_array)
-        .map(|tags| {
-            tags.iter()
-                .filter_map(Value::as_str)
-                .map(str::to_string)
-                .collect()
-        })
-        .unwrap_or_default()
+/// The seal's legacy map (rhoella#102): {legacy tag => profile key},
+/// part of the sealed data. A legacy tag converts WHOLE, with a loud
+/// warning — a Hant tag can never inherit the Simplified mapping.
+fn legacy_map(family: &Family) -> HashMap<String, String> {
+    let mut map = HashMap::new();
+    if let Some(legacy) = family.manifest.get("legacy").and_then(Value::as_object) {
+        for (from, to) in legacy {
+            if let Some(to) = to.as_str() {
+                map.insert(from.clone(), to.to_string());
+            }
+        }
+    }
+    map
 }
 
-fn build_aliases() -> Result<HashMap<String, String>, FluentError> {
+/// The language-level alias: a BCP-47 primary tag (ja, zh, en) to the
+/// profile's ISO 639-2/3 languageCode (jpn, zho, eng), read off the
+/// verified profiles' own aliases.
+fn language_aliases() -> Result<HashMap<String, String>, FluentError> {
     let family = family()?;
-    let mut map = HashMap::new();
-    for locale in family.files.keys() {
-        for tag in aliases_of(load_profile(locale)?) {
-            map.insert(tag, locale.clone());
+    let mut map: HashMap<String, String> = HashMap::new();
+    for key in family.files.keys() {
+        let profile = load_profile(key)?;
+        let language = profile
+            .get("languageCode")
+            .and_then(Value::as_str)
+            .unwrap_or(key);
+        if let Some(aliases) = profile.get("aliases").and_then(Value::as_array) {
+            for tag in aliases.iter().filter_map(Value::as_str) {
+                let primary = tag.replace('_', "-");
+                let primary = primary.split('-').next().unwrap_or(&primary);
+                map.entry(primary.to_string())
+                    .or_insert_with(|| language.to_string());
+            }
         }
+        let primary = key.split('-').next().unwrap_or(key);
+        map.entry(primary.to_string())
+            .or_insert_with(|| language.to_string());
     }
     Ok(map)
 }
 
-fn resolve(locale: &str) -> Result<Option<String>, FluentError> {
+/// The structured component match (rhoella#102). Returns the profile
+/// key or None.
+///
+/// The lanes: an explicit script filters EXACTLY (a script-crossing
+/// request refuses by construction); the country refines first (a
+/// region identifies its tradition — and its script, when the request
+/// names none); a script-less, country-less request resolves only when
+/// the language's candidates agree on one script and one code (jpn →
+/// Jpan; zho alone is ambiguous between Hans and Hant and stays a
+/// named miss).
+fn structured_match(request: &str) -> Result<Option<String>, FluentError> {
     let family = family()?;
-    let normalized = locale.replace('_', "-");
-    let mut aliases: Option<HashMap<String, String>> = None;
-    let mut tags: Vec<&str> = normalized.split('-').collect();
-    while !tags.is_empty() {
-        let candidate = tags.join("-");
-        if family.files.contains_key(&candidate) {
-            return Ok(Some(candidate));
-        }
-        let map = match aliases.as_ref() {
-            Some(map) => map,
-            None => {
-                let built = build_aliases()?;
-                aliases = Some(built);
-                aliases.as_ref().expect("just built")
-            }
-        };
-        if let Some(hit) = map.get(&candidate) {
+    if request.is_empty() {
+        return Ok(None);
+    }
+    let mut tags = request.split('-');
+    let language = tags.next().unwrap_or_default();
+    let rest: Vec<&str> = tags.collect();
+    // ISO 15924 alphabetic scripts are four-letter tags; countries are
+    // two-letter or three-digit tags.
+    let script = rest.iter().copied().find(|t| t.len() == 4);
+    let country = rest.iter().copied().find(|t| {
+        t.len() == 2 || (t.len() == 3 && t.bytes().all(|b| b.is_ascii_digit()))
+    });
+
+    let wanted_language = match language_aliases()?.get(language) {
+        Some(wanted) => wanted.clone(),
+        None => return Ok(None),
+    };
+    let field = |key: &str, name: &str| -> Option<String> {
+        load_profile(key)
+            .ok()
+            .and_then(|profile| {
+                profile
+                    .get(name)
+                    .and_then(Value::as_str)
+                    .map(str::to_string)
+            })
+    };
+    let mut candidates: Vec<String> = family
+        .files
+        .keys()
+        .filter(|key| field(key, "languageCode").as_deref() == Some(wanted_language.as_str()))
+        .cloned()
+        .collect();
+    if let Some(script) = script {
+        candidates.retain(|key| field(key, "scriptCode").as_deref() == Some(script));
+    }
+    if candidates.is_empty() {
+        return Ok(None);
+    }
+
+    if let Some(country) = country {
+        if let Some(hit) = candidates
+            .iter()
+            .find(|key| field(key, "countryCode").as_deref() == Some(country))
+        {
             return Ok(Some(hit.clone()));
         }
-        tags.pop();
     }
-    Ok(None)
+
+    if script.is_none() {
+        let scripts: std::collections::HashSet<String> = candidates
+            .iter()
+            .filter_map(|key| field(key, "scriptCode"))
+            .collect();
+        if scripts.len() == 1 && candidates.len() == 1 {
+            return Ok(Some(candidates[0].clone()));
+        }
+    }
+
+    Ok(None) // ambiguous: the script or the region is undecidable
+}
+
+fn resolve(locale: &str) -> Result<Option<String>, FluentError> {
+    let family = family()?;
+    let key = locale.replace('_', "-");
+    if family.files.contains_key(&key) {
+        return Ok(Some(key));
+    }
+
+    if let Some(legacy) = legacy_map(family).get(&key) {
+        eprintln!(
+            "rhoella: the punctuation profile {key:?} is legacy — resolve {legacy:?} instead (the seal's legacy map)"
+        );
+        return Ok(Some(legacy.clone()));
+    }
+
+    structured_match(&key)
 }
 
 /// The profile set, in manifest order.
@@ -437,7 +520,7 @@ fn resolve_overrides(
                 }
                 out.insert(construct.clone(), merged);
             }
-            Value::Object(structural) => {
+            Value::Object(_) => {
                 out.insert(construct.clone(), deep_merge(&construct_data, value));
             }
             other => {

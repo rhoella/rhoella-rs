@@ -820,3 +820,52 @@ pub fn spellout(number: i128, locale: &str, ruleset: &str) -> Result<String, Flu
 pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
     format_rbnf(number, locale, ruleset, "ordinal")
 }
+
+/// The RBNF discovery surface: the locale's public rulesets — the baked
+/// groups' single-`%` entries with the prefix stripped, the names
+/// spellout / ordinal accept — and the roles map as bare ruleset names
+/// (the bake's citation cardinal/ordinal). Private `%%` rulesets stay
+/// out: mid-word glue that renders nonsense on direct entry. A locale
+/// the package lacks is a CldrError.
+pub fn rbnf_rulesets(locale: &str) -> Result<Value, FluentError> {
+    let artifact = rbnf(locale)?.ok_or_else(|| cldr_error(no_locale_message(locale, "rbnf")))?;
+
+    let mut roles = serde_json::Map::new();
+    if let Some(map) = artifact.get("roles").and_then(|value| value.as_object()) {
+        for (role, path) in map {
+            // A role the bake could not resolve is null (12 locales
+            // carry no spellout-ordinal) — the table mirrors the null.
+            let name = match path.as_str() {
+                Some(path) => {
+                    let name = path.rsplit('/').next().unwrap_or(path);
+                    name.strip_prefix('%').unwrap_or(name)
+                }
+                None => {
+                    roles.insert(role.clone(), Value::Null);
+                    continue;
+                }
+            };
+            roles.insert(role.clone(), Value::String(name.to_string()));
+        }
+    }
+
+    let mut names: Vec<Value> = Vec::new();
+    for group_name in ["OrdinalRules", "SpelloutRules"] {
+        if let Some(group) = artifact.get(group_name).and_then(|value| value.as_object()) {
+            for key in group.keys() {
+                if key.starts_with("%%") {
+                    continue;
+                }
+                let name = key.strip_prefix('%').unwrap_or(key);
+                if !names.iter().any(|value| value.as_str() == Some(name)) {
+                    names.push(Value::String(name.to_string()));
+                }
+            }
+        }
+    }
+
+    let mut table = serde_json::Map::new();
+    table.insert("roles".to_string(), Value::Object(roles));
+    table.insert("rulesets".to_string(), Value::Array(names));
+    Ok(Value::Object(table))
+}

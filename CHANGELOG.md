@@ -4,6 +4,12 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.14](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.14) — 2026-12-12
+
+A surrogate pair straddling adjacent placeables now pairs: `{"\uD83D"}{"\uDE02"}` renders the astral emoji where the core produced two U+FFFD characters (rhoella-rs#38). Fluent literals decode as UTF-16 units and the reference merges adjacent text, so the high surrogate closing one literal pairs with the low surrogate opening the next; the carry machinery already did the pairing, but both parsers flushed the pending run before every placeable, settling the carry at each boundary. The flush now waits for an element — a merged literal extends the run, output order is unchanged, and the call-argument, selector and select-arm paths are untouched. The pure TypeScript and pure Python legs already rendered the emoji; the core and every native lane built on it now match. The Ruby gem's `native_format_data?` guard has kept these patterns off the native path since the binding landed.
+
+The straddle cases join the message vectors at rhoella-testsuite v0.1.13, gating every leg.
+
 ## [v0.3.13](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.13) — 2026-12-12
 
 The parse errors render with the reference's wording and window (#35): every positional message says `at` where the core said `near`, the expected-character message carries the reference's inspect form (`expected "}"`, not `expected '}'`), and the context is the reference's window — ten **characters** back from the position, twenty forward, on character boundaries — where the core opened a byte window ten back and twenty ahead. Day-one port drift, invisible because the error vectors pinned the class and never the message; the Ruby gem's native lane raised different text than its reference on the same malformed pattern.

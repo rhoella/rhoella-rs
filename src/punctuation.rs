@@ -348,23 +348,22 @@ fn structured_match(request: &str) -> Result<Option<String>, FluentError> {
     // ISO 15924 alphabetic scripts are four-letter tags; countries are
     // two-letter or three-digit tags.
     let script = rest.iter().copied().find(|t| t.len() == 4);
-    let country = rest.iter().copied().find(|t| {
-        t.len() == 2 || (t.len() == 3 && t.bytes().all(|b| b.is_ascii_digit()))
-    });
+    let country = rest
+        .iter()
+        .copied()
+        .find(|t| t.len() == 2 || (t.len() == 3 && t.bytes().all(|b| b.is_ascii_digit())));
 
     let wanted_language = match language_aliases()?.get(language) {
         Some(wanted) => wanted.clone(),
         None => return Ok(None),
     };
     let field = |key: &str, name: &str| -> Option<String> {
-        load_profile(key)
-            .ok()
-            .and_then(|profile| {
-                profile
-                    .get(name)
-                    .and_then(Value::as_str)
-                    .map(str::to_string)
-            })
+        load_profile(key).ok().and_then(|profile| {
+            profile
+                .get(name)
+                .and_then(Value::as_str)
+                .map(str::to_string)
+        })
     };
     let mut candidates: Vec<String> = family
         .files

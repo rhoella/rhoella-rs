@@ -392,9 +392,11 @@ impl Bundle {
     ) -> &mut Self {
         let name = name.into();
         if self.functions().contains_key(&name) {
-            self.errors.borrow_mut().push(BundleError::overriding(format!(
-                "function {name} is already registered"
-            )));
+            self.errors
+                .borrow_mut()
+                .push(BundleError::overriding(format!(
+                    "function {name} is already registered"
+                )));
             return self;
         }
         let mut map = self.functions().clone();
@@ -1006,10 +1008,9 @@ impl Fail {
             Fail::TermValueSelector => "term value may not be a selector".into(),
             Fail::FuncRequiresArgs => "function reference requires call arguments".into(),
             Fail::MessageNotCallable => "message is not callable".into(),
-            Fail::ExpectedCommaOrParen(pos) => format!(
-                "expected , or ) in call arguments at {}",
-                context(raw, pos)
-            ),
+            Fail::ExpectedCommaOrParen(pos) => {
+                format!("expected , or ) in call arguments at {}", context(raw, pos))
+            }
         }
     }
 }
@@ -2910,9 +2911,11 @@ impl Bundle {
                 let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
                 match index.entry(id.to_string()) {
                     std::collections::hash_map::Entry::Occupied(_) => {
-                        self.errors.borrow_mut().push(BundleError::overriding(format!(
-                            "message {id} is already defined"
-                        )));
+                        self.errors
+                            .borrow_mut()
+                            .push(BundleError::overriding(format!(
+                                "message {id} is already defined"
+                            )));
                     }
                     std::collections::hash_map::Entry::Vacant(slot) => {
                         slot.insert(materialize_message(&resource.text, message));
@@ -3634,9 +3637,8 @@ pub mod punctuation_data {
     //! `Rhoella::Punctuation`).
     pub use crate::punctuation::{
         canonical_json, locales, profile, profile_digest, variants, verify, ARA_ARAB_JSON,
-        DEU_LATN_JSON, ENG_LATN_JSON, EST_LATN_JSON, FRA_LATN_JSON, JPN_JPAN_JSON,
-        MANIFEST_JSON, RUS_CYRL_JSON, SPA_LATN_JSON, ZHO_HANS_JSON, ZHO_HANT_HK_JSON,
-        ZHO_HANT_TW_JSON,
+        DEU_LATN_JSON, ENG_LATN_JSON, EST_LATN_JSON, FRA_LATN_JSON, JPN_JPAN_JSON, MANIFEST_JSON,
+        RUS_CYRL_JSON, SPA_LATN_JSON, ZHO_HANS_JSON, ZHO_HANT_HK_JSON, ZHO_HANT_TW_JSON,
     };
 }
 
@@ -3646,7 +3648,7 @@ pub mod cldr_data {
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
         collation_sort_key_cps, delimiters, display_name, list, list_patterns, load_cldr_data,
         locales, number_format, number_symbols, plural_rules, rbnf, release, set_data_dir,
-        spellout, verify,
+        spellout, unit_compound_pattern, unit_name, unit_pattern, verify,
     };
 }
 

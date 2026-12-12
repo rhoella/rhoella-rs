@@ -38,33 +38,37 @@ const TRANSFORM_PROBES: &[(&str, fn(&str) -> String)] =
 // the fixture does not expect).
 fn harness_function(name: &str) -> Option<std::sync::Arc<rhoella::RhoellaFunction>> {
     match name {
-        "CONCAT" => Some(std::sync::Arc::new(|args: &[String], _: &HashMap<String, String>| {
-            Ok(args.concat())
-        })),
-        "SUM" => Some(std::sync::Arc::new(|args: &[String], _: &HashMap<String, String>| {
-            let mut total = 0.0f64;
-            for arg in args {
-                match arg.trim().parse::<f64>() {
-                    Ok(number) => total += number,
-                    Err(_) => {
-                        return Err(FluentError::Function("SUM expects numbers".to_string()))
+        "CONCAT" => Some(std::sync::Arc::new(
+            |args: &[String], _: &HashMap<String, String>| Ok(args.concat()),
+        )),
+        "SUM" => Some(std::sync::Arc::new(
+            |args: &[String], _: &HashMap<String, String>| {
+                let mut total = 0.0f64;
+                for arg in args {
+                    match arg.trim().parse::<f64>() {
+                        Ok(number) => total += number,
+                        Err(_) => {
+                            return Err(FluentError::Function("SUM expects numbers".to_string()))
+                        }
                     }
                 }
-            }
-            Ok(if total.fract() == 0.0 {
-                format!("{}", total as i64)
-            } else {
-                format!("{total}")
-            })
-        })),
-        "IDENTITY" => Some(std::sync::Arc::new(|args: &[String], _: &HashMap<String, String>| {
-            if args.len() != 1 {
-                return Err(FluentError::Function(
-                    "IDENTITY takes exactly one argument".to_string(),
-                ));
-            }
-            Ok(args[0].clone())
-        })),
+                Ok(if total.fract() == 0.0 {
+                    format!("{}", total as i64)
+                } else {
+                    format!("{total}")
+                })
+            },
+        )),
+        "IDENTITY" => Some(std::sync::Arc::new(
+            |args: &[String], _: &HashMap<String, String>| {
+                if args.len() != 1 {
+                    return Err(FluentError::Function(
+                        "IDENTITY takes exactly one argument".to_string(),
+                    ));
+                }
+                Ok(args[0].clone())
+            },
+        )),
         _ => None,
     }
 }
@@ -319,8 +323,9 @@ fn upstream_behavior() {
                             if bundle.functions().contains_key(name) {
                                 continue;
                             }
-                            let implementation = harness_function(name)
-                                .unwrap_or_else(|| panic!("no implementation for fixture function {name}"));
+                            let implementation = harness_function(name).unwrap_or_else(|| {
+                                panic!("no implementation for fixture function {name}")
+                            });
                             bundle.register(name.clone(), implementation);
                         }
                         if let Some((_, probe)) = test_config
@@ -357,8 +362,11 @@ fn upstream_behavior() {
                             )
                             .collect();
                         expected_errors.sort();
-                        let mut actual_errors: Vec<String> =
-                            bundle.errors().iter().map(|e| e.error_type.clone()).collect();
+                        let mut actual_errors: Vec<String> = bundle
+                            .errors()
+                            .iter()
+                            .map(|e| e.error_type.clone())
+                            .collect();
                         actual_errors.sort();
                         if actual_errors != expected_errors {
                             failures.push(format!(

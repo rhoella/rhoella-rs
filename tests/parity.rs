@@ -141,6 +141,9 @@ const ERROR_RESOURCES: &[(&str, &str)] = &[
         "select-without-default",
         "testsuite/semantics/resources/select-no-default.ftl",
     ),
+    ("unknown-attribute", "testsuite/semantics/resources/core.ftl"),
+    ("missing-attr-reference", "testsuite/semantics/resources/features.ftl"),
+    ("budget-bomb", "testsuite/semantics/resources/bomb.ftl"),
 ];
 
 fn vars_of(value: &serde_json::Value) -> HashMap<String, String> {
@@ -176,12 +179,22 @@ fn run(resource: &str, expected: &serde_json::Value) {
     let vars = vars_of(&expected["vars"]);
     let message = expected["message"].as_str().expect("message id");
 
+    // The optional attribute exercises the reachable ResolutionError;
+    // an error records its CLASS and its MESSAGE — the text is contract
+    // (the parse-error vectors pinned the wording first).
+    let attribute = expected.get("attribute").and_then(|v| v.as_str());
     let mut got = serde_json::Map::new();
     got.insert("message".into(), serde_json::Value::String(message.into()));
     got.insert("vars".into(), expected["vars"].clone());
+    if let Some(attribute) = attribute {
+        got.insert(
+            "attribute".into(),
+            serde_json::Value::String(attribute.into()),
+        );
+    }
     match bundle
         .add_resource(&text)
-        .and_then(|b| b.format(message, &vars, None))
+        .and_then(|b| b.format(message, &vars, attribute))
     {
         Ok(Some(rendered)) => {
             got.insert("expected".into(), serde_json::Value::String(rendered));
@@ -193,6 +206,15 @@ fn run(resource: &str, expected: &serde_json::Value) {
         }
         Err(e) => {
             got.insert("error".into(), serde_json::Value::String(e.kind().into()));
+            // Display is "Kind: message" — the vectors carry the bare text.
+            let rendered = e.to_string();
+            let bare = rendered
+                .strip_prefix(&format!("{}: ", e.kind()))
+                .unwrap_or(&rendered);
+            got.insert(
+                "error_message".into(),
+                serde_json::Value::String(bare.to_string()),
+            );
         }
     }
     assert_eq!(serde_json::Value::Object(got), *expected, "{resource}");

@@ -11,7 +11,9 @@ unsafe impl GlobalAlloc for Counting {
     unsafe fn alloc(&self, l: Layout) -> *mut u8 {
         ALLOCS.fetch_add(1, Ordering::Relaxed);
         BYTES.fetch_add(l.size(), Ordering::Relaxed);
-        if l.size() <= 64 { SMALL.fetch_add(1, Ordering::Relaxed); }
+        if l.size() <= 64 {
+            SMALL.fetch_add(1, Ordering::Relaxed);
+        }
         unsafe { System.alloc(l) }
     }
     unsafe fn dealloc(&self, p: *mut u8, l: Layout) {
@@ -61,8 +63,13 @@ fn main() {
     ALLOCS.store(0, Ordering::Relaxed);
     let _ = rhoella::parse("plain = Just text here.\n");
     let per_plain = ALLOCS.load(Ordering::Relaxed);
-    println!("per message w/ placeable: {} allocs; plain text: {} allocs; <=64B share: {}/{}",
-        per_msg, per_plain, SMALL.load(Ordering::Relaxed), ALLOCS.load(Ordering::Relaxed) + 200 * iters);
+    println!(
+        "per message w/ placeable: {} allocs; plain text: {} allocs; <=64B share: {}/{}",
+        per_msg,
+        per_plain,
+        SMALL.load(Ordering::Relaxed),
+        ALLOCS.load(Ordering::Relaxed) + 200 * iters
+    );
     println!(
         "parse: {:?}/iter  allocs/iter={}  bytes/iter={}  messages={}",
         dt / iters as u32,

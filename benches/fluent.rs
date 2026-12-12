@@ -44,7 +44,9 @@ fn bench_parse(c: &mut Criterion) {
     let large = large_source(200);
     let mut group = c.benchmark_group("parse");
     group.throughput(criterion::Throughput::Bytes(SMALL_SOURCE.len() as u64));
-    group.bench_function("small", |b| b.iter(|| parse(black_box(SMALL_SOURCE)).expect("parses")));
+    group.bench_function("small", |b| {
+        b.iter(|| parse(black_box(SMALL_SOURCE)).expect("parses"))
+    });
     group.throughput(criterion::Throughput::Bytes(large.len() as u64));
     group.bench_function("large-400-messages", |b| {
         b.iter(|| parse(black_box(&large)).expect("parses"))

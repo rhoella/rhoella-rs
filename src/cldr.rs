@@ -608,6 +608,169 @@ fn collation_for(
 /// package. `kind` is "language" / "script" / "territory" (the CLDR
 /// plural table names are accepted too). `None` for a code or locale
 /// the package lacks — the locale-function fallback law.
+// ---- The unit vocabulary (the CLDR units baked into the package) ------
+//
+// The localized vocabulary a renderer needs to localize a measurement:
+// display names, per-plural-category patterns and the compound
+// patterns. The number itself renders on the host (rhoella#36): the
+// core owns the vocabulary and substitutes nothing — a pattern's {0}
+// (and {1}) is the host's to fill. The fallback law holds for LOCALES
+// (None through the subtag ladder); an unknown form, compound or
+// category, and a unit the package does not carry, are loud CldrErrors
+// — there is no English fallback for a missing unit.
+pub const UNIT_FORMS: &[&str] = &["long", "short", "narrow"];
+const UNIT_COMPOUNDS: &[&str] = &["per", "times", "power2", "power3"];
+const COUNTED_COMPOUNDS: &[&str] = &["power2", "power3"];
+const PLURAL_CATEGORIES: &[&str] = &["zero", "one", "two", "few", "many", "other"];
+
+fn unit_form(form: &str) -> Result<&str, FluentError> {
+    if UNIT_FORMS.contains(&form) {
+        Ok(form)
+    } else {
+        Err(cldr_error(format!(
+            "unknown unit form {form:?} (long, short, narrow)"
+        )))
+    }
+}
+
+fn unit_locales() -> Result<Vec<String>, FluentError> {
+    artifact_locale_keys("units")
+}
+
+/// The unit's entry in the resolved locale's artifact — `None` for a
+/// locale the package lacks, a CldrError for a unit it does not carry.
+fn unit_entry(unit: &str, locale: &str, form: &str) -> Result<Option<Value>, FluentError> {
+    let form = unit_form(form)?;
+    let keys = unit_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    match artifact
+        .get("forms")
+        .and_then(|forms| forms.get(form))
+        .and_then(|units| units.get(unit))
+    {
+        Some(entry) => Ok(Some(entry.clone())),
+        None => Err(cldr_error(format!(
+            "no unit {unit:?} in the package (form {form:?}, locale {key:?})"
+        ))),
+    }
+}
+
+/// A count is a NUMBER (a numeric string — the plural category derives
+/// through the package's rules for the locale) or a CATEGORY name a
+/// host that already knows it passes directly.
+fn unit_category(count: &str, locale: &str) -> Result<String, FluentError> {
+    let name = count.trim();
+    let digits = name.strip_prefix('-').unwrap_or(name);
+    let numeric = !digits.is_empty()
+        && digits.split('.').count() <= 2
+        && digits
+            .split('.')
+            .all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()));
+    if numeric {
+        return crate::plural_rules::category(name, locale, "cardinal");
+    }
+    if PLURAL_CATEGORIES.contains(&name) {
+        return Ok(name.to_string());
+    }
+    Err(cldr_error(format!("unknown plural category {count:?}")))
+}
+
+/// The unit's display name ("kilometers") in a locale and form; `None`
+/// for a locale the package lacks.
+pub fn unit_name(unit: &str, locale: &str, form: &str) -> Result<Option<String>, FluentError> {
+    let entry = unit_entry(unit, locale, form)?;
+    Ok(entry
+        .as_ref()
+        .and_then(|entry| entry.get("displayName"))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+/// The unit's pattern for a count ("{0} kilometers"): the count is a
+/// number (the category derives) or a category name; `None` for a
+/// locale the package lacks.
+pub fn unit_pattern(
+    unit: &str,
+    count: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    let entry = unit_entry(unit, locale, form)?;
+    let Some(entry) = entry else {
+        return Ok(None);
+    };
+    let category = unit_category(count, locale)?;
+    let key = resolve(locale, &unit_locales()?).ok_or_else(|| cldr_error("no unit locale"))?;
+    let patterns = entry.get("patterns");
+    let pattern = patterns
+        .and_then(|patterns| patterns.get(&category).or_else(|| patterns.get("other")))
+        .and_then(|pattern| pattern.as_str())
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no {category:?} pattern for unit {unit:?} (locale {key:?})"
+            ))
+        })?;
+    Ok(Some(pattern.to_string()))
+}
+
+/// A compound pattern: per ("{0} per {1}"), times ("{0}-{1}"), power2
+/// ("square {0}") and power3 ("cubic {0}"); the powers carry
+/// per-category forms — pass a count to select one. `None` for a locale
+/// the package lacks.
+pub fn unit_compound_pattern(
+    compound: &str,
+    count: Option<&str>,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    if !UNIT_COMPOUNDS.contains(&compound) {
+        return Err(cldr_error(format!(
+            "unknown unit compound {compound:?} (per, times, power2, power3)"
+        )));
+    }
+    let form = unit_form(form)?;
+    if count.is_some() && !COUNTED_COMPOUNDS.contains(&compound) {
+        return Err(cldr_error(format!(
+            "unit compound {compound:?} takes no count"
+        )));
+    }
+    let keys = unit_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    let table = artifact
+        .get("compound")
+        .and_then(|compound| compound.get(form))
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no unit compound {compound:?} in the package (form {form:?}, locale {key:?})"
+            ))
+        })?;
+    let pattern = match count {
+        None => table.get(compound).and_then(|value| value.as_str()),
+        Some(count) => {
+            let category = unit_category(count, locale)?;
+            let counts = table.get(&format!("{compound}_counts"));
+            let selected = counts
+                .and_then(|counts| counts.get(&category).or_else(|| counts.get("other")))
+                .and_then(|value| value.as_str())
+                .or_else(|| table.get(compound).and_then(|value| value.as_str()));
+            selected
+        }
+    };
+    pattern
+        .map(|pattern| Some(pattern.to_string()))
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no unit compound {compound:?} in the package (form {form:?}, locale {key:?})"
+            ))
+        })
+}
+
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     let table = match kind {
         "language" | "languages" => "languages",

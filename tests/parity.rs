@@ -141,8 +141,14 @@ const ERROR_RESOURCES: &[(&str, &str)] = &[
         "select-without-default",
         "testsuite/semantics/resources/select-no-default.ftl",
     ),
-    ("unknown-attribute", "testsuite/semantics/resources/core.ftl"),
-    ("missing-attr-reference", "testsuite/semantics/resources/features.ftl"),
+    (
+        "unknown-attribute",
+        "testsuite/semantics/resources/core.ftl",
+    ),
+    (
+        "missing-attr-reference",
+        "testsuite/semantics/resources/features.ftl",
+    ),
     ("budget-bomb", "testsuite/semantics/resources/bomb.ftl"),
 ];
 
@@ -313,18 +319,17 @@ fn parse_error_messages() {
         // (the reference's Rhoella.format signature); the core's entry
         // point takes typed messages, so each value parses as a
         // one-message resource.
-        let messages: HashMap<String, rhoella::Message> =
-            strings("messages", case)
-                .into_iter()
-                .map(|(id, value)| {
-                    let parsed = rhoella::parse(&format!("{id} = {value}"))
-                        .expect("the vector's catalog values parse")
-                        .into_iter()
-                        .next()
-                        .expect("one message");
-                    (id, parsed)
-                })
-                .collect();
+        let messages: HashMap<String, rhoella::Message> = strings("messages", case)
+            .into_iter()
+            .map(|(id, value)| {
+                let parsed = rhoella::parse(&format!("{id} = {value}"))
+                    .expect("the vector's catalog values parse")
+                    .into_iter()
+                    .next()
+                    .expect("one message");
+                (id, parsed)
+            })
+            .collect();
         let got = match rhoella::format_with_options(
             pattern,
             &strings("vars", case),
@@ -338,7 +343,10 @@ fn parse_error_messages() {
         };
         let want = match case.get("error") {
             Some(error) => format!("error: {}", error.as_str().expect("error text")),
-            None => case["expected"].as_str().expect("rendered value").to_string(),
+            None => case["expected"]
+                .as_str()
+                .expect("rendered value")
+                .to_string(),
         };
         assert_eq!(got, want, "{case_id}");
     }

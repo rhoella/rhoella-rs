@@ -2,7 +2,8 @@
   "unknown-message": {
     "message": "unknown-message",
     "vars": {},
-    "error": "ResolutionError"
+    "error": "ResolutionError",
+    "error_message": "unknown message \"unknown-message\""
   },
   "cycle-a": {
     "message": "cycle-a",
@@ -22,6 +23,25 @@
   "select-without-default": {
     "message": "bad-select",
     "vars": {},
-    "error": "ResolutionError"
+    "error": "ResolutionError",
+    "error_message": "unknown message \"bad-select\""
+  },
+  "unknown-attribute": {
+    "message": "greeting",
+    "vars": {},
+    "attribute": "no-such-attr",
+    "error": "ResolutionError",
+    "error_message": "unknown attribute \"no-such-attr\" on \"greeting\""
+  },
+  "missing-attr-reference": {
+    "message": "missing-attr-ref",
+    "vars": {},
+    "expected": "See {brand-msg.absent} here."
+  },
+  "budget-bomb": {
+    "message": "boom",
+    "vars": {},
+    "error": "ResolutionError",
+    "error_message": "too many placeables"
   }
 }

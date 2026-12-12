@@ -13,6 +13,7 @@
 # times before it is called a failure, so a manual dispatch right after a
 # publish waits out the lag instead of failing on it.
 
+require "base64"
 require "json"
 require "net/http"
 require "open-uri"
@@ -144,6 +145,45 @@ end
   rescue StandardError => e
     failures << "#{repo}: #{e.message}"
     report << [repo, "-", "-", "-", "FAIL"]
+  end
+end
+
+# --- the native lanes: each extension's core lock tracks the crate ---------
+# The Ruby gem (magnus), the napi crate and the PyO3 crate build against
+# the PUBLISHED core. A lock left behind ships an older core silently:
+# the gem stayed at rhoella 0.3.2 for ten core releases, and its default
+# engine raised ParseError where the reference rendered a value
+# (rhoella/rhoella#132). A release window legitimately leaves a lock a
+# patch or two behind; three or more is drift.
+CORE_LOCK_TOLERANCE = 2
+core_version = with_retries("the core's version on crates.io") do
+  http_json("https://crates.io/api/v1/crates/rhoella")&.dig("crate", "max_version")
+end
+{
+  "rhoella/rhoella" => "Cargo.lock",
+  "rhoella/rhoella-ts" => "Cargo.lock",
+  "rhoella/rhoella-py" => "rust/Cargo.lock",
+}.each do |repo, path|
+  name = repo.split("/").last
+  begin
+    lock = Base64.decode64(gh("repos/#{repo}/contents/#{path}").fetch("content"))
+    locked = lock[/^name = "rhoella"\nversion = "([^"]+)"/, 1]
+    raise "no rhoella package in #{path}" unless locked
+
+    behind = if locked == core_version
+               0
+             elsif locked.split(".").first(2) == core_version.split(".").first(2)
+               core_version.split(".")[2].to_i - locked.split(".")[2].to_i
+             else
+               CORE_LOCK_TOLERANCE + 1
+             end
+    ok = behind <= CORE_LOCK_TOLERANCE
+    failures << "#{name}: #{path} pins rhoella #{locked}, #{behind} releases behind the core's #{core_version}" unless ok
+    report << ["#{name} core lock", path, "rhoella=#{core_version}", "rhoella=#{locked}",
+               ok ? (behind.zero? ? "ok" : "ok (behind by #{behind})") : "FAIL"]
+  rescue StandardError => e
+    failures << "#{repo}: #{e.message}"
+    report << ["#{name} core lock", path, "-", "-", "FAIL"]
   end
 end
 

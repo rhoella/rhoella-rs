@@ -1083,11 +1083,18 @@ fn parse_elements(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<Vec<El
         }
         let ch = raw[*pos];
         if ch == b'{' {
-            flush_run(&mut run, &mut carry, &mut elements);
+            // No flush before the placeable: a merged literal (or a
+            // run of them — adjacent placeables) EXTENDS the text run,
+            // so a surrogate pair straddling two literals pairs the
+            // way the reference merges adjacent text. The flush waits
+            // for an element, which ends the run.
             *pos += 1;
             match parse_placeable(raw, pos, stop_arm, &mut run, &mut carry, &mut scratch)? {
                 Piece::Merged => {}
-                Piece::Element(element) => elements.push(element),
+                Piece::Element(element) => {
+                    flush_run(&mut run, &mut carry, &mut elements);
+                    elements.push(element);
+                }
             }
         } else {
             // Text has no escape sequences (backslash is a literal).
@@ -1808,7 +1815,11 @@ fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<V
             }
         }
         if raw[*pos] == b'{' {
-            flush_run_span(&mut pending, &mut parts, &mut carry, &mut elements);
+            // No flush before the placeable: a merged literal (or a
+            // run of them — adjacent placeables) EXTENDS the text run,
+            // so a surrogate pair straddling two literals pairs the
+            // way the reference merges adjacent text. The flush waits
+            // for an element, which ends the run.
             *pos += 1;
             match parse_placeable_span(
                 raw,
@@ -1820,7 +1831,10 @@ fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<V
                 &mut scratch,
             )? {
                 SpanPiece::Merged => {}
-                SpanPiece::Element(element) => elements.push(element),
+                SpanPiece::Element(element) => {
+                    flush_run_span(&mut pending, &mut parts, &mut carry, &mut elements);
+                    elements.push(element);
+                }
             }
         } else {
             let run_end = text_run_end(raw, *pos, stop_arm);
@@ -1903,7 +1917,8 @@ fn parse_placeable_span(
 }
 
 /// Span mirror of parse_reference. (References never merge into the
-/// pending run: parse_elements_span flushes it before the call.)
+/// pending run: parse_elements_span flushes it when the reference
+/// resolves to an element.)
 fn parse_reference_span(
     raw: &[u8],
     pos: &mut usize,

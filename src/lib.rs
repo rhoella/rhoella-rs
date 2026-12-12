@@ -3647,8 +3647,8 @@ pub mod cldr_data {
     pub use crate::cldr::{
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
         collation_sort_key_cps, delimiters, display_name, list, list_patterns, load_cldr_data,
-        locales, number_format, number_symbols, plural_rules, rbnf, release, set_data_dir,
-        spellout, unit_compound_pattern, unit_name, unit_pattern, verify,
+        locales, number_format, number_symbols, ordinal, plural_rules, rbnf, rbnf_rulesets,
+        release, set_data_dir, spellout, unit_compound_pattern, unit_name, unit_pattern, verify,
     };
 }
 

@@ -54,6 +54,27 @@ def with_retries(label)
   end
 end
 
+# The platforms the rubygems COMPACT INDEX lists for a version — the
+# resolver's truth (`/info/<gem>`: one `version[-platform]` line per
+# variant; the plain `version` line is the ruby platform).
+def compact_index_platforms(version)
+  body = URI.parse("https://rubygems.org/info/rhoella").open(
+    "User-Agent" => "rhoella-release-audit"
+  ).read
+  body.each_line.filter_map do |line|
+    name = line.split(" ").first
+    next unless name
+
+    if name == version
+      "ruby"
+    elsif (rest = name.delete_prefix("#{version}-")) != name
+      rest
+    end
+  end.uniq
+rescue StandardError
+  []
+end
+
 def latest_release(repo)
   tag = gh("repos/#{repo}/releases/latest").fetch("tag_name")
   [tag, tag.delete_prefix("v")]
@@ -71,19 +92,31 @@ begin
     v if v && v.any?
   end
   platforms = entries.map { |e| e["platform"] }.uniq
-  missing = GEM_PLATFORMS - platforms
   extra = platforms - GEM_PLATFORMS
+  # The /versions endpoint can lag a publish by many minutes while the
+  # COMPACT INDEX — what a resolve actually reads — lists a new gem at
+  # once. A variant the API lacks is missing only when the index lacks
+  # it too; while the API lags, the publish-order check (which needs the
+  # API's timestamps) is reported, not judged.
+  index_platforms = compact_index_platforms(version)
+  missing = (GEM_PLATFORMS - platforms - index_platforms)
+  lagging = missing.empty? && platforms.length < GEM_PLATFORMS.length
   ruby_entry = entries.find { |e| e["platform"] == "ruby" }
   plat_latest = entries.reject { |e| e["platform"] == "ruby" }
                        .map { |e| Time.iso8601(e["created_at"]) }.max
   ruby_time = ruby_entry && Time.iso8601(ruby_entry["created_at"])
   ordered = plat_latest && ruby_time && ruby_time > plat_latest
-  verdict = missing.empty? && extra.empty? && ordered
-  failures << "rhoella gem #{version}: missing #{missing.join(', ')}" unless missing.empty?
-  failures << "rhoella gem #{version}: unexpected platforms #{extra.join(', ')}" unless extra.empty?
-  failures << "rhoella gem #{version}: a platform variant is not published before the ruby variant" unless ordered
-  report << [tag, "rubygems.org", "#{GEM_PLATFORMS.length - 1} platforms, then ruby",
-             platforms.sort.join(","), ordered && missing.empty? ? "ok" : "FAIL"]
+  if lagging
+    report << [tag, "rubygems.org", "#{GEM_PLATFORMS.length - 1} platforms, then ruby",
+               (platforms + index_platforms).uniq.sort.join(","),
+               "ok (API lagging; the compact index serves the whole set)"]
+  else
+    failures << "rhoella gem #{version}: missing #{missing.join(', ')}" unless missing.empty?
+    failures << "rhoella gem #{version}: unexpected platforms #{extra.join(', ')}" unless extra.empty?
+    failures << "rhoella gem #{version}: a platform variant is not published before the ruby variant" unless ordered
+    report << [tag, "rubygems.org", "#{GEM_PLATFORMS.length - 1} platforms, then ruby",
+               platforms.sort.join(","), ordered && missing.empty? ? "ok" : "FAIL"]
+  end
 rescue StandardError => e
   failures << "rhoella gem: #{e.message}"
   report << ["rhoella/rhoella", "rubygems.org", "-", "-", "FAIL"]

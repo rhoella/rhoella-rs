@@ -83,7 +83,8 @@
     "vars": {
       "name": "ignored"
     },
-    "error": "ResolutionError"
+    "error": "ResolutionError",
+    "error_message": "unknown message \"escaped\""
   },
   "empty": {
     "message": "empty",

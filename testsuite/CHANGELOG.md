@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.14](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.14) — 2026-12-12
+
+The error vectors pin the MESSAGE, not just the class: every error entry in `core.json` and `errors.json` carries `error_message` beside `error`, and three reachable cases join — an unknown attribute (`unknown attribute "no-such-attr" on "greeting"`), a missing attribute reference (renders its source form) and the budget bomb (`too many placeables`, `resources/bomb.ftl`). The Python leg had been rendering `'single-quoted'` ids where the reference prints `"double"`; the text is contract now.
+
 ## [v0.1.13](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.13) — 2026-12-12
 
 The surrogate-straddle cases join `parse-errors.json`: pairs of UTF-16

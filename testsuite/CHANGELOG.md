@@ -4,6 +4,16 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.13](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.13) — 2026-12-12
+
+The surrogate-straddle cases join `parse-errors.json`: pairs of UTF-16
+surrogate halves split across two adjacent placeables render the astral
+emoji (the reference merges adjacent text; rhoella-rs#38), with the
+lone-surrogate and text-between U+FFFD shapes beside them. The gem's
+native guard kept these patterns off the native lane; the core now
+pairs, and every leg's parity suite consumes the same vectors.
+D83D"}{" DE02"}`-shaped pairs across adjacent placeables render the astral emoji (the reference merges adjacent text; rhoella-rs#38), with the lone-surrogate and text-between U+FFFD shapes beside them. The gem's native guard kept these patterns off the native lane; the core now pairs, and every leg's parity suite consumes the same vectors.
+
 ## [v0.1.12](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.12) — 2026-12-12
 
 The parse-error message vectors: `semantics/expected/parse-errors.json` — 40 self-contained raw-pattern cases carrying the reference's exact error text (the wording, the inspect form of an expected character, and the ten-back/twenty-forward CHARACTER context window, multibyte included) plus the argument-grammar value cases (`{ NUMBER(IDENTITY(1)) }` renders `NUMBER()`). The class-only error vectors let three legs drift to "near" where the reference says "at"; this artifact pins the text itself.

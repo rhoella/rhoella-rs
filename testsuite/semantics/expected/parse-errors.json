@@ -395,6 +395,102 @@
     },
     "error": "expected , or ) in call arguments at \"NUMBER($x }\""
   },
+  "surrogate-straddle-emoji": {
+    "pattern": "{\"\\uD83D\"}{\"\\uDE02\"}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "😂"
+  },
+  "surrogate-straddle-flag": {
+    "pattern": "{\"\\uD83C\"}{\"\\uDFF4\"}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "🏴"
+  },
+  "surrogate-lone-high": {
+    "pattern": "{\"\\uD83D\"}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "�"
+  },
+  "surrogate-text-between": {
+    "pattern": "{\"\\uD83D\"}x{\"\\uDE02\"}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "�x�"
+  },
+  "surrogate-literal-then-text": {
+    "pattern": "{\"\\uD83D\"} end",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "� end"
+  },
+  "surrogate-text-then-literal": {
+    "pattern": "start {\"\\uDE02\"}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "start �"
+  },
+  "surrogate-var-between": {
+    "pattern": "{\"\\uD83D\"}{$x}{\"\\uDE02\"}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "�1�"
+  },
+  "surrogate-select-after-literal": {
+    "pattern": "{\"\\uD83D\"}{$x -> [a] A *[other] O}",
+    "vars": {
+      "x": "1",
+      "obj": "o"
+    },
+    "messages": {
+      "foo": "F",
+      "-t": "T"
+    },
+    "expected": "�O"
+  },
   "message-reference": {
     "pattern": "{ foo }",
     "vars": {

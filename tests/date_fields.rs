@@ -71,5 +71,8 @@ fn the_relative_date_error_contract_is_loud() {
     // (weekday is name-only in CLDR) is loud, never silently empty.
     let error = cldr_data::relative_time_pattern("weekday", "1", "en-US", "future")
         .expect_err("weekday time");
-    assert!(format!("{error}").contains("no future patterns"), "{error}");
+    assert!(
+        format!("{error}").contains("no \"one\" future pattern"),
+        "{error}"
+    );
 }

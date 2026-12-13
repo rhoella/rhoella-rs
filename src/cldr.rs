@@ -1034,15 +1034,9 @@ pub fn relative_time_pattern(
         .ok_or_else(|| cldr_error("no date field locale"))?;
     let table = entry
         .get("relativeTime")
-        .and_then(|time| time.get(direction))
-        .ok_or_else(|| {
-            cldr_error(format!(
-                "no {direction} patterns for field {field:?} (locale {key:?})"
-            ))
-        })?;
+        .and_then(|time| time.get(direction));
     table
-        .get(&category)
-        .or_else(|| table.get("other"))
+        .and_then(|table| table.get(&category).or_else(|| table.get("other")))
         .and_then(|pattern| pattern.as_str())
         .map(str::to_string)
         .map(Some)

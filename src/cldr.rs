@@ -879,6 +879,62 @@ pub fn currency_pattern(
     Ok(Some(pattern.to_string()))
 }
 
+/// The date/time format patterns (cldr-dates-full's gregorian): the
+/// twelve standard patterns (date/time/datetime × full/long/medium/
+/// short) and the availableFormats skeleton map. Rhoella owns the
+/// PATTERNS — a datetime pattern composes date and time through
+/// {1}/{0}, which stay the host's to fill. `None` through the subtag
+/// ladder for a locale the package lacks; loud errors for an unknown
+/// kind or width.
+const DATE_KINDS: [&str; 3] = ["date", "time", "datetime"];
+const DATE_WIDTHS: [&str; 4] = ["full", "long", "medium", "short"];
+
+fn date_format_locales() -> Result<Vec<String>, FluentError> {
+    artifact_locale_keys("date-formats")
+}
+
+/// The standard pattern for a kind and width ("MMMM d, y"); `None` for
+/// a locale the package lacks.
+pub fn date_pattern(locale: &str, kind: &str, format: &str) -> Result<Option<String>, FluentError> {
+    if !DATE_KINDS.contains(&kind) {
+        return Err(cldr_error(format!(
+            "unknown date kind {kind:?} (date, time, datetime)"
+        )));
+    }
+    if !DATE_WIDTHS.contains(&format) {
+        return Err(cldr_error(format!(
+            "unknown date format {format:?} (full, long, medium, short)"
+        )));
+    }
+    let keys = date_format_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("date-formats/{key}.json"))?;
+    Ok(artifact
+        .get("formats")
+        .and_then(|formats| formats.get(kind))
+        .and_then(|formats| formats.get(format))
+        .and_then(|pattern| pattern.as_str())
+        .map(str::to_string))
+}
+
+/// The pattern for a CLDR skeleton ("yMd" → "M/d/y") — ICU's skeleton
+/// API surface. `None` for a skeleton or locale the package lacks (a
+/// lookup miss, not an error).
+pub fn date_skeleton(locale: &str, skeleton: &str) -> Result<Option<String>, FluentError> {
+    let keys = date_format_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("date-formats/{key}.json"))?;
+    Ok(artifact
+        .get("skeletons")
+        .and_then(|skeletons| skeletons.get(skeleton))
+        .and_then(|pattern| pattern.as_str())
+        .map(str::to_string))
+}
+
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     let table = match kind {
         "language" | "languages" => "languages",

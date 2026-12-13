@@ -1,0 +1,4055 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "EEEE, MMMM d, y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "MMMM d, y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "MMM d, y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "M/d/yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "h:mm:ss a zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "h:mm:ss a z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "h:mm:ss a",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "h:mm a",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "en-US",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "M/d/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "MMM d, y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "MMMM d, y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "E, MMM d, y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "en-US",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "EEEE d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "dd/MM/y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fr",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "dd/MM/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "E d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "MM/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fr",
+      "want": "E",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "EEEE, d. MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "d. MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "dd.MM.y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "dd.MM.yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "de",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "d.M.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "d. MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "d. MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "E, d. MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "E, h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "de",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "EEEE, d 'de' MMMM 'de' y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "d 'de' MMMM 'de' y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "d/M/yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "H:mm:ss (zzzz)",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "H:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "H:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "H:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "es",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "d/M/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "d 'de' MMMM 'de' y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "E, d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "H:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "es",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "EEEE d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "dd/MM/yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "it",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "dd/MM/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "E d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "MM/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "it",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "EEEE, d 'de' MMMM 'de' y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "d 'de' MMMM 'de' y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "d 'de' MMM 'de' y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "dd/MM/y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pt",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "dd/MM/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "d 'de' MMM 'de' y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "d 'de' MMMM 'de' y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "E, d 'de' MMM 'de' y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "E, h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "MMM 'de' y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "MM/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pt",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "EEEE d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "dd-MM-y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "nl",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "d-M-y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "E d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "M-y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "nl",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "EEEE d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "y-MM-dd",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "sv",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "y-MM-dd",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "E d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "y-MM",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "sv",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "EEEE 'den' d. MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "d. MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "d. MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "dd.MM.y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "HH.mm.ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "HH.mm.ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "HH.mm.ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "HH.mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "da",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "d.M.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "d. MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "d. MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "E d. MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "h.mm.ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "HH.mm.ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "M.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "d.",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "da",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "cccc d. MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "d. MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "d.M.y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "d.M.y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "H.mm.ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "H.mm.ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "H.mm.ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "H.mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "fi",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "d.M.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "d.M.y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "d. MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "E d.M.y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "h.mm.ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "H.mm.ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "LLL y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "L.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "fi",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "EEEE d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "d/M/yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "h:mm:ss a zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "h:mm:ss a z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "h:mm:ss a",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "h:mm a",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "{1} - {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "{1} - {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "el",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "d/M/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "E d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "LLL y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "el",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "d MMMM y EEEE",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "d.MM.y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "tr",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "d.M.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "d MMM y E",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "a h:mm:ss",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "G MMM y",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "MM/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "tr",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "y年M月d日EEEE",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "y年M月d日",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "y/MM/dd",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "y/MM/dd",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "H時mm分ss秒 zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "H:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "H:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "H:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ja",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "y/M/d",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "y年M月d日",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "y年M月d日",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "y年M月d日(E)",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "aK時 (E)",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "aK:mm:ss",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "H:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "Gy年M月",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "y/M",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "d日",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ja",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "y년 MMMM d일 EEEE",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "y년 MMMM d일",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "y. M. d.",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "yy. M. d.",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "a h시 m분 s초 zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "a h시 m분 s초 z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "a h:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "a h:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ko",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "y/M/d",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "y년 MMM d일",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "y년 MMMM d일",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "y년 MMM d일 (E)",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "E a h시",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "a h:mm:ss",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "G y년 MMM",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "y/M",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "d일",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ko",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "EEEE, d MMMM, y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "d MMMM, y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "d MMM, y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "d/M/yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "{0} {1}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "{0} {1}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "{0} {1}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "vi",
+      "want": "{0} {1}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "d/M/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "d MMM, y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "E, d MMM, y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "h 'giờ' a E",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "vi",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "EEEEที่ d MMMM G y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "d MMMM G y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "d/M/yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "H นาฬิกา mm นาที ss วินาที zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "H นาฬิกา mm นาที ss วินาที z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "HH:mm น.",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "th",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "d/M/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "E d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "MMM G y",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "th",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "y年M月d日EEEE",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "y年M月d日",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "y年M月d日",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "y/M/d",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "zzzz HH:mm:ss",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "z HH:mm:ss",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "zh",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "y/M/d",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "y年M月d日",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "y年M月d日",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "y年M月d日E",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "Eah时",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "ah:mm:ss",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "Gy年M月",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "y/M",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "d日",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "zh",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "EEEE, d MMMM y 'г'.",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "d MMMM y 'г'.",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "d MMM y 'г'.",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "dd.MM.y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ru",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "dd.MM.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "d MMM y 'г'.",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "d MMMM y 'г'.",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "E, d MMM y 'г'.",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "E, h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "LLL y 'г'. G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "MM.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ru",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "EEEE, d MMMM y 'р'.",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "d MMMM y 'р'.",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "d MMM y 'р'.",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "dd.MM.yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "uk",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "dd.MM.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "d MMM y 'р'.",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "d MMMM y 'р'.",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "E, d MMM y 'р'.",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "LLL y 'р'. G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "MM.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "uk",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "EEEE, d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "d MMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "d.MM.y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "HH:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "pl",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "d.MM.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "E, d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "MM.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "pl",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "EEEE, d MMMM y 'г'.",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "d MMMM y 'г'.",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "d MMM y 'г'.",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "d.MM.yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "HH:mm:ss, zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "HH:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "HH:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "HH:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "be",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "d.M.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "d MMMM y 'г'.",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "E, d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "LLL y 'г'. G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "M.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "be",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "EEEE d. MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "d. MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "d. M. y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "dd.MM.yy",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "H:mm:ss, zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "H:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "H:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "H:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "cs",
+      "want": "{1} {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "d. M. y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "d. M. y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "d. MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "E d. M. y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "H:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "LLLL y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "M/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "d.",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "cs",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "EEEE، d MMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "d MMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "dd‏/MM‏/y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "d‏/M‏/y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "h:mm:ss a zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "h:mm:ss a z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "h:mm:ss a",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "h:mm a",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "{1}، {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "{1}، {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "{1}، {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "ar",
+      "want": "{1}، {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "d‏/M‏/y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "d MMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "d MMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "E، d MMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "HH:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "M‏/y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "ar",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "EEEE, d בMMMM y",
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "d בMMMM y",
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "d בMMM y",
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "d.M.y",
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "H:mm:ss zzzz",
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "H:mm:ss z",
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "H:mm:ss",
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "H:mm",
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "he",
+      "want": "{1}, {0}",
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "d.M.y",
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "d בMMM y",
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "d בMMMM y",
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "E, d בMMM y",
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "E h a",
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "h:mm:ss a",
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "H:mm:ss",
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "MMM y G",
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "M.y",
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "d",
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "he",
+      "want": "ccc",
+      "skeleton": "E"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "date",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "date",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "date",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "date",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "time",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "time",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "time",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "time",
+      "width": "short"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "datetime",
+      "width": "full"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "datetime",
+      "width": "long"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "datetime",
+      "width": "medium"
+    },
+    {
+      "kind": "pattern",
+      "locale": "no",
+      "want": null,
+      "date_kind": "datetime",
+      "width": "short"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "yMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "yMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "yMMMMd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "yMMMEd"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "Eh"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "EH"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "Hms"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "GyMMM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "yQ"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "yM"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "d"
+    },
+    {
+      "kind": "skeleton",
+      "locale": "no",
+      "want": null,
+      "skeleton": "E"
+    }
+  ]
+}

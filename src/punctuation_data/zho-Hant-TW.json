@@ -122,6 +122,8 @@
           "quoted_items_take_word_mark": true,
           "roles": {
             "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "itemized_items": "clause_separator",
             "ordinal_after": "word",
             "parallel_clauses": "clause_separator",
             "word_boundary": "word"

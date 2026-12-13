@@ -1,0 +1,535 @@
+{
+  "cldr_release": "49.0.0",
+  "records": {
+    "en-US": {
+      "cldr_release": "49.0.0",
+      "locale": "en-US",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "inherited_from": "en",
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "fr": {
+      "cldr_release": "49.0.0",
+      "locale": "fr",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "de": {
+      "cldr_release": "49.0.0",
+      "locale": "de",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "es": {
+      "cldr_release": "49.0.0",
+      "locale": "es",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 2,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "it": {
+      "cldr_release": "49.0.0",
+      "locale": "it",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 2,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "pt": {
+      "cldr_release": "49.0.0",
+      "locale": "pt",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤ #,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "nl": {
+      "cldr_release": "49.0.0",
+      "locale": "nl",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤ #,##0.00;¤ -#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "sv": {
+      "cldr_release": "49.0.0",
+      "locale": "sv",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "−",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "da": {
+      "cldr_release": "49.0.0",
+      "locale": "da",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "fi": {
+      "cldr_release": "49.0.0",
+      "locale": "fi",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "−",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "el": {
+      "cldr_release": "49.0.0",
+      "locale": "el",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "tr": {
+      "cldr_release": "49.0.0",
+      "locale": "tr",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "%#,##0",
+        "currency": "¤#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "ja": {
+      "cldr_release": "49.0.0",
+      "locale": "ja",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "ko": {
+      "cldr_release": "49.0.0",
+      "locale": "ko",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "vi": {
+      "cldr_release": "49.0.0",
+      "locale": "vi",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": ".",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "th": {
+      "cldr_release": "49.0.0",
+      "locale": "th",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "zh": {
+      "cldr_release": "49.0.0",
+      "locale": "zh",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "¤#,##0.00"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "ru": {
+      "cldr_release": "49.0.0",
+      "locale": "ru",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "uk": {
+      "cldr_release": "49.0.0",
+      "locale": "uk",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "pl": {
+      "cldr_release": "49.0.0",
+      "locale": "pl",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 2,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "be": {
+      "cldr_release": "49.0.0",
+      "locale": "be",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 2,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "cs": {
+      "cldr_release": "49.0.0",
+      "locale": "cs",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ",",
+        "group": " ",
+        "plusSign": "+",
+        "minusSign": "-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0 %",
+        "currency": "#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "ar": {
+      "cldr_release": "49.0.0",
+      "locale": "ar",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "‎+",
+        "minusSign": "‎-",
+        "percentSign": "‎%‎"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "‏#,##0.00 ¤;‏-#,##0.00 ¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "he": {
+      "cldr_release": "49.0.0",
+      "locale": "he",
+      "default_numbering_system": "latn",
+      "symbols": {
+        "decimal": ".",
+        "group": ",",
+        "plusSign": "‎+",
+        "minusSign": "‎-",
+        "percentSign": "%"
+      },
+      "minimum_grouping_digits": 1,
+      "patterns": {
+        "decimal": "#,##0.###",
+        "percent": "#,##0%",
+        "currency": "‏#,##0.00 ‏¤;‏-#,##0.00 ‏¤"
+      },
+      "grouping": {
+        "primary": 3,
+        "secondary": null
+      }
+    },
+    "no": null
+  }
+}

@@ -3646,10 +3646,11 @@ pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
         calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
-        collation_sort_key_cps, currency_name, currency_pattern, currency_symbol, date_pattern,
-        date_skeleton, delimiters, display_name, list, list_patterns, load_cldr_data, locales,
-        number_format, number_symbols, ordinal, plural_rules, rbnf, rbnf_rulesets, release,
-        set_data_dir, spellout, unit_compound_pattern, unit_name, unit_pattern, verify,
+        collation_sort_key_cps, currency_name, currency_pattern, currency_symbol, date_field_name,
+        date_pattern, date_skeleton, delimiters, display_name, list, list_patterns, load_cldr_data,
+        locales, number_format, number_symbols, ordinal, plural_rules, rbnf, rbnf_rulesets,
+        relative_date, relative_time_pattern, release, set_data_dir, spellout,
+        unit_compound_pattern, unit_name, unit_pattern, verify,
     };
 }
 

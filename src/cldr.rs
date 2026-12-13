@@ -935,6 +935,124 @@ pub fn date_skeleton(locale: &str, skeleton: &str) -> Result<Option<String>, Flu
         .map(str::to_string))
 }
 
+/// The relative-date vocabulary (cldr-dates-full's fields): field
+/// display names, the exact relatives, and the future/past
+/// relative-time patterns. Rhoella owns the PATTERNS — a relative-time
+/// pattern's {0} stays the host's to fill. `None` through the subtag
+/// ladder for a locale the package lacks; loud errors for an unknown
+/// field, category or direction; an offset the locale lacks an exact
+/// form for is a lookup miss.
+const DATE_FIELDS: [&str; 9] = [
+    "year", "quarter", "month", "week", "day", "weekday", "hour", "minute", "second",
+];
+const RELATIVE_DIRECTIONS: [&str; 2] = ["future", "past"];
+
+fn date_field_locales() -> Result<Vec<String>, FluentError> {
+    artifact_locale_keys("date-fields")
+}
+
+fn date_field_entry(field: &str, locale: &str) -> Result<Option<Value>, FluentError> {
+    if !DATE_FIELDS.contains(&field) {
+        return Err(cldr_error(format!(
+            "unknown date field {field:?} ({})",
+            DATE_FIELDS.join(", ")
+        )));
+    }
+    let keys = date_field_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("date-fields/{key}.json"))?;
+    let entry = artifact
+        .get("fields")
+        .and_then(|fields| fields.get(field))
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no date field {field:?} in the package (locale {key:?})"
+            ))
+        })?;
+    Ok(Some(entry.clone()))
+}
+
+/// The field's display name ("day" / "jour"); `None` for a locale the
+/// package lacks.
+pub fn date_field_name(field: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    let entry = date_field_entry(field, locale)?;
+    let Some(entry) = entry else {
+        return Ok(None);
+    };
+    entry
+        .get("displayName")
+        .and_then(|name| name.as_str())
+        .map(str::to_string)
+        .map(Some)
+        .ok_or_else(|| {
+            let key = resolve(locale, &date_field_locales().expect("locales")).unwrap_or_default();
+            cldr_error(format!(
+                "no display name for field {field:?} (locale {key:?})"
+            ))
+        })
+}
+
+/// The exact relative for an offset ("yesterday" for day/-1); `None`
+/// for an offset the locale lacks an exact form for (a lookup miss,
+/// like a missing skeleton).
+pub fn relative_date(
+    field: &str,
+    offset: i32,
+    locale: &str,
+) -> Result<Option<String>, FluentError> {
+    let entry = date_field_entry(field, locale)?;
+    Ok(entry
+        .as_ref()
+        .and_then(|entry| entry.get("relative"))
+        .and_then(|relatives| relatives.get(offset.to_string()))
+        .and_then(|text| text.as_str())
+        .map(str::to_string))
+}
+
+/// The relative-time pattern for a count ("{0} days ago"): the count is
+/// a number (the category derives) or a category name; the {0} stays
+/// the host's to fill. `None` for a locale the package lacks.
+pub fn relative_time_pattern(
+    field: &str,
+    count: &str,
+    locale: &str,
+    direction: &str,
+) -> Result<Option<String>, FluentError> {
+    if !RELATIVE_DIRECTIONS.contains(&direction) {
+        return Err(cldr_error(format!(
+            "unknown relative direction {direction:?} (future, past)"
+        )));
+    }
+    let entry = date_field_entry(field, locale)?;
+    let Some(entry) = entry else {
+        return Ok(None);
+    };
+    let category = unit_category(count, locale)?;
+    let key = resolve(locale, &date_field_locales()?)
+        .ok_or_else(|| cldr_error("no date field locale"))?;
+    let table = entry
+        .get("relativeTime")
+        .and_then(|time| time.get(direction))
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no {direction} patterns for field {field:?} (locale {key:?})"
+            ))
+        })?;
+    table
+        .get(&category)
+        .or_else(|| table.get("other"))
+        .and_then(|pattern| pattern.as_str())
+        .map(str::to_string)
+        .map(Some)
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no {category:?} {direction} pattern for field {field:?} (locale {key:?})"
+            ))
+        })
+}
+
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     let table = match kind {
         "language" | "languages" => "languages",

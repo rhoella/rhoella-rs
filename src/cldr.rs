@@ -771,6 +771,114 @@ pub fn unit_compound_pattern(
         })
 }
 
+/// The currency vocabulary (cldr-numbers-full): display names, the
+/// standard and narrow symbols, and the per-plural-category amount
+/// patterns composed as "{0} <name>" — the units family's contract
+/// (the {0} stays the host's to fill). `None` through the subtag ladder
+/// for a locale the package lacks; loud errors for an unknown form or
+/// category and a currency the package does not carry.
+const CURRENCY_FORMS: [&str; 2] = ["standard", "narrow"];
+
+fn currency_locales() -> Result<Vec<String>, FluentError> {
+    artifact_locale_keys("currencies")
+}
+
+fn currency_form(form: &str) -> Result<&str, FluentError> {
+    if CURRENCY_FORMS.contains(&form) {
+        Ok(form)
+    } else {
+        Err(cldr_error(format!(
+            "unknown currency form {form:?} (standard, narrow)"
+        )))
+    }
+}
+
+/// The currency's entry (name / symbol / narrow / patterns); `None` for
+/// a locale the package lacks, loud for a currency it does not carry.
+fn currency_entry(code: &str, locale: &str) -> Result<Option<Value>, FluentError> {
+    let keys = currency_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("currencies/{key}.json"))?;
+    let entry = artifact
+        .get("currencies")
+        .and_then(|currencies| currencies.get(code))
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no currency {code:?} in the package (locale {key:?})"
+            ))
+        })?;
+    Ok(Some(entry.clone()))
+}
+
+/// The currency's display name ("US Dollar" / "dollar des États-Unis")
+/// in a locale; `None` for a locale the package lacks.
+pub fn currency_name(code: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    let entry = currency_entry(code, locale)?;
+    Ok(entry
+        .as_ref()
+        .and_then(|entry| entry.get("name"))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+/// The currency's symbol ("$" / "$US"); `form` selects the narrow symbol
+/// where the locale distinguishes one. CLDR's own fallback laws apply —
+/// a missing narrow symbol resolves to the standard symbol, and a
+/// currency CLDR ships no symbol for (TRY and RUB lost theirs) resolves
+/// to its ISO-4217 code, as ICU does. `None` for a locale the package
+/// lacks.
+pub fn currency_symbol(
+    code: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    let form = currency_form(form)?;
+    let entry = currency_entry(code, locale)?;
+    let Some(entry) = entry else {
+        return Ok(None);
+    };
+    let symbol = if form == "narrow" {
+        entry.get("narrow").or_else(|| entry.get("symbol"))
+    } else {
+        entry.get("symbol")
+    };
+    Ok(Some(
+        symbol
+            .and_then(|symbol| symbol.as_str())
+            .unwrap_or(code)
+            .to_string(),
+    ))
+}
+
+/// The currency's amount pattern for a count ("{0} US dollar"): the
+/// count is a number (the category derives) or a category name; `None`
+/// for a locale the package lacks.
+pub fn currency_pattern(
+    code: &str,
+    count: &str,
+    locale: &str,
+) -> Result<Option<String>, FluentError> {
+    let entry = currency_entry(code, locale)?;
+    let Some(entry) = entry else {
+        return Ok(None);
+    };
+    let category = unit_category(count, locale)?;
+    let key =
+        resolve(locale, &currency_locales()?).ok_or_else(|| cldr_error("no currency locale"))?;
+    let patterns = entry.get("patterns");
+    let pattern = patterns
+        .and_then(|patterns| patterns.get(&category).or_else(|| patterns.get("other")))
+        .and_then(|pattern| pattern.as_str())
+        .ok_or_else(|| {
+            cldr_error(format!(
+                "no {category:?} pattern for currency {code:?} (locale {key:?})"
+            ))
+        })?;
+    Ok(Some(pattern.to_string()))
+}
+
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     let table = match kind {
         "language" | "languages" => "languages",

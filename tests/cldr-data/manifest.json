@@ -856,7 +856,7 @@
       "bytes": 22050
     },
     "delta.json": {
-      "sha256": "6a464328c38597e642f10bbb5bfed1316f8e3b307b2c63a67dc878c29d6ac629",
+      "sha256": "67b82816b339ccf4c618929e87eaca103c3ef8af7236febe8d7060de582d1325",
       "bytes": 3009
     },
     "collation/root.json": {
@@ -2286,6 +2286,394 @@
     "delimiters/manifest.json": {
       "sha256": "aebce6320fbd2bc8a973b891b0632732c37fef2ea7482ace8653e4a121cf6707",
       "bytes": 12341
+    },
+    "currencies/en.json": {
+      "sha256": "5b2e0e2aee188a3277e37e11cea7460209afd0a3e0ba7aa8c1c3e647041b4199",
+      "bytes": 39703
+    },
+    "currencies/ja.json": {
+      "sha256": "628bf8b6013638e7fc6d237f9443dff13083615421e41b8cdd9e2ed1b3f5f11c",
+      "bytes": 33052
+    },
+    "currencies/zh.json": {
+      "sha256": "3e0d3e5c42e4d8eed3bbecefc9cf58c7fa5de40efe0e76500d67dbb56324bd7a",
+      "bytes": 27878
+    },
+    "currencies/zh-Hant.json": {
+      "sha256": "7de5f3c7950e4216ee582cf990fd2a3e633f30e6ea0b86bed77798ac68d85aff",
+      "bytes": 27504
+    },
+    "currencies/fr.json": {
+      "sha256": "7c5b78370be4fd129f7eeca7ca725c3307b18111efb78c6ead388cf50e9f9617",
+      "bytes": 35933
+    },
+    "currencies/de.json": {
+      "sha256": "aefee24805804cfe0ed98e20bdae78a9e86fd4c8eeadb6d8c713fe457bf6a290",
+      "bytes": 36430
+    },
+    "currencies/es.json": {
+      "sha256": "82c5ec60a4af892da7e3bbd23ff646758eeb9912ff78c1bb0c07fcf9dc3f937c",
+      "bytes": 33323
+    },
+    "currencies/ru.json": {
+      "sha256": "c039d983651aa707c81485336216d97e9826192225f168ca9503393d7e67cb1b",
+      "bytes": 60068
+    },
+    "currencies/ar.json": {
+      "sha256": "7d5ed1a7268b666c84442c3de277ad1aa88ad7513b329e4d997c60c46277ad5a",
+      "bytes": 32004
+    },
+    "currencies/ko.json": {
+      "sha256": "88c1e6a7e0b8dbca580ebf5f6ab210cda78d5a0390cc8b962e1f007128b3be53",
+      "bytes": 28661
+    },
+    "currencies/it.json": {
+      "sha256": "6dcfaf519f1190a7325794751405717f5ca9446b8baff5edc607d9f86ff76b13",
+      "bytes": 30061
+    },
+    "currencies/pt.json": {
+      "sha256": "1f1ad9d001696b43e8168fade5286191f8c24e08ff587c592b34cb95f67b3be7",
+      "bytes": 37598
+    },
+    "currencies/sr-Cyrl-ME.json": {
+      "sha256": "8c7e2494c686ad19faf8ba87b679985d35d5d9085d5fa562dbd93986080375a9",
+      "bytes": 63110
+    },
+    "currencies/sr-Latn-ME.json": {
+      "sha256": "03f1d8955b840a02978f43644c329b5fa36a42b933ca32eb2e5fb4770b55b01b",
+      "bytes": 44801
+    },
+    "currencies/en-001.json": {
+      "sha256": "9b00f75753feb43dddcbdc0ef3d25ae9827099b4753f1d25e7f020011bfeb5e1",
+      "bytes": 39743
+    },
+    "currencies/en-150.json": {
+      "sha256": "01d0c2145c7745fa03e6ab8915bf3bf1b41a319bcc96a6fb205eb1bce101cb0f",
+      "bytes": 39743
+    },
+    "currencies/en-AU.json": {
+      "sha256": "c6ef5a34317a0c8c88f46ad9be65fa9c183adf46f047564bd90e18f94d58c811",
+      "bytes": 39711
+    },
+    "currencies/en-CA.json": {
+      "sha256": "1cb9827d6c78f61dfd7ced5f68897dcb5467904a7510821729727e80b42f7489",
+      "bytes": 39758
+    },
+    "currencies/en-GB.json": {
+      "sha256": "18897765c8cb8d18d501e0112904deb289817c96b3d2f66ba0e808322e324931",
+      "bytes": 39741
+    },
+    "currencies/en-IE.json": {
+      "sha256": "78bcc2ca78c58fad0997b903c90d3fab3d4106cedcc9dcee8067a8b719e5bbc8",
+      "bytes": 39741
+    },
+    "currencies/en-IN.json": {
+      "sha256": "28c72954c09f9ffb86e8c2df7c15193263b6ab1ab07919164eff68c92d7c1a19",
+      "bytes": 39723
+    },
+    "currencies/en-NZ.json": {
+      "sha256": "09fe445a927c4e672729cbd45964f76546424f16a53a7a12d14b115bd82a69e2",
+      "bytes": 39739
+    },
+    "currencies/en-SG.json": {
+      "sha256": "350dbc5813c28f03e0be285e09ff616ca6eec699c937d24fe1f5bd2f33193e83",
+      "bytes": 39739
+    },
+    "currencies/en-US.json": {
+      "sha256": "b808d6b3ba5cd62604924751b3ca8c8468c8ad7d4b710ec7724528edf822bdaa",
+      "bytes": 39706
+    },
+    "currencies/en-ZA.json": {
+      "sha256": "27a40633753449295771ea33478a0ec9932b4bd8d1a514c13224176a17c47454",
+      "bytes": 39739
+    },
+    "currencies/pt-PT.json": {
+      "sha256": "0818600e213fefabd043a3aec2e6424bb3d479b6dec0885cf75eceb1254bc29d",
+      "bytes": 37507
+    },
+    "currencies/nl-BE.json": {
+      "sha256": "65698a11c81a986c5bd7a23d8fe544931ad47c145e7e960747ea954442bd2ba1",
+      "bytes": 28742
+    },
+    "currencies/it-CH.json": {
+      "sha256": "8d360257fd7cfe05cb616feaa5ed795edc85e9d0864ab66adb612ac47bfc3884",
+      "bytes": 30067
+    },
+    "currencies/fr-BE.json": {
+      "sha256": "a7584e327fb3e78c4a999512c3d31441c878cce5322444e179f7fd70247fcfbb",
+      "bytes": 35939
+    },
+    "currencies/fr-CA.json": {
+      "sha256": "310f9b22c869140cc30c6e5b521ea96c46be1718cf4564c25dd471dc25ac610e",
+      "bytes": 35892
+    },
+    "currencies/fr-CH.json": {
+      "sha256": "d05a1741b9b1afab308c19c06cd961e254b8ca678fb7c4f143db591e18563345",
+      "bytes": 35939
+    },
+    "currencies/de-AT.json": {
+      "sha256": "2d507089b9a514ccfe77fb097771a09e79bbddfd695e60d0cff40960a5a2155e",
+      "bytes": 36436
+    },
+    "currencies/de-CH.json": {
+      "sha256": "7efe3db543ee95de992691d4f7616f6cb951cae768b09da21d9398189508e87a",
+      "bytes": 36458
+    },
+    "currencies/es-419.json": {
+      "sha256": "1be4ff8c62d42b5a99b6f37d0cd8b3c3551076792ffbb93760ba58031b742b49",
+      "bytes": 33353
+    },
+    "currencies/es-AR.json": {
+      "sha256": "3232f8a075b7524e02ac6aaaa848576d22faa07e7ce46e5984e40a4b5a32c5ff",
+      "bytes": 33364
+    },
+    "currencies/es-CO.json": {
+      "sha256": "70c4eed97ca0e160879a9cd17f7e22ae861cd9124ee9eb607e41b27664d78c89",
+      "bytes": 33364
+    },
+    "currencies/es-MX.json": {
+      "sha256": "141c8e81dc2e4233328acefdac3fed4d765cf67f32b0376eaf62739499ed8b17",
+      "bytes": 33373
+    },
+    "currencies/es-US.json": {
+      "sha256": "e941c4c88e6b2e2501d3999ee86df0c6b29cffc9c2035249f4de88aa5e9ba733",
+      "bytes": 33296
+    },
+    "currencies/fil.json": {
+      "sha256": "183e26db2c5df93cafa352678f37527e77317fb7190120b228c3cb6b31c5502d",
+      "bytes": 20819
+    },
+    "currencies/af.json": {
+      "sha256": "333c077b501b5ed5fcc543e8e5a631ac31c9d1369f0291d4237b0395fb7dae2d",
+      "bytes": 16163
+    },
+    "currencies/az.json": {
+      "sha256": "3996b682ae94fbd2ae9025860953016a320024c065c3ac733b8606d21822f848",
+      "bytes": 32893
+    },
+    "currencies/be.json": {
+      "sha256": "c6ad3f40d26376f1e035d8fc21f886819abe817b2231cee3ad89addf228f4452",
+      "bytes": 44282
+    },
+    "currencies/bg.json": {
+      "sha256": "764e71f0d7c7299f1f947c6ec0d7b445b20c40b5125a2c058d84cff1c321f952",
+      "bytes": 44117
+    },
+    "currencies/bn.json": {
+      "sha256": "4598a71ed46c39610dd34d1c3cb55a4643c73b67b31199b48a512ca0f05b6d84",
+      "bytes": 44818
+    },
+    "currencies/bo.json": {
+      "sha256": "f5cc5534ff7e6675a746b56586804647733b8f28f6a35ac013d116faf239d5a9",
+      "bytes": 6010
+    },
+    "currencies/bs.json": {
+      "sha256": "c0d866751f039d5b8052d1f76621e551bf40f2033f083a6cea4b834f2f336509",
+      "bytes": 48179
+    },
+    "currencies/ca.json": {
+      "sha256": "46cce73a7904e0b7c33874da15f039ce24d06418576ce41015b575858376b315",
+      "bytes": 36268
+    },
+    "currencies/cs.json": {
+      "sha256": "3da3625ecd15ae112831c231badbb44ddcf254b0a384789c673b601ee265604f",
+      "bytes": 61146
+    },
+    "currencies/cy.json": {
+      "sha256": "65f09c8a9468b215dcb98fdc2520cc9c46ac5b4ed6629aeb9b8a51c6aa8f7715",
+      "bytes": 63228
+    },
+    "currencies/da.json": {
+      "sha256": "4ef393adf59ade36e8937524729efca86973a6536c9210c76d72eacf85988cc2",
+      "bytes": 32661
+    },
+    "currencies/el.json": {
+      "sha256": "a1d236156c5d83761260bd156efe4791a76c73d27a82018739bb0d422748fe6f",
+      "bytes": 46236
+    },
+    "currencies/eo.json": {
+      "sha256": "4ebb321004d3431535026b4ad49f7af184d435625ac67d9c37ac20bb0bfa4d6f",
+      "bytes": 18530
+    },
+    "currencies/et.json": {
+      "sha256": "b5a8e495209af4787a367ecd2c28620b9bc8620fc81703d70092f9bcfd679bc1",
+      "bytes": 33402
+    },
+    "currencies/eu.json": {
+      "sha256": "26fc847eca3df4c376eca52a86aee0f9fe1edbd9d13580b326840f485e74083e",
+      "bytes": 38300
+    },
+    "currencies/fa.json": {
+      "sha256": "13e713f28b41fcbfdaadb6ed71c5bebbfeaa3b18f46e3ca3b439695520f442c0",
+      "bytes": 26332
+    },
+    "currencies/fi.json": {
+      "sha256": "5e66e5677ab6ce79a14a2bfa9d76229a2d7ed6dbb306f1cc51acb549985387aa",
+      "bytes": 38713
+    },
+    "currencies/ga.json": {
+      "sha256": "e8f9b1d37c33dfb213384f8a7fa601feaed757cc91e675f0da0ecb51c9c54015",
+      "bytes": 58952
+    },
+    "currencies/gl.json": {
+      "sha256": "1ca535580ef5b270edd7ddd528c4f107440fc9da45fcc0ed087cb46ab1ca8a89",
+      "bytes": 24948
+    },
+    "currencies/gu.json": {
+      "sha256": "adf6305b83b705b647723edb65a97ca58ce8146a38c8346ea8c8ca97c48b99b2",
+      "bytes": 24467
+    },
+    "currencies/he.json": {
+      "sha256": "ed2aaa2d9f613aae44dbf790f9dc734b1562f425771187b08c479a600d47d02f",
+      "bytes": 25395
+    },
+    "currencies/hi.json": {
+      "sha256": "192c67f93cb3348a3692918bcdf228c47987f42474ca65077341c87e39bd7e7e",
+      "bytes": 27889
+    },
+    "currencies/hr.json": {
+      "sha256": "39051d3cc5dd7eead32f326c66dcb345b076e7ebd0186792f2316d8919780e4e",
+      "bytes": 47738
+    },
+    "currencies/hu.json": {
+      "sha256": "04495ecb7b0c8288bebfe2f02b4eb9ebf5a2744e2adc34e3dd450766918ecd8e",
+      "bytes": 27398
+    },
+    "currencies/hy.json": {
+      "sha256": "5b3fcf5b28db9076407731332de931bbf8bac7c087c5190e75572a7e2b1a1b10",
+      "bytes": 20732
+    },
+    "currencies/id.json": {
+      "sha256": "193ff8f82b13b6318aa64b6d60ce044b093e51cf2da192ece8f2fe8e130daacd",
+      "bytes": 26471
+    },
+    "currencies/is.json": {
+      "sha256": "9fda805d972b4c8b52b58f262b6d0221a375ad08339bc5cbbe42f23a0d605620",
+      "bytes": 26021
+    },
+    "currencies/ka.json": {
+      "sha256": "abfd00b877cd49bbd5f959d46846ad67ae592ed8ab451732d40529c97ea597d3",
+      "bytes": 39113
+    },
+    "currencies/kk.json": {
+      "sha256": "b91a2b4f8712fb1c6c9a4e8a57b4200c607d6f3b9db151ac4badab0de7139379",
+      "bytes": 19841
+    },
+    "currencies/km.json": {
+      "sha256": "e84996602826f54acd75df16789b4f087a2b8f45cdde550bcd50c273855fc1ba",
+      "bytes": 24947
+    },
+    "currencies/kn.json": {
+      "sha256": "d8d4a80d7e1a4b0e005495bd65abb3d61a525025f3c0d76e0f88c5971c8e77b8",
+      "bytes": 35754
+    },
+    "currencies/lo.json": {
+      "sha256": "8111cab362923dfb658732534699ddc0d88ff8dce2829e776417622fb9e36bd1",
+      "bytes": 44722
+    },
+    "currencies/lt.json": {
+      "sha256": "3239858405f633cb1e2390dae00f2be3a77f858514dbb03a99fab4384498c9ac",
+      "bytes": 59074
+    },
+    "currencies/lv.json": {
+      "sha256": "aee6e0c2287084fae9d0436a8731405eae338ed300573ef36cc8827600e3d716",
+      "bytes": 29607
+    },
+    "currencies/mk.json": {
+      "sha256": "422e792a748f34dccb1a22fbbf7a5beaeba39cb675c53ce9a059115b21836b37",
+      "bytes": 34856
+    },
+    "currencies/mr.json": {
+      "sha256": "03a055b1d9eb450c2ec651d2026c1b0c7397b60b50e9f10cf4ca694f163bb68d",
+      "bytes": 30847
+    },
+    "currencies/ms.json": {
+      "sha256": "142ff7bb385a859df5314f1a144a74d31e740240f5faa9e6bc1445e96b5766f0",
+      "bytes": 15251
+    },
+    "currencies/mt.json": {
+      "sha256": "8e323eb52a4502238d66dc3cf3430add15b9644078d7039cd9fa7c979e6359ca",
+      "bytes": 6042
+    },
+    "currencies/my.json": {
+      "sha256": "99d7a7f2beeae6db8817c9d561f2c9be635cbb9b29e9a6b0da72aa0abf9641f3",
+      "bytes": 29085
+    },
+    "currencies/nb.json": {
+      "sha256": "07b7f9444420967f786db87753d024e199d1427f3df000c5ba59e4316bf55153",
+      "bytes": 37709
+    },
+    "currencies/nl.json": {
+      "sha256": "7d1693cbf165919cec533c46e03762b0596d3afc5f1e30280a390edfbda0da0a",
+      "bytes": 28736
+    },
+    "currencies/pl.json": {
+      "sha256": "5b0595f1a1ce92f545d569a70dd86239ecee5550558615d5e4f617340f217157",
+      "bytes": 44278
+    },
+    "currencies/ro.json": {
+      "sha256": "ef4fdd6d2f18d286912fb8dc8a14b38fc62ce9baf4d95a7671ed031fcfff3556",
+      "bytes": 35782
+    },
+    "currencies/sk.json": {
+      "sha256": "29d6b00d268b043a55abc2f63dbb252af8dedd2ad3f4b548e60cc732fcca295b",
+      "bytes": 62441
+    },
+    "currencies/sl.json": {
+      "sha256": "690319cb77e0ff6af14321314b952ad7b77602e93f0002cd8d83966ae3622eec",
+      "bytes": 40537
+    },
+    "currencies/sq.json": {
+      "sha256": "03728b9f71f632cb8dacebfa125443686e6c11203f2516f48d95b119c1209687",
+      "bytes": 20721
+    },
+    "currencies/sr.json": {
+      "sha256": "9d162e304d6310159838cdc55f7257b4914615ab1f4e95633bd91649fd5a28b4",
+      "bytes": 63094
+    },
+    "currencies/sv.json": {
+      "sha256": "1ebc72e67a5ce3ee56e89b497a4da867ac13a19d426ee796c3a00448611420c3",
+      "bytes": 37553
+    },
+    "currencies/sw.json": {
+      "sha256": "c865a3e52cd3bdfe641c2204d506b4713217e4ca2a6a7b03705f5bfdbe434b4e",
+      "bytes": 21261
+    },
+    "currencies/ta.json": {
+      "sha256": "b15ec364f44ecd45c20c23b18f22480dba668e408ef9b91e1cf26b764f218dd4",
+      "bytes": 36970
+    },
+    "currencies/th.json": {
+      "sha256": "16dd7ec70a8407df7892e73904df450e6497181ffebe2f0d689d1a0fdd69f523",
+      "bytes": 43659
+    },
+    "currencies/tr.json": {
+      "sha256": "5b38fb18d682480bf5b53ae5d4199e9b13ef46cfb980cdde16b7ce1431bef9ce",
+      "bytes": 28635
+    },
+    "currencies/uk.json": {
+      "sha256": "2d4fcc17607a9eec465960044e61d88bc25f513a208c1e97b79fd5f210609394",
+      "bytes": 64354
+    },
+    "currencies/ur.json": {
+      "sha256": "6d4f2e3e20e16ab6195d606ae5bc25d890effde4d8cc14d9e2a8afac1fe497b1",
+      "bytes": 19873
+    },
+    "currencies/vi.json": {
+      "sha256": "ce4e5d4ab343eec34925559e6ecd849e943ac6cbb48c83f38a75023d836543e4",
+      "bytes": 29032
+    },
+    "currencies/xh.json": {
+      "sha256": "59e6dd56fbf13075d4dc8b278a3f286ed00020030bab1594512abd0ac45faea9",
+      "bytes": 20878
+    },
+    "currencies/zu.json": {
+      "sha256": "14bb345c738147a1a3518ee96df83d9e5902ae5c2b92b596caaf3b28d695f2e7",
+      "bytes": 16005
+    },
+    "currencies/manifest.json": {
+      "sha256": "959c5b6ce5e0ab8826aaa1124782e073c1be1f5e3f7e6f140f3900042fa0f5a5",
+      "bytes": 12531
     }
   }
 }

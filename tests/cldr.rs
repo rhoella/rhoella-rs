@@ -127,7 +127,11 @@ fn present_state() {
                 "minusSign": "-", "percentSign": "%",
             },
             "minimum_grouping_digits": 1,
-            "patterns": { "decimal": "#,##0.###" },
+            "patterns": {
+                "decimal": "#,##0.###",
+                "percent": "#,##0%",
+                "currency": "¤#,##0.00",
+            },
             "grouping": { "primary": 3, "secondary": null },
         })
     );

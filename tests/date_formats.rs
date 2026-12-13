@@ -52,5 +52,8 @@ fn the_date_error_contract_is_loud() {
     assert!(format!("{error}").contains("unknown date kind"), "{error}");
 
     let error = cldr_data::date_pattern("en-US", "date", "tiny").expect_err("width");
-    assert!(format!("{error}").contains("unknown date format"), "{error}");
+    assert!(
+        format!("{error}").contains("unknown date format"),
+        "{error}"
+    );
 }

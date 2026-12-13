@@ -1,5 +1,5 @@
 {
-  "generator": "ruby reference rhoella @ 5eba762 (vendor/cldr CLDR 49.0.0); oracle for the ts/rs/py ports' CLDR surface tests",
+  "generator": "ruby reference rhoella (vendor/cldr CLDR 49.0.0); oracle for the ts/rs/py ports' CLDR surface tests; calendar section refreshed by tools/cldr_oracle_calendar_refresh.rb",
   "spellout": {
     "en": {
       "ruleset": "spellout-cardinal",
@@ -8183,6 +8183,34 @@
             "night1": "at night"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1st quarter",
+          "2": "2nd quarter",
+          "3": "3rd quarter",
+          "4": "4th quarter"
+        },
+        "abbreviated": {
+          "1": "Q1",
+          "2": "Q2",
+          "3": "Q3",
+          "4": "Q4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "Before Christ",
+          "1": "Anno Domini"
+        },
+        "abbreviated": {
+          "0": "BC",
+          "1": "AD"
+        },
+        "narrow": {
+          "0": "B",
+          "1": "A"
+        }
       }
     },
     "ja": {
@@ -8253,6 +8281,34 @@
             "night1": "夜",
             "night2": "夜中"
           }
+        }
+      },
+      "quarters": {
+        "wide": {
+          "1": "第1四半期",
+          "2": "第2四半期",
+          "3": "第3四半期",
+          "4": "第4四半期"
+        },
+        "abbreviated": {
+          "1": "Q1",
+          "2": "Q2",
+          "3": "Q3",
+          "4": "Q4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "紀元前",
+          "1": "西暦"
+        },
+        "abbreviated": {
+          "0": "紀元前",
+          "1": "西暦"
+        },
+        "narrow": {
+          "0": "BC",
+          "1": "AD"
         }
       }
     },
@@ -8325,6 +8381,34 @@
             "night1": "凌晨"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "第一季度",
+          "2": "第二季度",
+          "3": "第三季度",
+          "4": "第四季度"
+        },
+        "abbreviated": {
+          "1": "1季度",
+          "2": "2季度",
+          "3": "3季度",
+          "4": "4季度"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "公元前",
+          "1": "公元"
+        },
+        "abbreviated": {
+          "0": "公元前",
+          "1": "公元"
+        },
+        "narrow": {
+          "0": "公元前",
+          "1": "公元"
+        }
       }
     },
     "zh-Hant": {
@@ -8396,6 +8480,34 @@
             "night1": "凌晨"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "第1季",
+          "2": "第2季",
+          "3": "第3季",
+          "4": "第4季"
+        },
+        "abbreviated": {
+          "1": "第1季",
+          "2": "第2季",
+          "3": "第3季",
+          "4": "第4季"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "西元前",
+          "1": "西元"
+        },
+        "abbreviated": {
+          "0": "西元前",
+          "1": "西元"
+        },
+        "narrow": {
+          "0": "西元前",
+          "1": "西元"
+        }
       }
     },
     "fr": {
@@ -8465,6 +8577,34 @@
             "evening1": "du soir",
             "night1": "du matin"
           }
+        }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1er trimestre",
+          "2": "2e trimestre",
+          "3": "3e trimestre",
+          "4": "4e trimestre"
+        },
+        "abbreviated": {
+          "1": "T1",
+          "2": "T2",
+          "3": "T3",
+          "4": "T4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "avant Jésus-Christ",
+          "1": "après Jésus-Christ"
+        },
+        "abbreviated": {
+          "0": "av. J.-C.",
+          "1": "ap. J.-C."
+        },
+        "narrow": {
+          "0": "av. J.-C.",
+          "1": "ap. J.-C."
         }
       }
     },
@@ -8537,6 +8677,34 @@
             "night1": "nachts"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1. Quartal",
+          "2": "2. Quartal",
+          "3": "3. Quartal",
+          "4": "4. Quartal"
+        },
+        "abbreviated": {
+          "1": "Q1",
+          "2": "Q2",
+          "3": "Q3",
+          "4": "Q4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "v. Chr.",
+          "1": "n. Chr."
+        },
+        "abbreviated": {
+          "0": "v. Chr.",
+          "1": "n. Chr."
+        },
+        "narrow": {
+          "0": "v. Chr.",
+          "1": "n. Chr."
+        }
       }
     },
     "es": {
@@ -8605,6 +8773,34 @@
             "evening1": "de la tarde",
             "night1": "de la noche"
           }
+        }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1.er trimestre",
+          "2": "2.º trimestre",
+          "3": "3.er trimestre",
+          "4": "4.º trimestre"
+        },
+        "abbreviated": {
+          "1": "T1",
+          "2": "T2",
+          "3": "T3",
+          "4": "T4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "antes de Cristo",
+          "1": "después de Cristo"
+        },
+        "abbreviated": {
+          "0": "a. C.",
+          "1": "d. C."
+        },
+        "narrow": {
+          "0": "a. C.",
+          "1": "d. C."
         }
       }
     },
@@ -8675,6 +8871,34 @@
             "evening1": "вечера",
             "night1": "ночи"
           }
+        }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1-й квартал",
+          "2": "2-й квартал",
+          "3": "3-й квартал",
+          "4": "4-й квартал"
+        },
+        "abbreviated": {
+          "1": "1-й кв.",
+          "2": "2-й кв.",
+          "3": "3-й кв.",
+          "4": "4-й кв."
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "до Рождества Христова",
+          "1": "от Рождества Христова"
+        },
+        "abbreviated": {
+          "0": "до н. э.",
+          "1": "н. э."
+        },
+        "narrow": {
+          "0": "до н.э.",
+          "1": "н.э."
         }
       }
     },
@@ -8747,6 +8971,34 @@
             "night2": "ليلاً"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "الربع الأول",
+          "2": "الربع الثاني",
+          "3": "الربع الثالث",
+          "4": "الربع الرابع"
+        },
+        "abbreviated": {
+          "1": "الربع الأول",
+          "2": "الربع الثاني",
+          "3": "الربع الثالث",
+          "4": "الربع الرابع"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "قبل الميلاد",
+          "1": "ميلادي"
+        },
+        "abbreviated": {
+          "0": "ق.م",
+          "1": "م"
+        },
+        "narrow": {
+          "0": "ق.م",
+          "1": "م"
+        }
       }
     },
     "ko": {
@@ -8818,6 +9070,34 @@
             "night1": "밤"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "제 1/4분기",
+          "2": "제 2/4분기",
+          "3": "제 3/4분기",
+          "4": "제 4/4분기"
+        },
+        "abbreviated": {
+          "1": "1분기",
+          "2": "2분기",
+          "3": "3분기",
+          "4": "4분기"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "기원전",
+          "1": "서기"
+        },
+        "abbreviated": {
+          "0": "BC",
+          "1": "AD"
+        },
+        "narrow": {
+          "0": "BC",
+          "1": "AD"
+        }
       }
     },
     "it": {
@@ -8888,6 +9168,34 @@
             "night1": "di notte"
           }
         }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1º trimestre",
+          "2": "2º trimestre",
+          "3": "3º trimestre",
+          "4": "4º trimestre"
+        },
+        "abbreviated": {
+          "1": "T1",
+          "2": "T2",
+          "3": "T3",
+          "4": "T4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "avanti Cristo",
+          "1": "dopo Cristo"
+        },
+        "abbreviated": {
+          "0": "a.C.",
+          "1": "d.C."
+        },
+        "narrow": {
+          "0": "aC",
+          "1": "dC"
+        }
       }
     },
     "pt": {
@@ -8957,6 +9265,34 @@
             "evening1": "da noite",
             "night1": "da madrugada"
           }
+        }
+      },
+      "quarters": {
+        "wide": {
+          "1": "1º trimestre",
+          "2": "2º trimestre",
+          "3": "3º trimestre",
+          "4": "4º trimestre"
+        },
+        "abbreviated": {
+          "1": "T1",
+          "2": "T2",
+          "3": "T3",
+          "4": "T4"
+        }
+      },
+      "eras": {
+        "wide": {
+          "0": "antes de Cristo",
+          "1": "depois de Cristo"
+        },
+        "abbreviated": {
+          "0": "a.C.",
+          "1": "d.C."
+        },
+        "narrow": {
+          "0": "a.C.",
+          "1": "d.C."
         }
       }
     }

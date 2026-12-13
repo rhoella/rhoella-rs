@@ -60,8 +60,8 @@ fn the_relative_date_error_contract_is_loud() {
         "{error}"
     );
 
-    let error = cldr_data::relative_time_pattern("day", "1", "en-US", "now")
-        .expect_err("direction");
+    let error =
+        cldr_data::relative_time_pattern("day", "1", "en-US", "now").expect_err("direction");
     assert!(
         format!("{error}").contains("unknown relative direction"),
         "{error}"

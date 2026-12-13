@@ -302,13 +302,19 @@ pub fn number_format(locale: &str) -> Result<Option<Value>, FluentError> {
         return Ok(Some(record));
     };
     let mut object = object;
+    let percent = object.remove("percent_pattern");
+    let currency = object.remove("currency_pattern");
     object.remove("decimal_pattern");
     if let Some(minimum) = minimum {
         object.insert("minimum_grouping_digits".to_string(), Value::from(minimum));
     }
     object.insert(
         "patterns".to_string(),
-        serde_json::json!({ "decimal": pattern }),
+        serde_json::json!({
+            "decimal": pattern,
+            "percent": percent,
+            "currency": currency,
+        }),
     );
     object.insert(
         "grouping".to_string(),

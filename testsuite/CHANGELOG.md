@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.15](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.15) — 2026-12-13
+
+The punctuation family carries the completed pause role vocabulary (rhoella/rhoella#134): every profile's every variant binds the full core set — `clause_boundary`, `parallel_clauses`, `word_boundary`, `enumerated_items`, `itemized_items` — with the running/itemized enumeration split (Chinese 顿号 vs 分号; English comma vs semicolon; Japanese 中点 vs the reading comma — the tradition has no semicolon). The canonical-JSON family and the lookup vectors re-embed; the digests in `punctuation.json` move with them.
+
 ## [v0.1.14](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.14) — 2026-12-12
 
 The error vectors pin the MESSAGE, not just the class: every error entry in `core.json` and `errors.json` carries `error_message` beside `error`, and three reachable cases join — an unknown attribute (`unknown attribute "no-such-attr" on "greeting"`), a missing attribute reference (renders its source form) and the budget bomb (`too many placeables`, `resources/bomb.ftl`). The Python leg had been rendering `'single-quoted'` ids where the reference prints `"double"`; the text is contract now.

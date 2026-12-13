@@ -146,6 +146,9 @@
           "clause": "，",
           "roles": {
             "clause_boundary": "clause",
+            "enumerated_items": "word",
+            "itemized_items": "clause",
+            "parallel_clauses": "clause",
             "word_boundary": "word"
           },
           "word": "・",
@@ -424,8 +427,11 @@
           "horizontal_alternative_rule": "ただし，一つの文書内でどちらかに統一する。",
           "roles": {
             "clause_boundary": "clause",
+            "enumerated_items": "word",
             "foreign_name_separator": "word",
+            "itemized_items": "clause",
             "list_item_open": "word",
+            "parallel_clauses": "clause",
             "word_boundary": "word"
           },
           "word": "・"

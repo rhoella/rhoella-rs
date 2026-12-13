@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.21](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.21) — 2026-12-13
+
+The pause role vocabulary completes (rhoella#134, rhoella-testsuite **v0.1.15**): every profile's every variant binds the full core set — `clause_boundary`, `parallel_clauses`, `word_boundary`, `enumerated_items`, `itemized_items` — with the running/itemized enumeration split (the Chinese 顿号 vs 分号; the English comma vs semicolon; the Japanese 中点 vs the reading comma — the tradition has no semicolon). The embedded family (`src/punctuation_data/`) re-embeds; the lookup vectors' digests move with it and the parity gate verifies them. CI pins the snapshot at v0.1.15.
+
 ## [v0.3.20](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.20) — 2026-12-13
 
 The calendar and number families **complete** (rhoella-cldr 0.2.11). The `calendar_symbols` table gains **quarters** (format wide/abbreviated) and **eras** (wide/abbreviated/narrow) — the accessor is the raw table, so the keys flow through unchanged. The derived `number_format` record gains **`patterns.percent`** and **`patterns.currency`** (the standard patterns from the widened `number-symbols.json`; fr's narrow-space percent and suffix currency baked verbatim) — completing the plurimath migration's reader surface (rhoella-cldr#1); the `¤` placeholder stays the host's to fill.

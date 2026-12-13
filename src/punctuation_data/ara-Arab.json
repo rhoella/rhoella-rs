@@ -111,6 +111,7 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "itemized_items": "clause",
             "parallel_clauses": "clause",
             "word_boundary": "word"
           },

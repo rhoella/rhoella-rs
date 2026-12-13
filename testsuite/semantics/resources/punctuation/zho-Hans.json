@@ -155,7 +155,8 @@
           "clause_separator": "；",
           "roles": {
             "clause_boundary": "clause",
-            "enumerated_items": "clause_separator",
+            "enumerated_items": "word",
+            "itemized_items": "clause_separator",
             "ordinal_after": "word",
             "parallel_clauses": "clause_separator",
             "word_boundary": "word"

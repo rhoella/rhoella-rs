@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.16](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.16) — 2026-12-14
+
+The punctuation family carries the complete role vocabulary alignment (rhoella/rhoella#158): every profile's every variant binds `pause.roles` (core + optional set, explicit `null` where the tradition lacks a role), `range.roles` (`numeric_range`, `related_item_span`, `compound_name`, `word_internal_join` — the Latin profiles' dangling `en_dash_no_spaces`/`hyphen` targets rename to the real form keys `one_char`/`short` with `no_spaces: true`; `jpn-Jpan` gains `range.forms`/`roles`; `zho-Hant-TW` binds the census-attested 甲式 roles; `zho-Hant-HK` aligns with GB/T 4.13), `dash.roles.flow_break` (explicit `null` under jis — JIS prescribes no dash construct), `ellipsis.roles.omission`, and `boundary_spacing.roles.cjk_latin_separator` with explicit `between: [cjk, latin]` rules (aki in Japanese, none in Chinese). The canonical-JSON family and lookup digests move with the profile bytes; the ports re-embed from this snapshot.
+
 ## [v0.1.15](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.15) — 2026-12-13
 
 The punctuation family carries the completed pause role vocabulary (rhoella/rhoella#134): every profile's every variant binds the full core set — `clause_boundary`, `parallel_clauses`, `word_boundary`, `enumerated_items`, `itemized_items` — with the running/itemized enumeration split (Chinese 顿号 vs 分号; English comma vs semicolon; Japanese 中点 vs the reading comma — the tradition has no semicolon). The canonical-JSON family and the lookup vectors re-embed; the digests in `punctuation.json` move with them.

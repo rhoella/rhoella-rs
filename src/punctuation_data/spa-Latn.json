@@ -21,6 +21,9 @@
             "mark": ".",
             "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — the Spanish decimal comma is document style data (standoc-models `numbers:`), and the choice stays overridable at the document level."
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "between": [
@@ -52,12 +55,18 @@
           "authority": "the RAE Ortografía: the raya (U+2014) opens dialogue and marks the incise, spaced on both sides",
           "doubled_is_standard": false,
           "mark": "—",
+          "roles": {
+            "flow_break": "mark"
+          },
           "spacing": "both",
           "unbreakable": false
         },
         "ellipsis": {
           "authority": "the RAE Ortografía (puntos suspensivos)",
           "mark": "…",
+          "roles": {
+            "omission": "mark"
+          },
           "three_periods": "..."
         },
         "emphasis": {
@@ -110,7 +119,10 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause",
+            "list_item_open": null,
+            "ordinal_after": null,
             "parallel_clauses": "clause",
             "word_boundary": "word"
           },
@@ -154,11 +166,12 @@
             "wave": "~"
           },
           "mark": "–",
+          "no_spaces": true,
           "roles": {
-            "compound_name": "hyphen",
-            "numeric_range": "en_dash_no_spaces",
-            "related_item_span": "en_dash_no_spaces",
-            "word_internal_join": "hyphen"
+            "compound_name": "short",
+            "numeric_range": "one_char",
+            "related_item_span": "one_char",
+            "word_internal_join": "short"
           }
         },
         "reference": {

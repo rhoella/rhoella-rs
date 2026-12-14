@@ -21,6 +21,9 @@
             "mark": ".",
             "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only — the CLDR 49 de number symbols carry the point, and the administrative count convention writes it (62.250 Stück). DIN 5008's retrieved rule reproductions qualify the practice: quantities with decimals group with SPACES (24 298,412 56), money amounts with the POINT (51.397,30 €); the renderer follows CLDR, and the DIN nuance stays recorded here. The DECIMAL MARK IS NOT THIS PROFILE'S — the German decimal comma is document style data (standoc-models de-bsh `numbers:`), and the choice stays overridable at the document level."
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "between": [
@@ -52,12 +55,18 @@
           "authority": "DIN 5008:2020: the Gedankenstrich (Halbgeviertstrich) takes spaces on both sides in running text",
           "doubled_is_standard": false,
           "mark": "–",
+          "roles": {
+            "flow_break": "mark"
+          },
           "spacing": "both",
           "unbreakable": false
         },
         "ellipsis": {
           "authority": "DIN 5008:2020 (Auslassungspunkte)",
           "mark": "…",
+          "roles": {
+            "omission": "mark"
+          },
           "three_periods": "..."
         },
         "emphasis": {
@@ -110,7 +119,10 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause",
+            "list_item_open": null,
+            "ordinal_after": null,
             "parallel_clauses": "clause",
             "word_boundary": "word"
           },
@@ -149,11 +161,12 @@
             "wave": "~"
           },
           "mark": "–",
+          "no_spaces": true,
           "roles": {
-            "compound_name": "hyphen",
-            "numeric_range": "en_dash_no_spaces",
-            "related_item_span": "en_dash_no_spaces",
-            "word_internal_join": "hyphen"
+            "compound_name": "short",
+            "numeric_range": "one_char",
+            "related_item_span": "one_char",
+            "word_internal_join": "short"
           }
         },
         "reference": {

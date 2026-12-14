@@ -3,47 +3,47 @@
   "profiles": {
     "ara-Arab": {
       "file": "ara-Arab.json",
-      "sha256": "fea602830c97c6b93c21c4cc42f202db2c62086f52622c57bf19b439065e3f4c"
+      "sha256": "8f4a5a11df4895b47538f3be9d81a57a5eb7fd1a87fe161d0e599b3a8c406ed9"
     },
     "deu-Latn": {
       "file": "deu-Latn.json",
-      "sha256": "8a7d56b4952ee4aa9056627f4b2985d1c366ced8e3b82cdd180ff47fc12f7a9f"
+      "sha256": "21fcd7be56023584ac98bafbebb47b7ee14a169d18ba9377d2ad982cd81fca5c"
     },
     "eng-Latn": {
       "file": "eng-Latn.json",
-      "sha256": "07701dd6811066fde70f2b9debd030dfb5f859c025770a3e2652ec9c2591fcbf"
+      "sha256": "4ed200ecf757b73d7f2e4970282d9394dccb638ed46b10983527917129081ec6"
     },
     "est-Latn": {
       "file": "est-Latn.json",
-      "sha256": "c5d3f966799cb49c4b7a190c559ff7941ec41f462af6f349bfffc88c4f6887fa"
+      "sha256": "51365e0c107bd00dd9a282fed6264a9fceb45ea0e9d6b95867e5cf5adf833419"
     },
     "fra-Latn": {
       "file": "fra-Latn.json",
-      "sha256": "7aa6463aa6704497c570a9ff1fbc447d8aeadd180bcb1d7282c84b88ef6127b7"
+      "sha256": "94cff0a68e35e7ad18b78cae164b2017f06c2f027713ea37414f869a5a8f13e0"
     },
     "jpn-Jpan": {
       "file": "jpn-Jpan.json",
-      "sha256": "0a1a4b0675a07c77236a8136eb7ce3633312696e989c98bde8294c25b9b389b1"
+      "sha256": "adf3fe230833f2abe92abb2564b135b5162f6639d69f75ab035b82260f02117d"
     },
     "rus-Cyrl": {
       "file": "rus-Cyrl.json",
-      "sha256": "7a2f226b702f9cc2f0779d49bbe04bca284b7988ea01c4d6e3105fd4b511aea8"
+      "sha256": "012af0556565b3334d799f9f89093994a39ecd9ae40a6ef862a7177f98b719a5"
     },
     "spa-Latn": {
       "file": "spa-Latn.json",
-      "sha256": "18aa69dae6fe8bfaec00c3472b22587e9dd2b5b9edbbb5074347c7fbcb45641b"
+      "sha256": "e9834d998754fe315691667d4e08bf356984267ed49ff18808f8f7a436559388"
     },
     "zho-Hans": {
       "file": "zho-Hans.json",
-      "sha256": "f9d50bf2a0bdea01a302cd1c1326745917dea461f26a9bd95ace006c19ef0e70"
+      "sha256": "1f7d43a5f404aeaf8fbb0639b6b6a90f5bf7f7a3d7f07498107f87fc0b7422f9"
     },
     "zho-Hant-HK": {
       "file": "zho-Hant-HK.json",
-      "sha256": "437e464c997f5b292409fc08019abf877a24152cab0493e2e51e6d75d8c0caef"
+      "sha256": "4d54886bd7036db2cd7fa3f9122c6e9cc0ecfa78d5744f9ddcea3cc3db32341b"
     },
     "zho-Hant-TW": {
       "file": "zho-Hant-TW.json",
-      "sha256": "0816783ac39d7d29045e8ce3d8ca083ade4d2424915d1f54408335ec1d1aa6fb"
+      "sha256": "bf80951c439896606b5e2569e040696833e487fd144ccf9f9b8c1eca4d29b3b9"
     }
   },
   "legacy": {

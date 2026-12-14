@@ -62,112 +62,112 @@
     "jpn-exact": {
       "locale": "jpn-Jpan",
       "variant": null,
-      "profile": "1008e3e5b17d65f17612ca2c59ca0b234913f1b3b7cc920377ba3293f8a9bbcf"
+      "profile": "0c70b1db3162ebda6759ef1c85f590f939aff98eeb9dd79985e13923a3ef2f43"
     },
     "jpn-jis": {
       "locale": "jpn-Jpan",
       "variant": "jis",
-      "profile": "1008e3e5b17d65f17612ca2c59ca0b234913f1b3b7cc920377ba3293f8a9bbcf"
+      "profile": "0c70b1db3162ebda6759ef1c85f590f939aff98eeb9dd79985e13923a3ef2f43"
     },
     "jpn-koumbun": {
       "locale": "jpn-Jpan",
       "variant": "koumbun",
-      "profile": "7e8b1e541b523c82729ebf667a9ff9d3f5abdf8eb27ba90f712fb0d0675ed209"
+      "profile": "48f98093e8d7df0634637d01394db24e85d2d860b1927c4993139289f0ff4e9a"
     },
     "ja-legacy": {
       "locale": "ja",
       "variant": null,
-      "profile": "1008e3e5b17d65f17612ca2c59ca0b234913f1b3b7cc920377ba3293f8a9bbcf"
+      "profile": "0c70b1db3162ebda6759ef1c85f590f939aff98eeb9dd79985e13923a3ef2f43"
     },
     "ja-jp-legacy": {
       "locale": "ja-JP",
       "variant": null,
-      "profile": "1008e3e5b17d65f17612ca2c59ca0b234913f1b3b7cc920377ba3293f8a9bbcf"
+      "profile": "0c70b1db3162ebda6759ef1c85f590f939aff98eeb9dd79985e13923a3ef2f43"
     },
     "ja-u-extension": {
       "locale": "ja-JP-u-ca-japanese",
       "variant": null,
-      "profile": "1008e3e5b17d65f17612ca2c59ca0b234913f1b3b7cc920377ba3293f8a9bbcf"
+      "profile": "0c70b1db3162ebda6759ef1c85f590f939aff98eeb9dd79985e13923a3ef2f43"
     },
     "zho-hans-exact": {
       "locale": "zho-Hans",
       "variant": null,
-      "profile": "f6b17076e83f35e70fa347d474bc9cb895a72f679234b7676cb0dec26aee26fe"
+      "profile": "45ef62aacd9c48107c1bdccd66b3db707af65623d95902328d2d841d1aebe8c3"
     },
     "zh-legacy": {
       "locale": "zh",
       "variant": null,
-      "profile": "f6b17076e83f35e70fa347d474bc9cb895a72f679234b7676cb0dec26aee26fe"
+      "profile": "45ef62aacd9c48107c1bdccd66b3db707af65623d95902328d2d841d1aebe8c3"
     },
     "zh-cn-legacy": {
       "locale": "zh-CN",
       "variant": null,
-      "profile": "f6b17076e83f35e70fa347d474bc9cb895a72f679234b7676cb0dec26aee26fe"
+      "profile": "45ef62aacd9c48107c1bdccd66b3db707af65623d95902328d2d841d1aebe8c3"
     },
     "zh-hans-cn-legacy": {
       "locale": "zh-Hans-CN",
       "variant": null,
-      "profile": "f6b17076e83f35e70fa347d474bc9cb895a72f679234b7676cb0dec26aee26fe"
+      "profile": "45ef62aacd9c48107c1bdccd66b3db707af65623d95902328d2d841d1aebe8c3"
     },
     "zh-underscore-legacy": {
       "locale": "zh_CN",
       "variant": null,
-      "profile": "f6b17076e83f35e70fa347d474bc9cb895a72f679234b7676cb0dec26aee26fe"
+      "profile": "45ef62aacd9c48107c1bdccd66b3db707af65623d95902328d2d841d1aebe8c3"
     },
     "zh-hans-sg-legacy": {
       "locale": "zh-SG",
       "variant": null,
-      "profile": "f6b17076e83f35e70fa347d474bc9cb895a72f679234b7676cb0dec26aee26fe"
+      "profile": "45ef62aacd9c48107c1bdccd66b3db707af65623d95902328d2d841d1aebe8c3"
     },
     "zho-hant-tw-exact": {
       "locale": "zho-Hant-TW",
       "variant": null,
-      "profile": "50be9a69fff6f891972f5bd076d994b1f1ed37b516839b6d7ad73607be29aa6d"
+      "profile": "37416236d5f3e1251a88dfd494a46671c793c85250006124dbe148df9f966d49"
     },
     "zh-tw-structured": {
       "locale": "zh-TW",
       "variant": null,
-      "profile": "50be9a69fff6f891972f5bd076d994b1f1ed37b516839b6d7ad73607be29aa6d"
+      "profile": "37416236d5f3e1251a88dfd494a46671c793c85250006124dbe148df9f966d49"
     },
     "zho-hant-hk-exact": {
       "locale": "zho-Hant-HK",
       "variant": null,
-      "profile": "7404b23ddc910c23b4ed9b85a082b74e20ee5a28459c25d5a5f208d5e353f7b9"
+      "profile": "eacba32905fad44636915068fd3a3b7cedb1d9070acdd5c5c1417c218ec85fb2"
     },
     "zh-hk-structured": {
       "locale": "zh-HK",
       "variant": null,
-      "profile": "7404b23ddc910c23b4ed9b85a082b74e20ee5a28459c25d5a5f208d5e353f7b9"
+      "profile": "eacba32905fad44636915068fd3a3b7cedb1d9070acdd5c5c1417c218ec85fb2"
     },
     "deu-exact": {
       "locale": "deu-Latn",
       "variant": null,
-      "profile": "2e67a89b28fd55ae9cd92262dabd2a3f94afe3370b83c6675283ca87f2e44bd7"
+      "profile": "12e14efef270ea9885cf2704bf360f91ef752cfda740df23a7142392bb06c652"
     },
     "de-structured": {
       "locale": "de",
       "variant": null,
-      "profile": "2e67a89b28fd55ae9cd92262dabd2a3f94afe3370b83c6675283ca87f2e44bd7"
+      "profile": "12e14efef270ea9885cf2704bf360f91ef752cfda740df23a7142392bb06c652"
     },
     "de-de-structured": {
       "locale": "de-DE",
       "variant": null,
-      "profile": "2e67a89b28fd55ae9cd92262dabd2a3f94afe3370b83c6675283ca87f2e44bd7"
+      "profile": "12e14efef270ea9885cf2704bf360f91ef752cfda740df23a7142392bb06c652"
     },
     "de-at-structured": {
       "locale": "de-AT",
       "variant": null,
-      "profile": "2e67a89b28fd55ae9cd92262dabd2a3f94afe3370b83c6675283ca87f2e44bd7"
+      "profile": "12e14efef270ea9885cf2704bf360f91ef752cfda740df23a7142392bb06c652"
     },
     "de-ch-structured": {
       "locale": "de-CH",
       "variant": null,
-      "profile": "2e67a89b28fd55ae9cd92262dabd2a3f94afe3370b83c6675283ca87f2e44bd7"
+      "profile": "12e14efef270ea9885cf2704bf360f91ef752cfda740df23a7142392bb06c652"
     },
     "de-underscore-structured": {
       "locale": "de_DE",
       "variant": null,
-      "profile": "2e67a89b28fd55ae9cd92262dabd2a3f94afe3370b83c6675283ca87f2e44bd7"
+      "profile": "12e14efef270ea9885cf2704bf360f91ef752cfda740df23a7142392bb06c652"
     },
     "unknown-variant-on-deu": {
       "locale": "de-DE",
@@ -177,82 +177,82 @@
     "fra-exact": {
       "locale": "fra-Latn",
       "variant": null,
-      "profile": "6d046b5f3a2e854b5221b43ac6c4fc36348b2730a72fbe4d32c7f4f8d2c4e6fb"
+      "profile": "697ebcfdf583f1044f085fb9d309ca1652ccc1ebb4904ffa0e6d717ecedf93ce"
     },
     "fr-structured": {
       "locale": "fr",
       "variant": null,
-      "profile": "6d046b5f3a2e854b5221b43ac6c4fc36348b2730a72fbe4d32c7f4f8d2c4e6fb"
+      "profile": "697ebcfdf583f1044f085fb9d309ca1652ccc1ebb4904ffa0e6d717ecedf93ce"
     },
     "fr-ca-structured": {
       "locale": "fr-CA",
       "variant": null,
-      "profile": "6d046b5f3a2e854b5221b43ac6c4fc36348b2730a72fbe4d32c7f4f8d2c4e6fb"
+      "profile": "697ebcfdf583f1044f085fb9d309ca1652ccc1ebb4904ffa0e6d717ecedf93ce"
     },
     "fr-underscore-structured": {
       "locale": "fr_FR",
       "variant": null,
-      "profile": "6d046b5f3a2e854b5221b43ac6c4fc36348b2730a72fbe4d32c7f4f8d2c4e6fb"
+      "profile": "697ebcfdf583f1044f085fb9d309ca1652ccc1ebb4904ffa0e6d717ecedf93ce"
     },
     "rus-exact": {
       "locale": "rus-Cyrl",
       "variant": null,
-      "profile": "f330615ade35c46c31e8330c42f5e0d3ecbcb00a9d5d36ff8ba28995efec224d"
+      "profile": "1d71023e3fcd3a34a69fc60787825aa81ec333a2e296541868bdb4101d0c2c76"
     },
     "ru-structured": {
       "locale": "ru",
       "variant": null,
-      "profile": "f330615ade35c46c31e8330c42f5e0d3ecbcb00a9d5d36ff8ba28995efec224d"
+      "profile": "1d71023e3fcd3a34a69fc60787825aa81ec333a2e296541868bdb4101d0c2c76"
     },
     "ru-underscore-structured": {
       "locale": "ru_RU",
       "variant": null,
-      "profile": "f330615ade35c46c31e8330c42f5e0d3ecbcb00a9d5d36ff8ba28995efec224d"
+      "profile": "1d71023e3fcd3a34a69fc60787825aa81ec333a2e296541868bdb4101d0c2c76"
     },
     "spa-exact": {
       "locale": "spa-Latn",
       "variant": null,
-      "profile": "6f4b36d77bcfdb2aa7209ad7d6bb14564a007955cf4b4e99169b52051c6e5599"
+      "profile": "7e15b1fc06a0e2118ebc0b852124a240c4ffae2acb932a0787e7fc0d6efeef9c"
     },
     "es-structured": {
       "locale": "es",
       "variant": null,
-      "profile": "6f4b36d77bcfdb2aa7209ad7d6bb14564a007955cf4b4e99169b52051c6e5599"
+      "profile": "7e15b1fc06a0e2118ebc0b852124a240c4ffae2acb932a0787e7fc0d6efeef9c"
     },
     "es-mx-structured": {
       "locale": "es-MX",
       "variant": null,
-      "profile": "6f4b36d77bcfdb2aa7209ad7d6bb14564a007955cf4b4e99169b52051c6e5599"
+      "profile": "7e15b1fc06a0e2118ebc0b852124a240c4ffae2acb932a0787e7fc0d6efeef9c"
     },
     "ara-exact": {
       "locale": "ara-Arab",
       "variant": null,
-      "profile": "e1c3c785eb407188dcc890f28b3c17313ca896bc7eb91cbcdee40918b828673a"
+      "profile": "621f93fcb1dbf495998cdd4b97c70c1c9baded879b007031e54ca95a22384944"
     },
     "ar-structured": {
       "locale": "ar",
       "variant": null,
-      "profile": "e1c3c785eb407188dcc890f28b3c17313ca896bc7eb91cbcdee40918b828673a"
+      "profile": "621f93fcb1dbf495998cdd4b97c70c1c9baded879b007031e54ca95a22384944"
     },
     "ar-eg-structured": {
       "locale": "ar-EG",
       "variant": null,
-      "profile": "e1c3c785eb407188dcc890f28b3c17313ca896bc7eb91cbcdee40918b828673a"
+      "profile": "621f93fcb1dbf495998cdd4b97c70c1c9baded879b007031e54ca95a22384944"
     },
     "est-exact": {
       "locale": "est-Latn",
       "variant": null,
-      "profile": "0460cb013731de17d2b3c4ff76f8c3e604a651433ce3a0aae83e72a3614d8094"
+      "profile": "49892f24755010c0880ad024afeeead3b85a7ca1f8d44bc4e326db3b03c698e1"
     },
     "et-structured": {
       "locale": "et",
       "variant": null,
-      "profile": "0460cb013731de17d2b3c4ff76f8c3e604a651433ce3a0aae83e72a3614d8094"
+      "profile": "49892f24755010c0880ad024afeeead3b85a7ca1f8d44bc4e326db3b03c698e1"
     },
     "et-ee-structured": {
       "locale": "et-EE",
       "variant": null,
-      "profile": "0460cb013731de17d2b3c4ff76f8c3e604a651433ce3a0aae83e72a3614d8094"
+      "profile": "49892f24755010c0880ad024afeeead3b85a7ca1f8d44bc4e326db3b03c698e1"
     },
     "bare-language": {
       "locale": "zho",

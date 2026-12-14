@@ -16,12 +16,22 @@
           "numeral_group_separator": {
             "note": "not prescribed by the handbook — the number renderer owns it"
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "authority": "占一個字的位置",
               "between": [
                 "cjk",
                 "fullwidth_mark"
+              ],
+              "gap": "none"
+            },
+            {
+              "between": [
+                "cjk",
+                "latin"
               ],
               "gap": "none"
             }
@@ -32,6 +42,9 @@
           "cells": 2,
           "mark": "──",
           "position": "占行中二格",
+          "roles": {
+            "flow_break": "mark"
+          },
           "uses": [
             "meaning_turn",
             "sound_continuation",
@@ -43,6 +56,9 @@
           "cells": 2,
           "mark": "……",
           "position": "占行中二格",
+          "roles": {
+            "omission": "mark"
+          },
           "uses": [
             "omission",
             "unfinished_sentence",
@@ -123,7 +139,9 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause_separator",
+            "list_item_open": null,
             "ordinal_after": "word",
             "parallel_clauses": "clause_separator",
             "word_boundary": "word"
@@ -205,6 +223,12 @@
             }
           },
           "position": "居正中",
+          "roles": {
+            "compound_name": null,
+            "numeric_range": "em_dash",
+            "related_item_span": "em_dash",
+            "word_internal_join": null
+          },
           "uses": [
             "time_or_place_span",
             "quantity_range",

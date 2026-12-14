@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.22](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.22) — 2026-12-14
+
+Re-embeds the punctuation family from `rhoella-testsuite v0.1.16` (`rhoella/rhoella#158`): every profile variant binds the full consumer role vocabulary explicitly (`pause.roles` core + optional with `null` where absent, `range.roles` referencing real `forms:` keys everywhere, `dash.roles.flow_break` with explicit `null` under `jpn-Jpan/jis`, `ellipsis.roles.omission`, and `boundary_spacing.roles.cjk_latin_separator` with explicit `between: [cjk, latin]` rules).
+
 ## [v0.3.21](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.21) — 2026-12-13
 
 The pause role vocabulary completes (rhoella#134, rhoella-testsuite **v0.1.15**): every profile's every variant binds the full core set — `clause_boundary`, `parallel_clauses`, `word_boundary`, `enumerated_items`, `itemized_items` — with the running/itemized enumeration split (the Chinese 顿号 vs 分号; the English comma vs semicolon; the Japanese 中点 vs the reading comma — the tradition has no semicolon). The embedded family (`src/punctuation_data/`) re-embeds; the lookup vectors' digests move with it and the parity gate verifies them. CI pins the snapshot at v0.1.15.

@@ -16,11 +16,21 @@
           "numeral_group_separator": {
             "note": "not prescribed — the number renderer owns it"
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "between": [
                 "cjk",
                 "fullwidth_mark"
+              ],
+              "gap": "none"
+            },
+            {
+              "between": [
+                "cjk",
+                "latin"
               ],
               "gap": "none"
             }
@@ -32,6 +42,9 @@
           "census": "the manual: 20 U+2500, 0 U+2014 — GB/T's —— is not the house form",
           "mark": "──",
           "not_brackets": "破折號帶出的註釋較重要，是正文的一部分；括號內的資料則是補充說明，可刪",
+          "roles": {
+            "flow_break": "mark"
+          },
           "unbreakable": true,
           "uses": [
             "annotation_before_or_around",
@@ -45,6 +58,9 @@
           "deng_as_generalizer_not_replaceable": "用「等」來總括一類事物時，省略號不能取代「等」",
           "english_form": "…",
           "mark": "……",
+          "roles": {
+            "omission": "mark"
+          },
           "same_role_as_deng": "表示列舉未盡與「等」相同 — the ellipsis and 等 must not be used together",
           "unbreakable": true
         },
@@ -124,7 +140,10 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause_separator",
+            "list_item_open": null,
+            "ordinal_after": null,
             "parallel_clauses": "clause_separator",
             "word_boundary": "word"
           },
@@ -219,9 +238,13 @@
             }
           },
           "roles": {
-            "compound_or_number": "short",
+            "compound_name": "short",
+            "compound_noun": "short",
+            "number_concatenation": "short",
             "numeric_range": "wave",
-            "related_item_span": "one_char"
+            "product_model": "short",
+            "related_item_span": "one_char",
+            "word_internal_join": "short"
           }
         },
         "reference": {
@@ -296,11 +319,21 @@
           "numeral_group_separator": {
             "note": "not prescribed — the number renderer owns it"
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "between": [
                 "cjk",
                 "fullwidth_mark"
+              ],
+              "gap": "none"
+            },
+            {
+              "between": [
+                "cjk",
+                "latin"
               ],
               "gap": "none"
             }
@@ -311,6 +344,9 @@
           "cells": 2,
           "mark": "──",
           "not_brackets": "破折號帶出的註釋是正文的一部分；括號內是可刪的補充說明",
+          "roles": {
+            "flow_break": "mark"
+          },
           "unbreakable": true,
           "uses": [
             "annotation_before_or_around",
@@ -324,6 +360,9 @@
           "deng_as_generalizer_not_replaceable": "用「等」來總括一類事物時，省略號不能取代「等」",
           "english_form": "…",
           "mark": "……",
+          "roles": {
+            "omission": "mark"
+          },
           "same_role_as_deng": "表示列舉未盡與「等」相同 — not used together",
           "unbreakable": true
         },
@@ -402,7 +441,10 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause_separator",
+            "list_item_open": null,
+            "ordinal_after": null,
             "parallel_clauses": "clause_separator",
             "word_boundary": "word"
           },
@@ -497,9 +539,13 @@
             }
           },
           "roles": {
-            "compound_or_number": "short",
+            "compound_name": "short",
+            "compound_noun": "short",
+            "number_concatenation": "short",
             "numeric_range": "wave",
-            "related_item_span": "one_char"
+            "product_model": "short",
+            "related_item_span": "one_char",
+            "word_internal_join": "short"
           }
         },
         "reference": {

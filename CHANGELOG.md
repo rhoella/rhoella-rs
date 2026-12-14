@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.23](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.23) — 2026-12-14
+
+Exposes punctuation `resolve`/`metadata` and fixes scriptful `structured_match` (`rhoella/rhoella-rs#51`, mirroring `rhoella/rhoella#162`): a single country-agnostic candidate resolves whether or not a script or non-splitting region was stated (`en-Latn`, `en-Latn-US`, `ja-Jpan`, `ja-Jpan-JP`), while ambiguous (`zh-Hant`, `zho`) and script-crossing (`zh-Hant-CN`) tags still refuse.
+
 ## [v0.3.22](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.22) — 2026-12-14
 
 Re-embeds the punctuation family from `rhoella-testsuite v0.1.16` (`rhoella/rhoella#158`): every profile variant binds the full consumer role vocabulary explicitly (`pause.roles` core + optional with `null` where absent, `range.roles` referencing real `forms:` keys everywhere, `dash.roles.flow_break` with explicit `null` under `jpn-Jpan/jis`, `ellipsis.roles.omission`, and `boundary_spacing.roles.cjk_latin_separator` with explicit `between: [cjk, latin]` rules).

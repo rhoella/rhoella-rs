@@ -18,6 +18,9 @@
           "numeral_group_separator": {
             "note": "not prescribed by GB/T 15834 — the number renderer owns it"
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "authority": "5.1.1, 5.1.2, 5.1.3",
@@ -42,6 +45,14 @@
                 "interpunct"
               ],
               "gap": "none"
+            },
+            {
+              "between": [
+                "cjk",
+                "latin"
+              ],
+              "evidence": "GB/T 15834—2011; i18n-zh-Hans.yaml cjk-latin-separator is empty",
+              "gap": "none"
             }
           ]
         },
@@ -49,12 +60,18 @@
           "authority": "4.10.2, 5.1.4",
           "doubled_is_standard": true,
           "mark": "——",
+          "roles": {
+            "flow_break": "mark"
+          },
           "unbreakable": true
         },
         "ellipsis": {
           "authority": "4.11.2, 5.1.5",
           "doubled_is_standard": true,
           "mark": "……",
+          "roles": {
+            "omission": "mark"
+          },
           "two_consecutive_cells": 4,
           "unbreakable": true
         },
@@ -156,7 +173,9 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause_separator",
+            "list_item_open": null,
             "ordinal_after": "word",
             "parallel_clauses": "clause_separator",
             "word_boundary": "word"

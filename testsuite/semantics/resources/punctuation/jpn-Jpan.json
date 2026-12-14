@@ -18,6 +18,9 @@
             "mark": " ",
             "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only."
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "authority": "9.2.7",
@@ -59,16 +62,31 @@
               ],
               "evidence": "attested throughout; both Japanese traditions agree",
               "gap": "none"
+            },
+            {
+              "between": [
+                "cjk",
+                "latin"
+              ],
+              "evidence": "JIS X 4051 / JLReq sets the inter-script gap as aki; no clause prescribes a character",
+              "gap": "aki"
             }
           ]
         },
         "dash": {
+          "mark": null,
+          "roles": {
+            "flow_break": null
+          },
           "unused": true
         },
         "ellipsis": {
           "authority": "H.4.6",
           "doubled": false,
-          "mark": "…"
+          "mark": "…",
+          "roles": {
+            "omission": "mark"
+          }
         },
         "emphasis": {
           "unused": true
@@ -147,7 +165,10 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause",
+            "list_item_open": null,
+            "ordinal_after": null,
             "parallel_clauses": "clause",
             "word_boundary": "word"
           },
@@ -176,9 +197,18 @@
         },
         "range": {
           "authority": "H.4.4",
+          "forms": {
+            "wave": "～"
+          },
           "inclusive": true,
           "mark": "～",
           "note": "連続符号で表す範囲には，前後の数値などを含める。単位を示す必要がある数値の場合には，いずれの数値の後にも単位記号を表記する。",
+          "roles": {
+            "compound_name": null,
+            "numeric_range": "wave",
+            "related_item_span": "wave",
+            "word_internal_join": null
+          },
           "unit_repeated": true
         },
         "reference": {
@@ -272,6 +302,9 @@
             "mark": ",",
             "note": "The grouping ALGORITHM (sizes, budgets) is the number renderer's; this is the locale's separator character only."
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "between": [
@@ -310,18 +343,32 @@
               ],
               "evidence": "attested in the 解説's own text",
               "gap": "aki"
+            },
+            {
+              "between": [
+                "cjk",
+                "latin"
+              ],
+              "evidence": "the 解説 sets the inter-script gap as aki; no clause prescribes a character",
+              "gap": "aki"
             }
           ]
         },
         "dash": {
           "authority": "Ⅰ-5(2) イ",
           "doubled": "optional",
-          "mark": "―"
+          "mark": "―",
+          "roles": {
+            "flow_break": "mark"
+          }
         },
         "ellipsis": {
           "authority": "Ⅰ-5(2) イ",
           "doubled": "optional",
-          "mark": "…"
+          "mark": "…",
+          "roles": {
+            "omission": "mark"
+          }
         },
         "emphasis": {
           "unused": true
@@ -431,6 +478,7 @@
             "foreign_name_separator": "word",
             "itemized_items": "clause",
             "list_item_open": "word",
+            "ordinal_after": null,
             "parallel_clauses": "clause",
             "word_boundary": "word"
           },
@@ -468,8 +516,17 @@
             "価格：3,000 円～",
             "～10 月 4 日"
           ],
+          "forms": {
+            "wave": "～"
+          },
           "inclusive": true,
-          "mark": "～"
+          "mark": "～",
+          "roles": {
+            "compound_name": null,
+            "numeric_range": "wave",
+            "related_item_span": "wave",
+            "word_internal_join": null
+          }
         },
         "reference": {
           "authority": "Ⅰ 表記の原則 > 5. 告示・通知等",

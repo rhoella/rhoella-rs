@@ -22,6 +22,9 @@
             "mark": "٬",
             "note": "The grouping ALGORITHM (sizes, budgets) and the digit set are the number renderer's (the CLDR number symbols); this is the locale's separator character only. The DECIMAL MARK IS NOT THIS PROFILE'S — it is document style data, and the choice stays overridable at the document level."
           },
+          "roles": {
+            "cjk_latin_separator": null
+          },
           "rules": [
             {
               "between": [
@@ -53,12 +56,18 @@
           "authority": "Arabic typographic practice: the em dash marks the parenthetic incise, spaced on both logical sides",
           "doubled_is_standard": false,
           "mark": "—",
+          "roles": {
+            "flow_break": "mark"
+          },
           "spacing": "both",
           "unbreakable": false
         },
         "ellipsis": {
           "authority": "Arabic typographic practice (علامة الحذف)",
           "mark": "…",
+          "roles": {
+            "omission": "mark"
+          },
           "three_periods": "..."
         },
         "emphasis": {
@@ -111,7 +120,10 @@
           "roles": {
             "clause_boundary": "clause",
             "enumerated_items": "word",
+            "foreign_name_separator": null,
             "itemized_items": "clause",
+            "list_item_open": null,
+            "ordinal_after": null,
             "parallel_clauses": "clause",
             "word_boundary": "word"
           },
@@ -150,11 +162,12 @@
             "wave": "~"
           },
           "mark": "–",
+          "no_spaces": true,
           "roles": {
-            "compound_name": "hyphen",
-            "numeric_range": "en_dash_no_spaces",
-            "related_item_span": "en_dash_no_spaces",
-            "word_internal_join": "hyphen"
+            "compound_name": "short",
+            "numeric_range": "one_char",
+            "related_item_span": "one_char",
+            "word_internal_join": "short"
           }
         },
         "reference": {

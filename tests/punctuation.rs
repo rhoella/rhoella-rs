@@ -134,3 +134,24 @@ fn the_canonical_json_is_the_compact_sorted_form() {
         &canonical[..40.min(canonical.len())]
     );
 }
+
+#[test]
+fn resolve_and_metadata_handle_structural_components_without_raising() {
+    use rhoella::punctuation_data::{metadata, resolve};
+    assert_eq!(resolve("zh", Some("Hant"), Some("zh-HK")).unwrap(), Some("zho-Hant-HK".into()));
+    assert_eq!(resolve("zh", Some("Hant"), Some("HK")).unwrap(), Some("zho-Hant-HK".into()));
+    assert_eq!(resolve("zh-TW", None, None).unwrap(), Some("zho-Hant-TW".into()));
+    assert_eq!(resolve("en-Latn", None, None).unwrap(), Some("eng-Latn".into()));
+    assert_eq!(resolve("en-Latn-US", None, None).unwrap(), Some("eng-Latn".into()));
+    assert_eq!(resolve("ja-Jpan", None, None).unwrap(), Some("jpn-Jpan".into()));
+    assert_eq!(resolve("zh", Some("Hant"), None).unwrap(), None);
+    assert_eq!(resolve("zh", Some("Hant"), Some("MO")).unwrap(), None);
+    assert_eq!(resolve("zh", Some("Hant"), Some("CN")).unwrap(), None);
+    assert_eq!(resolve("ko", Some("Kore"), None).unwrap(), None);
+
+    let meta = metadata("zh", Some("Hant"), Some("zh-HK")).unwrap().expect("metadata resolves");
+    assert_eq!(meta["locale"], "zho-Hant-HK");
+    assert_eq!(meta["scriptCode"], "Hant");
+    assert_eq!(meta["countryCode"], "HK");
+    assert!(metadata("zh", Some("Hant"), None).unwrap().is_none());
+}

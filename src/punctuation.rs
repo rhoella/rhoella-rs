@@ -387,20 +387,22 @@ fn structured_match(request: &str) -> Result<Option<String>, FluentError> {
         }
     }
 
-    if script.is_none() {
-        let scripts: std::collections::HashSet<String> = candidates
-            .iter()
-            .filter_map(|key| field(key, "scriptCode"))
-            .collect();
-        if scripts.len() == 1 && candidates.len() == 1 {
-            return Ok(Some(candidates[0].clone()));
-        }
+    // A single country-agnostic candidate resolves whether or not a script
+    // or non-splitting region was stated (en-Latn, en-Latn-US, ja-Jpan);
+    // region-split languages stay a named miss when the region is unknown.
+    if candidates.len() == 1
+        && load_profile(&candidates[0])?
+            .get("countryCode")
+            .and_then(Value::as_str)
+            .is_none()
+    {
+        return Ok(Some(candidates[0].clone()));
     }
 
     Ok(None) // ambiguous: the script or the region is undecidable
 }
 
-fn resolve(locale: &str) -> Result<Option<String>, FluentError> {
+fn resolve_key(locale: &str, warn_legacy: bool) -> Result<Option<String>, FluentError> {
     let family = family()?;
     let key = locale.replace('_', "-");
     if family.files.contains_key(&key) {
@@ -408,13 +410,121 @@ fn resolve(locale: &str) -> Result<Option<String>, FluentError> {
     }
 
     if let Some(legacy) = legacy_map(family).get(&key) {
-        eprintln!(
-            "rhoella: the punctuation profile {key:?} is legacy — resolve {legacy:?} instead (the seal's legacy map)"
-        );
+        if warn_legacy {
+            eprintln!(
+                "rhoella: the punctuation profile {key:?} is legacy — resolve {legacy:?} instead (the seal's legacy map)"
+            );
+        }
         return Ok(Some(legacy.clone()));
     }
 
     structured_match(&key)
+}
+
+fn script_subtag(tag: &str) -> bool {
+    tag.len() == 4
+        && tag.starts_with(|c: char| c.is_ascii_uppercase())
+        && tag[1..].chars().all(|c| c.is_ascii_lowercase())
+}
+
+fn country_subtag(tag: &str) -> bool {
+    (tag.len() == 2 && tag.chars().all(|c| c.is_ascii_uppercase()))
+        || (tag.len() == 3 && tag.bytes().all(|b| b.is_ascii_digit()))
+}
+
+fn parse_region_arg(region: Option<&str>) -> (Option<String>, Option<String>) {
+    let Some(region) = region.filter(|r| !r.is_empty()) else {
+        return (None, None);
+    };
+    let normalized = region.replace('_', "-");
+    let parts: Vec<&str> = normalized.split('-').collect();
+    if parts.len() == 1 {
+        let code = parts[0];
+        return (
+            None,
+            if country_subtag(code) {
+                Some(code.to_string())
+            } else {
+                None
+            },
+        );
+    }
+    let rest = &parts[1..];
+    (
+        rest.iter().copied().find(|t| script_subtag(t)).map(str::to_string),
+        rest.iter().copied().find(|t| country_subtag(t)).map(str::to_string),
+    )
+}
+
+/// Compose the lookup tag from the language plus optional script/region
+/// arguments (the region argument may itself be a full tag like "zh-HK").
+fn compose_tag(locale: &str, script: Option<&str>, region: Option<&str>) -> String {
+    let raw = locale.replace('_', "-");
+    if script.is_none() && region.is_none() {
+        return raw;
+    }
+    let parts: Vec<&str> = raw.split('-').collect();
+    let Some(language) = parts.first().copied() else {
+        return raw;
+    };
+    let rest = &parts[1..];
+    let tag_script = rest.iter().copied().find(|t| script_subtag(t)).map(str::to_string);
+    let tag_country = rest.iter().copied().find(|t| country_subtag(t)).map(str::to_string);
+    let (reg_script, reg_country) = parse_region_arg(region);
+    let arg_script = script.filter(|s| script_subtag(s)).map(str::to_string);
+    let eff_script = tag_script.or(reg_script).or(arg_script);
+    let eff_country = tag_country.or(reg_country);
+    match (eff_script, eff_country) {
+        (Some(s), Some(c)) => format!("{language}-{s}-{c}"),
+        (Some(s), None) => format!("{language}-{s}"),
+        (None, Some(c)) => format!("{language}-{c}"),
+        (None, None) => language.to_string(),
+    }
+}
+
+/// Resolve a written-language identity to its canonical profile key, or
+/// None when no profile matches unambiguously. Pure lookup — never raises
+/// on a miss and never warns.
+pub fn resolve(
+    locale: &str,
+    script: Option<&str>,
+    region: Option<&str>,
+) -> Result<Option<String>, FluentError> {
+    if locale.is_empty() {
+        return Ok(None);
+    }
+    let tag = compose_tag(locale, script, region);
+    resolve_key(&tag, false)
+}
+
+/// Canonical identity metadata for a resolvable locale: locale,
+/// languageCode, scriptCode, countryCode (when region-bound), and
+/// default_variant. None when unresolvable.
+pub fn metadata(
+    locale: &str,
+    script: Option<&str>,
+    region: Option<&str>,
+) -> Result<Option<Value>, FluentError> {
+    let Some(key) = resolve(locale, script, region)? else {
+        return Ok(None);
+    };
+    let data = load_profile(&key)?;
+    let get = |name: &str| data.get(name).and_then(Value::as_str).map(str::to_string);
+    let mut out = serde_json::Map::new();
+    out.insert("locale".into(), Value::String(get("locale").unwrap_or_else(|| key.clone())));
+    if let Some(v) = get("languageCode") {
+        out.insert("languageCode".into(), Value::String(v));
+    }
+    if let Some(v) = get("scriptCode") {
+        out.insert("scriptCode".into(), Value::String(v));
+    }
+    if let Some(v) = get("countryCode") {
+        out.insert("countryCode".into(), Value::String(v));
+    }
+    if let Some(v) = get("default_variant") {
+        out.insert("default_variant".into(), Value::String(v));
+    }
+    Ok(Some(Value::Object(out)))
 }
 
 /// The profile set, in manifest order.
@@ -434,7 +544,7 @@ pub fn variants(locale: &str) -> Result<Vec<String>, FluentError> {
 }
 
 fn resolved(locale: &str) -> Result<String, FluentError> {
-    resolve(locale)?.ok_or_else(|| {
+    resolve_key(locale, true)?.ok_or_else(|| {
         let available = family()
             .map(|f| f.files.keys().cloned().collect::<Vec<_>>().join(", "))
             .unwrap_or_default();

@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.28](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.28) — 2026-12-15
+
+The RBNF fraction subset (rhoella/rhoella#170): the evaluator accepts decimal numbers — canonical decimal text ("3.5") or a finite float — through `cldr_data::spellout_decimal` / `ordinal_decimal` (the integer `spellout` / `ordinal` surfaces are unchanged); the `x.x` improper and `0.x` proper fraction rules render the integral part (`<<`), the fraction digits (`>>`), decimal patterns (`=0.0=`), and referenced fraction rule sets (`>%%fractions>`); a decimal in a ruleset with no fraction rule is loud (`no fraction rule for … in … (x.x, 0.x or x.0)`). The 5,360-case `rbnf-fractions-oracle.json` pins the surface.
+
 ## [v0.3.27](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.27) — 2026-12-15
 
 The composed-unit vocabulary (rhoella/rhoella#168): `cldr_data::unit_sequence(items, locale, form)` composes already-localized unit quantities over the locale's unit listPattern at the width the form names (long → `unit`, short → `unit-short`, narrow → `unit-narrow`, the `", "` join on a locale miss); `duration_pattern(kind, locale)` reads the durationUnit patterns (hm/hms/ms → “h:mm”/“h:mm:ss”/“m:ss”); `coordinate_unit_name(locale, form)` and `coordinate_unit_pattern(direction, locale, form)` read the coordinateUnit display names and the east/north/south/west templates. Quiet `None` lookups; loud for an unknown form, duration type, or direction. Fixture to rhoella-cldr v0.2.15; the 882-case oracle pins the surface.

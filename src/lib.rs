@@ -3654,7 +3654,7 @@ pub mod cldr_data {
         number_format, number_symbols, ordinal, plural_rules, rbnf, rbnf_rulesets, relative_date,
         relative_time_pattern, release, set_data_dir, spellout,
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
-        unit_name, unit_pattern, unit_sequence, verify,
+        ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
     };
 }
 
@@ -3678,6 +3678,17 @@ pub fn punctuation(
 /// — never silently wrong.
 pub fn spellout(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
     cldr::spellout(number, locale, ruleset)
+}
+
+/// The decimal spellout surface (rhoella/rhoella#170, the fraction
+/// subset): the number as canonical decimal text ("3.5", "-0.25").
+pub fn spellout_decimal(number: &str, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    cldr::spellout_decimal(number, locale, ruleset)
+}
+
+/// The decimal ordinal surface: the number as canonical decimal text.
+pub fn ordinal_decimal(number: &str, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    cldr::ordinal_decimal(number, locale, ruleset)
 }
 
 /// The ordinal surface: ordinal(1, "en-US", "spellout-ordinal") →

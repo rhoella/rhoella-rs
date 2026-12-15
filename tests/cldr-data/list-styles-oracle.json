@@ -1,0 +1,9239 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A and B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, and C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, and D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A & B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, & C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, & D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-US",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A and B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, and C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, and D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A & B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, & C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, & D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "en",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A and B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B and C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C and D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A and B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B and C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C and D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-AU",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A and B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B and C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C and D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A and B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B and C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C and D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A or B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B or C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C or D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "en-GB",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A et B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B et C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C et D"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "fr-CA",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A und B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B und C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C und D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A und B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B und C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C und D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A und B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B und C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C und D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A oder B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B oder C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C oder D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A oder B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B oder C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C oder D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A oder B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B oder C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C oder D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B und C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C und D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B und C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C und D"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B und C"
+    },
+    {
+      "kind": "list",
+      "locale": "de",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C und D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A y B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B y C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C y D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A y B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B y C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C y D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A y B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B y C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C y D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A o B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B o C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C o D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A o B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B o C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C o D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A o B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B o C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C o D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A y B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B y C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C y D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A y B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "es",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A o B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B o C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C o D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A o B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B o C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C o D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A o B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B o C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C o D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "it",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A ou B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B ou C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C ou D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A e B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B e C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C e D"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "pt",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A、B"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、C"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、D"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A、B"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、C"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、D"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A、B"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、C"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、D"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AまたはB"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、またはC"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、またはD"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AまたはB"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、またはC"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、またはD"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AまたはB"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、またはC"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、またはD"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AB"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "ABC"
+    },
+    {
+      "kind": "list",
+      "locale": "ja",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "ABCD"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A 및 B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B 및 C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C 및 D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A 및 B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B 및 C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C 및 D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A 및 B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B 및 C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C 및 D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A 또는 B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B 또는 C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C 또는 D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A 또는 B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B 또는 C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C 또는 D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A 또는 B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B 또는 C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C 또는 D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ko",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A和B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B和C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C和D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A和B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B和C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C和D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A、B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B、C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C、D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A或B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B或C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C或D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A或B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B或C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C或D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A或B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B或C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C或D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AB"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "ABC"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "ABCD"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AB"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "ABC"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "ABCD"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AB"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "ABC"
+    },
+    {
+      "kind": "list",
+      "locale": "zh",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "ABCD"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A和B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B和C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C和D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A和B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B和C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C和D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A、B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B和C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C和D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A或B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B或C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C或D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A或B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B或C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C或D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A或B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A、B或C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A、B、C或D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AB"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "ABC"
+    },
+    {
+      "kind": "list",
+      "locale": "zh-Hant",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "ABCD"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A и B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B и C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C и D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A и B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B и C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C и D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A или B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B или C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C или D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A или B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B или C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C или D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A или B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B или C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C или D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "ru",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A وB"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A وB وC"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A وB وC وD"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A وB"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A وB وC"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A وB وC وD"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A وB"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A وB وC"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A وB وC وD"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A أو B"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A أو B أو C"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A أو B أو C أو D"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A أو B"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A أو B أو C"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A أو B أو C أو D"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A أو B"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A أو B أو C"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A أو B أو C أو D"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A وB"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A، وB، وC"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A، وB، وC، وD"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A وB"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A، وB، وC"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A، وB، وC، وD"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A وB"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A وB وC"
+    },
+    {
+      "kind": "list",
+      "locale": "ar",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A وB وC وD"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A וB"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B וC"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C וD"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A וB"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B וC"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C וD"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A וB"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B וC"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C וD"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A או B"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B או C"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C או D"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A או B"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B או C"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C או D"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A או B"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B או C"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C או D"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "he",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AและB"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B และC"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C และD"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AและB"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B และC"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C และD"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AและB"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B และC"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C และD"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A หรือ B"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B หรือ C"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C หรือ D"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AหรือB"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B หรือ C"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C หรือ D"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "AหรือB"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B หรือ C"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C หรือ D"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A และ B"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B และ C"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C และ D"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B และ C"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C และ D"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A B"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A B C"
+    },
+    {
+      "kind": "list",
+      "locale": "th",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A B C D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "and",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "or",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "standard",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "standard",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "short",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "short",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A"
+      ],
+      "want": "A"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B"
+      ],
+      "want": "A, B"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "want": "A, B, C"
+    },
+    {
+      "kind": "list",
+      "locale": "no",
+      "conj": "unit",
+      "style": "narrow",
+      "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "want": "A, B, C, D"
+    }
+  ]
+}

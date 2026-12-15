@@ -255,8 +255,11 @@ fn present_state() {
     assert!(error.to_string().contains("not found for this locale"));
     let error = rhoella::list(&[], "en-US", "nor", "standard").unwrap_err();
     assert_eq!(error.kind(), "CldrError");
-    let error = rhoella::list(&[], "en-US", "and", "short").unwrap_err();
+    // rhoella#167: "short" is a valid style now; an unknown style is the loud row.
+    assert!(rhoella::list(&["a", "b"], "en-US", "and", "short").is_ok());
+    let error = rhoella::list(&[], "en-US", "and", "compact").unwrap_err();
     assert_eq!(error.kind(), "CldrError");
+    assert!(error.to_string().contains("unknown list style"));
 
     // The checksum seal: a corrupted artifact copy fails loudly at
     // attach time, naming the artifact and the seal.

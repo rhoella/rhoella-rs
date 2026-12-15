@@ -29,6 +29,8 @@ pub(crate) const NO_DATA_MESSAGE: &str = "no CLDR data available — install the
 
 /// The conjunction option name → the baked listPattern type.
 pub const LIST_TYPES: &[(&str, &str)] = &[("and", "standard"), ("or", "or"), ("unit", "unit")];
+const LIST_STYLES: [&str; 3] = ["standard", "short", "narrow"];
+
 
 #[derive(Deserialize)]
 struct Manifest {
@@ -348,15 +350,25 @@ fn list_locale_keys() -> Result<Vec<String>, FluentError> {
 /// lacks fall back to the bare ", " join — the same fallback law as
 /// plurals.
 pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
-    if style != "standard" {
-        return Err(cldr_error(format!("unknown list style {style:?}")));
+    if !LIST_STYLES.contains(&style) {
+        return Err(cldr_error(format!(
+            "unknown list style {style:?} (standard, short, narrow)"
+        )));
     }
-    let Some(list_type) = LIST_TYPES
+    let Some(base_type) = LIST_TYPES
         .iter()
         .find(|(name, _)| *name == conj)
         .map(|(_, kind)| kind)
     else {
         return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
+    };
+    // The width variants refine the conjunction's base type (en
+    // standard-short: "{0}, & {1}"); a locale that lacks the variant
+    // falls to the base type, then to the bare ", " join.
+    let list_type = if style == "standard" {
+        base_type.to_string()
+    } else {
+        format!("{base_type}-{style}")
     };
     let keys = list_locale_keys()?;
     let patterns = resolve(locale, &keys).and_then(|key| {
@@ -364,7 +376,14 @@ pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<Str
             patterns.get(&key).and_then(|locale_table| {
                 locale_table.get("types").and_then(|types| {
                     types
-                        .get(list_type)
+                        .get(&list_type)
+                        .or_else(|| {
+                            if style == "standard" {
+                                None
+                            } else {
+                                types.get(base_type)
+                            }
+                        })
                         .and_then(|table| table.as_object().cloned())
                 })
             })

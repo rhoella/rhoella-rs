@@ -1,0 +1,7487 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "en-US",
+      "form": "long",
+      "want": "cardinal direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} east"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} north"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} south"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} west"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "en-US",
+      "form": "short",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} W"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-US",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "en-US",
+      "form": "narrow",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-US",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}W"
+    },
+    {
+      "kind": "duration",
+      "locale": "en-US",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "en-US",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "en-US",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m et 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min et 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm et 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fr",
+      "form": "long",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} est"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} nord"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} sud"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} ouest"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m et 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min et 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm et 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fr",
+      "form": "short",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} O"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fr",
+      "form": "narrow",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}O"
+    },
+    {
+      "kind": "duration",
+      "locale": "fr",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "fr",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "fr",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min und 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm und 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "de",
+      "form": "long",
+      "want": "Himmelsrichtung"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} Ost"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} Nord"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} Süd"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} West"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min und 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm und 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "de",
+      "form": "short",
+      "want": "Richtung"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} O"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} W"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min und 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm und 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "de",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "de",
+      "form": "narrow",
+      "want": "NOSW"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}O"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "de",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} W"
+    },
+    {
+      "kind": "duration",
+      "locale": "de",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "de",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "de",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m y 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min y 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm y 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "es",
+      "form": "long",
+      "want": "punto cardinal"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} este"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} norte"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} sur"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} oeste"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m y 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "es",
+      "form": "short",
+      "want": "punto"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} O"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "es",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "es",
+      "form": "narrow",
+      "want": "punto"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "es",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}O"
+    },
+    {
+      "kind": "duration",
+      "locale": "es",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "es",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "es",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m e 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min e 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm e 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "it",
+      "form": "long",
+      "want": "punti cardinali"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} est"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} nord"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} sud"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} ovest"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m e 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min e 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm e 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "it",
+      "form": "short",
+      "want": "punto"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}O"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "it",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "it",
+      "form": "narrow",
+      "want": "punto"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "it",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}O"
+    },
+    {
+      "kind": "duration",
+      "locale": "it",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "it",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "it",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m e 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min e 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm e 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "pt",
+      "form": "long",
+      "want": "direção cardeal"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} leste"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} norte"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} sul"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} oeste"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m e 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min e 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm e 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "pt",
+      "form": "short",
+      "want": "direção"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} L"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} O"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pt",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "pt",
+      "form": "narrow",
+      "want": "direção"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}L"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pt",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}O"
+    },
+    {
+      "kind": "duration",
+      "locale": "pt",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "pt",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "pt",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m en 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min en 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm en 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "nl",
+      "form": "long",
+      "want": "hoofdwindstreek"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} oosterlengte"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} noorderbreedte"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} zuiderbreedte"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} westerlengte"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "nl",
+      "form": "short",
+      "want": "windstreek"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} OL"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} NB"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} ZB"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} WL"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "nl",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "nl",
+      "form": "narrow",
+      "want": "windstreek"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} OL"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} NB"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} ZB"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "nl",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} WL"
+    },
+    {
+      "kind": "duration",
+      "locale": "nl",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "nl",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "nl",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "sv",
+      "form": "long",
+      "want": "kompassriktning"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} öst"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} nord"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} syd"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} väst"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "sv",
+      "form": "short",
+      "want": "väderstreck"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} Ö"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} V"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "sv",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "sv",
+      "form": "narrow",
+      "want": "riktning"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}Ö"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "sv",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}V"
+    },
+    {
+      "kind": "duration",
+      "locale": "sv",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "sv",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "sv",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m og 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min og 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm og 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "da",
+      "form": "long",
+      "want": "kompasretning"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} øst"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} nord"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} syd"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} vest"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m og 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min og 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm og 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "da",
+      "form": "short",
+      "want": "retning"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}Ø"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}V"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m og 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min og 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm og 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "da",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "da",
+      "form": "narrow",
+      "want": "retning"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}Ø"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "da",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}V"
+    },
+    {
+      "kind": "duration",
+      "locale": "da",
+      "type": "hm",
+      "want": "h.mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "da",
+      "type": "hms",
+      "want": "h.mm.ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "da",
+      "type": "ms",
+      "want": "m.ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m ja 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min ja 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm ja 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fi",
+      "form": "long",
+      "want": "pääilmansuunta"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "long",
+      "direction": "east",
+      "want": "{0}I"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "long",
+      "direction": "north",
+      "want": "{0}P"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "long",
+      "direction": "south",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "long",
+      "direction": "west",
+      "want": "{0}L"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fi",
+      "form": "short",
+      "want": "ilmansuunta"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}I"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}P"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}L"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fi",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fi",
+      "form": "narrow",
+      "want": "suunta"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}I"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}P"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fi",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}L"
+    },
+    {
+      "kind": "duration",
+      "locale": "fi",
+      "type": "hm",
+      "want": "h.mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "fi",
+      "type": "hms",
+      "want": "h.mm.ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "fi",
+      "type": "ms",
+      "want": "m.ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "el",
+      "form": "long",
+      "want": "σημεία ορίζοντα"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} ανατολικά"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} βόρεια"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} νότια"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} δυτικά"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "el",
+      "form": "short",
+      "want": "σημείο"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} Α"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} Β"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} Ν"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} Δ"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "el",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "el",
+      "form": "narrow",
+      "want": "σημεία"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} Α"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} Β"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} Ν"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "el",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} Δ"
+    },
+    {
+      "kind": "duration",
+      "locale": "el",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "el",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "el",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "tr",
+      "form": "long",
+      "want": "ana yön"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "long",
+      "direction": "east",
+      "want": "{0}Doğu"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "long",
+      "direction": "north",
+      "want": "{0}Kuzey"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "long",
+      "direction": "south",
+      "want": "{0}Güney"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "long",
+      "direction": "west",
+      "want": "{0}Batı"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "tr",
+      "form": "short",
+      "want": "yön"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}D"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}K"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}G"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}B"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "tr",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "tr",
+      "form": "narrow",
+      "want": "yön"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}D"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}K"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}G"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "tr",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}B"
+    },
+    {
+      "kind": "duration",
+      "locale": "tr",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "tr",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "tr",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ja",
+      "form": "long",
+      "want": "方位"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "long",
+      "direction": "east",
+      "want": "東経{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "long",
+      "direction": "north",
+      "want": "北緯{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "long",
+      "direction": "south",
+      "want": "南緯{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "long",
+      "direction": "west",
+      "want": "西経{0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ja",
+      "form": "short",
+      "want": "方位"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "short",
+      "direction": "east",
+      "want": "東経{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "short",
+      "direction": "north",
+      "want": "北緯{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "short",
+      "direction": "south",
+      "want": "南緯{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "short",
+      "direction": "west",
+      "want": "西経{0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h2 min3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m30 cm5 mm0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ja",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ja",
+      "form": "narrow",
+      "want": "方位"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ja",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}W"
+    },
+    {
+      "kind": "duration",
+      "locale": "ja",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "ja",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "ja",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ko",
+      "form": "long",
+      "want": "방향"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "long",
+      "direction": "east",
+      "want": "동경 {0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "long",
+      "direction": "north",
+      "want": "북위 {0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "long",
+      "direction": "south",
+      "want": "남위 {0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "long",
+      "direction": "west",
+      "want": "서경 {0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ko",
+      "form": "short",
+      "want": "쪽"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}W"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ko",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ko",
+      "form": "narrow",
+      "want": "쪽"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ko",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}W"
+    },
+    {
+      "kind": "duration",
+      "locale": "ko",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "ko",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "ko",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "vi",
+      "form": "long",
+      "want": "phương trời"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} Đông"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} Bắc"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} Nam"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} Tây"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "vi",
+      "form": "short",
+      "want": "hướng"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}Đ"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}B"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}T"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "vi",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "vi",
+      "form": "narrow",
+      "want": "hướng"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}Đ"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}B"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "vi",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}T"
+    },
+    {
+      "kind": "duration",
+      "locale": "vi",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "vi",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "vi",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m และ 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min และ 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm และ 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "th",
+      "form": "long",
+      "want": "สี่ทิศหลัก"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "long",
+      "direction": "east",
+      "want": "{0}ตะวันออก"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "long",
+      "direction": "north",
+      "want": "{0}เหนือ"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "long",
+      "direction": "south",
+      "want": "{0}ใต้"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "long",
+      "direction": "west",
+      "want": "{0}ตะวันตก"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min และ 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm และ 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "th",
+      "form": "short",
+      "want": "ทิศหลัก"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} ตอ"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} น"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} ต"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} ตต"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "th",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "th",
+      "form": "narrow",
+      "want": "ทิศ"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} ตอ"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} น"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}ต"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "th",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} ตต"
+    },
+    {
+      "kind": "duration",
+      "locale": "th",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "th",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "th",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h2 min3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m30 cm5 mm0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "zh",
+      "form": "long",
+      "want": "主方向"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "long",
+      "direction": "east",
+      "want": "东经{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "long",
+      "direction": "north",
+      "want": "北纬{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "long",
+      "direction": "south",
+      "want": "南纬{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "long",
+      "direction": "west",
+      "want": "西经{0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h2 min3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m30 cm5 mm0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "zh",
+      "form": "short",
+      "want": "方向"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "short",
+      "direction": "east",
+      "want": "东经{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "short",
+      "direction": "north",
+      "want": "北纬{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "short",
+      "direction": "south",
+      "want": "南纬{0}"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "short",
+      "direction": "west",
+      "want": "西经{0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h2 min3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m30 cm5 mm0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "zh",
+      "form": "narrow",
+      "want": "方向"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}W"
+    },
+    {
+      "kind": "duration",
+      "locale": "zh",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "zh",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "zh",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ru",
+      "form": "long",
+      "want": "направление"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} восточной долготы"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} северной широты"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} южной широты"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} западной долготы"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ru",
+      "form": "short",
+      "want": "направление"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} в. д."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} с. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} ю. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} з. д."
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ru",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ru",
+      "form": "narrow",
+      "want": "напр."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} в. д."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} с. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} ю. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ru",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} з. д."
+    },
+    {
+      "kind": "duration",
+      "locale": "ru",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "ru",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "ru",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m і 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min і 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm і 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "uk",
+      "form": "long",
+      "want": "сторона світу"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} східної довготи"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} північної широти"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} південної широти"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} західної довготи"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m і 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min і 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm і 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "uk",
+      "form": "short",
+      "want": "напрямок"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} сх. д."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} пн. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} пд. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} зх. д."
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m і 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min і 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm і 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "uk",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "uk",
+      "form": "narrow",
+      "want": "напрям"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}Сх"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}Пн"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}Пд"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "uk",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}Зх"
+    },
+    {
+      "kind": "duration",
+      "locale": "uk",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "uk",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "uk",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m i 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min i 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm i 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "pl",
+      "form": "long",
+      "want": "kierunek świata"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} długości geograficznej wschodniej"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} szerokości geograficznej północnej"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} szerokości geograficznej południowej"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} długości geograficznej zachodniej"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m i 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min i 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm i 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "pl",
+      "form": "short",
+      "want": "kierunek"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "short",
+      "direction": "east",
+      "want": "{0}°E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "short",
+      "direction": "north",
+      "want": "{0}°N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "short",
+      "direction": "south",
+      "want": "{0}°S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "short",
+      "direction": "west",
+      "want": "{0}°W"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m i 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min i 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm i 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "pl",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "pl",
+      "form": "narrow",
+      "want": "kierunek"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}°E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}°N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}°S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "pl",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}°W"
+    },
+    {
+      "kind": "duration",
+      "locale": "pl",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "pl",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "pl",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "be",
+      "form": "long",
+      "want": "кірунак свету"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} усходняй даўгаты"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} паўночнай шыраты"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} паўднёвай шыраты"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} заходняй даўгаты"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "be",
+      "form": "short",
+      "want": "кірунак"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} усх. д."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} паўн. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} паўд. ш."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} зах. д."
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "be",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "be",
+      "form": "narrow",
+      "want": "кірунак"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} У"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} Пн"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} Пд"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "be",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} З"
+    },
+    {
+      "kind": "duration",
+      "locale": "be",
+      "type": "hm",
+      "want": "hh:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "be",
+      "type": "hms",
+      "want": "hh:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "be",
+      "type": "ms",
+      "want": "mm:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m a 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min a 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm a 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "cs",
+      "form": "long",
+      "want": "světová strana"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} východní délky"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} severní šířky"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} jižní šířky"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} západní délky"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min a 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm a 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "cs",
+      "form": "short",
+      "want": "směr"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} v. d."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} s. š."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} j. š."
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} z. d."
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "cs",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "cs",
+      "form": "narrow",
+      "want": "směr"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0}N"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0}S"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "cs",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0}W"
+    },
+    {
+      "kind": "duration",
+      "locale": "cs",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "cs",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "cs",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m و30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h، و2 min، و3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m، و30 cm، و5 mm، و0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ar",
+      "form": "long",
+      "want": "اتجاه أساسي"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} شرقًا"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} شمالاً"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} جنوبًا"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} غربًا"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m و30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h، و2 min، و3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m، و30 cm، و5 mm، و0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ar",
+      "form": "short",
+      "want": "اتجاه"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} شرق"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} شمال"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} ج"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} غ"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m و30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h و2 min و3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m و30 cm و5 mm و0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "ar",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "ar",
+      "form": "narrow",
+      "want": "اتجاه"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} شرق"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} شمال"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} ج"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "ar",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} غ"
+    },
+    {
+      "kind": "duration",
+      "locale": "ar",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "ar",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "ar",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "he",
+      "form": "long",
+      "want": "רוחות השמיים"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} מזרח"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "long",
+      "direction": "north",
+      "want": "{0} צפון"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "long",
+      "direction": "south",
+      "want": "{0} דרום"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "long",
+      "direction": "west",
+      "want": "{0} מערב"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "he",
+      "form": "short",
+      "want": "כיוון"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} מז׳"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "short",
+      "direction": "north",
+      "want": "{0} צפ׳"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "short",
+      "direction": "south",
+      "want": "{0} דר׳"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "short",
+      "direction": "west",
+      "want": "{0} מע׳"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m 30 cm 5 mm 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "he",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "he",
+      "form": "narrow",
+      "want": "כיוון"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0} מז׳"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "narrow",
+      "direction": "north",
+      "want": "{0} צפ׳"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "narrow",
+      "direction": "south",
+      "want": "{0} דר׳"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "he",
+      "form": "narrow",
+      "direction": "west",
+      "want": "{0} מע׳"
+    },
+    {
+      "kind": "duration",
+      "locale": "he",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "he",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "he",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "long",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "long",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "long",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "no",
+      "form": "long",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "long",
+      "direction": "east",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "long",
+      "direction": "north",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "long",
+      "direction": "south",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "long",
+      "direction": "west",
+      "want": null
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "short",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "short",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "short",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "no",
+      "form": "short",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "short",
+      "direction": "east",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "short",
+      "direction": "north",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "short",
+      "direction": "south",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "short",
+      "direction": "west",
+      "want": null
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "narrow",
+      "size": "four",
+      "items": [
+        "1 m",
+        "30 cm",
+        "5 mm",
+        "0.5 µm"
+      ],
+      "want": "1 m, 30 cm, 5 mm, 0.5 µm"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "narrow",
+      "size": "one",
+      "items": [
+        "1 m"
+      ],
+      "want": "1 m"
+    },
+    {
+      "kind": "sequence",
+      "locale": "no",
+      "form": "narrow",
+      "size": "zero",
+      "items": [],
+      "want": ""
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "no",
+      "form": "narrow",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "narrow",
+      "direction": "east",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "narrow",
+      "direction": "north",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "narrow",
+      "direction": "south",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "no",
+      "form": "narrow",
+      "direction": "west",
+      "want": null
+    },
+    {
+      "kind": "duration",
+      "locale": "no",
+      "type": "hm",
+      "want": null
+    },
+    {
+      "kind": "duration",
+      "locale": "no",
+      "type": "hms",
+      "want": null
+    },
+    {
+      "kind": "duration",
+      "locale": "no",
+      "type": "ms",
+      "want": null
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-AU",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "en-AU",
+      "form": "long",
+      "want": "cardinal direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-AU",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} east"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-AU",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min, 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "en-AU",
+      "form": "short",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-AU",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} E"
+    },
+    {
+      "kind": "sequence",
+      "locale": "en-AU",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "en-AU",
+      "form": "narrow",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "en-AU",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "duration",
+      "locale": "en-AU",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "en-AU",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "en-AU",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr-CA",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min et 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fr-CA",
+      "form": "long",
+      "want": "point cardinal"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr-CA",
+      "form": "long",
+      "direction": "east",
+      "want": "{0} est"
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr-CA",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h, 2 min et 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fr-CA",
+      "form": "short",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr-CA",
+      "form": "short",
+      "direction": "east",
+      "want": "{0} E."
+    },
+    {
+      "kind": "sequence",
+      "locale": "fr-CA",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "fr-CA",
+      "form": "narrow",
+      "want": "direction"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "fr-CA",
+      "form": "narrow",
+      "direction": "east",
+      "want": "{0}E"
+    },
+    {
+      "kind": "duration",
+      "locale": "fr-CA",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "fr-CA",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "fr-CA",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh-Hant",
+      "form": "long",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "zh-Hant",
+      "form": "long",
+      "want": "基本方向"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh-Hant",
+      "form": "long",
+      "direction": "east",
+      "want": "東經{0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh-Hant",
+      "form": "short",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h 2 min 3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "zh-Hant",
+      "form": "short",
+      "want": "方向"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh-Hant",
+      "form": "short",
+      "direction": "east",
+      "want": "東經{0}"
+    },
+    {
+      "kind": "sequence",
+      "locale": "zh-Hant",
+      "form": "narrow",
+      "size": "three",
+      "items": [
+        "1 h",
+        "2 min",
+        "3 s"
+      ],
+      "want": "1 h2 min3 s"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "zh-Hant",
+      "form": "narrow",
+      "want": "方向"
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "zh-Hant",
+      "form": "narrow",
+      "direction": "east",
+      "want": "東經{0}"
+    },
+    {
+      "kind": "duration",
+      "locale": "zh-Hant",
+      "type": "hm",
+      "want": "h:mm"
+    },
+    {
+      "kind": "duration",
+      "locale": "zh-Hant",
+      "type": "hms",
+      "want": "h:mm:ss"
+    },
+    {
+      "kind": "duration",
+      "locale": "zh-Hant",
+      "type": "ms",
+      "want": "m:ss"
+    },
+    {
+      "kind": "sequence",
+      "locale": "xx",
+      "form": "long",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "xx",
+      "form": "long",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "long",
+      "direction": "east",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "long",
+      "direction": "north",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "long",
+      "direction": "south",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "long",
+      "direction": "west",
+      "want": null
+    },
+    {
+      "kind": "sequence",
+      "locale": "xx",
+      "form": "short",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "xx",
+      "form": "short",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "short",
+      "direction": "east",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "short",
+      "direction": "north",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "short",
+      "direction": "south",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "short",
+      "direction": "west",
+      "want": null
+    },
+    {
+      "kind": "sequence",
+      "locale": "xx",
+      "form": "narrow",
+      "size": "two",
+      "items": [
+        "1 m",
+        "30 cm"
+      ],
+      "want": "1 m, 30 cm"
+    },
+    {
+      "kind": "coordinate_name",
+      "locale": "xx",
+      "form": "narrow",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "narrow",
+      "direction": "east",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "narrow",
+      "direction": "north",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "narrow",
+      "direction": "south",
+      "want": null
+    },
+    {
+      "kind": "coordinate_pattern",
+      "locale": "xx",
+      "form": "narrow",
+      "direction": "west",
+      "want": null
+    },
+    {
+      "kind": "duration",
+      "locale": "xx",
+      "type": "hm",
+      "want": null
+    },
+    {
+      "kind": "duration",
+      "locale": "xx",
+      "type": "hms",
+      "want": null
+    },
+    {
+      "kind": "duration",
+      "locale": "xx",
+      "type": "ms",
+      "want": null
+    }
+  ]
+}

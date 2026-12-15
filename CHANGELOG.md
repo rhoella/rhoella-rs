@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.27](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.27) — 2026-12-15
+
+The composed-unit vocabulary (rhoella/rhoella#168): `cldr_data::unit_sequence(items, locale, form)` composes already-localized unit quantities over the locale's unit listPattern at the width the form names (long → `unit`, short → `unit-short`, narrow → `unit-narrow`, the `", "` join on a locale miss); `duration_pattern(kind, locale)` reads the durationUnit patterns (hm/hms/ms → “h:mm”/“h:mm:ss”/“m:ss”); `coordinate_unit_name(locale, form)` and `coordinate_unit_pattern(direction, locale, form)` read the coordinateUnit display names and the east/north/south/west templates. Quiet `None` lookups; loud for an unknown form, duration type, or direction. Fixture to rhoella-cldr v0.2.15; the 882-case oracle pins the surface.
+
 ## [v0.3.26](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.26) — 2026-12-15
 
 The display-name setting vocabulary (rhoella/rhoella#171): `display_name` gains the `key` (BCP 47 extension-key names — “calendar” → “Calendar”) and `type` (compound “key@value” — “calendar@buddhist” → “Buddhist Calendar”) kinds beside language/script/territory, and `code_pattern(kind, locale)` reads the locale’s “Language: {0}” templates (the {0} stays the host’s to fill). Quiet nil lookups; loud for an unknown kind. Fixture to rhoella-cldr v0.2.14; the 306-case oracle pins the surface.

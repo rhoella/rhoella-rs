@@ -3653,7 +3653,8 @@ pub mod cldr_data {
         load_cldr_data, locales,
         number_format, number_symbols, ordinal, plural_rules, rbnf, rbnf_rulesets, relative_date,
         relative_time_pattern, release, set_data_dir, spellout,
-        unit_compound_pattern, unit_name, unit_pattern, verify,
+        coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
+        unit_name, unit_pattern, unit_sequence, verify,
     };
 }
 

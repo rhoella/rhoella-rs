@@ -796,6 +796,88 @@ pub fn unit_compound_pattern(
         })
 }
 
+/// The mixed-unit composition (rhoella#168, TR35 Unit Sequences): join
+/// already-localized unit quantities with the locale's unit listPattern
+/// at the width the form names — long uses the `unit` type, short
+/// `unit-short`, narrow `unit-narrow`. The ", " join is the fallback on
+/// a locale miss (the list law).
+pub fn unit_sequence(items: &[&str], locale: &str, form: &str) -> Result<String, FluentError> {
+    let style = match unit_form(form)? {
+        "long" => "standard",
+        "short" => "short",
+        _ => "narrow",
+    };
+    list(items, locale, "unit", style)
+}
+
+/// The durationUnit pattern (rhoella#168): the CLDR durationUnitPattern
+/// for a skeleton type — hm, hms or ms. `None` for a locale the package
+/// lacks; an unknown type is loud.
+pub const DURATION_TYPES: &[&str] = &["hm", "hms", "ms"];
+
+pub fn duration_pattern(kind: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    if !DURATION_TYPES.contains(&kind) {
+        return Err(cldr_error(format!(
+            "unknown duration type {kind:?} (hm, hms, ms)"
+        )));
+    }
+    let keys = unit_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    Ok(artifact
+        .get("duration_patterns")
+        .and_then(|patterns| patterns.get(kind))
+        .and_then(|pattern| pattern.as_str())
+        .map(str::to_string))
+}
+
+/// The coordinate-unit display name ("cardinal direction" / "direction")
+/// and the direction templates ("{0} east" / "東経{0}") per form
+/// (rhoella#168).
+pub const COORDINATE_DIRECTIONS: &[&str] = &["east", "north", "south", "west"];
+
+fn coordinate_unit_table(locale: &str, form: &str) -> Result<Option<Value>, FluentError> {
+    let form = unit_form(form)?;
+    let keys = unit_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    Ok(artifact
+        .get("coordinate_unit")
+        .and_then(|units| units.get(form))
+        .cloned())
+}
+
+pub fn coordinate_unit_name(locale: &str, form: &str) -> Result<Option<String>, FluentError> {
+    let table = coordinate_unit_table(locale, form)?;
+    Ok(table
+        .as_ref()
+        .and_then(|table| table.get("displayName"))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+pub fn coordinate_unit_pattern(
+    direction: &str,
+    locale: &str,
+    form: &str,
+) -> Result<Option<String>, FluentError> {
+    if !COORDINATE_DIRECTIONS.contains(&direction) {
+        return Err(cldr_error(format!(
+            "unknown coordinate direction {direction:?} (east, north, south, west)"
+        )));
+    }
+    let table = coordinate_unit_table(locale, form)?;
+    Ok(table
+        .as_ref()
+        .and_then(|table| table.get(direction))
+        .and_then(|pattern| pattern.as_str())
+        .map(str::to_string))
+}
+
 /// The currency vocabulary (cldr-numbers-full): display names, the
 /// standard and narrow symbols, and the per-plural-category amount
 /// patterns composed as "{0} <name>" — the units family's contract

@@ -104,388 +104,388 @@
       "bytes": 15906
     },
     "calendars/en.json": {
-      "sha256": "0ef6bd9bf04aa4d6659dbb705a6ff4dd132b54de49eb112a7c71652f1d57a273",
-      "bytes": 1132
+      "sha256": "7869a96d17809934f22dc6f8efde420589d6dfe87c5840a279d22e3564bb8986",
+      "bytes": 19185
     },
     "calendars/ja.json": {
-      "sha256": "30aeefc44687d117b7e961baa3e50d41205e98edf9af7fe8c5e3504c82b76682",
-      "bytes": 1097
+      "sha256": "4c2600519efcb7763fe74c6f63eb4e8dbc2951080ff6156648509daeda373f5d",
+      "bytes": 21184
     },
     "calendars/zh.json": {
-      "sha256": "02e8da5776fcc6f1dfeaeb2eb6057332cb1cc8cb5dc1c905cd533da5dc506aef",
-      "bytes": 1186
+      "sha256": "81d643ccca2b4cce06f5def43064d222c6136efe3da36d538d0fe65af7e5514b",
+      "bytes": 19435
     },
     "calendars/zh-Hant.json": {
-      "sha256": "0a06bbcf26c8955e583f3284a9d524f4af2aacb3f3ea25398538e380bc97208e",
-      "bytes": 1144
+      "sha256": "ae88f79ae182f2fe5a0a09bbbdef187d9475ec0ba5428d4849ae2ebf9121a35f",
+      "bytes": 20144
     },
     "calendars/fr.json": {
-      "sha256": "81cf702f7fa7b0863017a45d408c878d5f56e4a0dbd2b41e5ace34bcb7a90658",
-      "bytes": 1147
+      "sha256": "cbf3f43cd314e2f463f4116adebc5697aefbb8e8fd0892d88bdb3919953ade6d",
+      "bytes": 18609
     },
     "calendars/de.json": {
-      "sha256": "a65c825f004864b53d9ad014165ed64e193431bff9b4b9c441aad1793eb74dc2",
-      "bytes": 1124
+      "sha256": "da7b099638d0ac9c605b5b9d44b7e46f2c4132af5429e4ee8b9d14acf6ca755d",
+      "bytes": 18596
     },
     "calendars/es.json": {
-      "sha256": "155dd0564845cdc386a8a524c58ce678ac0dec1ba753731b730b4e17413cff32",
-      "bytes": 1118
+      "sha256": "0a9ce47a218cf32f4a2253b106ac10f06e1dae8ce58f31db89c9ecd4482187d1",
+      "bytes": 18207
     },
     "calendars/ru.json": {
-      "sha256": "03b0aab3d819e2494f0df2d670cb916624887f5a4f232683ba6e55510a75c68b",
-      "bytes": 1422
+      "sha256": "5ec1daa0107e1e9c60ce5ad24241b1806153b43bdb7ec5e16115e433f8de3ef3",
+      "bytes": 22972
     },
     "calendars/ar.json": {
-      "sha256": "4e6e1e39f7334cdaa282f7ee19d4f158ef14c79ef8d30e9d819aae2215bbbec7",
-      "bytes": 1531
+      "sha256": "fd6f5f282219c37d9e820e79a6bfdc869905669a68a6aa9219707ff4280b9835",
+      "bytes": 24906
     },
     "calendars/ko.json": {
-      "sha256": "35d0e3ff64ebc9cdad3735c6ba5d805771a7c959bd5d234421c1ec0892b947fe",
-      "bytes": 1111
+      "sha256": "aa5039802ba303d86e349e3ddf27118d23e75850df705c53e74549989512bf77",
+      "bytes": 19619
     },
     "calendars/it.json": {
-      "sha256": "8deebc1074ee8e0131d2dad56a7a011f0fbf3830b02f3ad7a04f121b2858a1cd",
-      "bytes": 1111
+      "sha256": "ea13b8e2320e9c980fd86228c8cd1943434ecd81e91525eef622077ba1b9248b",
+      "bytes": 18315
     },
     "calendars/pt.json": {
-      "sha256": "531ac8bffa278732781a6e99f2efa2caf5adb7fadbf646ce5fb91a1d7eefc304",
-      "bytes": 1152
+      "sha256": "7257477bae25adbbb581b903b57405da1b572a8c371db27e446bc0aae85a0775",
+      "bytes": 18882
     },
     "calendars/sr-Cyrl-ME.json": {
-      "sha256": "de30f7a86f04464b1bab9d3a7f90aaea962397a22aee6ed135a49690c261a8d3",
-      "bytes": 1419
+      "sha256": "3cac960841f5c27f3a3530a352e1344ce7d546db547e8755f08b044dd3af974e",
+      "bytes": 22866
     },
     "calendars/sr-Latn-ME.json": {
-      "sha256": "1691f438c57fbd301d7dcd87b11d13d49663028d1e6ff67a6397562c0d86c959",
-      "bytes": 1121
+      "sha256": "5c3e8d5fe8864bb8ee23c4fd3ff972c97f424ae10ec1abdd49aa70db47ff0f44",
+      "bytes": 18246
     },
     "calendars/en-001.json": {
-      "sha256": "13f0618e2fe72974358b61d93aa905f3ef73732e33c3109ad1eb57b9e7d268d7",
-      "bytes": 1137
+      "sha256": "85aad20acbc9959238c596ed7e4d31e005daaccd8f6129772433cc7974c6b14d",
+      "bytes": 19193
     },
     "calendars/en-150.json": {
-      "sha256": "d175c18bb2457c2495a2650b88f913e3461428cd60cec00368e17c220dc13534",
-      "bytes": 1137
+      "sha256": "2990ee705d7d4157d616274f00496701c3d8ccde64027d60f6889d231b20a0f1",
+      "bytes": 19193
     },
     "calendars/en-AU.json": {
-      "sha256": "8df28cf6af2639e978ae8b4dd63c0d91a526d099623b778ad4d693ac19b63ce3",
-      "bytes": 1138
+      "sha256": "f8e214f9ba42be12ee4a511c794cc098225346298d50d71dd7e82e7ba85540ae",
+      "bytes": 19226
     },
     "calendars/en-CA.json": {
-      "sha256": "ded07f6f89dc8e8e2dce2ec2388caa4b058a5301e3bf00631e623ad2a1657f5d",
-      "bytes": 1139
+      "sha256": "827550c6ab298da9e1950b03cf79f786112c360a872a06af32e382c385562425",
+      "bytes": 19256
     },
     "calendars/en-GB.json": {
-      "sha256": "9f23760d9168421eb1a0fd2713849bc824eb22ace8e67efc20f93f57d864bbbe",
-      "bytes": 1136
+      "sha256": "33fff72f31b5aabd06863dac49563f21ed40445e3490b6e7465664f7a9e8f056",
+      "bytes": 19192
     },
     "calendars/en-IE.json": {
-      "sha256": "ac6a828ca8a901d54e74e099dabdea0ac731be7c37a093b922af406364449721",
-      "bytes": 1140
+      "sha256": "91f1f991d548bff7b97e6bf73fce8612cf9f1a2f0c4bd400522a1cc610b80efa",
+      "bytes": 19260
     },
     "calendars/en-IN.json": {
-      "sha256": "211d06a17dd04d8c00353ceda117eaedccc3ba61d39f1ac1d1fbecfa79c39a51",
-      "bytes": 1136
+      "sha256": "7bd41f5bfcb3da98894cb1dedcfa12089d15088ae1c7b2fa8acda229414c539e",
+      "bytes": 19189
     },
     "calendars/en-NZ.json": {
-      "sha256": "774cbee6785528ae3fec02a07001adcbe6f983623e03ccd8e400d1c05270ac94",
-      "bytes": 1136
+      "sha256": "4600fa5164a59e9bfbcb50e0b04861846a2a037bd8a7fdf133c003d891d234c8",
+      "bytes": 19192
     },
     "calendars/en-SG.json": {
-      "sha256": "0395354732352a69c8e87bbd4b92428b9beb98b9ac78558bd123ee98c418a6af",
-      "bytes": 1136
+      "sha256": "4e3d454310924fdd51461d27ab47378c4ac7733f3d24bf1384e61e8008b4f04a",
+      "bytes": 19192
     },
     "calendars/en-US.json": {
-      "sha256": "c2a1d2f0375cfa52f1faf85566fc8bd827cff4db9c556c9b938756ea949b0fc5",
-      "bytes": 1157
+      "sha256": "9a774a662ab4bf033e01eaae0671c359bdcd0be3d2d6aa72511fdef3bdddaa0b",
+      "bytes": 19210
     },
     "calendars/en-ZA.json": {
-      "sha256": "1a3fe68d5e4317eab903e377c28ffcbacd8ca42d6453998233c60464d7a6f840",
-      "bytes": 1136
+      "sha256": "8a01441bf0195203b4a4d7ecccbf7063ad2fe154a57fc9f5372fe998946f496d",
+      "bytes": 19192
     },
     "calendars/pt-PT.json": {
-      "sha256": "b5950e6b57987915c90de9cb7ab7852b1c8f56d2a820c49f9d463e728a6feddb",
-      "bytes": 1187
+      "sha256": "ea51f0661c36d97e22694dac9934e0814346073c2e9aaa2ed8f35ad2efc22827",
+      "bytes": 19333
     },
     "calendars/nl-BE.json": {
-      "sha256": "16f512054aecb84800fdef7e6e7b9f79cdc61c6955806a712ffc04f3e3d22cdb",
-      "bytes": 1090
+      "sha256": "e1d3f7f30be7fd0419b79ee8cd063dcf33ed5078a3d63d7a4a8994526da5831b",
+      "bytes": 18317
     },
     "calendars/it-CH.json": {
-      "sha256": "456655436c05f51f1a9255e43033c15974e5108765906bc7c5e291cfcb293012",
-      "bytes": 1114
+      "sha256": "4b1462880315faa0d01ffbf4e4980d7be81bae2a4cec48554c635312ed3ed683",
+      "bytes": 18318
     },
     "calendars/fr-BE.json": {
-      "sha256": "7ea2b2b61a6483ac6d4972023d395325abae5b4ff3b6182d86d8bd6cbbca3142",
-      "bytes": 1150
+      "sha256": "85218d3e987a8c1bb842ee4abe6d29916d7fa0c635bb33a015781fd55f521d02",
+      "bytes": 18612
     },
     "calendars/fr-CA.json": {
-      "sha256": "b1551d011cab01b1828657b02c5b845c685234d3628ec98673315a9112f274b8",
-      "bytes": 1155
+      "sha256": "35634e0a2a756a7a798e28495d59de44b83029214ea689a24b0334dedcd574d4",
+      "bytes": 18625
     },
     "calendars/fr-CH.json": {
-      "sha256": "6722a124daf35b659f33ff0e02f749585dc479d6851cd41e2a3dc995c166bf8f",
-      "bytes": 1150
+      "sha256": "a015b4ca4b67767b93f69ddcafdb577bce1f779b2d306017bd9c33293ed1ca82",
+      "bytes": 18612
     },
     "calendars/de-AT.json": {
-      "sha256": "6d32e369b7d00bb2bc1def3864a7174e5bae81287c6f14a87e75d315b3651e76",
-      "bytes": 1128
+      "sha256": "02f16e6180ce533f0a70a1d6556e1d931d633c0ff5c4af4ebd3b15a0d3f337ff",
+      "bytes": 18603
     },
     "calendars/de-CH.json": {
-      "sha256": "924c8a577021d2f1ca1b5d3d81aec1d01098a5c19967e875b963d8db940841af",
-      "bytes": 1127
+      "sha256": "37e89089b65b97c57117705fb88867e08f0a6937134d136c47cc055840a01b8c",
+      "bytes": 18599
     },
     "calendars/es-419.json": {
-      "sha256": "c885ec2da42d62a99086f3860f8968bab1afc14b07a8a5f2a7118e4f5aaa2202",
-      "bytes": 1113
+      "sha256": "27b01b5c2ca5409ec3ccbd427d1943937190d9a2b41191b1b1f2040a7ca6582b",
+      "bytes": 18139
     },
     "calendars/es-AR.json": {
-      "sha256": "c3929dfcad6fb3b39285d86f78f9f38456179d6c033d29680585a46cdbb0b5eb",
-      "bytes": 1088
+      "sha256": "1c1b62f2f1c20e4a700e5fb8e77c6ec9904988fe42361c6bd8aa0f19ddae4c44",
+      "bytes": 17730
     },
     "calendars/es-CO.json": {
-      "sha256": "4bc99add581ebc98549465e1887501e58f0fe117998688d6b591f09b4455101a",
-      "bytes": 1105
+      "sha256": "84289dc7e10868d90446b5971e290e07645e171eae5d00cfbc2ab1b1f7d8a5e7",
+      "bytes": 18019
     },
     "calendars/es-MX.json": {
-      "sha256": "f067872c892e8a0f765d839bb98b6363402a8cd9e9bd18428595642ba50faaa0",
-      "bytes": 1112
+      "sha256": "841f4b13b963622b83f9e0a02fd16e22a52368a4256010f1e020a9db757cee9d",
+      "bytes": 18138
     },
     "calendars/es-US.json": {
-      "sha256": "e423b40936069c2f71607a8b42dc90f9f287e334f6f05cb7c1915853b239bff3",
-      "bytes": 1110
+      "sha256": "fc9181911746998728a63b1308b226a303b0c1452031accc1890d6484c6ab63d",
+      "bytes": 18104
     },
     "calendars/fil.json": {
-      "sha256": "9a2ff99588e5fb8edfe0fdce7ecc58321d27ad99b21aa2f3846b4fbd0060e6e1",
-      "bytes": 1121
+      "sha256": "cc059f8a3d77b49c55298c8275bbc208be5a9c574c38e240bdd831b29f50345c",
+      "bytes": 18611
     },
     "calendars/af.json": {
-      "sha256": "a7d7d16369337483f2c0c0015030a00a8d06cdb32a9b61ed22e13be5126805c9",
-      "bytes": 1094
+      "sha256": "592761b73c97bb7f5eb35605b28e1e27a9d58996f63c1ef613b4fc2f60c2fbb0",
+      "bytes": 17787
     },
     "calendars/az.json": {
-      "sha256": "d863660f714d9f25527d39860d38e4799fe6fda45e7ef462b76ee8832177f244",
-      "bytes": 1171
+      "sha256": "9b963c8930bb094b8bac0846ebf671d0a5274bc12f341c630284cb6c7ac8306e",
+      "bytes": 19518
     },
     "calendars/be.json": {
-      "sha256": "6c202a2b2b284635fb2844b03a71d7cac88d5c78815ab5f334174c5030406228",
-      "bytes": 1301
+      "sha256": "a6c0fcf28e5197822c5173e8d777ff36050ec82d4d8e8723af5012d32fb72a63",
+      "bytes": 18523
     },
     "calendars/bg.json": {
-      "sha256": "aa39f9c66edbe8503bd272b39307ac8523fbcfa46fa7a2525baade668b1fce8c",
-      "bytes": 1419
+      "sha256": "f656fb82d00dbb371f93737e718d1dbea4b56edf61d2cfd87272fe42a18aa3ec",
+      "bytes": 22064
     },
     "calendars/bn.json": {
-      "sha256": "62b02b8433197113524882b215d395362ce7ccf082e3b2c70289ac6b42818c01",
-      "bytes": 2013
+      "sha256": "a65557fc0300a05361999f9fe470f22bb19f8e688d000633526518e9ec1fb46f",
+      "bytes": 32286
     },
     "calendars/bo.json": {
-      "sha256": "f4bd8fc0d83581cf5d36f96fff5a09da0af0aa23e78b8688bd6219703b8180c0",
-      "bytes": 2189
+      "sha256": "716f0c9ae5e0a8e85f3ec3d59c7167780593c998384a856cba84ff45f72a5527",
+      "bytes": 28431
     },
     "calendars/bs.json": {
-      "sha256": "d140e8fe987bbc31e7eea8e2e31462130ecddbaa7a39f5dbf051f3467c161923",
-      "bytes": 1113
+      "sha256": "9d8aae57356e7c1315f496aa35751fff019b96e55803e786f5aa48539796baa4",
+      "bytes": 18676
     },
     "calendars/ca.json": {
-      "sha256": "d09c798df1cc41d9998af8bb8951d61eb5e9fa868c4a95fd4717911f92d65975",
-      "bytes": 1197
+      "sha256": "ad80fb435d7616d907d936d354353fa1e529900915bb94d7192b97a5c80b4b74",
+      "bytes": 18571
     },
     "calendars/cs.json": {
-      "sha256": "a07ff55d03638095c8ef8aea0b010b250a7a238a2d8e1701859d5ccb9c8f47d4",
-      "bytes": 1156
+      "sha256": "79c3fcaf8f9f28b041f70ad6e2f6c366fa29a998ce4be1df3a430c5d0bd2a848",
+      "bytes": 18837
     },
     "calendars/cy.json": {
-      "sha256": "8befa1bd7976327ceba18a297badec6a6dbb928840c7faddea2adc6731e775ce",
-      "bytes": 1089
+      "sha256": "10d3f0211a6c2f448d20f275091a035288e9cae3ad4483c65385d9b319b61918",
+      "bytes": 18078
     },
     "calendars/da.json": {
-      "sha256": "43595b4f0286876ef4c9176f67d3c226b2d47613f4262d2b7853fc1ef89ccf79",
-      "bytes": 1137
+      "sha256": "ee50f592ccaf03251a9ffc7993c1981edc098bba598052c8087d06e9e051f6a0",
+      "bytes": 18664
     },
     "calendars/el.json": {
-      "sha256": "66002d3f88c878f999efbe045387b0b68a8f4778544b7fe4ae766cd9852f13bc",
-      "bytes": 1387
+      "sha256": "b68c20a11de80ce8570e27a9629466412e295f58c45dd37f6a1eeea59453850a",
+      "bytes": 20767
     },
     "calendars/eo.json": {
-      "sha256": "b8645be87f82b3caeef1bc8c4bf6292d676db196fae51b55e59190bf98b2074b",
-      "bytes": 988
+      "sha256": "9bb59d95f6b9c058fe76786d0da64dcec631ebf2a09d78b3b6fcefca356322bd",
+      "bytes": 16200
     },
     "calendars/et.json": {
-      "sha256": "ab34a08d530c0cb88585344c19aace2434d8dc08c067c6069f8092f68aaee4bd",
-      "bytes": 1103
+      "sha256": "af998f371c6e05d3dbd74ef6e417bf73a9be7ffa36eca9cdab560264c7b091f9",
+      "bytes": 18363
     },
     "calendars/eu.json": {
-      "sha256": "df8c5d9a327d3729a338107adcc7ce06715fa78267de8c3b7ec2af9119663e78",
-      "bytes": 1160
+      "sha256": "fe9ba7b9ef784dacdc825affe3ef96a0af6f46a2662f61b9be8be92941192250",
+      "bytes": 18948
     },
     "calendars/fa.json": {
-      "sha256": "b2d215fb86b8b1bf96682e705c83f1ac168492f8ce5d0cfffb9ec84c36b8c592",
-      "bytes": 1440
+      "sha256": "27206602aea4dfb832db6fde67cbf1106c2ee2bf6f1899ba3d66d772ee54b1a8",
+      "bytes": 24079
     },
     "calendars/fi.json": {
-      "sha256": "2391f7bdf5b550475b4f5fa69e3903d66356756423fe3629a028c05817911f06",
-      "bytes": 1276
+      "sha256": "93cfb8579751fb1eb9a5ff6e96d9b9d46f6aec051f6811ebe4e1d0d4614b7adb",
+      "bytes": 20943
     },
     "calendars/ga.json": {
-      "sha256": "c6c5754f6435037bfb3eb67b4050ee6574e56145e89deb0f29dfb37affadb3ba",
-      "bytes": 1038
+      "sha256": "3656c5e271624e4b71dda95d8e22677fdd4da96e1c61e2cc1feda2a4ee4e7242",
+      "bytes": 16560
     },
     "calendars/gl.json": {
-      "sha256": "fe714b3dd03896785a2eb9d952c8606dfa419b59c250b28fb99d6f3299cd1ede",
-      "bytes": 1137
+      "sha256": "8e97414c617bd8e7fb0835f76df61f000d6d305ed93f524bd4d8c6aa39cde973",
+      "bytes": 18432
     },
     "calendars/gu.json": {
-      "sha256": "41abebc865ffdbf896a799943d417b23038ea75c008ec72ff0846617b7df8744",
-      "bytes": 1680
+      "sha256": "484d6d95afde0fe99fffe92dff7671733e2c3556bcc63d125e1cf6999427c8d7",
+      "bytes": 26061
     },
     "calendars/he.json": {
-      "sha256": "acece493cf0afe4aaaa1fcfe0935b4dcddaa2fec9cc855642c739b98a89c4f69",
-      "bytes": 1393
+      "sha256": "8d5f6bb99858690d8296aa95734f12ba5c245bbdc5bfdb4694a641ed2d3809a2",
+      "bytes": 23049
     },
     "calendars/hi.json": {
-      "sha256": "4098df7550f5642bfdb92dad1e010e3b82c02550b85724aaef3fb4369869419f",
-      "bytes": 1724
+      "sha256": "d68c67c9e84cbf76196fc1100fb8d784aaa8fae59c9b1a4726881cca39f5058b",
+      "bytes": 25742
     },
     "calendars/hr.json": {
-      "sha256": "57381e0e511d7277d7c04f524faa3f488d70d15f9f9449fe1ec5f5c8c4a38640",
-      "bytes": 1106
+      "sha256": "fb5afe5ac0cbfa9d999568a32e71f5fc853e2d362a4dd8e4986779dc7574e91d",
+      "bytes": 17887
     },
     "calendars/hu.json": {
-      "sha256": "8ac263ce22a33ff37b3034cc8a7b245c760798691551d0725da32dcbdb98bef5",
-      "bytes": 1203
+      "sha256": "707372269bd04ddb755e195d298e7ce516dbff2fae6e2472929a37ab01af70c9",
+      "bytes": 19216
     },
     "calendars/hy.json": {
-      "sha256": "a5abe9606d7ba5ada33a2c27ff3efb012822fe651c00bebf3354b9a74f0326f3",
-      "bytes": 1509
+      "sha256": "cc455d140a8de8240ff4ec07c76a51a94c0e2074e00128285b2278fe11ceb986",
+      "bytes": 22425
     },
     "calendars/id.json": {
-      "sha256": "c0f97e071ae92206b1b20efb1162e6d4ad9ca837f74d4730685961ba0a092461",
-      "bytes": 1052
+      "sha256": "d566c77dd1fa141eef7ba51a0a3e8bd4a0a4711f887f3c1e4ad3a7f9c92b2e31",
+      "bytes": 17463
     },
     "calendars/is.json": {
-      "sha256": "2cee942c9a3f697f7e9d91a712bfa799d13e15128128c90f4c1bbc792a83e753",
-      "bytes": 1177
+      "sha256": "087a96436048babceedc639dbd6048d98d343f2f7d55b044ccf5415e1b734372",
+      "bytes": 19224
     },
     "calendars/ka.json": {
-      "sha256": "a4a369606ecfeed40e59084e2b4b74d63ae71b37084e31e2a0b78fb05edea5ec",
-      "bytes": 1790
+      "sha256": "8367e5685fcedf63d5a47318e54cc8fe663bbd8eaec8bf39096bd317b85ae80e",
+      "bytes": 24601
     },
     "calendars/kk.json": {
-      "sha256": "8fdc5f9763c72ff0e9e05a66c42a6ea415631ea0caa5e6a7faed08209a02035a",
-      "bytes": 1418
+      "sha256": "4a40f742f034fec36fee137f8059539e892e4bc227b7c07fae57e032a0f01557",
+      "bytes": 22710
     },
     "calendars/km.json": {
-      "sha256": "df3394826ed2ba2a719860a871a3940026e315016aa42fc314630f42724cd1a9",
-      "bytes": 1873
+      "sha256": "ef06c365f8c8f10197c134e68ec38b40f6e43c60db7040912bb4a02fb923f963",
+      "bytes": 26559
     },
     "calendars/kn.json": {
-      "sha256": "8fb4c885f646a631e46e6d74309bce34ade7e6881ae5894b447ece4f10a33099",
-      "bytes": 1785
+      "sha256": "455b8d6959d71da373e526eecda3d54bb8de78b0a54bea99f7fb1c2927658764",
+      "bytes": 28146
     },
     "calendars/lo.json": {
-      "sha256": "47b367ed607b2a766e7979c09e77ef4aeb79cc5004511556bfe40bb0f1c32126",
-      "bytes": 1712
+      "sha256": "e144bd2275579430992adabd5768ee6c5917ed8ec06fccb699abd3b0ad45659b",
+      "bytes": 27561
     },
     "calendars/lt.json": {
-      "sha256": "dee2e983bb2c063d6e79ee40dc8d6c59db85ed6306155917180491b88f361714",
-      "bytes": 1190
+      "sha256": "dce1720b6c1500932da7f6a2bf6066eae738ebf90e5858759c27e6ba5e1880be",
+      "bytes": 18851
     },
     "calendars/lv.json": {
-      "sha256": "075c13ea002ee9d1b92202f6f745f5e83a4fb2379d8c7e1d0620ba0139d3b2a7",
-      "bytes": 1240
+      "sha256": "317ce28e5464b841742dde4171ce95faf76afe6206c203f62c9f93a721101aef",
+      "bytes": 20259
     },
     "calendars/mk.json": {
-      "sha256": "5b3c160be585697282a60deb611466c68ff067efe0e0e00430050e43caa2b521",
-      "bytes": 1557
+      "sha256": "8c27abf3a75a024f99d622f574e47bbce79f18efaecadf30ef1f7e1402890981",
+      "bytes": 24761
     },
     "calendars/mr.json": {
-      "sha256": "01ecae86fa4c74ee35d9b1437b4af67f1d984e6afe79ef3dc4dfb24c080efdf4",
-      "bytes": 1772
+      "sha256": "9255ecb16bb63da786212a598a15f22c021583406cc8625d9a69064dc74ae49b",
+      "bytes": 28315
     },
     "calendars/ms.json": {
-      "sha256": "621cd868343709ff02eeb68cf95fc3714a66062246b2f7ec24f7b47e863e4c1c",
-      "bytes": 1018
+      "sha256": "73c0a5c4ca7a521c45a76f2003dc8e5d69c7e354c9e4199e7403e64bcf7df04c",
+      "bytes": 17153
     },
     "calendars/mt.json": {
-      "sha256": "0e5e4a6aed8e9ed827a66b66afd8615c27873f8fa24eba9a9eb446e6129fc057",
-      "bytes": 958
+      "sha256": "826e76415a102bffca375896dcb2e600f72db2ab70bc8c33a1729def1e6e38eb",
+      "bytes": 15804
     },
     "calendars/my.json": {
-      "sha256": "e967ae9a2b7c5aecf068b06eece4b9ac962b47020991b3103b9b577342cbdb14",
-      "bytes": 1781
+      "sha256": "f90e816b338c566a9ffeab36ca9e1bcb33f81ff61349df7d3548d357e492a376",
+      "bytes": 25520
     },
     "calendars/nb.json": {
-      "sha256": "9803178b3b90db6adc16e3fc9c855ff8e3613215f702e13923fc27ad56ba9cae",
-      "bytes": 1128
+      "sha256": "3d1361c41f87a88e5c4c39baf6486171f7b6fd1c4b4551c9bcf5439b555ad359",
+      "bytes": 18439
     },
     "calendars/nl.json": {
-      "sha256": "7074b6f2da95815351e9f1e65d20ea066ac5bedc68c840d2d23f723b98741245",
-      "bytes": 1087
+      "sha256": "39d6d4fb10cea7f4816099f655c4af5dc5a29e81a5f24dbf815ec4e5d7bbcddd",
+      "bytes": 18314
     },
     "calendars/pl.json": {
-      "sha256": "84090e946a1c11ea26e32a887b5cff972e422296324cea22fc526d2f7e82d430",
-      "bytes": 1168
+      "sha256": "45bfab7083490e5819f9b20df8ad14152a0d8e6eb05d967ffdd9f605beed3868",
+      "bytes": 19008
     },
     "calendars/ro.json": {
-      "sha256": "248ecd7cad57220f1e27d3f5c3b10111ce00babfd1f5bc340c6b4e1c56ed3110",
-      "bytes": 1193
+      "sha256": "1790ce2eb6b444560441e699fdb40fb1ab2b3bcbe88d05774c07a0366bbcdf1d",
+      "bytes": 19285
     },
     "calendars/sk.json": {
-      "sha256": "e712cddf0226f246ca41509dce8e0e9b48284d5bdce2fb073ef797ec766a1968",
-      "bytes": 1127
+      "sha256": "ba7a6d02cb29767229957f5aa7018a15cefbe737b7d080dedb9aa029e92090bc",
+      "bytes": 18570
     },
     "calendars/sl.json": {
-      "sha256": "7aa837abda6b5d6e2d07d71229470e0fa47b8550d35eebdc3353a370741f9f8d",
-      "bytes": 1167
+      "sha256": "489c06f6d3f6db7e18a38f7207b62b0336e3dc35aabcf77841912d7a10a8824b",
+      "bytes": 19012
     },
     "calendars/sq.json": {
-      "sha256": "d97b129b36ad1d697bb48efa35911b6f5cc84de6778c0d621ae8f7c1d9c97df7",
-      "bytes": 1215
+      "sha256": "8d82cff8fed3a1a2516c28acb5d99cf58be2cbb813ff33c3ca0d01d4fdae6a68",
+      "bytes": 20079
     },
     "calendars/sr.json": {
-      "sha256": "1eb3f6b6f72ad704672d4f1c52b77f9ce50140b9f6b826aa0eda5649c4186fec",
-      "bytes": 1372
+      "sha256": "9d53163289826f4fb8de6e2681bf0b31d44d593286b396e8343239c00e9bf34e",
+      "bytes": 22311
     },
     "calendars/sv.json": {
-      "sha256": "d51c687194b17903f0e6650a89ea3a00ff6b2e0b848a4e034444404756bbc763",
-      "bytes": 1137
+      "sha256": "9d0a77c7ad97b420372340fbb774091db18298fc1b80cc6d79ee031294ca6ce0",
+      "bytes": 19314
     },
     "calendars/sw.json": {
-      "sha256": "f61bd997fe88dba084fdca4ed1cd1fa346b9705f0229ca2f5cbd99b5f7037dfc",
-      "bytes": 1165
+      "sha256": "4e558c5e793b30f73789931764c2a4d27e30732f97a6dc48ea120e57981827ce",
+      "bytes": 19289
     },
     "calendars/ta.json": {
-      "sha256": "1cdbf4fdadf7441e0f111f99ab7098fa0c7225e91eb2d97db75bc176a086f4d0",
-      "bytes": 1893
+      "sha256": "18044f538b0021c636b35fca62167aa268a02852c7c6e6359ad03cdd062d88c3",
+      "bytes": 29738
     },
     "calendars/th.json": {
-      "sha256": "61ede1e520008313be4443a5cc3f375319f80760a8ae05861f8136723aef82e1",
-      "bytes": 1968
+      "sha256": "defcf6992274e440d2f52a798c4ff6e5d949e2eb521c07b380487296cc0366a4",
+      "bytes": 31972
     },
     "calendars/tr.json": {
-      "sha256": "07f02faed76fff2cb9ef2a28bed5c935c7436a4eed271ddb76e90de817188d39",
-      "bytes": 1140
+      "sha256": "b4b3165898a329c999e25ca53c088d207ece6b73eaeee02daa8b09d1278da6c3",
+      "bytes": 18998
     },
     "calendars/uk.json": {
-      "sha256": "ac40ac674ce5e35b6393aacfddb854b713a1800258678ac2003160c81492ca59",
-      "bytes": 1380
+      "sha256": "3cff879fd945b5ce2fdfbff266492ca396c6862959f97905f2145ca8f2eabb3c",
+      "bytes": 21816
     },
     "calendars/ur.json": {
-      "sha256": "e7073af49e538a7447b3e6c2700e86242d75a13907b4375322cca1a5977a4a1e",
-      "bytes": 1452
+      "sha256": "a2265fd7d9e05a70391534d3d314b450ba3b82f8db962e6596d4df00e97ab4e9",
+      "bytes": 23708
     },
     "calendars/vi.json": {
-      "sha256": "13a14f5a3347b55f8aa1feae90438c14d050542e37065a4124f99248946cbfb5",
-      "bytes": 1160
+      "sha256": "c6225b1825d7b768ef6dc90a8785b87a9cc1b9eef3ba616524ecd0f744dc887e",
+      "bytes": 18192
     },
     "calendars/xh.json": {
-      "sha256": "4012d03d970a51b2a7175dbcc59fd542cf7c133311741746a081b73c3cd66437",
-      "bytes": 981
+      "sha256": "48d60756481ad8dfe994efee321c6a527b3804d067828d191ed6fb58ca689fba",
+      "bytes": 16108
     },
     "calendars/zu.json": {
-      "sha256": "6e87c301e0e7ee78e059d4f3b7eba5bb272c4e88896b84c2e755173e2c32ccf0",
-      "bytes": 1060
+      "sha256": "439304887edb11682ac4a9dfd115b0cbeccde96e4d7366425c355389007952fb",
+      "bytes": 17829
     },
     "rbnf/en.json": {
       "sha256": "f177a544b18e16d71c5c91417e8d4b6a786ac04c652398a2140a13ed9ed077f7",
@@ -3059,10 +3059,6 @@
       "sha256": "4c037e203bbabf32e51d7c5cca6e3d2e15ce51fd39a208d2624f110ceb10ba57",
       "bytes": 12437
     },
-    "delta.json": {
-      "sha256": "5fa7772f520ff7289462b56e704ddc8985852184a6159b0a899e5b54eab23682",
-      "bytes": 2526
-    },
     "display-names/en.json": {
       "sha256": "14949aa52a69ecc54ccac8f5d29e98c6db81b7d66a31da971f6e3d6cfa247b29",
       "bytes": 34454
@@ -3838,6 +3834,10 @@
     "units/manifest.json": {
       "sha256": "4f5d0e66e750bef6c114777821ec01e82bdce8f1be88e3432925d472a9f06578",
       "bytes": 12538
+    },
+    "delta.json": {
+      "sha256": "29f5f64f6414d781359c4d125d566170d566b09275bf6c1f836e98ea937fa058",
+      "bytes": 2881
     }
   }
 }

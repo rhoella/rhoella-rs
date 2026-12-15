@@ -229,15 +229,51 @@ pub fn plural_rules(
     }))
 }
 
+/// The calendar ids the package bakes (rhoella/rhoella#169):
+/// gregorian plus the sixteen non-gregorian CLDR calendars.
+pub const CALENDARS: [&str; 17] = [
+    "gregorian",
+    "buddhist",
+    "chinese",
+    "coptic",
+    "dangi",
+    "ethiopic",
+    "ethiopic-amete-alem",
+    "hebrew",
+    "indian",
+    "islamic",
+    "islamic-civil",
+    "islamic-rgsa",
+    "islamic-tbla",
+    "islamic-umalqura",
+    "japanese",
+    "persian",
+    "roc",
+];
+
 /// The gregorian calendar symbol tables for a locale (months, days,
-/// dayPeriods — wide/abbreviated contexts, CLDR keys).
+/// dayPeriods, quarters, eras — wide/abbreviated contexts, CLDR keys).
 pub fn calendar_symbols(locale: &str) -> Result<Option<Value>, FluentError> {
+    calendar_symbols_in(locale, "gregorian")
+}
+
+/// The symbol tables for a CLDR calendar in a locale (rhoella/rhoella#169):
+/// months, days, dayPeriods, quarters, eras — gregorian or one of the
+/// sixteen non-gregorian calendars. None for a locale the package lacks;
+/// an unknown calendar name is a loud CldrError.
+pub fn calendar_symbols_in(locale: &str, calendar: &str) -> Result<Option<Value>, FluentError> {
+    if !CALENDARS.contains(&calendar) {
+        return Err(cldr_error(format!(
+            "unknown calendar {calendar:?} ({})",
+            CALENDARS.join(", ")
+        )));
+    }
     let keys = artifact_locale_keys("calendars")?;
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
     let artifact = load_artifact(&format!("calendars/{key}.json"))?;
-    Ok(artifact.get("gregorian").cloned())
+    Ok(artifact.get(calendar).cloned())
 }
 
 /// The per-locale CLDR delimiters (rhoella-cldr >= 0.2.7, rhoella#93):

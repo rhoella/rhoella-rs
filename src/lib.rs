@@ -3646,7 +3646,8 @@ pub mod punctuation_data {
 pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
-        calendar_symbols, collation_compare, collation_compare_cps, collation_sort_key,
+        calendar_symbols, calendar_symbols_in, collation_compare, collation_compare_cps,
+        collation_sort_key,
         collation_sort_key_cps, currency_name, currency_pattern, currency_symbol, date_field_name,
         code_pattern, date_interval_pattern, date_interval_patterns, date_pattern,
         date_skeleton, delimiters, display_name, interval_format_fallback, list, list_patterns,
@@ -3705,9 +3706,20 @@ pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<Strin
 }
 
 /// The gregorian calendar symbol tables for a locale: months, days,
-/// dayPeriods — wide/abbreviated contexts under their CLDR keys.
+/// dayPeriods, quarters, eras — wide/abbreviated contexts under their
+/// CLDR keys.
 pub fn calendar_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::calendar_symbols(locale)
+}
+
+/// The symbol tables for a CLDR calendar in a locale (rhoella/rhoella#169):
+/// gregorian plus the sixteen non-gregorian calendars. None for a locale
+/// the package lacks; an unknown calendar name is a loud CldrError.
+pub fn calendar_symbols_in(
+    locale: &str,
+    calendar: &str,
+) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::calendar_symbols_in(locale, calendar)
 }
 
 /// The per-locale CLDR delimiters (rhoella-cldr >= 0.2.7, rhoella#93):

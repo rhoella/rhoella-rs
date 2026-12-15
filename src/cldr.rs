@@ -476,6 +476,35 @@ fn format_rbnf(
     rendered
 }
 
+fn format_rbnf_decimal(
+    number: &str,
+    locale: &str,
+    ruleset: &str,
+    role: &str,
+) -> Result<String, FluentError> {
+    let artifact = rbnf(locale)?.ok_or_else(|| cldr_error(no_locale_message(locale, "rbnf")))?;
+    let path = roles_and_groups(&artifact, ruleset, role)?;
+    let (group_name, set_name) = path.split_once('/').expect("a role path");
+    let cache_key = format!("{locale}/{group_name}");
+    {
+        let mut state = state();
+        if !state.groups.contains_key(&cache_key) {
+            let group_data = artifact
+                .get(group_name)
+                .and_then(|value| value.as_object())
+                .ok_or_else(|| {
+                    cldr_error(format!("the artifact lacks the {group_name:?} group"))
+                })?;
+            let group = Group::new(group_data, locale)?;
+            state.groups.insert(cache_key.clone(), group);
+        }
+    }
+    let mut group = state().groups.remove(&cache_key).expect("inserted above");
+    let rendered = group.format_decimal(number, set_name);
+    state().groups.insert(cache_key, group);
+    rendered
+}
+
 fn roles_and_groups(artifact: &Value, ruleset: &str, role: &str) -> Result<String, FluentError> {
     if let Some(roles) = artifact.get("roles").and_then(|value| value.as_object()) {
         if ruleset == format!("spellout-{role}") {
@@ -1303,10 +1332,21 @@ pub fn spellout(number: i128, locale: &str, ruleset: &str) -> Result<String, Flu
     format_rbnf(number, locale, ruleset, "cardinal")
 }
 
+/// The decimal spellout surface (rhoella/rhoella#170, the fraction
+/// subset): the number as canonical decimal text ("3.5", "-0.25").
+pub fn spellout_decimal(number: &str, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    format_rbnf_decimal(number, locale, ruleset, "cardinal")
+}
+
 /// The ordinal surface; the artifact's ordinal role is the locale's
 /// citation ordinal (masculine where CLDR genders them).
 pub fn ordinal(number: i128, locale: &str, ruleset: &str) -> Result<String, FluentError> {
     format_rbnf(number, locale, ruleset, "ordinal")
+}
+
+/// The decimal ordinal surface: the number as canonical decimal text.
+pub fn ordinal_decimal(number: &str, locale: &str, ruleset: &str) -> Result<String, FluentError> {
+    format_rbnf_decimal(number, locale, ruleset, "ordinal")
 }
 
 /// The RBNF discovery surface: the locale's public rulesets — the baked

@@ -105,6 +105,18 @@ impl Rule {
         self.key == "-x"
     }
 
+    fn improper_fraction(&self) -> bool {
+        self.key == "x.x"
+    }
+
+    fn proper_fraction(&self) -> bool {
+        self.key == "0.x"
+    }
+
+    fn master(&self) -> bool {
+        self.key == "x.0"
+    }
+
     /// The ICU divisor: the highest power of the radix not exceeding
     /// the base value (the reference's float math verbatim, so
     /// selection parity holds).
@@ -128,6 +140,86 @@ impl Rule {
 
     fn even_multiple_of(&self, value: i128) -> bool {
         value % self.divisor() == 0
+    }
+}
+
+/// The evaluator's number: an integer (the original surface) or a
+/// decimal for the fraction subset — the sign, the integer part and
+/// the fraction digits (trailing zeros stripped; a Decimal exists only
+/// when the fraction part is nonzero).
+#[derive(Debug, Clone, PartialEq)]
+pub enum RbnfNumber {
+    Integer(i128),
+    Decimal { negative: bool, int_part: i128, frac: String },
+}
+
+impl RbnfNumber {
+    pub fn parse(text: &str) -> Result<RbnfNumber, FluentError> {
+        let (negative, rest) = match text.strip_prefix('-') {
+            Some(rest) => (true, rest),
+            None => (false, text),
+        };
+        let (int_text, frac_text) = match rest.split_once('.') {
+            Some((int_text, frac_text)) => (int_text, frac_text),
+            None => (rest, ""),
+        };
+        let valid = !int_text.is_empty()
+            && int_text.bytes().all(|b| b.is_ascii_digit())
+            && frac_text.bytes().all(|b| b.is_ascii_digit());
+        if !valid {
+            return Err(unsupported(format!("not a number: {text:?}")));
+        }
+        let int_part: i128 = int_text
+            .parse()
+            .map_err(|_| unsupported(format!("not a number: {text:?}")))?;
+        let frac = frac_text.trim_end_matches('0');
+        if frac.is_empty() {
+            Ok(RbnfNumber::Integer(if negative { -int_part } else { int_part }))
+        } else {
+            Ok(RbnfNumber::Decimal { negative, int_part, frac: frac.to_string() })
+        }
+    }
+
+    fn is_decimal(&self) -> bool {
+        matches!(self, RbnfNumber::Decimal { .. })
+    }
+
+    fn int_part(&self) -> i128 {
+        match self {
+            RbnfNumber::Integer(value) => value.abs(),
+            RbnfNumber::Decimal { int_part, .. } => *int_part,
+        }
+    }
+
+    fn frac_digits(&self) -> Option<&str> {
+        match self {
+            RbnfNumber::Decimal { frac, .. } => Some(frac),
+            RbnfNumber::Integer(_) => None,
+        }
+    }
+
+    fn abs_number(&self) -> RbnfNumber {
+        match self {
+            RbnfNumber::Integer(value) => RbnfNumber::Integer(value.abs()),
+            RbnfNumber::Decimal { int_part, frac, .. } => RbnfNumber::Decimal {
+                negative: false,
+                int_part: *int_part,
+                frac: frac.clone(),
+            },
+        }
+    }
+}
+
+impl std::fmt::Display for RbnfNumber {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            RbnfNumber::Integer(value) => write!(f, "{value}"),
+            RbnfNumber::Decimal { negative, int_part, frac } => write!(
+                f,
+                "{}{int_part}.{frac}",
+                if *negative { "-" } else { "" }
+            ),
+        }
     }
 }
 
@@ -574,11 +666,13 @@ impl RuleView {
 /// the ascending order; a stable sort keeps duplicate-base pairs).
 #[derive(Debug)]
 pub struct RuleSet {
+    pub name: String,
     pub rules: Vec<Rule>,
 }
 
 impl RuleSet {
     pub fn new(
+        name: String,
         rules_hash: &serde_json::Map<String, serde_json::Value>,
     ) -> Result<RuleSet, FluentError> {
         let mut rules: Vec<Rule> = Vec::with_capacity(rules_hash.len());
@@ -595,7 +689,7 @@ impl RuleSet {
         numerics.sort_by_key(|rule| rule.number.expect("numeric"));
         rules.retain(|rule| !rule.numeric());
         rules.extend(numerics);
-        Ok(RuleSet { rules })
+        Ok(RuleSet { name, rules })
     }
 
     /// The selection algorithm (LDML: the rule with the highest base
@@ -605,14 +699,39 @@ impl RuleSet {
     /// PREVIOUS rule (the ICU booster-pair rule). Below the lowest
     /// base, the lowest numeric rule applies. Returns the rule's
     /// index.
-    pub fn rule_index_for(&self, value: i128) -> Option<usize> {
+    pub fn rule_index_for(&self, value: &RbnfNumber) -> Result<Option<usize>, FluentError> {
+        let value = match value {
+            RbnfNumber::Decimal { negative, int_part, .. } => {
+                if *negative {
+                    if let Some(at) = self.rules.iter().position(|rule| rule.negative()) {
+                        return Ok(Some(at));
+                    }
+                }
+                if *int_part == 0 {
+                    if let Some(at) = self.rules.iter().position(|rule| rule.proper_fraction()) {
+                        return Ok(Some(at));
+                    }
+                }
+                if let Some(at) = self.rules.iter().position(|rule| rule.improper_fraction()) {
+                    return Ok(Some(at));
+                }
+                if let Some(at) = self.rules.iter().position(|rule| rule.master()) {
+                    return Ok(Some(at));
+                }
+                return Err(unsupported(format!(
+                    "no fraction rule for {value} in {} (x.x, 0.x or x.0)",
+                    self.name
+                )));
+            }
+            RbnfNumber::Integer(value) => *value,
+        };
         if value < 0 {
             if let Some(at) = self.rules.iter().position(|rule| rule.negative()) {
-                return Some(at);
+                return Ok(Some(at));
             }
         }
         let Some(index) = self.numeric_rule_index_for(value.abs()) else {
-            return self.first_numeric_index();
+            return Ok(self.first_numeric_index());
         };
         let number = self.rules[index].number.expect("numeric");
         let rule = &self.rules[index];
@@ -621,9 +740,9 @@ impl RuleSet {
             && rule.even_multiple_of(value.abs());
         if booster && index > 0 {
             // previous_rule_for(rule) || rule
-            Some(index - 1)
+            Ok(Some(index - 1))
         } else {
-            Some(index)
+            Ok(Some(index))
         }
     }
 
@@ -659,7 +778,7 @@ impl Group {
         let mut map = HashMap::new();
         for (key, value) in sets {
             if let Some(rules) = value.as_object() {
-                map.insert(strip_name(key), RuleSet::new(rules)?);
+                map.insert(strip_name(key), RuleSet::new(key.clone(), rules)?);
             }
         }
         Ok(Group {
@@ -669,13 +788,28 @@ impl Group {
     }
 
     pub fn format_number(&mut self, number: i128, set_name: &str) -> Result<String, FluentError> {
+        self.format_rbnf_number(RbnfNumber::Integer(number), set_name)
+    }
+
+    /// The decimal entry (the fraction subset): the canonical decimal
+    /// text ("3.5", "-0.25"; an integer string takes the integer path).
+    pub fn format_decimal(&mut self, text: &str, set_name: &str) -> Result<String, FluentError> {
+        let number = RbnfNumber::parse(text)?;
+        self.format_rbnf_number(number, set_name)
+    }
+
+    fn format_rbnf_number(
+        &mut self,
+        number: RbnfNumber,
+        set_name: &str,
+    ) -> Result<String, FluentError> {
         let stripped = strip_name(set_name);
         let Some(set) = self.sets.get_mut(&stripped) else {
             return Err(unsupported(format!(
                 "ruleset {set_name:?} is not in this group"
             )));
         };
-        let Some(index) = set.rule_index_for(number) else {
+        let Some(index) = set.rule_index_for(&number)? else {
             return Err(unsupported(format!("no rule for {number} in {set_name}")));
         };
         let view = RuleView::of(&mut set.rules[index]);
@@ -694,13 +828,13 @@ impl Group {
         // The recursion addresses rulesets by name; the stripped form
         // is the map's key (the reference carries the resolved set
         // object), so the render below must travel under it too.
-        self.render(&view, number, &stripped)
+        self.render(&view, &number, &stripped)
     }
 
     fn render(
         &mut self,
         view: &RuleView,
-        number: i128,
+        number: &RbnfNumber,
         set_name: &str,
     ) -> Result<String, FluentError> {
         let mut out = String::new();
@@ -711,8 +845,14 @@ impl Group {
                     // [optional] — included unless the number is an
                     // even multiple of the divisor; [left|right] —
                     // the pipe's right side renders when the left
-                    // bracket is omitted.
-                    if abs(number) % view.divisor()? == 0 {
+                    // bracket is omitted. A fraction number is never
+                    // an even multiple (the fraction rules' divisor
+                    // is 1 and the value is fractional).
+                    let even = match number {
+                        RbnfNumber::Integer(value) => abs(*value) % view.divisor()? == 0,
+                        RbnfNumber::Decimal { .. } => false,
+                    };
+                    if even {
                         if let Some(right) = right {
                             out.push_str(&self.render_ref(right, view, number, set_name)?);
                         }
@@ -732,7 +872,7 @@ impl Group {
         &mut self,
         nodes: &[RbnfNode],
         view: &RuleView,
-        number: i128,
+        number: &RbnfNumber,
         set_name: &str,
     ) -> Result<String, FluentError> {
         let mut out = String::new();
@@ -740,7 +880,11 @@ impl Group {
             match node {
                 RbnfNode::Text(value) => out.push_str(value),
                 RbnfNode::Optional { left, right } => {
-                    if abs(number) % view.divisor()? == 0 {
+                    let even = match number {
+                        RbnfNumber::Integer(value) => abs(*value) % view.divisor()? == 0,
+                        RbnfNumber::Decimal { .. } => false,
+                    };
+                    if even {
                         if let Some(right) = right {
                             out.push_str(&self.render_ref(right, view, number, set_name)?);
                         }
@@ -760,15 +904,26 @@ impl Group {
         &mut self,
         kind: &SubKind,
         view: &RuleView,
-        number: i128,
+        number: &RbnfNumber,
         set_name: &str,
     ) -> Result<String, FluentError> {
+        if number.is_decimal() {
+            return self.fraction_substitution(kind, view, number, set_name);
+        }
+        let number = match number {
+            RbnfNumber::Integer(value) => *value,
+            RbnfNumber::Decimal { .. } => unreachable!("dispatched above"),
+        };
         match kind {
             SubKind::Left(reference) => {
                 if view.negative {
                     return Err(unsupported("<< is not allowed in a negative rule"));
                 }
-                self.format_value(abs(number) / view.divisor()?, reference.clone(), set_name)
+                self.format_value(
+                    &RbnfNumber::Integer(abs(number) / view.divisor()?),
+                    reference.clone(),
+                    set_name,
+                )
             }
             SubKind::Right(reference) => {
                 // The negative rule substitutes the magnitude;
@@ -779,14 +934,14 @@ impl Group {
                 } else {
                     abs(number) % view.divisor()?
                 };
-                self.format_value(magnitude, reference.clone(), set_name)
+                self.format_value(&RbnfNumber::Integer(magnitude), reference.clone(), set_name)
             }
             SubKind::Equals(name) => {
                 if view.negative {
                     return Err(unsupported("=X= is not allowed in a negative rule"));
                 }
                 if name.starts_with('%') {
-                    self.format_value(abs(number), Some(name.clone()), set_name)
+                    self.format_value(&RbnfNumber::Integer(abs(number)), Some(name.clone()), set_name)
                 } else {
                     Ok(format_decimal(abs(number), name))
                 }
@@ -813,11 +968,241 @@ impl Group {
         }
     }
 
+    /// The fraction-rule substitutions (the rule is x.x, 0.x or x.0):
+    /// << is the integral part; >> the fractional part (digit-by-digit
+    /// by default, or a referenced fraction rule set); =pattern= a
+    /// decimal format; $(...)$ a plural over the value.
+    fn fraction_substitution(
+        &mut self,
+        kind: &SubKind,
+        view: &RuleView,
+        number: &RbnfNumber,
+        set_name: &str,
+    ) -> Result<String, FluentError> {
+        match kind {
+            SubKind::Left(reference) => {
+                if view.negative {
+                    return Err(unsupported("<< is not allowed in a negative rule"));
+                }
+                self.format_value(
+                    &RbnfNumber::Integer(number.int_part()),
+                    reference.clone(),
+                    set_name,
+                )
+            }
+            SubKind::Right(reference) => {
+                if view.negative {
+                    return self.format_value(&number.abs_number(), reference.clone(), set_name);
+                }
+                self.fraction_right(number, reference.clone(), set_name)
+            }
+            SubKind::Equals(name) => {
+                if name.starts_with('%') {
+                    self.format_value(number, Some(name.clone()), set_name)
+                } else {
+                    Ok(format_decimal_number(number, name))
+                }
+            }
+            SubKind::Decimal(pattern) => Ok(format_decimal_number(number, pattern)),
+            SubKind::Plural(plural_type, cases) => {
+                let category =
+                    plural_rules::category(&number.to_string(), &self.locale, plural_type)?;
+                Ok(cases
+                    .iter()
+                    .find(|(key, _)| *key == category)
+                    .map(|(_, body)| body.clone())
+                    .or_else(|| {
+                        cases
+                            .iter()
+                            .find(|(key, _)| key == "other")
+                            .map(|(_, body)| body.clone())
+                    })
+                    .unwrap_or_default())
+            }
+        }
+    }
+
+    /// The >> of a fraction rule: without a reference, the fraction
+    /// digits one at a time through this ruleset, space-joined (the
+    /// TR35 "four five six"); with >%set>, that set becomes a fraction
+    /// rule set — its rules' base values are candidate denominators.
+    fn fraction_right(
+        &mut self,
+        number: &RbnfNumber,
+        reference: Option<String>,
+        set_name: &str,
+    ) -> Result<String, FluentError> {
+        let digits = number.frac_digits().unwrap_or("").to_string();
+        match reference {
+            None => {
+                let mut parts = Vec::new();
+                for ch in digits.chars() {
+                    let digit = ch.to_digit(10).unwrap_or(0) as i128;
+                    parts.push(self.format_value(&RbnfNumber::Integer(digit), None, set_name)?);
+                }
+                Ok(parts.join(" "))
+            }
+            Some(reference) => {
+                let stripped = strip_name(&reference);
+                if !self.sets.contains_key(&stripped) {
+                    return Err(unsupported(format!("unknown ruleset reference {reference:?}")));
+                }
+                let Some((index, numerator)) = self.fraction_rule_for(&stripped, &digits)? else {
+                    return Err(unsupported(format!("no fraction rule in {reference:?}")));
+                };
+                let view = {
+                    let set = self.sets.get_mut(&stripped).expect("verified above");
+                    RuleView::of(&mut set.rules[index])
+                };
+                self.render_fraction_rule(&view.tokens, numerator, &view, &stripped)
+            }
+        }
+    }
+
+    /// The ICU fraction-rule-set selection: the rule whose base value
+    /// is the closest denominator for the fraction (the LCM distance
+    /// search); when two consecutive rules share a base value, the
+    /// second serves the numerator != 1 cases ("one third" / "two
+    /// thirds"). Returns the winner's index and the numerator.
+    fn fraction_rule_for(
+        &self,
+        set_name: &str,
+        digits: &str,
+    ) -> Result<Option<(usize, i128)>, FluentError> {
+        let set = self.sets.get(set_name).expect("verified above");
+        let numeric: Vec<usize> = set
+            .rules
+            .iter()
+            .enumerate()
+            .filter(|(_, rule)| rule.numeric())
+            .map(|(index, _)| index)
+            .collect();
+        if numeric.is_empty() {
+            return Ok(None);
+        }
+        let denom = 10i128
+            .checked_pow(digits.len() as u32)
+            .ok_or_else(|| unsupported("fraction digits too long"))?;
+        let frac_num: i128 = digits
+            .parse()
+            .map_err(|_| unsupported("fraction digits too long"))?;
+        let mut lcm = 1i128;
+        for index in &numeric {
+            let base = set.rules[*index].number.expect("numeric");
+            let (g, _) = gcd_lcm(lcm, base);
+            lcm = lcm / g * base;
+        }
+        let numerator = (2 * frac_num * lcm + denom) / (2 * denom);
+        let mut best: Option<usize> = None;
+        let mut best_diff: Option<i128> = None;
+        for index in &numeric {
+            let base = set.rules[*index].number.expect("numeric");
+            let mut diff = (numerator * base) % lcm;
+            if lcm - diff < diff {
+                diff = lcm - diff;
+            }
+            if best_diff.map_or(true, |current| diff < current) {
+                best = Some(*index);
+                best_diff = Some(diff);
+                if diff == 0 {
+                    break;
+                }
+            }
+        }
+        let mut best = best.expect("numeric rules exist");
+        if let Some(position) = numeric.iter().position(|index| *index == best) {
+            if let Some(next) = numeric.get(position + 1) {
+                let best_base = set.rules[best].number.expect("numeric");
+                if set.rules[*next].number == Some(best_base)
+                    && (2 * frac_num * best_base + denom) / (2 * denom) != 1
+                {
+                    best = *next;
+                }
+            }
+        }
+        let base = set.rules[best].number.expect("numeric");
+        let numerator = (2 * frac_num * base + denom) / (2 * denom);
+        Ok(Some((best, numerator)))
+    }
+
+    /// Render a rule of a fraction rule set: << is the numerator (the
+    /// fraction times the rule's base value), $(...)$ the plural over
+    /// the numerator.
+    fn render_fraction_rule(
+        &mut self,
+        nodes: &[RbnfNode],
+        numerator: i128,
+        view: &RuleView,
+        set_name: &str,
+    ) -> Result<String, FluentError> {
+        let mut out = String::new();
+        for node in nodes {
+            match node {
+                RbnfNode::Text(value) => out.push_str(value),
+                RbnfNode::Optional { left, right } => {
+                    if abs(numerator) % view.divisor()? == 0 {
+                        if let Some(right) = right {
+                            out.push_str(&self.render_fraction_rule(
+                                right, numerator, view, set_name,
+                            )?);
+                        }
+                    } else {
+                        out.push_str(&self.render_fraction_rule(
+                            left, numerator, view, set_name,
+                        )?);
+                    }
+                }
+                RbnfNode::Sub(kind) => match kind {
+                    SubKind::Left(reference) | SubKind::Right(reference) => {
+                        out.push_str(&self.format_value(
+                            &RbnfNumber::Integer(numerator),
+                            reference.clone(),
+                            set_name,
+                        )?);
+                    }
+                    SubKind::Equals(name) => {
+                        if name.starts_with('%') {
+                            out.push_str(&self.format_value(
+                                &RbnfNumber::Integer(numerator),
+                                Some(name.clone()),
+                                set_name,
+                            )?);
+                        } else {
+                            out.push_str(&format_decimal(numerator, name));
+                        }
+                    }
+                    SubKind::Decimal(pattern) => out.push_str(&format_decimal(numerator, pattern)),
+                    SubKind::Plural(plural_type, cases) => {
+                        let category = plural_rules::category(
+                            &numerator.to_string(),
+                            &self.locale,
+                            plural_type,
+                        )?;
+                        out.push_str(
+                            &cases
+                                .iter()
+                                .find(|(key, _)| *key == category)
+                                .map(|(_, body)| body.clone())
+                                .or_else(|| {
+                                    cases
+                                        .iter()
+                                        .find(|(key, _)| key == "other")
+                                        .map(|(_, body)| body.clone())
+                                })
+                                .unwrap_or_default(),
+                        );
+                    }
+                },
+            }
+        }
+        Ok(out)
+    }
+
     /// A substitution target: a referenced ruleset ("%name" → strip
     /// the prefixes) or the current ruleset.
     fn format_value(
         &mut self,
-        value: i128,
+        value: &RbnfNumber,
         reference: Option<String>,
         set_name: &str,
     ) -> Result<String, FluentError> {
@@ -836,12 +1221,62 @@ impl Group {
         let view = {
             let set = self.sets.get_mut(&target_name).expect("verified above");
             let index = set
-                .rule_index_for(value)
+                .rule_index_for(value)?
                 .ok_or_else(|| unsupported(format!("no rule for {value}")))?;
             RuleView::of(&mut set.rules[index])
         };
         self.render(&view, value, &target_name)
     }
+}
+
+fn gcd_lcm(a: i128, b: i128) -> (i128, i128) {
+    let (mut x, mut y) = (a.abs(), b.abs());
+    while y != 0 {
+        let t = x % y;
+        x = y;
+        y = t;
+    }
+    (x, if x == 0 { 0 } else { a.abs() / x * b.abs() })
+}
+
+/// The decimal pattern for a RbnfNumber: the integer part as before;
+/// for a Decimal the fraction digits are taken left to right up to the
+/// pattern's fraction width (the 0s are the minimum, 0/# the maximum).
+fn format_decimal_number(number: &RbnfNumber, pattern: &str) -> String {
+    let RbnfNumber::Decimal { negative, int_part, frac } = number else {
+        return match number {
+            RbnfNumber::Integer(value) => format_decimal(*value, pattern),
+            _ => unreachable!(),
+        };
+    };
+    let digits = int_part.to_string();
+    let grouped = if pattern.contains(',') {
+        let bytes = digits.as_bytes();
+        let mut out = String::with_capacity(digits.len() + digits.len() / 3);
+        for (index, byte) in bytes.iter().enumerate() {
+            if index > 0 && (bytes.len() - index) % 3 == 0 {
+                out.push(',');
+            }
+            out.push(*byte as char);
+        }
+        out
+    } else {
+        digits
+    };
+    let sign = if *negative { "-" } else { "" };
+    let Some(spec) = pattern.split_once('.').map(|(_, spec)| spec) else {
+        return format!("{sign}{grouped}");
+    };
+    let minimum = spec.chars().filter(|c| *c == '0').count();
+    let maximum = minimum + spec.chars().filter(|c| *c == '#').count();
+    let mut frac_digits: String = frac.chars().take(maximum).collect();
+    while frac_digits.len() < minimum {
+        frac_digits.push('0');
+    }
+    if frac_digits.is_empty() || (minimum == 0 && frac_digits.chars().all(|c| c == '0')) {
+        return format!("{sign}{grouped}");
+    }
+    format!("{sign}{grouped}.{frac_digits}")
 }
 
 fn abs(value: i128) -> i128 {

@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.26](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.26) — 2026-12-15
+
+The display-name setting vocabulary (rhoella/rhoella#171): `display_name` gains the `key` (BCP 47 extension-key names — “calendar” → “Calendar”) and `type` (compound “key@value” — “calendar@buddhist” → “Buddhist Calendar”) kinds beside language/script/territory, and `code_pattern(kind, locale)` reads the locale’s “Language: {0}” templates (the {0} stays the host’s to fill). Quiet nil lookups; loud for an unknown kind. Fixture to rhoella-cldr v0.2.14; the 306-case oracle pins the surface.
+
 ## [v0.3.25](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.25) — 2026-12-15
 
 The list-pattern width variants (rhoella/rhoella#167): `cldr_data::list(items, locale, conj, style)` accepts `style: "short"` / `"narrow"` beside `"standard"` — CLDR's `standard-short`/`or-narrow`/`unit-short` tables and friends, with a locale lacking the variant falling to the conjunction's base type, then to the bare `", "` join. The error contract stays loud for an unknown style (`unknown list style "compact" (standard, short, narrow)`) and conjunction. The fixture syncs to rhoella-cldr v0.2.13; the 855-case oracle (`list-styles-oracle.json`) pins the surface.

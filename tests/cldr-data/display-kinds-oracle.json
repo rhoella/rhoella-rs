@@ -1,0 +1,2096 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "Currency Format"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "Uppercase/Lowercase Ordering"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "Numeric Sorting"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "Numbers"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "Time Zone"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "Buddhist Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "Gregorian Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "Gregorian Calendar (ISO 8601 Weeks)"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Sort Uppercase First"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Sort Lowercase First"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "Arabic-Indic Digits"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "Western Digits"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en-US",
+      "pattern_kind": "language",
+      "want": "Language: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en-US",
+      "pattern_kind": "script",
+      "want": "Script: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en-US",
+      "pattern_kind": "territory",
+      "want": "Region: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "en-US",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "Currency Format"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "Uppercase/Lowercase Ordering"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "Numeric Sorting"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "Numbers"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "Time Zone"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "Buddhist Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "Gregorian Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "Gregorian Calendar (ISO 8601 Weeks)"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Sort Uppercase First"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Sort Lowercase First"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "Arabic-Indic Digits"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "Western Digits"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en",
+      "pattern_kind": "language",
+      "want": "Language: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en",
+      "pattern_kind": "script",
+      "want": "Script: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en",
+      "pattern_kind": "territory",
+      "want": "Region: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "en",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "Currency Format"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "Upper-case/Lower-case ordering"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "Numeric Sorting"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "Numbers"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "Time Zone"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "Buddhist Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "Gregorian Calendar"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "Gregorian Calendar (ISO 8601 Weeks)"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Sort Uppercase First"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Sort Lowercase First"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "Arabic-Indic Digits"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "Western Digits"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en-AU",
+      "pattern_kind": "language",
+      "want": "Language: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en-AU",
+      "pattern_kind": "script",
+      "want": "Script: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "en-AU",
+      "pattern_kind": "territory",
+      "want": "Region: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "en-AU",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "calendrier"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "format de devise"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "classement basé sur les majuscules et les minuscules"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "tri numérique"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "nombres"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "fuseau horaire"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "calendrier bouddhiste"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "calendrier grégorien"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "calendrier ISO 8601"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Trier avec les majuscules d’abord"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Trier avec les minuscules d’abord"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "chiffres arabes"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "chiffres occidentaux"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "fr",
+      "pattern_kind": "language",
+      "want": "langue : {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "fr",
+      "pattern_kind": "script",
+      "want": "écriture : {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "fr",
+      "pattern_kind": "territory",
+      "want": "région : {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "fr",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "Kalender"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "Währungsformat"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "Sortierung nach Groß- oder Kleinschreibung"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "Sortierung nach Zahlen"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "Zahlen"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "Zeitzone"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "Buddhistischer Kalender"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "Gregorianischer Kalender"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "ISO-8601-Kalender"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Großbuchstaben zuerst aufführen"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Kleinbuchstaben zuerst aufführen"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "Arabisch-indische Ziffern"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "Westliche Ziffern"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "de",
+      "pattern_kind": "language",
+      "want": "Sprache: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "de",
+      "pattern_kind": "script",
+      "want": "Schrift: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "de",
+      "pattern_kind": "territory",
+      "want": "Region: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "de",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "calendario"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "formato de moneda"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "orden de mayúsculas/minúsculas"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "orden numérico"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "números"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "zona horaria"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "calendario budista"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "calendario gregoriano"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "calendario gregoriano (ISO-8601)"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Ordenar empezando por mayúsculas"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Ordenar empezando por minúsculas"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "dígitos indoarábigos"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "dígitos occidentales"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "es",
+      "pattern_kind": "language",
+      "want": "Idioma: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "es",
+      "pattern_kind": "script",
+      "want": "Sistema de escritura: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "es",
+      "pattern_kind": "territory",
+      "want": "Región: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "es",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "Calendario"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "Formato valuta"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "Ordinamento Maiuscole/Minuscole"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "Ordinamento numerico"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "Numeri"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "Fuso orario"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "Calendario buddista"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "Calendario gregoriano"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "Calendario ISO-8601"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Ordina prima lettere minuscole"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Ordina prima lettere minuscole"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "Cifre indo-arabe"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "Cifre occidentali"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "it",
+      "pattern_kind": "language",
+      "want": "Lingua: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "it",
+      "pattern_kind": "script",
+      "want": "Scrittura: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "it",
+      "pattern_kind": "territory",
+      "want": "Regione: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "it",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "Calendário"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "Formato de moeda"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "Ordem de maiúsculas/minúsculas"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "Classificação numérica"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "Números"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "Fuso horário"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "Calendário Budista"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "Calendário Gregoriano"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "Calendário ISO-8601"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Classificar por maiúsculas"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Classificar por minúsculas"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "Algarismos indo-arábicos"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "Algarismos ocidentais"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "pt",
+      "pattern_kind": "language",
+      "want": "Idioma: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "pt",
+      "pattern_kind": "script",
+      "want": "Alfabeto: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "pt",
+      "pattern_kind": "territory",
+      "want": "Região: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "pt",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "暦法"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "通貨フォーマット"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "大文字順/小文字順による並べ替え"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "数値による並べ替え"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "数値書式"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "タイムゾーン"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "仏暦"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "西暦(グレゴリオ暦)"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "ISO-8601"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "大文字優先で並べ替え"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "小文字優先で並べ替え"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "アラビア・インド数字"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "算用数字"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ja",
+      "pattern_kind": "language",
+      "want": "言語: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ja",
+      "pattern_kind": "script",
+      "want": "文字: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ja",
+      "pattern_kind": "territory",
+      "want": "地域: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ja",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "달력"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "통화 형식"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "대문자/소문자 순서"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "숫자 정렬"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "숫자"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "시간대"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "불교력"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "양력"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "양력(ISO-8601)"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "대문자 우선 정렬"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "첫 소문자 정렬"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "아라비아-인도식 숫자"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "서양 숫자"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ko",
+      "pattern_kind": "language",
+      "want": "언어: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ko",
+      "pattern_kind": "script",
+      "want": "문자: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ko",
+      "pattern_kind": "territory",
+      "want": "지역: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ko",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "日历"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "货币格式"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "大写/小写字母排序"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "数字排序"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "数字"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "时区"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "佛历"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "公历"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "国际标准历法"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "先对大写字母进行排序"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "先对小写字母进行排序"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "阿拉伯-印度数字"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "西方数字"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "zh",
+      "pattern_kind": "language",
+      "want": "语言：{0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "zh",
+      "pattern_kind": "script",
+      "want": "文字：{0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "zh",
+      "pattern_kind": "territory",
+      "want": "地区：{0}"
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "zh",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "曆法"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "貨幣格式"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "大寫/小寫排列"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "數字排序"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "數字"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "時區"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "佛曆"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "公曆"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "ISO 8601 國際曆法"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "優先排序大寫"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "優先排序小寫"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "阿拉伯-印度數字"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "阿拉伯數字"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "zh-Hant",
+      "pattern_kind": "language",
+      "want": "語言：{0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "zh-Hant",
+      "pattern_kind": "script",
+      "want": "文字：{0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "zh-Hant",
+      "pattern_kind": "territory",
+      "want": "地區：{0}"
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "zh-Hant",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "календарь"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "формат валюты"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "сортировка по верхнему или нижнему регистру"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "числовая сортировка"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "цифры"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "часовой пояс"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "буддийский календарь"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "григорианский календарь"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "григорианский (сначала год)"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "Приоритетная сортировка слов в верхнем регистре"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "Приоритетная сортировка слов в нижнем регистре"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "арабско-индийские цифры"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "современные арабские цифры"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ru",
+      "pattern_kind": "language",
+      "want": "Язык: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ru",
+      "pattern_kind": "script",
+      "want": "Письменность: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ru",
+      "pattern_kind": "territory",
+      "want": "Регион: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ru",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "التقويم"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "تنسيق العملة"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "الترتيب بحسب الأحرف الكبيرة/الصغيرة"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "الفرز الرقمي"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "الأرقام"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "المنطقة الزمنية"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "التقويم البوذي"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "التقويم الميلادي"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "تقويم ISO-8601"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "تصنيف الأحرف الكبيرة أولاً"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "تصنيف الأحرف الصغيرة أولاً"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "الأرقام العربية الهندية"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "الأرقام الغربية"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ar",
+      "pattern_kind": "language",
+      "want": "اللغة: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ar",
+      "pattern_kind": "script",
+      "want": "نظام الكتابة: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "ar",
+      "pattern_kind": "territory",
+      "want": "المنطقة: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "ar",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "לוח שנה"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "תבנית מטבע"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "סידור לפי אותיות רישיות/קטנות"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "מיון לפי מספרים"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "מספרים"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "אזור זמן"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "לוח השנה הבודהיסטי"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "לוח השנה הגרגוריאני"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "לוח שנה ISO-8601"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "מיין תחילה לפי אותיות רישיות"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "מיין תחילה לפי אותיות קטנות"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "ספרות הודיות-ערביות"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "ספרות מערביות"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "he",
+      "pattern_kind": "language",
+      "want": "שפה:‏ {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "he",
+      "pattern_kind": "script",
+      "want": "כתב: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "he",
+      "pattern_kind": "territory",
+      "want": "אזור: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "he",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": "ปฏิทิน"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "cf",
+      "want": "รูปแบบสกุลเงิน"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": "การเรียงลำดับตัวพิมพ์ใหญ่/ตัวพิมพ์เล็ก"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": "การจัดเรียงตัวเลข"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": "ตัวเลข"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": "เขตเวลา"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": "ปฏิทินพุทธ"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": "ปฏิทินเกรกอเรียน"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": "ปฏิทินเกรกอเรียน (ระบบสัปดาห์ ISO-8601)"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": "จัดเรียงตัวพิมพ์ใหญ่ก่อน"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": "จัดเรียงลำดับตัวพิมพ์เล็กก่อน"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": "ตัวเลขอารบิก-อินดิก"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": "ตัวเลขอารบิก"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "th",
+      "pattern_kind": "language",
+      "want": "ภาษา: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "th",
+      "pattern_kind": "script",
+      "want": "ตัวอักษร: {0}"
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "th",
+      "pattern_kind": "territory",
+      "want": "ภูมิภาค: {0}"
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "th",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "calendar",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "cf",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "colCaseFirst",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "colNumeric",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "numbers",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "timezone",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "calendar@buddhist",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "calendar@gregorian",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "calendar@iso8601",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "colCaseFirst@upper",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "colCaseFirst@lower",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "numbers@arab",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "numbers@latn",
+      "want": null
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "no",
+      "pattern_kind": "language",
+      "want": null
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "no",
+      "pattern_kind": "script",
+      "want": null
+    },
+    {
+      "kind": "code_pattern",
+      "locale": "no",
+      "pattern_kind": "territory",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "key",
+      "code": "nosuch",
+      "want": null
+    },
+    {
+      "kind": "name",
+      "locale": "no",
+      "display_kind": "type",
+      "code": "calendar@nosuch",
+      "want": null
+    }
+  ]
+}

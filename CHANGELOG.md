@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.24](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.24) — 2026-12-15
+
+The date interval formats (rhoella/rhoella#166): `cldr_data::date_interval_patterns(locale, skeleton)` (the skeleton greatest-difference map), `date_interval_pattern(locale, skeleton, greatest_difference)` (the composed pattern — a difference the skeleton lacks resolves to the locale's `intervalFormatFallback`), and `interval_format_fallback(locale)`. The `{0}`/`{1}` placeholders stay the host's to fill; `None` through the subtag ladder and for unknown skeletons (quiet lookups). The fixture syncs to rhoella-cldr v0.2.12 (935 artifacts); the 1,692-case oracle pins the surface.
+
 ## [v0.3.23](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.23) — 2026-12-14
 
 Exposes punctuation `resolve`/`metadata` and fixes scriptful `structured_match` (`rhoella/rhoella-rs#51`, mirroring `rhoella/rhoella#162`): a single country-agnostic candidate resolves whether or not a script or non-splitting region was stated (`en-Latn`, `en-Latn-US`, `ja-Jpan`, `ja-Jpan-JP`), while ambiguous (`zh-Hant`, `zho`) and script-crossing (`zh-Hant-CN`) tags still refuse.

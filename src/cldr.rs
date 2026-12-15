@@ -941,6 +941,73 @@ pub fn date_skeleton(locale: &str, skeleton: &str) -> Result<Option<String>, Flu
         .map(str::to_string))
 }
 
+/// The date interval formats (cldr-dates-full's intervalFormats,
+/// rhoella/rhoella#166): the skeleton-keyed greatest-difference maps a
+/// host composes localized date ranges from. Rhoella owns the PATTERNS
+/// — the {0}/{1} placeholders stay the host's to fill. `None` through
+/// the subtag ladder for a locale the package lacks and for a skeleton
+/// the artifact lacks (a lookup miss, not an error); a difference key
+/// the skeleton lacks resolves to the locale's intervalFormatFallback.
+fn date_intervals_locales() -> Result<Vec<String>, FluentError> {
+    artifact_locale_keys("date-intervals")
+}
+
+/// The skeleton's greatest-difference map ({"d": "MMM d – d, y", …}).
+/// `None` for a locale or skeleton the package lacks.
+pub fn date_interval_patterns(
+    locale: &str,
+    skeleton: &str,
+) -> Result<Option<Value>, FluentError> {
+    let keys = date_intervals_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("date-intervals/{key}.json"))?;
+    Ok(artifact
+        .get("skeletons")
+        .and_then(|skeletons| skeletons.get(skeleton))
+        .cloned())
+}
+
+/// The interval pattern for two datetimes whose greatest difference is
+/// `greatest_difference` ("y"/"M"/"d"/"H"/"m"/"a"/…): the skeleton's
+/// pattern for that component, or the locale's intervalFormatFallback
+/// when the skeleton lacks the component. `None` for a locale or
+/// skeleton the package lacks, and when no fallback is prescribed.
+pub fn date_interval_pattern(
+    locale: &str,
+    skeleton: &str,
+    greatest_difference: &str,
+) -> Result<Option<String>, FluentError> {
+    let keys = date_intervals_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("date-intervals/{key}.json"))?;
+    let Some(patterns) = artifact.get("skeletons").and_then(|s| s.get(skeleton)) else {
+        return Ok(None);
+    };
+    Ok(patterns
+        .get(greatest_difference)
+        .and_then(|pattern| pattern.as_str())
+        .or_else(|| artifact.get("fallback").and_then(|f| f.as_str()))
+        .map(str::to_string))
+}
+
+/// The locale's intervalFormatFallback template ("{0} – {1}"); `None`
+/// for a locale the package lacks or one that prescribes no fallback.
+pub fn interval_format_fallback(locale: &str) -> Result<Option<String>, FluentError> {
+    let keys = date_intervals_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("date-intervals/{key}.json"))?;
+    Ok(artifact
+        .get("fallback")
+        .and_then(|fallback| fallback.as_str())
+        .map(str::to_string))
+}
+
 /// The relative-date vocabulary (cldr-dates-full's fields): field
 /// display names, the exact relatives, and the future/past
 /// relative-time patterns. Rhoella owns the PATTERNS — a relative-time

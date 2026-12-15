@@ -1144,9 +1144,12 @@ pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<Strin
         "language" | "languages" => "languages",
         "script" | "scripts" => "scripts",
         "territory" | "territories" => "territories",
+        // The setting vocabulary (rhoella/rhoella#171).
+        "key" | "keys" => "keys",
+        "type" | "types" => "types",
         other => {
             return Err(cldr_error(format!(
-                "unknown display-name kind {other:?} (language, script, territory)"
+                "unknown display-name kind {other:?} (language, script, territory, key, type)"
             )))
         }
     };
@@ -1155,10 +1158,45 @@ pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<Strin
         return Ok(None);
     };
     let artifact = load_artifact(&format!("display-names/{key}.json"))?;
+    if table == "types" {
+        // A setting VALUE is addressed by its compound "key@value"
+        // code ("calendar@buddhist") — the types map is nested.
+        let Some((type_key, type_value)) = code.split_once('@') else {
+            return Ok(None);
+        };
+        return Ok(artifact
+            .get("types")
+            .and_then(|types| types.get(type_key))
+            .and_then(|values| values.get(type_value))
+            .and_then(|name| name.as_str())
+            .map(str::to_string));
+    }
     Ok(artifact
         .get(table)
         .and_then(|entries| entries.get(code))
         .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+/// The code pattern for a display-name kind ("Language: {0}" /
+/// "Script: {0}" / "Region: {0}" — the {0} stays the host's to fill;
+/// rhoella/rhoella#171). `None` for a locale the package lacks; loud
+/// for an unknown kind.
+pub fn code_pattern(kind: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    if !["language", "script", "territory"].contains(&kind) {
+        return Err(cldr_error(format!(
+            "unknown code pattern kind {kind:?} (language, script, territory)"
+        )));
+    }
+    let keys = artifact_locale_keys("display-names")?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("display-names/{key}.json"))?;
+    Ok(artifact
+        .get("code_patterns")
+        .and_then(|patterns| patterns.get(kind))
+        .and_then(|pattern| pattern.as_str())
         .map(str::to_string))
 }
 

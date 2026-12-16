@@ -229,6 +229,31 @@ pub fn plural_rules(
     }))
 }
 
+/// The plural category for a range (rhoella/rhoella#187): the TR35
+/// plural-ranges table maps a <start, end> plural-category pair to the
+/// category of the range ("1–2 days": one+other -> other in en; ru
+/// one+few -> few). Each of start/end is a NUMBER (the category
+/// derives through the plural rules) or a category name. A pair the
+/// table omits — or a locale the table does not carry — falls to the
+/// TR35 default: the end category. Never None; an unknown category
+/// name is a loud CldrError.
+pub fn plural_range(start: &str, end: &str, locale: &str) -> Result<String, FluentError> {
+    let start_category = count_category(start, locale)?;
+    let end_category = count_category(end, locale)?;
+    let artifact = load_artifact("plural-ranges.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("plural-ranges.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    let pair = format!("{start_category}+{end_category}");
+    let found = resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .and_then(|record| record.get(&pair))
+        .and_then(Value::as_str);
+    Ok(found.map(str::to_string).unwrap_or(end_category))
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [
@@ -751,7 +776,7 @@ fn unit_entry(unit: &str, locale: &str, form: &str) -> Result<Option<Value>, Flu
 /// A count is a NUMBER (a numeric string — the plural category derives
 /// through the package's rules for the locale) or a CATEGORY name a
 /// host that already knows it passes directly.
-fn unit_category(count: &str, locale: &str) -> Result<String, FluentError> {
+fn count_category(count: &str, locale: &str) -> Result<String, FluentError> {
     let name = count.trim();
     let digits = name.strip_prefix('-').unwrap_or(name);
     let numeric = !digits.is_empty()
@@ -792,7 +817,7 @@ pub fn unit_pattern(
     let Some(entry) = entry else {
         return Ok(None);
     };
-    let category = unit_category(count, locale)?;
+    let category = count_category(count, locale)?;
     let key = resolve(locale, &unit_locales()?).ok_or_else(|| cldr_error("no unit locale"))?;
     let patterns = entry.get("patterns");
     let pattern = patterns
@@ -843,7 +868,7 @@ pub fn unit_compound_pattern(
     let pattern = match count {
         None => table.get(compound).and_then(|value| value.as_str()),
         Some(count) => {
-            let category = unit_category(count, locale)?;
+            let category = count_category(count, locale)?;
             let counts = table.get(&format!("{compound}_counts"));
             let selected = counts
                 .and_then(|counts| counts.get(&category).or_else(|| counts.get("other")))
@@ -1036,7 +1061,7 @@ pub fn currency_pattern(
     let Some(entry) = entry else {
         return Ok(None);
     };
-    let category = unit_category(count, locale)?;
+    let category = count_category(count, locale)?;
     let key =
         resolve(locale, &currency_locales()?).ok_or_else(|| cldr_error("no currency locale"))?;
     let patterns = entry.get("patterns");
@@ -1268,7 +1293,7 @@ pub fn relative_time_pattern(
     let Some(entry) = entry else {
         return Ok(None);
     };
-    let category = unit_category(count, locale)?;
+    let category = count_category(count, locale)?;
     let key = resolve(locale, &date_field_locales()?)
         .ok_or_else(|| cldr_error("no date field locale"))?;
     let table = entry

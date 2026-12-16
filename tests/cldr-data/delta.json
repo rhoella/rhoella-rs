@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.17",
-  "to": "0.2.17",
+  "from": "v0.2.18",
+  "to": "0.2.18",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "plural-ranges.json"
+      "week-data.json"
     ],
     "removed": [],
     "changed": []

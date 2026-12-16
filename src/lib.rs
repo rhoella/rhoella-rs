@@ -3657,6 +3657,7 @@ pub mod cldr_data {
         relative_time_pattern, release, set_data_dir, spellout,
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
+        week_data,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
@@ -3809,6 +3810,14 @@ pub fn plural_category(
 /// missing pair falls to the TR35 default (the end category).
 pub fn plural_range(start: &str, end: &str, locale: &str) -> Result<String, FluentError> {
     cldr::plural_range(start, end, locale)
+}
+
+/// The week vocabulary for a locale (rhoella/rhoella#190): the resolved
+/// weekData record — region, first_day, min_days, weekend_start,
+/// weekend_end and week_of_preference. None for a locale the package
+/// lacks.
+pub fn week_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::week_data(locale)
 }
 
 /// Join already-localized items with the locale's baked listPattern

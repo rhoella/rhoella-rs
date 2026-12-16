@@ -1,0 +1,825 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "listed",
+      "code": "ADP",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "AFN",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "ALL",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "AMD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "BHD",
+      "want": {
+        "digits": 3,
+        "rounding": 0,
+        "cash_digits": 3,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "BIF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "BYN",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "BYR",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "CAD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 5
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "CHF",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 5
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "CLF",
+      "want": {
+        "digits": 4,
+        "rounding": 0,
+        "cash_digits": 4,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "CLP",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "COP",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "CRC",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "CZK",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "DJF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "DKK",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 50
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "ESP",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "GNF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "GYD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "HUF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 5
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "IDR",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "IQD",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "IRR",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "ISK",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "ITL",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "JOD",
+      "want": {
+        "digits": 3,
+        "rounding": 0,
+        "cash_digits": 3,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "JPY",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "KMF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "KPW",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "KRW",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "KWD",
+      "want": {
+        "digits": 3,
+        "rounding": 0,
+        "cash_digits": 3,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "LAK",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "LBP",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "LUF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "LYD",
+      "want": {
+        "digits": 3,
+        "rounding": 0,
+        "cash_digits": 3,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MGA",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MGF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MMK",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MNT",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MRO",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MRU",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 20
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "MUR",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "NOK",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "OMR",
+      "want": {
+        "digits": 3,
+        "rounding": 0,
+        "cash_digits": 3,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "PKR",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "PYG",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "RSD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "RWF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "SEK",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "SLE",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "SLL",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "SOS",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "STD",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "SYP",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "TMM",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "TND",
+      "want": {
+        "digits": 3,
+        "rounding": 0,
+        "cash_digits": 3,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "TRL",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "TWD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "TZS",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "UGX",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "UYI",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "UYW",
+      "want": {
+        "digits": 4,
+        "rounding": 0,
+        "cash_digits": 4,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "UZS",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "VEF",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "VND",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "VUV",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "XAD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "XAF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "XAU",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "XOF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "XPF",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "YER",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "ZMK",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "listed",
+      "code": "ZWD",
+      "want": {
+        "digits": 0,
+        "rounding": 0,
+        "cash_digits": 0,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "USD",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "EUR",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "GBP",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "USN",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "ZZZ",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "DEFAULT",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    },
+    {
+      "kind": "default",
+      "code": "usd",
+      "want": {
+        "digits": 2,
+        "rounding": 0,
+        "cash_digits": 2,
+        "cash_rounding": 0
+      }
+    }
+  ]
+}

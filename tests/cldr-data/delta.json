@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.18",
-  "to": "0.2.18",
+  "from": "v0.2.19",
+  "to": "0.2.19",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "week-data.json"
+      "currency-fractions.json"
     ],
     "removed": [],
     "changed": []

@@ -270,6 +270,26 @@ pub fn week_data(locale: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
+/// The currency fraction metadata for a code (rhoella/rhoella#193): the
+/// resolved record — digits, rounding, cash_digits, cash_rounding —
+/// from the global currency-fractions.json table. A code the table does
+/// not list falls to the default record (TR35: a currency absent from
+/// the fractions list takes the defaults); never None.
+pub fn currency_fraction(code: &str) -> Result<Value, FluentError> {
+    let artifact = load_artifact("currency-fractions.json")?;
+    let fractions = artifact
+        .get("fractions")
+        .and_then(Value::as_object)
+        .expect("currency-fractions.json carries fractions");
+    if let Some(record) = fractions.get(code) {
+        return Ok(record.clone());
+    }
+    Ok(artifact
+        .get("default")
+        .cloned()
+        .expect("currency-fractions.json carries a default"))
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [

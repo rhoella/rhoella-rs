@@ -3657,7 +3657,7 @@ pub mod cldr_data {
         relative_time_pattern, release, set_data_dir, spellout,
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
-        week_data,
+        week_data, currency_fraction,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
@@ -3818,6 +3818,13 @@ pub fn plural_range(start: &str, end: &str, locale: &str) -> Result<String, Flue
 /// lacks.
 pub fn week_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::week_data(locale)
+}
+
+/// The currency fraction metadata for a code (rhoella/rhoella#193):
+/// the resolved record — digits, rounding, cash_digits, cash_rounding.
+/// A code the table does not list falls to the default record.
+pub fn currency_fraction(code: &str) -> Result<serde_json::Value, FluentError> {
+    cldr::currency_fraction(code)
 }
 
 /// Join already-localized items with the locale's baked listPattern

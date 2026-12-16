@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.31](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.31) — 2026-12-16
+
+The plural ranges vocabulary (rhoella/rhoella#187): `cldr_data::plural_range(start, end, locale)` reads the TR35 plural-ranges table — a <start, end> plural-category pair maps to the category of the range ("1–2 days": one+other → other in en; ru one+few → few). Each of start/end is a number (the category derives through the plural rules) or a category name; a pair the table omits — or a locale the table lacks — falls to the TR35 default: the end category. Never `None`; an unknown category name is loud. Fixture to rhoella-cldr v0.2.18; the 4,932-case oracle pins the surface.
+
 ## [v0.3.30](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.30) — 2026-12-16
 
 The time zone names vocabulary (rhoella/rhoella#184): `cldr_data::time_zone_name(zone, locale, width, kind)` — the zone's own table name when the locale carries one (CLDR 49: Etc/UTC), else the name of the zone's current metazone; `time_zone_exemplar_city(zone, locale)`; `metazone_name(metazone, locale, width, kind)`; `time_zone_formats(locale)` (the locale's format templates); and `time_zone_metazone(zone)` (the derived current zone → metazone map, 415 zones). Widths `long`/`short`, kinds `generic`/`standard`/`daylight`; an unknown width or kind is loud, an unknown zone/locale/metazone is `None`. Fixture to rhoella-cldr v0.2.17; the 8,197-case oracle pins the surface.

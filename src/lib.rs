@@ -3652,7 +3652,8 @@ pub mod cldr_data {
         code_pattern, date_interval_pattern, date_interval_patterns, date_pattern,
         date_skeleton, delimiters, display_name, interval_format_fallback, list, list_patterns,
         load_cldr_data, locales,
-        number_format, number_symbols, ordinal, plural_rules, rbnf, rbnf_rulesets, relative_date,
+        number_format, number_symbols, ordinal, plural_range, plural_rules, rbnf, rbnf_rulesets,
+        relative_date,
         relative_time_pattern, release, set_data_dir, spellout,
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
@@ -3799,6 +3800,15 @@ pub fn plural_category(
     plural_type: &str,
 ) -> Result<String, FluentError> {
     plural_rules::category(number, locale, plural_type)
+}
+
+/// The CLDR plural category for a range (rhoella/rhoella#187): the
+/// TR35 plural-ranges table maps a <start, end> plural-category pair
+/// to the category of the range; each of start/end is a number (the
+/// category derives through the plural rules) or a category name; a
+/// missing pair falls to the TR35 default (the end category).
+pub fn plural_range(start: &str, end: &str, locale: &str) -> Result<String, FluentError> {
+    cldr::plural_range(start, end, locale)
 }
 
 /// Join already-localized items with the locale's baked listPattern

@@ -290,6 +290,37 @@ pub fn currency_fraction(code: &str) -> Result<Value, FluentError> {
         .expect("currency-fractions.json carries a default"))
 }
 
+/// The calendar preference list for a locale (rhoella/rhoella#196): the
+/// territory's ordered list of commonly used CLDR calendars (region
+/// resolution: explicit region subtag -> likelySubtags region -> 001),
+/// through the locale ladder. None for a locale the package lacks.
+pub fn calendar_preference(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("calendar-preferences.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("calendar-preferences.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
+/// The hour-cycle preference record for a locale (rhoella/rhoella#196):
+/// {"preferred": …, "allowed": […]} from the global time-data.json map
+/// through the locale ladder. None for a locale the package lacks.
+pub fn time_data(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("time-data.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("time-data.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [

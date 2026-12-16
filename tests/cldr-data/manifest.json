@@ -3836,8 +3836,400 @@
       "bytes": 12538
     },
     "delta.json": {
-      "sha256": "29f5f64f6414d781359c4d125d566170d566b09275bf6c1f836e98ea937fa058",
-      "bytes": 2881
+      "sha256": "c22c5ecc4342bed759456b160531d2051adf1e077d5f7a0da14803da27a3dbfc",
+      "bytes": 3045
+    },
+    "time-zones/en.json": {
+      "sha256": "ccb2c1e0e51016ba3a80138864c7bf11ab6d180c3c0c253b8525eeab0f05b35b",
+      "bytes": 20064
+    },
+    "time-zones/ja.json": {
+      "sha256": "01024cc1892facee12a502361133022c629c2a40fd7f752127680383a5041f9d",
+      "bytes": 39223
+    },
+    "time-zones/zh.json": {
+      "sha256": "f0faab394a387463bc850cd1c9d31654be055f860db0320c2cbd09d90aadf99c",
+      "bytes": 36220
+    },
+    "time-zones/zh-Hant.json": {
+      "sha256": "0c0ed78f187dea56c1e64952d0b90bbd994eae4e5c3ce8ffaca4f5b341502d8e",
+      "bytes": 35834
+    },
+    "time-zones/fr.json": {
+      "sha256": "6b54caccab8e317c0fbe791bcc3f706f5414edd0059f4c67ca85b883ef1ef6b2",
+      "bytes": 24694
+    },
+    "time-zones/de.json": {
+      "sha256": "9fbe403a4780939fdba32e5991d7bc7f48e0d476e25dec49552a2ea35c0749eb",
+      "bytes": 22137
+    },
+    "time-zones/es.json": {
+      "sha256": "8dd181cdf14e7215797f406140a614735491f80eebc7c69b292771e71027d187",
+      "bytes": 26156
+    },
+    "time-zones/ru.json": {
+      "sha256": "750f46b6c8b8cae6bff8c260fd5d9a676fa531a46564df83fba4de2f5a59b2b9",
+      "bytes": 43339
+    },
+    "time-zones/ar.json": {
+      "sha256": "35af4bb4a284e311828a38fbd8f838235c092aa304f9bdf237e0c77d73d38ae7",
+      "bytes": 42301
+    },
+    "time-zones/ko.json": {
+      "sha256": "b20f6726c33e7a2219d7d731416bd301273dcc2d2edf580d728125c57cc33890",
+      "bytes": 37163
+    },
+    "time-zones/it.json": {
+      "sha256": "6669d44b6a2151364cfae7f5bb99f61b0b3c32ee13956c632bbc32f5233f80ce",
+      "bytes": 23043
+    },
+    "time-zones/pt.json": {
+      "sha256": "0ff005d9db1626d8bd05a44d9b44e837e39f8fc23f66237abdec1c8ce7810adf",
+      "bytes": 25623
+    },
+    "time-zones/sr-Cyrl-ME.json": {
+      "sha256": "cac86ff8d755949c58bcb4f7041c30029cee57c2931063e0d4b07fcee63c6520",
+      "bytes": 44522
+    },
+    "time-zones/sr-Latn-ME.json": {
+      "sha256": "12d5ed82497d9a778a640d63a867fe83e46bbe60bc1b186d1b96a3c67df20fd3",
+      "bytes": 35469
+    },
+    "time-zones/en-001.json": {
+      "sha256": "c63a964a826ecc9ee671ba9efb404b5f2d44139bf15c7206f212c70263652f78",
+      "bytes": 19612
+    },
+    "time-zones/en-150.json": {
+      "sha256": "28fe88be195142ee577627bbc611f3f44d71e0597ea9f0dd8ab59fd59e0ef633",
+      "bytes": 19795
+    },
+    "time-zones/en-AU.json": {
+      "sha256": "a148742c4013d8becdedf90ab40d86ae4f77cbb9487964f92a7428313cfa87a9",
+      "bytes": 19982
+    },
+    "time-zones/en-CA.json": {
+      "sha256": "c4f4e2d99ff92c2afc1562fb074d17a28c062f6f7321b47e6cd1cb5644721f4d",
+      "bytes": 20215
+    },
+    "time-zones/en-GB.json": {
+      "sha256": "af966ea325a6d4f302cfcdeb4394c1b019f6a1112fa08da780e6fb90cca62f7d",
+      "bytes": 19865
+    },
+    "time-zones/en-IE.json": {
+      "sha256": "4b040e286847386c8fe5716bf40631664e14c454415e5dbffcf246e92a88f0c4",
+      "bytes": 19655
+    },
+    "time-zones/en-IN.json": {
+      "sha256": "6126f08f4dbeeb5a0d0e8c89b7fb1a5f854155cafa3c90768e249f9262df80e2",
+      "bytes": 19665
+    },
+    "time-zones/en-NZ.json": {
+      "sha256": "546f4658f28c3c2d3da80058337195fc8f7049186eca9f7c3ddf60387971aa74",
+      "bytes": 20051
+    },
+    "time-zones/en-SG.json": {
+      "sha256": "4bfb9315e03c9ea8e1d902dc4e58a4f855cdb261e6d3c3f11da75855cc2bf8e8",
+      "bytes": 19665
+    },
+    "time-zones/en-US.json": {
+      "sha256": "e9d2d0884950224d11f38835387eee490d6d7aaf28facab4f36ce85899a612e1",
+      "bytes": 20089
+    },
+    "time-zones/en-ZA.json": {
+      "sha256": "6f83f62954ddd4f0e04b35800bb5fe48abf97e2d858ea7a0036794ec81cc280f",
+      "bytes": 19754
+    },
+    "time-zones/pt-PT.json": {
+      "sha256": "72c23d7ccec3bb67ac84f2b353574b24bd2ea58c8a127d9b7b590bf63f5918c8",
+      "bytes": 26636
+    },
+    "time-zones/nl-BE.json": {
+      "sha256": "ab2461036692fa613ed24f324361cd80979d4aa1609873f7b7cc1602f0859a51",
+      "bytes": 21481
+    },
+    "time-zones/it-CH.json": {
+      "sha256": "f7276ed54dca4a92f9ebf5aed76beab45c0c7c896f041815c96eae5ab3facd20",
+      "bytes": 23046
+    },
+    "time-zones/fr-BE.json": {
+      "sha256": "e9d2e830c1428129b5386e2ac07186e70000a7f1ba056e699386a0dcec585687",
+      "bytes": 24697
+    },
+    "time-zones/fr-CA.json": {
+      "sha256": "a3c149a068aa07030d4b2940dd64fa99faf55877d3f72da4fe09458081d798ed",
+      "bytes": 24967
+    },
+    "time-zones/fr-CH.json": {
+      "sha256": "a6dd2fa8b7bad77b4fb357f9b2aaccf46cb72a4d00d402c571a065bcb774c6a9",
+      "bytes": 24697
+    },
+    "time-zones/de-AT.json": {
+      "sha256": "e12e84c2847bf315877a629b102aedd13159d611b07ed499bd42581180306fa1",
+      "bytes": 22140
+    },
+    "time-zones/de-CH.json": {
+      "sha256": "de43df6e270b10232212ee290ca2e7971f2b899135c1ae98f0cbd65d5ebd5786",
+      "bytes": 22103
+    },
+    "time-zones/es-419.json": {
+      "sha256": "1a6f81d0dc583d28ab16f7a88b62b333f8ee680a77dedd1992acadbad21db244",
+      "bytes": 26162
+    },
+    "time-zones/es-AR.json": {
+      "sha256": "8b66885df3f3b64092bc58a6f77358600e3a3b261422633cb7d8b6287856d507",
+      "bytes": 26286
+    },
+    "time-zones/es-CO.json": {
+      "sha256": "d17a0b9184dcddb26a90848ea6e6f367e39adb1c4201268004bb17c593cc4139",
+      "bytes": 26222
+    },
+    "time-zones/es-MX.json": {
+      "sha256": "a191988c4ab1845c08a1097a4285898305ba04904a4d456f20d3434c5076b3d1",
+      "bytes": 26291
+    },
+    "time-zones/es-US.json": {
+      "sha256": "71f4c65a37a643feabbbd3ddaf2a3a3de4f20242875016686b784e9642013b26",
+      "bytes": 26694
+    },
+    "time-zones/fil.json": {
+      "sha256": "6457a1d0798ad549064efdd0d99565b23b73f3848b7e557676cbef5fbb85f24a",
+      "bytes": 20217
+    },
+    "time-zones/af.json": {
+      "sha256": "118c784c5950958097a9813591693f5dc5d52858013a4fd7bd63e2b48e87e9e5",
+      "bytes": 21649
+    },
+    "time-zones/az.json": {
+      "sha256": "726f6e718b0f973f2f1eb80d5e90ba5660749a7aa24698a4efc74d7076148e3b",
+      "bytes": 30290
+    },
+    "time-zones/be.json": {
+      "sha256": "5fbae4b03f8ab06316156cf8a35febfb83454910a34a784b06f35f4bcd590866",
+      "bytes": 43884
+    },
+    "time-zones/bg.json": {
+      "sha256": "92070a53cf4d604e4c5c9a6bd37df320457de0a527c47c6f0512a1f68b8917d5",
+      "bytes": 45636
+    },
+    "time-zones/bn.json": {
+      "sha256": "bc6189b2ff2a68b95ec974bd1336faadcdb76d47b5f905cae7f2057ec474d3fb",
+      "bytes": 53617
+    },
+    "time-zones/bo.json": {
+      "sha256": "1ee7b07c089c93e68cdbd8fa5d35392e2b5cfa16b63c782e539cfaaf73acda7c",
+      "bytes": 4139
+    },
+    "time-zones/bs.json": {
+      "sha256": "cd63ae5a0d3c29fe21dcc0f807e58a774ea9ec4c015a5dce696308489fb45caa",
+      "bytes": 25567
+    },
+    "time-zones/ca.json": {
+      "sha256": "72c8b11bbffdb3eb605b18535f950f94841cfc4a39b4e74200714bfe9b52a98a",
+      "bytes": 24354
+    },
+    "time-zones/cs.json": {
+      "sha256": "af9e40b7fa2b49c5b6c19ebc2309ee04c9123ceab508c95210260bbe17f43c50",
+      "bytes": 25083
+    },
+    "time-zones/cy.json": {
+      "sha256": "56b29f750f0188aada768cc4c0699d922847186155bd081e48127be6fbaded07",
+      "bytes": 19869
+    },
+    "time-zones/da.json": {
+      "sha256": "fb52c171fa848428b7ca84ad95a05421dd132443ea67cd3a6e5e89802114ce44",
+      "bytes": 19730
+    },
+    "time-zones/el.json": {
+      "sha256": "3f2ff768f12af6e4f6cc48247a1889ae2bdc65e048f17ae1c6f8bf5f22dd223f",
+      "bytes": 44239
+    },
+    "time-zones/eo.json": {
+      "sha256": "c4d8232783cd69adce74777c6dc4496fca3b20f9dd88288912c7e08909bf35cd",
+      "bytes": 30022
+    },
+    "time-zones/et.json": {
+      "sha256": "d12ffef571d6c3503a550ea19a47e376e37a89984cc494d9f1bec7b73ce3f5ce",
+      "bytes": 21285
+    },
+    "time-zones/eu.json": {
+      "sha256": "dd4dd72bdeaca20a690deb890696abe3a190326ce3c7748a473ae1e2abe2c5b9",
+      "bytes": 23870
+    },
+    "time-zones/fa.json": {
+      "sha256": "1704177b4be94ac38bc62c03e02d8ddd4c828becac5fa74ed9a79663a6357eb7",
+      "bytes": 40495
+    },
+    "time-zones/fi.json": {
+      "sha256": "3a0ba89b973ded44b5e6996389e2cf3ebec8d355dddce2c77fcc0a1c90dcf4ea",
+      "bytes": 22210
+    },
+    "time-zones/ga.json": {
+      "sha256": "7357050d2f61fee4b9d968a2882425374e2ef75c20594f9125fefd98c94f5784",
+      "bytes": 26181
+    },
+    "time-zones/gl.json": {
+      "sha256": "d770b8d244f75c3088af7d9eb6cc8285a8491ad4efe06f2344c79f23e66f3f01",
+      "bytes": 25156
+    },
+    "time-zones/gu.json": {
+      "sha256": "098268a32c3a286ab50a361ff2c57ca449bf99e290618a5f673b39a7984e0de5",
+      "bytes": 50613
+    },
+    "time-zones/he.json": {
+      "sha256": "53f0b5d1e192944c0fcca4264c3897bb57254a090adae29ca959708c5356a437",
+      "bytes": 40737
+    },
+    "time-zones/hi.json": {
+      "sha256": "daf5d2fb4c236b9e717d43cab13fc13ea16ccdbd64f632446d5566f49fd3bfe8",
+      "bytes": 51379
+    },
+    "time-zones/hr.json": {
+      "sha256": "14484934dcb5101a43a57cd95d87dc465f3d193cf2e497062fe4ab8e2cd9bbe3",
+      "bytes": 24057
+    },
+    "time-zones/hu.json": {
+      "sha256": "4e8c5966a25000d766ed5502420d3b32b6bf9e96e14c9a73657cc3dfaea5c8d4",
+      "bytes": 24999
+    },
+    "time-zones/hy.json": {
+      "sha256": "88a8a088ce87de5edbc82d4e0a6c608a846a14bd97527ea4093ef5155c815d7b",
+      "bytes": 46735
+    },
+    "time-zones/id.json": {
+      "sha256": "6fa86ba3e2a7d25c591bbe706fcea3013c77ea936967e05cd9b424d4192296b6",
+      "bytes": 20441
+    },
+    "time-zones/is.json": {
+      "sha256": "27fd1a91c840a177018ebc8f424ef47f3f48d1c6b9ca8743fe08f72313b30fec",
+      "bytes": 23661
+    },
+    "time-zones/ka.json": {
+      "sha256": "b328a5ee42ab006b9e7dc26e8fecd613ab187f350e968ca80a84a58f1b086b44",
+      "bytes": 54694
+    },
+    "time-zones/kk.json": {
+      "sha256": "39b796538887bb0333496fb50d0f86a0c600d761e60a0592de755e3e29f8f56a",
+      "bytes": 44764
+    },
+    "time-zones/km.json": {
+      "sha256": "aa0c501e14bd99e7e326e2f530c27794e0f195785be95a11672e8420a9d4c4de",
+      "bytes": 58499
+    },
+    "time-zones/kn.json": {
+      "sha256": "3207c2c72337a720559f728149c012a56c2e11fae1519499443834e9beb37da8",
+      "bytes": 53000
+    },
+    "time-zones/lo.json": {
+      "sha256": "2cc04f4fb339d070eb8ee0beaad6ebab3690f37371b24911295b0e545ad1a4ae",
+      "bytes": 53375
+    },
+    "time-zones/lt.json": {
+      "sha256": "15b9c3ad735448cf2eaa47602c2eab2beb9067de0cb9d3317875e9a931c9c2d4",
+      "bytes": 34905
+    },
+    "time-zones/lv.json": {
+      "sha256": "4bcf9b70ac9eb4843b2073df06b430cfd4e05ffa534759028246d94c83367cd6",
+      "bytes": 33451
+    },
+    "time-zones/mk.json": {
+      "sha256": "c33688f52cda6ca109e542f55a648727ad9ef100e2b48c7601af7944b1c5370d",
+      "bytes": 46911
+    },
+    "time-zones/mr.json": {
+      "sha256": "90871c1c271935cb9593433a537528efd364dcf31d2c510834215d2456d4f5b2",
+      "bytes": 50826
+    },
+    "time-zones/ms.json": {
+      "sha256": "4d6ae4530ef64e41f1c419a920f6db6ce585536fa1cba14800d8f287ad1e0c36",
+      "bytes": 19052
+    },
+    "time-zones/mt.json": {
+      "sha256": "8dcf1881a328027bde803dcc2122bf0e52fb149f712f5b30ba19ad54c5a2856e",
+      "bytes": 6028
+    },
+    "time-zones/my.json": {
+      "sha256": "8fe477cb829491610636b36b39124a731ead8967a613b6e6b317c14c6eb77c1b",
+      "bytes": 56080
+    },
+    "time-zones/nb.json": {
+      "sha256": "ea18a2897a44d5115a4429addecc8a7d19d8b7693d4f9d760153bb6bb92fb2ca",
+      "bytes": 22595
+    },
+    "time-zones/nl.json": {
+      "sha256": "d954361f40dd663e1a3ad295e3703e4903fd989c9490708e36bc9699c7914fb7",
+      "bytes": 21478
+    },
+    "time-zones/pl.json": {
+      "sha256": "6997addbcd591af2b7673ebfdc4da8ed112888aec78536c1b982a6c659d4761f",
+      "bytes": 25860
+    },
+    "time-zones/ro.json": {
+      "sha256": "3a73755d0a1520069221fad1a2e457f095f9e6aec6560d18df016fa536e116fd",
+      "bytes": 22787
+    },
+    "time-zones/sk.json": {
+      "sha256": "e0c3121a1c06d5ba61d719967f00bc8fa27d7f5ed49cf8d0cdc89c35593f0174",
+      "bytes": 24705
+    },
+    "time-zones/sl.json": {
+      "sha256": "8fed147f79a89e17986b8eb1cb02f140befbb06434c5abc61941acdfcc0d9c88",
+      "bytes": 23836
+    },
+    "time-zones/sq.json": {
+      "sha256": "ff196052e1daa2d6748bf1abdef687e4fb18a27d6cd56323da9d408667121658",
+      "bytes": 30751
+    },
+    "time-zones/sr.json": {
+      "sha256": "7cbd3f34b4a3641d0155b2998c11a5387a83468d9e68516263c5072678e87eb5",
+      "bytes": 44514
+    },
+    "time-zones/sv.json": {
+      "sha256": "46c95e9e2edec60eff90b941261c45f55bd28a73d8d0fa6bf06b0c5eaeb5bca3",
+      "bytes": 20766
+    },
+    "time-zones/sw.json": {
+      "sha256": "c52ccc468d7f4bea34e1da61d614aac466219a9d569e2011307b9f812f40bf5f",
+      "bytes": 20062
+    },
+    "time-zones/ta.json": {
+      "sha256": "8ffd4b63656ad586c09bba7434830c8d0903fe04c51d7cc5efa301bfd0448977",
+      "bytes": 54627
+    },
+    "time-zones/th.json": {
+      "sha256": "fb3b39aa76c72f560bc761d5c9ee0c74fdddcd51216939a3b345029d33e313ca",
+      "bytes": 52519
+    },
+    "time-zones/tr.json": {
+      "sha256": "c36edbc32fb25ee3b2b217f03d0596281a846f13fe4adb97a08ff9df7bdd7e3d",
+      "bytes": 22992
+    },
+    "time-zones/uk.json": {
+      "sha256": "edb9b280f0732a9f9be7602ea07e656288f461b94f7f03c46c33f7fae09290e8",
+      "bytes": 48711
+    },
+    "time-zones/ur.json": {
+      "sha256": "f632a68107770bdecd1423e0a778f9809adedd50a1db6971f3d15cc36b3f670a",
+      "bytes": 41764
+    },
+    "time-zones/vi.json": {
+      "sha256": "9b402986795db2c6e1d9b7bba873d0e4b934f1dbecdf08c852237a9207e4fe41",
+      "bytes": 19798
+    },
+    "time-zones/xh.json": {
+      "sha256": "e666ee472cdf56ffb64b7ebd9538e767371e8f2a809eea24d2651ed5fc92055a",
+      "bytes": 18209
+    },
+    "time-zones/zu.json": {
+      "sha256": "f55fa5374f662b15699586ddd3c7d9fe6104cff2a0618e355c7401225228f67a",
+      "bytes": 38585
+    },
+    "time-zones/manifest.json": {
+      "sha256": "8c5f47d0e1263bbb79cba7ac92724b1b6025f13443d757f99352bcd2954f28ce",
+      "bytes": 12531
+    },
+    "time-zone-metazones.json": {
+      "sha256": "7df0964aacf81710bd7f8ed0463fac8a4541a3e451ff0285ccf96bfc8d66a5e0",
+      "bytes": 13222
     }
   }
 }

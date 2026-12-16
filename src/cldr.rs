@@ -1286,6 +1286,135 @@ pub fn relative_time_pattern(
         })
 }
 
+/// The time-zone name vocabulary enums (rhoella/rhoella#184): the CLDR
+/// width and kind axes the baked time-zones records carry.
+pub const TIME_ZONE_WIDTHS: [&str; 2] = ["long", "short"];
+pub const TIME_ZONE_KINDS: [&str; 3] = ["generic", "standard", "daylight"];
+
+fn time_zone_width_kind<'a>(
+    width: &'a str,
+    kind: &'a str,
+) -> Result<(&'a str, &'a str), FluentError> {
+    if !TIME_ZONE_WIDTHS.contains(&width) {
+        return Err(cldr_error(format!(
+            "unknown time zone width {width:?} (long, short)"
+        )));
+    }
+    if !TIME_ZONE_KINDS.contains(&kind) {
+        return Err(cldr_error(format!(
+            "unknown time zone kind {kind:?} (generic, standard, daylight)"
+        )));
+    }
+    Ok((width, kind))
+}
+
+fn time_zone_locales() -> Result<Vec<String>, FluentError> {
+    artifact_locale_keys("time-zones")
+}
+
+/// The derived current zone → metazone map (rhoella/rhoella#184):
+/// "America/New_York" → "America_Eastern". `None` for a zone the
+/// package does not map.
+pub fn time_zone_metazone(zone: &str) -> Result<Option<String>, FluentError> {
+    let artifact = load_artifact("time-zone-metazones.json")?;
+    Ok(artifact
+        .get("metazones")
+        .and_then(|map| map.get(zone))
+        .and_then(|mzone| mzone.as_str())
+        .map(str::to_string))
+}
+
+/// The localized name for a time zone (rhoella/rhoella#184): the zone's
+/// own table name when the locale carries one (CLDR 49: Etc/UTC), else
+/// the name of the zone's current metazone. `None` for a zone or locale
+/// the package lacks; loud for an unknown width or kind.
+pub fn time_zone_name(
+    zone: &str,
+    locale: &str,
+    width: &str,
+    kind: &str,
+) -> Result<Option<String>, FluentError> {
+    let (width, kind) = time_zone_width_kind(width, kind)?;
+    let keys = time_zone_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
+    if let Some(name) = artifact
+        .get("zones")
+        .and_then(|zones| zones.get(zone))
+        .and_then(|entry| entry.get(width))
+        .and_then(|table| table.get(kind))
+        .and_then(|name| name.as_str())
+    {
+        return Ok(Some(name.to_string()));
+    }
+    let Some(metazone) = time_zone_metazone(zone)? else {
+        return Ok(None);
+    };
+    Ok(artifact
+        .get("metazones")
+        .and_then(|table| table.get(metazone.as_str()))
+        .and_then(|entry| entry.get(width))
+        .and_then(|table| table.get(kind))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+/// The locale's exemplar city for a time zone (rhoella/rhoella#184):
+/// the zone table's exemplar_city when the locale carries one. `None`
+/// otherwise.
+pub fn time_zone_exemplar_city(zone: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    let keys = time_zone_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
+    Ok(artifact
+        .get("zones")
+        .and_then(|zones| zones.get(zone))
+        .and_then(|entry| entry.get("exemplar_city"))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+/// The localized name of a CLDR metazone (rhoella/rhoella#184):
+/// "America_Eastern" → "Eastern Time". `None` for a metazone or locale
+/// the package lacks; loud for an unknown width or kind.
+pub fn metazone_name(
+    metazone: &str,
+    locale: &str,
+    width: &str,
+    kind: &str,
+) -> Result<Option<String>, FluentError> {
+    let (width, kind) = time_zone_width_kind(width, kind)?;
+    let keys = time_zone_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
+    Ok(artifact
+        .get("metazones")
+        .and_then(|table| table.get(metazone))
+        .and_then(|entry| entry.get(width))
+        .and_then(|table| table.get(kind))
+        .and_then(|name| name.as_str())
+        .map(str::to_string))
+}
+
+/// The locale's time zone format templates (rhoella/rhoella#184):
+/// hour_format, gmt_format, gmt_unknown_format, dual_offset_format,
+/// region_format, region_format_daylight, region_format_standard,
+/// fallback_format. `None` for a locale the package lacks.
+pub fn time_zone_formats(locale: &str) -> Result<Option<Value>, FluentError> {
+    let keys = time_zone_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
+    Ok(artifact.get("formats").cloned())
+}
+
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
     let table = match kind {
         "language" | "languages" => "languages",

@@ -3656,6 +3656,8 @@ pub mod cldr_data {
         relative_time_pattern, release, set_data_dir, spellout,
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
+        metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
+        time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
 }
 
@@ -3720,6 +3722,45 @@ pub fn calendar_symbols_in(
     calendar: &str,
 ) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::calendar_symbols_in(locale, calendar)
+}
+
+/// The localized name for a time zone (rhoella/rhoella#184): the zone's
+/// own table name when the locale carries one (CLDR 49: Etc/UTC), else
+/// the name of the zone's current metazone. None for a zone or locale
+/// the package lacks; loud for an unknown width or kind.
+pub fn time_zone_name(
+    zone: &str,
+    locale: &str,
+    width: &str,
+    kind: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::time_zone_name(zone, locale, width, kind)
+}
+
+/// The locale's exemplar city for a time zone (rhoella/rhoella#184).
+pub fn time_zone_exemplar_city(zone: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    cldr::time_zone_exemplar_city(zone, locale)
+}
+
+/// The localized name of a CLDR metazone (rhoella/rhoella#184).
+pub fn metazone_name(
+    metazone: &str,
+    locale: &str,
+    width: &str,
+    kind: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::metazone_name(metazone, locale, width, kind)
+}
+
+/// The locale's time zone format templates (rhoella/rhoella#184).
+pub fn time_zone_formats(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::time_zone_formats(locale)
+}
+
+/// The current metazone of a time zone (rhoella/rhoella#184): the
+/// derived zone → metazone map.
+pub fn time_zone_metazone(zone: &str) -> Result<Option<String>, FluentError> {
+    cldr::time_zone_metazone(zone)
 }
 
 /// The per-locale CLDR delimiters (rhoella-cldr >= 0.2.7, rhoella#93):

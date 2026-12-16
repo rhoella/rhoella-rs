@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.34](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.34) — 2026-12-17
+
+The supplemental calendar vocabulary (rhoella/rhoella#196): `cldr_data::calendar_preference(locale)` reads the territory's ordered list of commonly used CLDR calendars (the region resolved through explicit region subtag → likelySubtags region → `001`), and `cldr_data::time_data(locale)` reads the hour-cycle preference record — `preferred` (the `j` symbol's hour cycle) and `allowed` (the tokens in preference order, the `C` selection order), resolved through the locale-ID override then the region then `001`. None for a locale the package lacks. Fixture to rhoella-cldr v0.2.21; the 210-case oracle pins the surface.
+
 ## [v0.3.33](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.33) — 2026-12-16
 
 The currency fraction metadata (rhoella/rhoella#193): `cldr_data::currency_fraction(code)` reads the resolved fraction record for a currency — `digits`, `rounding`, `cash_digits`, `cash_rounding` (TR35's defaults applied: cash fields fall to the regular values). A code the table does not list falls to the default record (digits 2, rounding 0); never `None`. Fixture to rhoella-cldr v0.2.20; the 82-case oracle pins the surface.

@@ -3657,7 +3657,7 @@ pub mod cldr_data {
         relative_time_pattern, release, set_data_dir, spellout,
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
-        week_data, currency_fraction,
+        week_data, currency_fraction, calendar_preference, time_data,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
@@ -3825,6 +3825,19 @@ pub fn week_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError>
 /// A code the table does not list falls to the default record.
 pub fn currency_fraction(code: &str) -> Result<serde_json::Value, FluentError> {
     cldr::currency_fraction(code)
+}
+
+/// The calendar preference list for a locale (rhoella/rhoella#196): the
+/// territory's ordered list of commonly used CLDR calendars. None for a
+/// locale the package lacks.
+pub fn calendar_preference(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::calendar_preference(locale)
+}
+
+/// The hour-cycle preference record for a locale (rhoella/rhoella#196):
+/// {"preferred": …, "allowed": […]}. None for a locale the package lacks.
+pub fn time_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::time_data(locale)
 }
 
 /// Join already-localized items with the locale's baked listPattern

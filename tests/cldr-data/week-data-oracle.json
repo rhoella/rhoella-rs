@@ -1,0 +1,1768 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "week_data",
+      "locale": "en",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en",
+        "region": "US",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ja",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ja",
+        "region": "JP",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "zh",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "zh",
+        "region": "CN",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "zh-Hant",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "zh-Hant",
+        "region": "TW",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fr",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fr",
+        "region": "FR",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "de",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "de",
+        "region": "DE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "es",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es",
+        "region": "ES",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ru",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ru",
+        "region": "RU",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfInterval",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ar",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ar",
+        "region": "EG",
+        "first_day": "sat",
+        "min_days": 1,
+        "weekend_start": "fri",
+        "weekend_end": "sat",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ko",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ko",
+        "region": "KR",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "it",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "it",
+        "region": "IT",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "pt",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "pt",
+        "region": "BR",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sr-Cyrl-ME",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sr-Cyrl-ME",
+        "region": "ME",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sr-Latn-ME",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sr-Latn-ME",
+        "region": "ME",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-001",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-001",
+        "region": "001",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-150",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-150",
+        "region": "150",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-AU",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-AU",
+        "region": "AU",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-CA",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-CA",
+        "region": "CA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-GB",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-GB",
+        "region": "GB",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-IE",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-IE",
+        "region": "IE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-IN",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-IN",
+        "region": "IN",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sun",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-NZ",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-NZ",
+        "region": "NZ",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-SG",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-SG",
+        "region": "SG",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-US",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-US",
+        "region": "US",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "en-ZA",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-ZA",
+        "region": "ZA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "pt-PT",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "pt-PT",
+        "region": "PT",
+        "first_day": "sun",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "nl-BE",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "nl-BE",
+        "region": "BE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "it-CH",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "it-CH",
+        "region": "CH",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fr-BE",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fr-BE",
+        "region": "BE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fr-CA",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fr-CA",
+        "region": "CA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fr-CH",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fr-CH",
+        "region": "CH",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "de-AT",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "de-AT",
+        "region": "AT",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "de-CH",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "de-CH",
+        "region": "CH",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "es-419",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es-419",
+        "region": "419",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "es-AR",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es-AR",
+        "region": "AR",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "es-CO",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es-CO",
+        "region": "CO",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "es-MX",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es-MX",
+        "region": "MX",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "es-US",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es-US",
+        "region": "US",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fil",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fil",
+        "region": "PH",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "af",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "af",
+        "region": "ZA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfInterval",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "az",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "az",
+        "region": "AZ",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "be",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "be",
+        "region": "BY",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfInterval",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "bg",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "bg",
+        "region": "BG",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "bn",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "bn",
+        "region": "BD",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "bo",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "bo",
+        "region": "CN",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "bs",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "bs",
+        "region": "BA",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ca",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ca",
+        "region": "ES",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "cs",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "cs",
+        "region": "CZ",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "cy",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "cy",
+        "region": "GB",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "da",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "da",
+        "region": "DK",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "el",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "el",
+        "region": "GR",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "eo",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "eo",
+        "region": "001",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "et",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "et",
+        "region": "EE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "eu",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "eu",
+        "region": "ES",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fa",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fa",
+        "region": "IR",
+        "first_day": "sat",
+        "min_days": 1,
+        "weekend_start": "fri",
+        "weekend_end": "fri",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "fi",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fi",
+        "region": "FI",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ga",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ga",
+        "region": "IE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "gl",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "gl",
+        "region": "ES",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "gu",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "gu",
+        "region": "IN",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sun",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "he",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "he",
+        "region": "IL",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "fri",
+        "weekend_end": "sat",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "hi",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "hi",
+        "region": "IN",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sun",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "hr",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "hr",
+        "region": "HR",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "hu",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "hu",
+        "region": "HU",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "hy",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "hy",
+        "region": "AM",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "id",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "id",
+        "region": "ID",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "is",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "is",
+        "region": "IS",
+        "first_day": "sun",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ka",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ka",
+        "region": "GE",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "kk",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "kk",
+        "region": "KZ",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "km",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "km",
+        "region": "KH",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "kn",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "kn",
+        "region": "IN",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sun",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfDate",
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "lo",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "lo",
+        "region": "LA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval",
+          "weekOfDate",
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "lt",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "lt",
+        "region": "LT",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "lv",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "lv",
+        "region": "LV",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "mk",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "mk",
+        "region": "MK",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "mr",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "mr",
+        "region": "IN",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sun",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ms",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ms",
+        "region": "MY",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfYear",
+          "weekOfInterval",
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "mt",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "mt",
+        "region": "MT",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "my",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "my",
+        "region": "MM",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "nb",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "nb",
+        "region": "NO",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "nl",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "nl",
+        "region": "NL",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "pl",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "pl",
+        "region": "PL",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ro",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ro",
+        "region": "RO",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfInterval",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sk",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sk",
+        "region": "SK",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sl",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sl",
+        "region": "SI",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sq",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sq",
+        "region": "AL",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval",
+          "weekOfDate",
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sr",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sr",
+        "region": "RS",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sv",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sv",
+        "region": "SE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "sw",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sw",
+        "region": "TZ",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval",
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ta",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ta",
+        "region": "IN",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sun",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "th",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "th",
+        "region": "TH",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "tr",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "tr",
+        "region": "TR",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfYear",
+          "weekOfInterval",
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "uk",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "uk",
+        "region": "UA",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "ur",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "ur",
+        "region": "PK",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "vi",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "vi",
+        "region": "VN",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "xh",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "xh",
+        "region": "ZA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear"
+        ]
+      }
+    },
+    {
+      "kind": "week_data",
+      "locale": "zu",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "zu",
+        "region": "ZA",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfYear",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "fr-FR",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "fr",
+        "region": "FR",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "es-ES",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "es",
+        "region": "ES",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "de-DE",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "de",
+        "region": "DE",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "pt-BR",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "pt",
+        "region": "BR",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "zh-Hant-TW",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "zh-Hant",
+        "region": "TW",
+        "first_day": "sun",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "en-GB-x",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "en-GB",
+        "region": "GB",
+        "first_day": "mon",
+        "min_days": 4,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfDate",
+          "weekOfMonth"
+        ]
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "sr-Latn-RS",
+      "want": {
+        "cldr_release": "49.0.0",
+        "locale": "sr",
+        "region": "RS",
+        "first_day": "mon",
+        "min_days": 1,
+        "weekend_start": "sat",
+        "weekend_end": "sun",
+        "week_of_preference": [
+          "weekOfMonth",
+          "weekOfInterval"
+        ]
+      }
+    },
+    {
+      "kind": "unknown",
+      "locale": "xx",
+      "want": null
+    },
+    {
+      "kind": "unknown",
+      "locale": "zz",
+      "want": null
+    }
+  ]
+}

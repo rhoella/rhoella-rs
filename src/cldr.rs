@@ -254,6 +254,22 @@ pub fn plural_range(start: &str, end: &str, locale: &str) -> Result<String, Flue
     Ok(found.map(str::to_string).unwrap_or(end_category))
 }
 
+/// The week vocabulary for a locale (rhoella/rhoella#190): the resolved
+/// weekData record — region, first_day, min_days, weekend_start,
+/// weekend_end and week_of_preference — from the global week-data.json
+/// map through the locale ladder. None for a locale the package lacks.
+pub fn week_data(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("week-data.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("week-data.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [

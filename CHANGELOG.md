@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.33](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.33) — 2026-12-16
+
+The currency fraction metadata (rhoella/rhoella#193): `cldr_data::currency_fraction(code)` reads the resolved fraction record for a currency — `digits`, `rounding`, `cash_digits`, `cash_rounding` (TR35's defaults applied: cash fields fall to the regular values). A code the table does not list falls to the default record (digits 2, rounding 0); never `None`. Fixture to rhoella-cldr v0.2.20; the 82-case oracle pins the surface.
+
 ## [v0.3.32](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.32) — 2026-12-16
 
 The week data vocabulary (rhoella/rhoella#190): `cldr_data::week_data(locale)` reads the resolved weekData record for a locale — `region` (the explicit region subtag, else the likelySubtags region, else `001`), `first_day`, `min_days`, `weekend_start`, `weekend_end` (the territory tables over the `001` defaults) and `week_of_preference` (the language-keyed designation order). None for a locale the package lacks. Fixture to rhoella-cldr v0.2.19; the 105-case oracle pins the surface.

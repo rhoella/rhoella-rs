@@ -529,6 +529,62 @@ pub fn canonical_locale(locale: &str) -> Result<String, FluentError> {
     Ok(canonical_id(&fields))
 }
 
+/// The numbering-system registry record for a code (rhoella/rhoella#218):
+/// {"type": "numeric", "digits": …} for a numeric system or
+/// {"type": "algorithmic", "rules": …} for an algorithmic one — from the
+/// global numbering-systems.json registry. None for an unknown code.
+pub fn numbering_system(code: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("numbering-systems.json")?;
+    Ok(artifact
+        .get("systems")
+        .and_then(Value::as_object)
+        .and_then(|systems| systems.get(code))
+        .cloned())
+}
+
+/// The whole numbering-system registry (rhoella/rhoella#218): the 97 CLDR
+/// systems keyed by code (78 numeric, 19 algorithmic).
+pub fn numbering_systems() -> Result<Value, FluentError> {
+    let artifact = load_artifact("numbering-systems.json")?;
+    Ok(artifact
+        .get("systems")
+        .cloned()
+        .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
+}
+
+/// The locale's default numbering system (rhoella/rhoella#218): the
+/// defaultNumberingSystem id (bn -> beng, my -> mymr, ar -> latn)
+/// through the locale ladder. None for a locale the package lacks.
+pub fn default_numbering_system(locale: &str) -> Result<Option<String>, FluentError> {
+    let artifact = load_artifact("numbering-systems.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("numbering-systems.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .and_then(|record| record.get("default_numbering_system"))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
+/// The locale's alternative numbering systems (rhoella/rhoella#218): the
+/// otherNumberingSystems map (native / traditional / finance — zh ->
+/// {"native": "hanidec", "traditional": "hans", "finance": "hansfin"})
+/// through the locale ladder. None for a locale the package lacks.
+pub fn other_numbering_systems(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("numbering-systems.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("numbering-systems.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .and_then(|record| record.get("other_numbering_systems").cloned()))
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

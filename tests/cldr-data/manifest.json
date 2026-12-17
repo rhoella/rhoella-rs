@@ -3836,8 +3836,8 @@
       "bytes": 12538
     },
     "delta.json": {
-      "sha256": "00594982d65f7b0e54bfe9b0aad26cb805aa4a95484e7ea125d022cb65eb0232",
-      "bytes": 221
+      "sha256": "b50bb71c3c293162a970c260faf44ea5c5373a7e45a01156ffb24364106e969f",
+      "bytes": 224
     },
     "time-zones/en.json": {
       "sha256": "ccb2c1e0e51016ba3a80138864c7bf11ab6d180c3c0c253b8525eeab0f05b35b",
@@ -4274,6 +4274,10 @@
     "locale-aliases.json": {
       "sha256": "faae869f4d8840163b471f440ea523129035e1f30845bc5c154e2fadb700de7b",
       "bytes": 70351
+    },
+    "numbering-systems.json": {
+      "sha256": "5438453321d83191e0722fe858d0d59af7961b8f2ab6a5515ba62642a9d5d627",
+      "bytes": 19281
     }
   }
 }

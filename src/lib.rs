@@ -3660,6 +3660,8 @@ pub mod cldr_data {
         week_data, currency_fraction, calendar_preference, time_data,
         measurement_data,
         canonical_locale,
+        numbering_system, numbering_systems,
+        default_numbering_system, other_numbering_systems,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3838,6 +3840,31 @@ pub fn measurement_data(locale: &str) -> Result<Option<serde_json::Value>, Fluen
 /// ordered Alias Rules loop and the Territory Exception.
 pub fn canonical_locale(locale: &str) -> Result<String, FluentError> {
     cldr::canonical_locale(locale)
+}
+
+/// The numbering-system registry record for a code (rhoella/rhoella#218):
+/// {"type": "numeric", "digits": …} or {"type": "algorithmic", "rules": …}.
+/// None for an unknown code.
+pub fn numbering_system(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::numbering_system(code)
+}
+
+/// The whole numbering-system registry (rhoella/rhoella#218): the 97 CLDR
+/// numbering systems keyed by code.
+pub fn numbering_systems() -> Result<serde_json::Value, FluentError> {
+    cldr::numbering_systems()
+}
+
+/// The locale's default numbering system (rhoella/rhoella#218): the
+/// defaultNumberingSystem id. None for a locale the package lacks.
+pub fn default_numbering_system(locale: &str) -> Result<Option<String>, FluentError> {
+    cldr::default_numbering_system(locale)
+}
+
+/// The locale's alternative numbering systems (rhoella/rhoella#218): the
+/// native/traditional/finance map. None for a locale the package lacks.
+pub fn other_numbering_systems(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::other_numbering_systems(locale)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

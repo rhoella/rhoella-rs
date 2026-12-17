@@ -1,0 +1,2159 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ja",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "zh",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "zh-Hant",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "de",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "es",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ru",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ar",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ko",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "it",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "pt",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sr-Cyrl-ME",
+      "want": "sr-Cyrl"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sr-Latn-ME",
+      "want": "sr-Latn"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-001",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-150",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-AU",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-CA",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-GB",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-IE",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-IN",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-NZ",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-SG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-US",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "en-ZA",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "pt-PT",
+      "want": "pt"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "nl-BE",
+      "want": "nl"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "it-CH",
+      "want": "it"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fr-BE",
+      "want": "fr"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fr-CA",
+      "want": "fr"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fr-CH",
+      "want": "fr"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "de-AT",
+      "want": "de"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "de-CH",
+      "want": "de"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "es-419",
+      "want": "es"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "es-AR",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "es-CO",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "es-MX",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "es-US",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fil",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "af",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "az",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "be",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "bg",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "bn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "bo",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "bs",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ca",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "cs",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "cy",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "da",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "el",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "eo",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "et",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "eu",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fa",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "fi",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ga",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "gl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "gu",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "he",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "hi",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "hr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "hu",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "hy",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "id",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "is",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ka",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "kk",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "km",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "kn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "lo",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "lt",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "lv",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "mk",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "mr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ms",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "mt",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "my",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "nb",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "nl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "pl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ro",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sk",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sq",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sv",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "sw",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ta",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "th",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "tr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "uk",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "ur",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "vi",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "xh",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "locale",
+      "locale": "zu",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "az-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "az-Cyrl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "bal-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "blt-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "bm-Nkoo",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "bs-Cyrl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "byn-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "cu-Glag",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "dje-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "dyo-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-150",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-AG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-AI",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-AT",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-AU",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-BB",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-BE",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-BM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-BS",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-BW",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-BZ",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CC",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CH",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CK",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CX",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CY",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-CZ",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-DE",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-DG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-DK",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-DM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-Dsrt",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-EE",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-ER",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-ES",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-FI",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-FJ",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-FK",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-FM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-FR",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GB",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GD",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GE",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GH",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GI",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GS",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-GY",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-HK",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-HU",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-ID",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-IE",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-IL",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-IM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-IN",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-IO",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-IT",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-JE",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-JM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-KE",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-KI",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-KN",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-KY",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-LC",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-LR",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-LS",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-LT",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-LV",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MO",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MS",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MT",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MU",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MV",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MW",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-MY",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NA",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NF",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NL",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NO",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NR",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NU",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-NZ",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-PG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-PK",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-PL",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-PN",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-PT",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-PW",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-RO",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-RW",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SB",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SC",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SD",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SE",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SH",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SI",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SK",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SL",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SS",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SX",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-SZ",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-Shaw",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-TC",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-TK",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-TO",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-TT",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-TV",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-TZ",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-UA",
+      "want": "en-150"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-UG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-VC",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-VG",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-VU",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-WS",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-ZA",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-ZM",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "en-ZW",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-AR",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-BO",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-BR",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-BZ",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-CL",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-CO",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-CR",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-CU",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-DO",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-EC",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-GT",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-HN",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-JP",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-MX",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-NI",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-PA",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-PE",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-PR",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-PY",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-SV",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-US",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-UY",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "es-VE",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ff-Adlm",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ff-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ha-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "hi-Latn",
+      "want": "en-IN"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "iu-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "kaa-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "kk-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "kok-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ks-Deva",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ku-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "kxv-Deva",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "kxv-Orya",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "kxv-Telu",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ky-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ky-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ml-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "mn-Mong",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "mni-Mtei",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ms-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "nb",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "nn",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "no-NO",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pa-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-AO",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-CH",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-CV",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-FR",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-GQ",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-GW",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-LU",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-MO",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-MZ",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-ST",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "pt-TL",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "sat-Deva",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "sd-Deva",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "sd-Khoj",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "sd-Sind",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "shi-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "so-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "sr-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "suz-Sunu",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "sw-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "tg-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "ug-Cyrl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "uz-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "uz-Cyrl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "vai-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "wo-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "yo-Arab",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "yue-Hans",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "zh-Hant",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "override",
+      "locale": "zh-Hant-MO",
+      "want": "zh-Hant-HK"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-US",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en_GB",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-001",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-150",
+      "want": "en-001"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "es-419",
+      "want": "es"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "es-AR",
+      "want": "es-419"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "es-ES",
+      "want": "es"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "pt-AO",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "pt-PT",
+      "want": "pt"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "pt-BR",
+      "want": "pt"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-TW",
+      "want": "zh"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-Hans",
+      "want": "zh"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-Hans-CN",
+      "want": "zh-Hans"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-Hant",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-Hant-TW",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-Hant-HK",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "zh-Hant-MO",
+      "want": "zh-Hant-HK"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "hi",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "hi-Latn",
+      "want": "en-IN"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "sr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "sr-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "sr-Latn-RS",
+      "want": "sr-Latn"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "nb",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "nn",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "no",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "no-NO",
+      "want": "no"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "und",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "de",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "de-CH",
+      "want": "de"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-Latn",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-Latn-US",
+      "want": "en-Latn"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-Latn-CA",
+      "want": "en-Latn"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ru",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ru-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ja",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ja-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "fr",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "fr-Cyrl",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "es",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "es-Latn",
+      "want": "es"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ar",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ar-Latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "yue",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "yue-Hant",
+      "want": "yue"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "yue-Hans",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-Dsrt",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-Shaw",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "ru-latn",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "en-latn",
+      "want": "en"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "xx",
+      "want": "und"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "xx-YY",
+      "want": "xx"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "xx-Latn",
+      "want": "xx"
+    },
+    {
+      "kind": "parent_locale",
+      "scope": "probe",
+      "locale": "EN",
+      "want": "und"
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "yue",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "yue-CN",
+      "want": "zh-Hans"
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "yue-Hans",
+      "want": "zh-Hans"
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "yue-Hans-CN",
+      "want": "zh-Hans"
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "yue-Hant",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "yue-Hant-CN",
+      "want": null
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "zh",
+      "want": null
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "zh-Hant",
+      "want": null
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "en",
+      "want": null
+    },
+    {
+      "kind": "collation_parent",
+      "scope": "probe",
+      "locale": "xx",
+      "want": null
+    }
+  ]
+}

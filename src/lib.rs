@@ -3660,6 +3660,7 @@ pub mod cldr_data {
         week_data, currency_fraction, calendar_preference, time_data,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
+        parent_locale, collation_parent,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
@@ -3872,6 +3873,19 @@ pub fn unit_preference(
     usage: &str,
 ) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::unit_preference(category, locale, usage)
+}
+
+/// The CLDR parent of a locale (rhoella/rhoella#206): the explicit
+/// parentLocale override, else the nonlikelyScript rule, else the default
+/// truncation. Always a string (the chain reaches und).
+pub fn parent_locale(locale: &str) -> Result<String, FluentError> {
+    cldr::parent_locale(locale)
+}
+
+/// The collation-component parent override of a locale
+/// (rhoella/rhoella#206), or None.
+pub fn collation_parent(locale: &str) -> Result<Option<String>, FluentError> {
+    cldr::collation_parent(locale)
 }
 
 /// Join already-localized items with the locale's baked listPattern

@@ -1,0 +1,3939 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "containment",
+      "code": "001",
+      "want": {
+        "contains": [
+          "019",
+          "002",
+          "150",
+          "142",
+          "009"
+        ],
+        "grouping": [
+          "EU",
+          "EZ",
+          "UN"
+        ],
+        "deprecated": [
+          "QU"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "001",
+      "want": [
+        "019",
+        "002",
+        "150",
+        "142",
+        "009"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "002",
+      "want": {
+        "contains": [
+          "015",
+          "011",
+          "017",
+          "014",
+          "018"
+        ],
+        "grouping": [
+          "202"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "002",
+      "want": [
+        "015",
+        "011",
+        "017",
+        "014",
+        "018"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "003",
+      "want": {
+        "contains": [
+          "021",
+          "013",
+          "029"
+        ],
+        "is_grouping": true
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "003",
+      "want": [
+        "021",
+        "013",
+        "029"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "005",
+      "want": {
+        "contains": [
+          "AR",
+          "BO",
+          "BR",
+          "BV",
+          "CL",
+          "CO",
+          "EC",
+          "FK",
+          "GF",
+          "GS",
+          "GY",
+          "PE",
+          "PY",
+          "SR",
+          "UY",
+          "VE"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "005",
+      "want": [
+        "AR",
+        "BO",
+        "BR",
+        "BV",
+        "CL",
+        "CO",
+        "EC",
+        "FK",
+        "GF",
+        "GS",
+        "GY",
+        "PE",
+        "PY",
+        "SR",
+        "UY",
+        "VE"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "009",
+      "want": {
+        "contains": [
+          "053",
+          "054",
+          "057",
+          "061",
+          "QO"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "009",
+      "want": [
+        "053",
+        "054",
+        "057",
+        "061",
+        "QO"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "011",
+      "want": {
+        "contains": [
+          "BF",
+          "BJ",
+          "CI",
+          "CV",
+          "GH",
+          "GM",
+          "GN",
+          "GW",
+          "LR",
+          "ML",
+          "MR",
+          "NE",
+          "NG",
+          "SH",
+          "SL",
+          "SN",
+          "TG"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "011",
+      "want": [
+        "BF",
+        "BJ",
+        "CI",
+        "CV",
+        "GH",
+        "GM",
+        "GN",
+        "GW",
+        "LR",
+        "ML",
+        "MR",
+        "NE",
+        "NG",
+        "SH",
+        "SL",
+        "SN",
+        "TG"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "013",
+      "want": {
+        "contains": [
+          "BZ",
+          "CR",
+          "GT",
+          "HN",
+          "MX",
+          "NI",
+          "PA",
+          "SV"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "013",
+      "want": [
+        "BZ",
+        "CR",
+        "GT",
+        "HN",
+        "MX",
+        "NI",
+        "PA",
+        "SV"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "014",
+      "want": {
+        "contains": [
+          "BI",
+          "DJ",
+          "ER",
+          "ET",
+          "IO",
+          "KE",
+          "KM",
+          "MG",
+          "MU",
+          "MW",
+          "MZ",
+          "RE",
+          "RW",
+          "SC",
+          "SO",
+          "SS",
+          "TF",
+          "TZ",
+          "UG",
+          "YT",
+          "ZM",
+          "ZW"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "014",
+      "want": [
+        "BI",
+        "DJ",
+        "ER",
+        "ET",
+        "IO",
+        "KE",
+        "KM",
+        "MG",
+        "MU",
+        "MW",
+        "MZ",
+        "RE",
+        "RW",
+        "SC",
+        "SO",
+        "SS",
+        "TF",
+        "TZ",
+        "UG",
+        "YT",
+        "ZM",
+        "ZW"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "015",
+      "want": {
+        "contains": [
+          "DZ",
+          "EG",
+          "EH",
+          "LY",
+          "MA",
+          "SD",
+          "TN",
+          "EA",
+          "IC"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "015",
+      "want": [
+        "DZ",
+        "EG",
+        "EH",
+        "LY",
+        "MA",
+        "SD",
+        "TN",
+        "EA",
+        "IC"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "017",
+      "want": {
+        "contains": [
+          "AO",
+          "CD",
+          "CF",
+          "CG",
+          "CM",
+          "GA",
+          "GQ",
+          "ST",
+          "TD"
+        ],
+        "deprecated": [
+          "ZR"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "017",
+      "want": [
+        "AO",
+        "CD",
+        "CF",
+        "CG",
+        "CM",
+        "GA",
+        "GQ",
+        "ST",
+        "TD"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "018",
+      "want": {
+        "contains": [
+          "BW",
+          "LS",
+          "NA",
+          "SZ",
+          "ZA"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "018",
+      "want": [
+        "BW",
+        "LS",
+        "NA",
+        "SZ",
+        "ZA"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "019",
+      "want": {
+        "contains": [
+          "021",
+          "013",
+          "029",
+          "005"
+        ],
+        "grouping": [
+          "003",
+          "419"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "019",
+      "want": [
+        "021",
+        "013",
+        "029",
+        "005"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "021",
+      "want": {
+        "contains": [
+          "BM",
+          "CA",
+          "GL",
+          "PM",
+          "US"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "021",
+      "want": [
+        "BM",
+        "CA",
+        "GL",
+        "PM",
+        "US"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "029",
+      "want": {
+        "contains": [
+          "AG",
+          "AI",
+          "AW",
+          "BB",
+          "BL",
+          "BQ",
+          "BS",
+          "CU",
+          "CW",
+          "DM",
+          "DO",
+          "GD",
+          "GP",
+          "HT",
+          "JM",
+          "KN",
+          "KY",
+          "LC",
+          "MF",
+          "MQ",
+          "MS",
+          "PR",
+          "SX",
+          "TC",
+          "TT",
+          "VC",
+          "VG",
+          "VI"
+        ],
+        "deprecated": [
+          "AN"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "029",
+      "want": [
+        "AG",
+        "AI",
+        "AW",
+        "BB",
+        "BL",
+        "BQ",
+        "BS",
+        "CU",
+        "CW",
+        "DM",
+        "DO",
+        "GD",
+        "GP",
+        "HT",
+        "JM",
+        "KN",
+        "KY",
+        "LC",
+        "MF",
+        "MQ",
+        "MS",
+        "PR",
+        "SX",
+        "TC",
+        "TT",
+        "VC",
+        "VG",
+        "VI"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "030",
+      "want": {
+        "contains": [
+          "CN",
+          "HK",
+          "JP",
+          "KP",
+          "KR",
+          "MN",
+          "MO",
+          "TW"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "030",
+      "want": [
+        "CN",
+        "HK",
+        "JP",
+        "KP",
+        "KR",
+        "MN",
+        "MO",
+        "TW"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "034",
+      "want": {
+        "contains": [
+          "AF",
+          "BD",
+          "BT",
+          "IN",
+          "IR",
+          "LK",
+          "MV",
+          "NP",
+          "PK"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "034",
+      "want": [
+        "AF",
+        "BD",
+        "BT",
+        "IN",
+        "IR",
+        "LK",
+        "MV",
+        "NP",
+        "PK"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "035",
+      "want": {
+        "contains": [
+          "BN",
+          "ID",
+          "KH",
+          "LA",
+          "MM",
+          "MY",
+          "PH",
+          "SG",
+          "TH",
+          "TL",
+          "VN"
+        ],
+        "deprecated": [
+          "BU",
+          "TP"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "035",
+      "want": [
+        "BN",
+        "ID",
+        "KH",
+        "LA",
+        "MM",
+        "MY",
+        "PH",
+        "SG",
+        "TH",
+        "TL",
+        "VN"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "039",
+      "want": {
+        "contains": [
+          "AD",
+          "AL",
+          "BA",
+          "ES",
+          "GI",
+          "GR",
+          "HR",
+          "IT",
+          "ME",
+          "MK",
+          "MT",
+          "RS",
+          "PT",
+          "SI",
+          "SM",
+          "VA",
+          "XK"
+        ],
+        "deprecated": [
+          "CS",
+          "YU"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "039",
+      "want": [
+        "AD",
+        "AL",
+        "BA",
+        "ES",
+        "GI",
+        "GR",
+        "HR",
+        "IT",
+        "ME",
+        "MK",
+        "MT",
+        "RS",
+        "PT",
+        "SI",
+        "SM",
+        "VA",
+        "XK"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "053",
+      "want": {
+        "contains": [
+          "AU",
+          "CC",
+          "CX",
+          "HM",
+          "NF",
+          "NZ"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "053",
+      "want": [
+        "AU",
+        "CC",
+        "CX",
+        "HM",
+        "NF",
+        "NZ"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "054",
+      "want": {
+        "contains": [
+          "FJ",
+          "NC",
+          "PG",
+          "SB",
+          "VU"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "054",
+      "want": [
+        "FJ",
+        "NC",
+        "PG",
+        "SB",
+        "VU"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "057",
+      "want": {
+        "contains": [
+          "FM",
+          "GU",
+          "KI",
+          "MH",
+          "MP",
+          "NR",
+          "PW",
+          "UM"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "057",
+      "want": [
+        "FM",
+        "GU",
+        "KI",
+        "MH",
+        "MP",
+        "NR",
+        "PW",
+        "UM"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "061",
+      "want": {
+        "contains": [
+          "AS",
+          "CK",
+          "NU",
+          "PF",
+          "PN",
+          "TK",
+          "TO",
+          "TV",
+          "WF",
+          "WS"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "061",
+      "want": [
+        "AS",
+        "CK",
+        "NU",
+        "PF",
+        "PN",
+        "TK",
+        "TO",
+        "TV",
+        "WF",
+        "WS"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "142",
+      "want": {
+        "contains": [
+          "145",
+          "143",
+          "030",
+          "034",
+          "035"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "142",
+      "want": [
+        "145",
+        "143",
+        "030",
+        "034",
+        "035"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "143",
+      "want": {
+        "contains": [
+          "TM",
+          "TJ",
+          "KG",
+          "KZ",
+          "UZ"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "143",
+      "want": [
+        "TM",
+        "TJ",
+        "KG",
+        "KZ",
+        "UZ"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "145",
+      "want": {
+        "contains": [
+          "AE",
+          "AM",
+          "AZ",
+          "BH",
+          "CY",
+          "GE",
+          "IL",
+          "IQ",
+          "JO",
+          "KW",
+          "LB",
+          "OM",
+          "PS",
+          "QA",
+          "SA",
+          "SY",
+          "TR",
+          "YE"
+        ],
+        "deprecated": [
+          "NT",
+          "YD"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "145",
+      "want": [
+        "AE",
+        "AM",
+        "AZ",
+        "BH",
+        "CY",
+        "GE",
+        "IL",
+        "IQ",
+        "JO",
+        "KW",
+        "LB",
+        "OM",
+        "PS",
+        "QA",
+        "SA",
+        "SY",
+        "TR",
+        "YE"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "150",
+      "want": {
+        "contains": [
+          "154",
+          "155",
+          "151",
+          "039"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "150",
+      "want": [
+        "154",
+        "155",
+        "151",
+        "039"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "151",
+      "want": {
+        "contains": [
+          "BG",
+          "BY",
+          "CZ",
+          "HU",
+          "MD",
+          "PL",
+          "RO",
+          "RU",
+          "SK",
+          "UA"
+        ],
+        "deprecated": [
+          "SU"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "151",
+      "want": [
+        "BG",
+        "BY",
+        "CZ",
+        "HU",
+        "MD",
+        "PL",
+        "RO",
+        "RU",
+        "SK",
+        "UA"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "154",
+      "want": {
+        "contains": [
+          "GG",
+          "IM",
+          "JE",
+          "AX",
+          "DK",
+          "EE",
+          "FI",
+          "FO",
+          "GB",
+          "IE",
+          "IS",
+          "LT",
+          "LV",
+          "NO",
+          "SE",
+          "SJ",
+          "CQ"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "154",
+      "want": [
+        "GG",
+        "IM",
+        "JE",
+        "AX",
+        "DK",
+        "EE",
+        "FI",
+        "FO",
+        "GB",
+        "IE",
+        "IS",
+        "LT",
+        "LV",
+        "NO",
+        "SE",
+        "SJ",
+        "CQ"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "155",
+      "want": {
+        "contains": [
+          "AT",
+          "BE",
+          "CH",
+          "DE",
+          "FR",
+          "LI",
+          "LU",
+          "MC",
+          "NL"
+        ],
+        "deprecated": [
+          "DD",
+          "FX"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "155",
+      "want": [
+        "AT",
+        "BE",
+        "CH",
+        "DE",
+        "FR",
+        "LI",
+        "LU",
+        "MC",
+        "NL"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "202",
+      "want": {
+        "contains": [
+          "011",
+          "017",
+          "014",
+          "018"
+        ],
+        "is_grouping": true
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "202",
+      "want": [
+        "011",
+        "017",
+        "014",
+        "018"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "419",
+      "want": {
+        "contains": [
+          "013",
+          "029",
+          "005"
+        ],
+        "is_grouping": true
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "419",
+      "want": [
+        "013",
+        "029",
+        "005"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "EU",
+      "want": {
+        "contains": [
+          "AT",
+          "BE",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "PL",
+          "PT",
+          "SE",
+          "SI",
+          "SK",
+          "BG",
+          "RO"
+        ],
+        "is_grouping": true
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "EU",
+      "want": [
+        "AT",
+        "BE",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "HU",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "SE",
+        "SI",
+        "SK",
+        "BG",
+        "RO"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "EZ",
+      "want": {
+        "contains": [
+          "AT",
+          "BE",
+          "BG",
+          "CY",
+          "DE",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "IE",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "PT",
+          "SI",
+          "SK"
+        ],
+        "is_grouping": true
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "EZ",
+      "want": [
+        "AT",
+        "BE",
+        "BG",
+        "CY",
+        "DE",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "PT",
+        "SI",
+        "SK"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "QO",
+      "want": {
+        "contains": [
+          "AQ",
+          "AC",
+          "CP",
+          "DG",
+          "TA"
+        ]
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "QO",
+      "want": [
+        "AQ",
+        "AC",
+        "CP",
+        "DG",
+        "TA"
+      ]
+    },
+    {
+      "kind": "containment",
+      "code": "UN",
+      "want": {
+        "contains": [
+          "AD",
+          "AE",
+          "AF",
+          "AG",
+          "AL",
+          "AM",
+          "AO",
+          "AR",
+          "AT",
+          "AU",
+          "AZ",
+          "BA",
+          "BB",
+          "BD",
+          "BE",
+          "BF",
+          "BG",
+          "BH",
+          "BI",
+          "BJ",
+          "BN",
+          "BO",
+          "BR",
+          "BS",
+          "BT",
+          "BW",
+          "BY",
+          "BZ",
+          "CA",
+          "CD",
+          "CF",
+          "CG",
+          "CH",
+          "CI",
+          "CL",
+          "CM",
+          "CN",
+          "CO",
+          "CR",
+          "CU",
+          "CV",
+          "CY",
+          "CZ",
+          "DE",
+          "DJ",
+          "DK",
+          "DM",
+          "DO",
+          "DZ",
+          "EC",
+          "EE",
+          "EG",
+          "ER",
+          "ES",
+          "ET",
+          "FI",
+          "FJ",
+          "FM",
+          "FR",
+          "GA",
+          "GB",
+          "GD",
+          "GE",
+          "GH",
+          "GM",
+          "GN",
+          "GQ",
+          "GR",
+          "GT",
+          "GW",
+          "GY",
+          "HN",
+          "HR",
+          "HT",
+          "HU",
+          "ID",
+          "IE",
+          "IL",
+          "IN",
+          "IQ",
+          "IR",
+          "IS",
+          "IT",
+          "JM",
+          "JO",
+          "JP",
+          "KE",
+          "KG",
+          "KH",
+          "KI",
+          "KM",
+          "KN",
+          "KP",
+          "KR",
+          "KW",
+          "KZ",
+          "LA",
+          "LB",
+          "LC",
+          "LI",
+          "LK",
+          "LR",
+          "LS",
+          "LT",
+          "LU",
+          "LV",
+          "LY",
+          "MA",
+          "MC",
+          "MD",
+          "ME",
+          "MG",
+          "MH",
+          "MK",
+          "ML",
+          "MM",
+          "MN",
+          "MR",
+          "MT",
+          "MU",
+          "MV",
+          "MX",
+          "MW",
+          "MY",
+          "MZ",
+          "NA",
+          "NE",
+          "NG",
+          "NI",
+          "NL",
+          "NO",
+          "NR",
+          "NP",
+          "NZ",
+          "OM",
+          "PA",
+          "PE",
+          "PG",
+          "PH",
+          "PK",
+          "PL",
+          "PT",
+          "PW",
+          "PY",
+          "QA",
+          "RO",
+          "RS",
+          "RU",
+          "RW",
+          "SA",
+          "SB",
+          "SC",
+          "SD",
+          "SE",
+          "SG",
+          "SI",
+          "SK",
+          "SL",
+          "SM",
+          "SN",
+          "SO",
+          "SR",
+          "SS",
+          "ST",
+          "SV",
+          "SY",
+          "SZ",
+          "TD",
+          "TG",
+          "TH",
+          "TJ",
+          "TL",
+          "TM",
+          "TN",
+          "TO",
+          "TR",
+          "TT",
+          "TV",
+          "TZ",
+          "UA",
+          "UG",
+          "US",
+          "UY",
+          "UZ",
+          "VC",
+          "VE",
+          "VN",
+          "VU",
+          "WS",
+          "YE",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "is_grouping": true
+      }
+    },
+    {
+      "kind": "contains",
+      "code": "UN",
+      "want": [
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AR",
+        "AT",
+        "AU",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BE",
+        "BF",
+        "BG",
+        "BH",
+        "BI",
+        "BJ",
+        "BN",
+        "BO",
+        "BR",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "BZ",
+        "CA",
+        "CD",
+        "CF",
+        "CG",
+        "CH",
+        "CI",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "CY",
+        "CZ",
+        "DE",
+        "DJ",
+        "DK",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EE",
+        "EG",
+        "ER",
+        "ES",
+        "ET",
+        "FI",
+        "FJ",
+        "FM",
+        "FR",
+        "GA",
+        "GB",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GR",
+        "GT",
+        "GW",
+        "GY",
+        "HN",
+        "HR",
+        "HT",
+        "HU",
+        "ID",
+        "IE",
+        "IL",
+        "IN",
+        "IQ",
+        "IR",
+        "IS",
+        "IT",
+        "JM",
+        "JO",
+        "JP",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KR",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LI",
+        "LK",
+        "LR",
+        "LS",
+        "LT",
+        "LU",
+        "LV",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MR",
+        "MT",
+        "MU",
+        "MV",
+        "MX",
+        "MW",
+        "MY",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NI",
+        "NL",
+        "NO",
+        "NR",
+        "NP",
+        "NZ",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PL",
+        "PT",
+        "PW",
+        "PY",
+        "QA",
+        "RO",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SE",
+        "SG",
+        "SI",
+        "SK",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TR",
+        "TT",
+        "TV",
+        "TZ",
+        "UA",
+        "UG",
+        "US",
+        "UY",
+        "UZ",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "001",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "002",
+      "want": [
+        "001"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "003",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "005",
+      "want": [
+        "019",
+        "419"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "009",
+      "want": [
+        "001"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "011",
+      "want": [
+        "002",
+        "202"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "013",
+      "want": [
+        "003",
+        "019",
+        "419"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "014",
+      "want": [
+        "002",
+        "202"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "015",
+      "want": [
+        "002"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "017",
+      "want": [
+        "002",
+        "202"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "018",
+      "want": [
+        "002",
+        "202"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "019",
+      "want": [
+        "001"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "021",
+      "want": [
+        "003",
+        "019"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "029",
+      "want": [
+        "003",
+        "019",
+        "419"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "030",
+      "want": [
+        "142"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "034",
+      "want": [
+        "142"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "035",
+      "want": [
+        "142"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "039",
+      "want": [
+        "150"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "053",
+      "want": [
+        "009"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "054",
+      "want": [
+        "009"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "057",
+      "want": [
+        "009"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "061",
+      "want": [
+        "009"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "142",
+      "want": [
+        "001"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "143",
+      "want": [
+        "142"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "145",
+      "want": [
+        "142"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "150",
+      "want": [
+        "001"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "151",
+      "want": [
+        "150"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "154",
+      "want": [
+        "150"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "155",
+      "want": [
+        "150"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "202",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "419",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "AC",
+      "want": [
+        "QO"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AD",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AE",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AF",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AG",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AI",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AL",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AM",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AO",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AQ",
+      "want": [
+        "QO"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AR",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AS",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AT",
+      "want": [
+        "155",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AU",
+      "want": [
+        "053",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AW",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AX",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "AZ",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BA",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BB",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BD",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BE",
+      "want": [
+        "155",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BF",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BG",
+      "want": [
+        "151",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BH",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BI",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BJ",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BL",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BM",
+      "want": [
+        "021"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BN",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BO",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BQ",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BR",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BS",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BT",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BV",
+      "want": [
+        "005"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BW",
+      "want": [
+        "018",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BY",
+      "want": [
+        "151",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "BZ",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CA",
+      "want": [
+        "021",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CC",
+      "want": [
+        "053"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CD",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CF",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CG",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CH",
+      "want": [
+        "155",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CI",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CK",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CL",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CM",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CN",
+      "want": [
+        "030",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CO",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CP",
+      "want": [
+        "QO"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CQ",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CR",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CU",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CV",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CW",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CX",
+      "want": [
+        "053"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CY",
+      "want": [
+        "145",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "CZ",
+      "want": [
+        "151",
+        "EU",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DE",
+      "want": [
+        "155",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DG",
+      "want": [
+        "QO"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DJ",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DK",
+      "want": [
+        "154",
+        "EU",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DM",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DO",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "DZ",
+      "want": [
+        "015",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "EA",
+      "want": [
+        "015"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "EC",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "EE",
+      "want": [
+        "154",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "EG",
+      "want": [
+        "015",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "EH",
+      "want": [
+        "015"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ER",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ES",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ET",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "EU",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "EZ",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "FI",
+      "want": [
+        "154",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "FJ",
+      "want": [
+        "054",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "FK",
+      "want": [
+        "005"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "FM",
+      "want": [
+        "057",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "FO",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "FR",
+      "want": [
+        "155",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GA",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GB",
+      "want": [
+        "154",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GD",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GE",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GF",
+      "want": [
+        "005"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GG",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GH",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GI",
+      "want": [
+        "039"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GL",
+      "want": [
+        "021"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GM",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GN",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GP",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GQ",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GR",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GS",
+      "want": [
+        "005"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GT",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GU",
+      "want": [
+        "057"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GW",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "GY",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "HK",
+      "want": [
+        "030"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "HM",
+      "want": [
+        "053"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "HN",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "HR",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "HT",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "HU",
+      "want": [
+        "151",
+        "EU",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IC",
+      "want": [
+        "015"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ID",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IE",
+      "want": [
+        "154",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IL",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IM",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IN",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IO",
+      "want": [
+        "014"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IQ",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IR",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IS",
+      "want": [
+        "154",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "IT",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "JE",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "JM",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "JO",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "JP",
+      "want": [
+        "030",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KE",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KG",
+      "want": [
+        "143",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KH",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KI",
+      "want": [
+        "057",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KM",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KN",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KP",
+      "want": [
+        "030",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KR",
+      "want": [
+        "030",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KW",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KY",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "KZ",
+      "want": [
+        "143",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LA",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LB",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LC",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LI",
+      "want": [
+        "155",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LK",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LR",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LS",
+      "want": [
+        "018",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LT",
+      "want": [
+        "154",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LU",
+      "want": [
+        "155",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LV",
+      "want": [
+        "154",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "LY",
+      "want": [
+        "015",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MA",
+      "want": [
+        "015",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MC",
+      "want": [
+        "155",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MD",
+      "want": [
+        "151",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ME",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MF",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MG",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MH",
+      "want": [
+        "057",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MK",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ML",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MM",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MN",
+      "want": [
+        "030",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MO",
+      "want": [
+        "030"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MP",
+      "want": [
+        "057"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MQ",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MR",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MS",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MT",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MU",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MV",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MW",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MX",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MY",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "MZ",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NA",
+      "want": [
+        "018",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NC",
+      "want": [
+        "054"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NE",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NF",
+      "want": [
+        "053"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NG",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NI",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NL",
+      "want": [
+        "155",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NO",
+      "want": [
+        "154",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NP",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NR",
+      "want": [
+        "057",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NU",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "NZ",
+      "want": [
+        "053",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "OM",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PA",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PE",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PF",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PG",
+      "want": [
+        "054",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PH",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PK",
+      "want": [
+        "034",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PL",
+      "want": [
+        "151",
+        "EU",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PM",
+      "want": [
+        "021"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PN",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PR",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PS",
+      "want": [
+        "145"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PT",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PW",
+      "want": [
+        "057",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "PY",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "QA",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "QO",
+      "want": [
+        "009"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "RE",
+      "want": [
+        "014"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "RO",
+      "want": [
+        "151",
+        "EU",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "RS",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "RU",
+      "want": [
+        "151",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "RW",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SA",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SB",
+      "want": [
+        "054",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SC",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SD",
+      "want": [
+        "015",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SE",
+      "want": [
+        "154",
+        "EU",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SG",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SH",
+      "want": [
+        "011"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SI",
+      "want": [
+        "039",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SJ",
+      "want": [
+        "154"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SK",
+      "want": [
+        "151",
+        "EU",
+        "EZ",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SL",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SM",
+      "want": [
+        "039",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SN",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SO",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SR",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SS",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ST",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SV",
+      "want": [
+        "013",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SX",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SY",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "SZ",
+      "want": [
+        "018",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TA",
+      "want": [
+        "QO"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TC",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TD",
+      "want": [
+        "017",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TF",
+      "want": [
+        "014"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TG",
+      "want": [
+        "011",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TH",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TJ",
+      "want": [
+        "143",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TK",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TL",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TM",
+      "want": [
+        "143",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TN",
+      "want": [
+        "015",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TO",
+      "want": [
+        "061",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TR",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TT",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TV",
+      "want": [
+        "061",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TW",
+      "want": [
+        "030"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "TZ",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "UA",
+      "want": [
+        "151",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "UG",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "UM",
+      "want": [
+        "057"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "UN",
+      "want": []
+    },
+    {
+      "kind": "containers",
+      "code": "US",
+      "want": [
+        "021",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "UY",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "UZ",
+      "want": [
+        "143",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VA",
+      "want": [
+        "039"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VC",
+      "want": [
+        "029",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VE",
+      "want": [
+        "005",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VG",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VI",
+      "want": [
+        "029"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VN",
+      "want": [
+        "035",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "VU",
+      "want": [
+        "054",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "WF",
+      "want": [
+        "061"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "WS",
+      "want": [
+        "061",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "XK",
+      "want": [
+        "039"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "YE",
+      "want": [
+        "145",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "YT",
+      "want": [
+        "014"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ZA",
+      "want": [
+        "018",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ZM",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "containers",
+      "code": "ZW",
+      "want": [
+        "014",
+        "UN"
+      ]
+    },
+    {
+      "kind": "unknown_containment",
+      "code": "ZZ",
+      "want": null
+    },
+    {
+      "kind": "unknown_contains",
+      "code": "ZZ",
+      "want": null
+    },
+    {
+      "kind": "unknown_containers",
+      "code": "ZZ",
+      "want": []
+    },
+    {
+      "kind": "unknown_containment",
+      "code": "nope",
+      "want": null
+    },
+    {
+      "kind": "unknown_contains",
+      "code": "nope",
+      "want": null
+    },
+    {
+      "kind": "unknown_containers",
+      "code": "nope",
+      "want": []
+    },
+    {
+      "kind": "unknown_containment",
+      "code": "atlantis",
+      "want": null
+    },
+    {
+      "kind": "unknown_contains",
+      "code": "atlantis",
+      "want": null
+    },
+    {
+      "kind": "unknown_containers",
+      "code": "atlantis",
+      "want": []
+    }
+  ]
+}

@@ -3662,6 +3662,7 @@ pub mod cldr_data {
         canonical_locale,
         numbering_system, numbering_systems,
         default_numbering_system, other_numbering_systems,
+        territory_containment, territory_contains, territory_containers,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3865,6 +3866,27 @@ pub fn default_numbering_system(locale: &str) -> Result<Option<String>, FluentEr
 /// native/traditional/finance map. None for a locale the package lacks.
 pub fn other_numbering_systems(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::other_numbering_systems(locale)
+}
+
+/// The territory containment record for a code (rhoella/rhoella#221): the
+/// container record — contains, the grouping/deprecated status child
+/// lists and is_grouping on the six grouping containers. None for an
+/// unknown code.
+pub fn territory_containment(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::territory_containment(code)
+}
+
+/// The codes a territory container contains (rhoella/rhoella#221): the
+/// record's contains list. None for an unknown code.
+pub fn territory_contains(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::territory_contains(code)
+}
+
+/// The containers a territory code is contained in (rhoella/rhoella#221):
+/// the inverse of the containment map, sorted; empty for a code no
+/// container carries.
+pub fn territory_containers(code: &str) -> Result<Vec<String>, FluentError> {
+    cldr::territory_containers(code)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

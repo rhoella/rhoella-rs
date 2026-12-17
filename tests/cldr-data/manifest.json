@@ -3836,8 +3836,8 @@
       "bytes": 12538
     },
     "delta.json": {
-      "sha256": "2ae24f3ed42687b9eb03b098f0429598c001a070ede9319c32bd86f282a6aa3a",
-      "bytes": 221
+      "sha256": "676c0e0f2109366357ba5933a4a0264b568a47350f87b2964031f547ac4ce664",
+      "bytes": 223
     },
     "time-zones/en.json": {
       "sha256": "ccb2c1e0e51016ba3a80138864c7bf11ab6d180c3c0c253b8525eeab0f05b35b",
@@ -4266,6 +4266,10 @@
     "likely-subtags.json": {
       "sha256": "08199d10254aec52d54690ff7e37b64c218c5329aba73de6ded8afea59dc4866",
       "bytes": 159315
+    },
+    "measurement-data.json": {
+      "sha256": "ae835256cce17056acbab603290c17edb1ea6d68625f9a285735934a4dba6503",
+      "bytes": 13400
     }
   }
 }

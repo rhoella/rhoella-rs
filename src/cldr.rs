@@ -279,6 +279,24 @@ pub fn week_data(locale: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
+/// The measurement vocabulary for a locale (rhoella/rhoella#212): the
+/// territory-resolved measurementData record — region, measurement_system
+/// (metric/US/UK), temperature_system (the temperature-category override
+/// where CLDR gives one) and paper_size (A4/US-Letter) — from the global
+/// measurement-data.json map through the locale ladder. None for a locale
+/// the package lacks.
+pub fn measurement_data(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("measurement-data.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("measurement-data.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

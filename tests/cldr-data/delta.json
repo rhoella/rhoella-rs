@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.24",
-  "to": "0.2.24",
+  "from": "v0.2.25",
+  "to": "0.2.25",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "likely-subtags.json"
+      "measurement-data.json"
     ],
     "removed": [],
     "changed": []

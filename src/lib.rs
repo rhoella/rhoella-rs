@@ -3658,6 +3658,7 @@ pub mod cldr_data {
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
         week_data, currency_fraction, calendar_preference, time_data,
+        measurement_data,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3822,6 +3823,13 @@ pub fn plural_range(start: &str, end: &str, locale: &str) -> Result<String, Flue
 /// lacks.
 pub fn week_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::week_data(locale)
+}
+
+/// The measurement vocabulary for a locale (rhoella/rhoella#212): the
+/// territory-resolved record — region, measurement_system,
+/// temperature_system, paper_size. None for a locale the package lacks.
+pub fn measurement_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::measurement_data(locale)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

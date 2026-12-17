@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.39](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.39) — 2026-12-17
+
+The measurement vocabulary (rhoella/rhoella#212): `cldr_data::measurement_data(locale)` reads the territory-resolved measurementData record — `region`, `measurement_system` (`metric`/`US`/`UK`), `temperature_system` (the temperature-category override where CLDR gives one) and `paper_size` (`A4`/`US-Letter`) — through the locale ladder; `None` for a locale the package lacks. Fixture to rhoella-cldr v0.2.26; the 105-case oracle pins the surfaces.
+
 ## [v0.3.38](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.38) — 2026-12-17
 
 The likely subtags (rhoella/rhoella#209): `cldr_data::maximize_locale(locale)` returns TR35's Add Likely Subtags — the most likely full lang-Script-Region form (`zh-TW` → `zh-Hant-TW`, `und-Arab-AF` → `fa-Arab-AF`, `en-ZZ` → `en-Latn-US`; `None` when no lookup entry matches) — and `cldr_data::minimize_locale(locale, favor)` the reverse (Remove Likely Subtags; `"region"` default, `"script"` flips the trial order; an unknown favor is loud). Fixture to rhoella-cldr v0.2.25; the 1,156-case oracle pins the surfaces.

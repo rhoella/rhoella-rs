@@ -127,34 +127,43 @@ fn load_artifact(path: &str) -> Result<Value, FluentError> {
     // One lock acquisition for the whole read: helper calls take
     // &mut State, never the mutex again (no re-entrant locking).
     let mut state = state();
-    if let Some(cached) = state.artifacts.get(path) {
-        return Ok(cached.clone());
+    Ok(ensure_artifact(&mut state, path)?.clone())
+}
+
+/// Ensure an artifact is loaded (cached, seal-verified) and return a
+/// borrow of the cached value under the caller's state lock — for
+/// callers that extract one record out of a large artifact without
+/// cloning the whole value.
+fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, FluentError> {
+    if !state.artifacts.contains_key(path) {
+        let entry: Seal = {
+            let manifest = manifest(state)?;
+            manifest
+                .artifacts
+                .get(path)
+                .ok_or_else(|| {
+                    cldr_error(format!("artifact {path:?} is not in the package manifest"))
+                })?
+                .clone()
+        };
+        let dir = resolve_dir(state)?;
+        let content = std::fs::read_to_string(dir.join(path)).map_err(|error| {
+            cldr_error(format!(
+                "cannot read artifact {path:?} from {dir:?}: {error}"
+            ))
+        })?;
+        let actual = sha256_hex(content.as_bytes());
+        if actual != entry.sha256 {
+            return Err(cldr_error(format!(
+                "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+                entry.sha256
+            )));
+        }
+        let parsed: Value = serde_json::from_str(&content)
+            .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
+        state.artifacts.insert(path.to_string(), parsed);
     }
-    let entry: Seal = {
-        let manifest = manifest(&mut state)?;
-        manifest
-            .artifacts
-            .get(path)
-            .ok_or_else(|| cldr_error(format!("artifact {path:?} is not in the package manifest")))?
-            .clone()
-    };
-    let dir = resolve_dir(&state)?;
-    let content = std::fs::read_to_string(dir.join(path)).map_err(|error| {
-        cldr_error(format!(
-            "cannot read artifact {path:?} from {dir:?}: {error}"
-        ))
-    })?;
-    let actual = sha256_hex(content.as_bytes());
-    if actual != entry.sha256 {
-        return Err(cldr_error(format!(
-            "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
-            entry.sha256
-        )));
-    }
-    let parsed: Value = serde_json::from_str(&content)
-        .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
-    state.artifacts.insert(path.to_string(), parsed.clone());
-    Ok(parsed)
+    Ok(state.artifacts.get(path).expect("artifact loaded above"))
 }
 
 fn artifact_locale_keys(kind: &str) -> Result<Vec<String>, FluentError> {
@@ -412,6 +421,82 @@ pub fn day_period(time: &str, locale: &str, rule_type: &str) -> Result<String, F
         }
     }
     Ok(fallback())
+}
+
+/// The unit preference categories the package bakes (rhoella/rhoella#202).
+pub const UNIT_PREFERENCE_CATEGORIES: [&str; 15] = [
+    "area",
+    "concentration",
+    "consumption",
+    "duration",
+    "energy",
+    "force",
+    "length",
+    "mass",
+    "mass-density",
+    "power",
+    "pressure",
+    "speed",
+    "temperature",
+    "volume",
+    "year-duration",
+];
+
+/// The territory unit preference record for a locale (rhoella/rhoella#202):
+/// category -> usage -> ranked unit list, from the global
+/// unit-preferences.json map through the locale ladder. None for a locale
+/// the package lacks.
+pub fn unit_preferences(locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    let artifact = ensure_artifact(&mut guard, "unit-preferences.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("unit-preferences.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
+/// The ranked unit list for a category and usage (rhoella/rhoella#202): a
+/// usage name the record lacks is truncated at its last dash until a known
+/// usage or "default" (TR35). An unknown category is a loud CldrError.
+pub fn unit_preference(
+    category: &str,
+    locale: &str,
+    usage: &str,
+) -> Result<Option<Value>, FluentError> {
+    if !UNIT_PREFERENCE_CATEGORIES.contains(&category) {
+        return Err(cldr_error(format!(
+            "unknown unit category {category:?} ({})",
+            UNIT_PREFERENCE_CATEGORIES.join(", ")
+        )));
+    }
+    let Some(record) = unit_preferences(locale)? else {
+        return Ok(None);
+    };
+    let Some(usages) = record.get(category).and_then(Value::as_object) else {
+        return Ok(None);
+    };
+    Ok(unit_preference_usage(usages, usage).cloned())
+}
+
+fn unit_preference_usage<'a>(
+    usages: &'a serde_json::Map<String, Value>,
+    usage: &str,
+) -> Option<&'a Value> {
+    let mut name = usage;
+    while name != "default" {
+        if let Some(list) = usages.get(name) {
+            return Some(list);
+        }
+        name = match name.rfind('-') {
+            Some(dash) => &name[..dash],
+            None => "default",
+        };
+    }
+    usages.get("default")
 }
 
 /// The calendar ids the package bakes (rhoella/rhoella#169):

@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.26",
-  "to": "0.2.26",
+  "from": "v0.2.27",
+  "to": "0.2.27",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "locale-aliases.json"
+      "numbering-systems.json"
     ],
     "removed": [],
     "changed": []

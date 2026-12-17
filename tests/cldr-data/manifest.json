@@ -3836,8 +3836,8 @@
       "bytes": 12538
     },
     "delta.json": {
-      "sha256": "9b1adc8dffe4812ceaee290427efb124c9024ae38c176cc8f32c0ed6731b3bbc",
-      "bytes": 251
+      "sha256": "8d85440f5b9dded6752406c69cd3f46a2a03c3163f32e9a441bf3dabdf7dff75",
+      "bytes": 223
     },
     "time-zones/en.json": {
       "sha256": "ccb2c1e0e51016ba3a80138864c7bf11ab6d180c3c0c253b8525eeab0f05b35b",
@@ -4250,6 +4250,10 @@
     "time-data.json": {
       "sha256": "5e5625cf561fa1ea53234f0e97b59b05bc8808b73834550e78cbed3f2cc9c1c3",
       "bytes": 4752
+    },
+    "day-period-rules.json": {
+      "sha256": "d3f221039965d35f95aec500c0b129983a7c16201cb0f570a9edac74568aef06",
+      "bytes": 43498
     }
   }
 }

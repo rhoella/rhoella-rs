@@ -3658,6 +3658,7 @@ pub mod cldr_data {
         coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
         week_data, currency_fraction, calendar_preference, time_data,
+        day_period, day_period_rules,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
@@ -3838,6 +3839,21 @@ pub fn calendar_preference(locale: &str) -> Result<Option<serde_json::Value>, Fl
 /// {"preferred": …, "allowed": […]}. None for a locale the package lacks.
 pub fn time_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::time_data(locale)
+}
+
+/// The day-period rule tables for a locale (rhoella/rhoella#199): the
+/// {"format": …, "selection": …} record. None for a locale the package
+/// lacks.
+pub fn day_period_rules(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::day_period_rules(locale)
+}
+
+/// The day period for a time of day (rhoella/rhoella#199): a "HH:MM"
+/// 24-hour time mapped through the locale's rule table — the fixed `at`
+/// points first, then the covering interval; a locale without a rule
+/// table takes the TR35 am/pm fallback.
+pub fn day_period(time: &str, locale: &str, rule_type: &str) -> Result<String, FluentError> {
+    cldr::day_period(time, locale, rule_type)
 }
 
 /// Join already-localized items with the locale's baked listPattern

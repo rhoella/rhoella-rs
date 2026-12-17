@@ -1,15 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.20",
-  "to": "0.2.20",
+  "from": "v0.2.21",
+  "to": "0.2.21",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "calendar-preferences.json",
-      "time-data.json"
+      "day-period-rules.json"
     ],
     "removed": [],
     "changed": []

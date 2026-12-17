@@ -321,6 +321,99 @@ pub fn time_data(locale: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
+/// The day-period rule tables for a locale (rhoella/rhoella#199): the
+/// {"format": …, "selection": …} record from the global
+/// day-period-rules.json map through the locale ladder. None for a
+/// locale the package lacks.
+pub fn day_period_rules(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("day-period-rules.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("day-period-rules.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
+/// A "HH:MM" 24-hour time in minutes since 00:00; "24:00" (1440) is
+/// allowed for the `before` bound only.
+fn day_period_minutes(time: &str, allow_24: bool) -> Result<u32, FluentError> {
+    let bytes = time.as_bytes();
+    let shape = bytes.len() == 5
+        && bytes[2] == b':'
+        && bytes[..2].iter().all(u8::is_ascii_digit)
+        && bytes[3..].iter().all(u8::is_ascii_digit);
+    if shape {
+        let hour = time[..2].parse::<u32>().unwrap();
+        let minute = time[3..].parse::<u32>().unwrap();
+        if minute <= 59 && (hour <= 23 || (allow_24 && hour == 24 && minute == 0)) {
+            return Ok(hour * 60 + minute);
+        }
+    }
+    Err(cldr_error(format!(
+        "invalid time {time:?} (HH:MM, 00:00-23:59)"
+    )))
+}
+
+/// The day period for a time of day (rhoella/rhoella#199): a "HH:MM"
+/// 24-hour time mapped through the locale's rule table — the fixed `at`
+/// points first, then the covering `from`/`before` interval
+/// (midnight-spanning allowed); a locale without a rule table (or an
+/// unknown locale) takes the TR35 fallback: am before 12:00, pm from
+/// 12:00. `rule_type` selects "format" (the default) or "selection"; an
+/// unknown type or a malformed time is a loud CldrError.
+pub fn day_period(time: &str, locale: &str, rule_type: &str) -> Result<String, FluentError> {
+    if rule_type != "format" && rule_type != "selection" {
+        return Err(cldr_error(format!(
+            "unknown day period rule type {rule_type:?} (format, selection)"
+        )));
+    }
+    let minutes = day_period_minutes(time, false)?;
+    let rules = day_period_rules(locale)?;
+    let table = rules
+        .as_ref()
+        .and_then(|record| record.get(rule_type))
+        .and_then(Value::as_object);
+    let fallback = || {
+        if minutes < 720 {
+            "am".to_string()
+        } else {
+            "pm".to_string()
+        }
+    };
+    let Some(table) = table else {
+        return Ok(fallback());
+    };
+    for (name, rule) in table {
+        if let Some(at) = rule.get("at").and_then(Value::as_str) {
+            if day_period_minutes(at, false)? == minutes {
+                return Ok(name.clone());
+            }
+        }
+    }
+    for (name, rule) in table {
+        let (Some(from), Some(before)) = (
+            rule.get("from").and_then(Value::as_str),
+            rule.get("before").and_then(Value::as_str),
+        ) else {
+            continue;
+        };
+        let from = day_period_minutes(from, false)?;
+        let before = day_period_minutes(before, true)?;
+        let hit = if before > from {
+            minutes >= from && minutes < before
+        } else {
+            minutes >= from || minutes < before
+        };
+        if hit {
+            return Ok(name.clone());
+        }
+    }
+    Ok(fallback())
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [

@@ -585,6 +585,56 @@ pub fn other_numbering_systems(locale: &str) -> Result<Option<Value>, FluentErro
         .and_then(|record| record.get("other_numbering_systems").cloned()))
 }
 
+/// The territory containment record for a code (rhoella/rhoella#221): the
+/// container record — contains, the grouping/deprecated status child
+/// lists and is_grouping on the six grouping containers (003, 202, 419,
+/// EU, EZ, UN) — from the global territory-containment.json map. None for
+/// an unknown code.
+pub fn territory_containment(code: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("territory-containment.json")?;
+    Ok(artifact
+        .get("containers")
+        .and_then(Value::as_object)
+        .and_then(|containers| containers.get(code))
+        .cloned())
+}
+
+/// The codes a territory container contains (rhoella/rhoella#221): the
+/// record's contains list — 001 -> 019 002 150 142 009; 021 -> BM CA GL PM
+/// US. None for an unknown code.
+pub fn territory_contains(code: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("territory-containment.json")?;
+    Ok(artifact
+        .get("containers")
+        .and_then(Value::as_object)
+        .and_then(|containers| containers.get(code))
+        .and_then(|record| record.get("contains"))
+        .cloned())
+}
+
+/// The containers a territory code is contained in (rhoella/rhoella#221):
+/// the inverse of the containment map — US -> 021, UN; 005 -> 019, 419.
+/// Sorted; empty for a code no container carries.
+pub fn territory_containers(code: &str) -> Result<Vec<String>, FluentError> {
+    let artifact = load_artifact("territory-containment.json")?;
+    let containers = artifact
+        .get("containers")
+        .and_then(Value::as_object)
+        .expect("territory-containment.json carries containers");
+    let mut hits: Vec<String> = containers
+        .iter()
+        .filter(|(_key, record)| {
+            record
+                .get("contains")
+                .and_then(Value::as_array)
+                .is_some_and(|list| list.iter().any(|item| item.as_str() == Some(code)))
+        })
+        .map(|(key, _)| key.clone())
+        .collect();
+    hits.sort();
+    Ok(hits)
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

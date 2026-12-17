@@ -3659,6 +3659,7 @@ pub mod cldr_data {
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
         week_data, currency_fraction, calendar_preference, time_data,
         measurement_data,
+        canonical_locale,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3830,6 +3831,13 @@ pub fn week_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError>
 /// temperature_system, paper_size. None for a locale the package lacks.
 pub fn measurement_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::measurement_data(locale)
+}
+
+/// The canonicalized locale id (rhoella/rhoella#215): TR35 Annex C — the
+/// syntax canonicalization, the BCP47 legacy-rule replacement, the
+/// ordered Alias Rules loop and the Territory Exception.
+pub fn canonical_locale(locale: &str) -> Result<String, FluentError> {
+    cldr::canonical_locale(locale)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

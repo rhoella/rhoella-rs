@@ -3659,6 +3659,7 @@ pub mod cldr_data {
         ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
         week_data, currency_fraction, calendar_preference, time_data,
         day_period, day_period_rules,
+        unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
     };
@@ -3854,6 +3855,23 @@ pub fn day_period_rules(locale: &str) -> Result<Option<serde_json::Value>, Fluen
 /// table takes the TR35 am/pm fallback.
 pub fn day_period(time: &str, locale: &str, rule_type: &str) -> Result<String, FluentError> {
     cldr::day_period(time, locale, rule_type)
+}
+
+/// The territory unit preference record for a locale (rhoella/rhoella#202):
+/// category -> usage -> ranked unit list. None for a locale the package
+/// lacks.
+pub fn unit_preferences(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::unit_preferences(locale)
+}
+
+/// The ranked unit list for a category and usage (rhoella/rhoella#202);
+/// TR35 usage truncation toward "default". An unknown category is loud.
+pub fn unit_preference(
+    category: &str,
+    locale: &str,
+    usage: &str,
+) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::unit_preference(category, locale, usage)
 }
 
 /// Join already-localized items with the locale's baked listPattern

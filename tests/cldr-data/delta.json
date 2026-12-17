@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.21",
-  "to": "0.2.21",
+  "from": "v0.2.22",
+  "to": "0.2.22",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "day-period-rules.json"
+      "unit-preferences.json"
     ],
     "removed": [],
     "changed": []

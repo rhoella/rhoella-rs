@@ -559,6 +559,124 @@ pub fn collation_parent(locale: &str) -> Result<Option<String>, FluentError> {
         .map(str::to_string))
 }
 
+/// The CLDR likely subtags for a locale (rhoella/rhoella#209): TR35's Add
+/// Likely Subtags — the most likely full lang-Script-Region form
+/// (zh-TW -> zh-Hant-TW, und-Arab-AF -> fa-Arab-AF, en-ZZ ->
+/// en-Latn-US). None when no lookup entry matches.
+pub fn maximize_locale(locale: &str) -> Result<Option<String>, FluentError> {
+    let mut guard = state();
+    let artifact = ensure_artifact(&mut guard, "likely-subtags.json")?;
+    let table = artifact
+        .get("likely_subtags")
+        .and_then(Value::as_object)
+        .expect("likely-subtags.json carries likely_subtags");
+    Ok(maximize_locale_in(table, locale))
+}
+
+/// The CLDR likely subtags minimized (rhoella/rhoella#209): TR35's Remove
+/// Likely Subtags — the shortest trial (language, then language-region,
+/// then language-script; favor "script" flips the last two) that
+/// maximizes back to the locale's maximum. An unknown favor is a loud
+/// CldrError; None when the locale has no likely entry.
+pub fn minimize_locale(locale: &str, favor: &str) -> Result<Option<String>, FluentError> {
+    if favor != "region" && favor != "script" {
+        return Err(cldr_error(format!(
+            "unknown minimize favor {favor:?} (region, script)"
+        )));
+    }
+    let mut guard = state();
+    let artifact = ensure_artifact(&mut guard, "likely-subtags.json")?;
+    let table = artifact
+        .get("likely_subtags")
+        .and_then(Value::as_object)
+        .expect("likely-subtags.json carries likely_subtags");
+    let Some(maximum) = maximize_locale_in(table, locale) else {
+        return Ok(None);
+    };
+    let parts: Vec<&str> = maximum.split('-').collect();
+    let (language, script, region) = (parts[0], parts[1], parts[2]);
+    let region_trial = format!("{language}-{region}");
+    let script_trial = format!("{language}-{script}");
+    let trials: Vec<String> = if favor == "script" {
+        vec![language.to_string(), script_trial, region_trial]
+    } else {
+        vec![language.to_string(), region_trial, script_trial]
+    };
+    for trial in trials {
+        if maximize_locale_in(table, &trial).as_deref() == Some(maximum.as_str()) {
+            return Ok(Some(trial));
+        }
+    }
+    Ok(Some(maximum))
+}
+
+fn maximize_locale_in(
+    table: &serde_json::Map<String, Value>,
+    locale: &str,
+) -> Option<String> {
+    let (language, script, region) = parse_locale_id(locale);
+    if language.is_empty() {
+        return None;
+    }
+    if language != "und" && script.is_some() && region.is_some() {
+        let out_script = script.as_deref().expect("script checked");
+        let out_region = region.as_deref().expect("region checked");
+        return Some(format!("{language}-{out_script}-{out_region}"));
+    }
+    let mut keys: Vec<String> = Vec::new();
+    if let (Some(s), Some(r)) = (script.as_deref(), region.as_deref()) {
+        keys.push(format!("{language}-{s}-{r}"));
+    }
+    if let Some(s) = script.as_deref() {
+        keys.push(format!("{language}-{s}"));
+    }
+    if let Some(r) = region.as_deref() {
+        keys.push(format!("{language}-{r}"));
+    }
+    keys.push(language.clone());
+    let matched = keys
+        .iter()
+        .find_map(|key| table.get(key).and_then(Value::as_str))?;
+    let parts: Vec<&str> = matched.split('-').collect();
+    let (m_language, m_script, m_region) = (parts[0], parts[1], parts[2]);
+    let out_language = if language == "und" {
+        m_language
+    } else {
+        language.as_str()
+    };
+    let out_script = script.as_deref().unwrap_or(m_script);
+    let out_region = region.as_deref().unwrap_or(m_region);
+    Some(format!("{out_language}-{out_script}-{out_region}"))
+}
+
+fn parse_locale_id(locale: &str) -> (String, Option<String>, Option<String>) {
+    let normalized = locale.replace('_', "-");
+    let mut parts = normalized.split('-');
+    let language = parts.next().unwrap_or("").to_ascii_lowercase();
+    let mut script: Option<String> = None;
+    let mut region: Option<String> = None;
+    for part in parts {
+        if script.is_none() && part.len() == 4 && part.chars().all(|c| c.is_ascii_alphabetic()) {
+            let lower = part.to_ascii_lowercase();
+            let mut chars = lower.chars();
+            let first = chars.next().expect("four letters").to_ascii_uppercase();
+            script = Some(format!("{first}{}", chars.as_str()));
+        } else if region.is_none()
+            && ((part.len() == 2 && part.chars().all(|c| c.is_ascii_alphabetic()))
+                || (part.len() == 3 && part.chars().all(|c| c.is_ascii_digit())))
+        {
+            region = Some(part.to_ascii_uppercase());
+        }
+    }
+    if script.as_deref() == Some("Zzzz") {
+        script = None;
+    }
+    if region.as_deref() == Some("ZZ") {
+        region = None;
+    }
+    (language, script, region)
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [

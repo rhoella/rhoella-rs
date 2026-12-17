@@ -1,0 +1,7187 @@
+{
+  "cldr_release": "49.0.0",
+  "cases": [
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ja",
+      "want": "ja-Jpan-JP"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ja",
+      "favor": "region",
+      "want": "ja"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ja",
+      "favor": "script",
+      "want": "ja"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "zh",
+      "want": "zh-Hans-CN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "zh",
+      "favor": "region",
+      "want": "zh"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "zh",
+      "favor": "script",
+      "want": "zh"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "zh-Hant",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "zh-Hant",
+      "favor": "region",
+      "want": "zh-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "zh-Hant",
+      "favor": "script",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fr",
+      "want": "fr-Latn-FR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr",
+      "favor": "region",
+      "want": "fr"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr",
+      "favor": "script",
+      "want": "fr"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "de",
+      "want": "de-Latn-DE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "de",
+      "favor": "region",
+      "want": "de"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "de",
+      "favor": "script",
+      "want": "de"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "es",
+      "want": "es-Latn-ES"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es",
+      "favor": "region",
+      "want": "es"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es",
+      "favor": "script",
+      "want": "es"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ru",
+      "want": "ru-Cyrl-RU"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ru",
+      "favor": "region",
+      "want": "ru"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ru",
+      "favor": "script",
+      "want": "ru"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ar",
+      "want": "ar-Arab-EG"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ar",
+      "favor": "region",
+      "want": "ar"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ar",
+      "favor": "script",
+      "want": "ar"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ko",
+      "want": "ko-Kore-KR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ko",
+      "favor": "region",
+      "want": "ko"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ko",
+      "favor": "script",
+      "want": "ko"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "it",
+      "want": "it-Latn-IT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "it",
+      "favor": "region",
+      "want": "it"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "it",
+      "favor": "script",
+      "want": "it"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "pt",
+      "want": "pt-Latn-BR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "pt",
+      "favor": "region",
+      "want": "pt"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "pt",
+      "favor": "script",
+      "want": "pt"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sr-Cyrl-ME",
+      "want": "sr-Cyrl-ME"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sr-Cyrl-ME",
+      "favor": "region",
+      "want": "sr-Cyrl-ME"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sr-Cyrl-ME",
+      "favor": "script",
+      "want": "sr-Cyrl-ME"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sr-Latn-ME",
+      "want": "sr-Latn-ME"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sr-Latn-ME",
+      "favor": "region",
+      "want": "sr-ME"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sr-Latn-ME",
+      "favor": "script",
+      "want": "sr-ME"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-001",
+      "want": "en-Latn-001"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-001",
+      "favor": "region",
+      "want": "en-001"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-001",
+      "favor": "script",
+      "want": "en-001"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-150",
+      "want": "en-Latn-150"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-150",
+      "favor": "region",
+      "want": "en-150"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-150",
+      "favor": "script",
+      "want": "en-150"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-AU",
+      "want": "en-Latn-AU"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-AU",
+      "favor": "region",
+      "want": "en-AU"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-AU",
+      "favor": "script",
+      "want": "en-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-CA",
+      "want": "en-Latn-CA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-CA",
+      "favor": "region",
+      "want": "en-CA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-CA",
+      "favor": "script",
+      "want": "en-CA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-GB",
+      "want": "en-Latn-GB"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-GB",
+      "favor": "region",
+      "want": "en-GB"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-GB",
+      "favor": "script",
+      "want": "en-GB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-IE",
+      "want": "en-Latn-IE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-IE",
+      "favor": "region",
+      "want": "en-IE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-IE",
+      "favor": "script",
+      "want": "en-IE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-IN",
+      "want": "en-Latn-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-IN",
+      "favor": "region",
+      "want": "en-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-IN",
+      "favor": "script",
+      "want": "en-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-NZ",
+      "want": "en-Latn-NZ"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-NZ",
+      "favor": "region",
+      "want": "en-NZ"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-NZ",
+      "favor": "script",
+      "want": "en-NZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-SG",
+      "want": "en-Latn-SG"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-SG",
+      "favor": "region",
+      "want": "en-SG"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-SG",
+      "favor": "script",
+      "want": "en-SG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-US",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-US",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-US",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "en-ZA",
+      "want": "en-Latn-ZA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-ZA",
+      "favor": "region",
+      "want": "en-ZA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "en-ZA",
+      "favor": "script",
+      "want": "en-ZA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "pt-PT",
+      "want": "pt-Latn-PT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "pt-PT",
+      "favor": "region",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "pt-PT",
+      "favor": "script",
+      "want": "pt-PT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "nl-BE",
+      "want": "nl-Latn-BE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "nl-BE",
+      "favor": "region",
+      "want": "nl-BE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "nl-BE",
+      "favor": "script",
+      "want": "nl-BE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "it-CH",
+      "want": "it-Latn-CH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "it-CH",
+      "favor": "region",
+      "want": "it-CH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "it-CH",
+      "favor": "script",
+      "want": "it-CH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fr-BE",
+      "want": "fr-Latn-BE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr-BE",
+      "favor": "region",
+      "want": "fr-BE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr-BE",
+      "favor": "script",
+      "want": "fr-BE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fr-CA",
+      "want": "fr-Latn-CA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr-CA",
+      "favor": "region",
+      "want": "fr-CA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr-CA",
+      "favor": "script",
+      "want": "fr-CA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fr-CH",
+      "want": "fr-Latn-CH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr-CH",
+      "favor": "region",
+      "want": "fr-CH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fr-CH",
+      "favor": "script",
+      "want": "fr-CH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "de-AT",
+      "want": "de-Latn-AT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "de-AT",
+      "favor": "region",
+      "want": "de-AT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "de-AT",
+      "favor": "script",
+      "want": "de-AT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "de-CH",
+      "want": "de-Latn-CH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "de-CH",
+      "favor": "region",
+      "want": "de-CH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "de-CH",
+      "favor": "script",
+      "want": "de-CH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "es-419",
+      "want": "es-Latn-419"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-419",
+      "favor": "region",
+      "want": "es-419"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-419",
+      "favor": "script",
+      "want": "es-419"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "es-AR",
+      "want": "es-Latn-AR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-AR",
+      "favor": "region",
+      "want": "es-AR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-AR",
+      "favor": "script",
+      "want": "es-AR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "es-CO",
+      "want": "es-Latn-CO"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-CO",
+      "favor": "region",
+      "want": "es-CO"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-CO",
+      "favor": "script",
+      "want": "es-CO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "es-MX",
+      "want": "es-Latn-MX"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-MX",
+      "favor": "region",
+      "want": "es-MX"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-MX",
+      "favor": "script",
+      "want": "es-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "es-US",
+      "want": "es-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-US",
+      "favor": "region",
+      "want": "es-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "es-US",
+      "favor": "script",
+      "want": "es-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fil",
+      "want": "fil-Latn-PH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fil",
+      "favor": "region",
+      "want": "fil"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fil",
+      "favor": "script",
+      "want": "fil"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "af",
+      "want": "af-Latn-ZA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "af",
+      "favor": "region",
+      "want": "af"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "af",
+      "favor": "script",
+      "want": "af"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "az",
+      "want": "az-Latn-AZ"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "az",
+      "favor": "region",
+      "want": "az"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "az",
+      "favor": "script",
+      "want": "az"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "be",
+      "want": "be-Cyrl-BY"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "be",
+      "favor": "region",
+      "want": "be"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "be",
+      "favor": "script",
+      "want": "be"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "bg",
+      "want": "bg-Cyrl-BG"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bg",
+      "favor": "region",
+      "want": "bg"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bg",
+      "favor": "script",
+      "want": "bg"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "bn",
+      "want": "bn-Beng-BD"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bn",
+      "favor": "region",
+      "want": "bn"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bn",
+      "favor": "script",
+      "want": "bn"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "bo",
+      "want": "bo-Tibt-CN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bo",
+      "favor": "region",
+      "want": "bo"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bo",
+      "favor": "script",
+      "want": "bo"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "bs",
+      "want": "bs-Latn-BA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bs",
+      "favor": "region",
+      "want": "bs"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "bs",
+      "favor": "script",
+      "want": "bs"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ca",
+      "want": "ca-Latn-ES"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ca",
+      "favor": "region",
+      "want": "ca"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ca",
+      "favor": "script",
+      "want": "ca"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "cs",
+      "want": "cs-Latn-CZ"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "cs",
+      "favor": "region",
+      "want": "cs"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "cs",
+      "favor": "script",
+      "want": "cs"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "cy",
+      "want": "cy-Latn-GB"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "cy",
+      "favor": "region",
+      "want": "cy"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "cy",
+      "favor": "script",
+      "want": "cy"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "da",
+      "want": "da-Latn-DK"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "da",
+      "favor": "region",
+      "want": "da"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "da",
+      "favor": "script",
+      "want": "da"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "el",
+      "want": "el-Grek-GR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "el",
+      "favor": "region",
+      "want": "el"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "el",
+      "favor": "script",
+      "want": "el"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "eo",
+      "want": "eo-Latn-001"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "eo",
+      "favor": "region",
+      "want": "eo"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "eo",
+      "favor": "script",
+      "want": "eo"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "et",
+      "want": "et-Latn-EE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "et",
+      "favor": "region",
+      "want": "et"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "et",
+      "favor": "script",
+      "want": "et"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "eu",
+      "want": "eu-Latn-ES"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "eu",
+      "favor": "region",
+      "want": "eu"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "eu",
+      "favor": "script",
+      "want": "eu"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fa",
+      "want": "fa-Arab-IR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fa",
+      "favor": "region",
+      "want": "fa"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fa",
+      "favor": "script",
+      "want": "fa"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "fi",
+      "want": "fi-Latn-FI"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fi",
+      "favor": "region",
+      "want": "fi"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "fi",
+      "favor": "script",
+      "want": "fi"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ga",
+      "want": "ga-Latn-IE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ga",
+      "favor": "region",
+      "want": "ga"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ga",
+      "favor": "script",
+      "want": "ga"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "gl",
+      "want": "gl-Latn-ES"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "gl",
+      "favor": "region",
+      "want": "gl"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "gl",
+      "favor": "script",
+      "want": "gl"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "gu",
+      "want": "gu-Gujr-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "gu",
+      "favor": "region",
+      "want": "gu"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "gu",
+      "favor": "script",
+      "want": "gu"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "he",
+      "want": "he-Hebr-IL"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "he",
+      "favor": "region",
+      "want": "he"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "he",
+      "favor": "script",
+      "want": "he"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "hi",
+      "want": "hi-Deva-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hi",
+      "favor": "region",
+      "want": "hi"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hi",
+      "favor": "script",
+      "want": "hi"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "hr",
+      "want": "hr-Latn-HR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hr",
+      "favor": "region",
+      "want": "hr"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hr",
+      "favor": "script",
+      "want": "hr"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "hu",
+      "want": "hu-Latn-HU"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hu",
+      "favor": "region",
+      "want": "hu"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hu",
+      "favor": "script",
+      "want": "hu"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "hy",
+      "want": "hy-Armn-AM"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hy",
+      "favor": "region",
+      "want": "hy"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "hy",
+      "favor": "script",
+      "want": "hy"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "id",
+      "want": "id-Latn-ID"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "id",
+      "favor": "region",
+      "want": "id"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "id",
+      "favor": "script",
+      "want": "id"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "is",
+      "want": "is-Latn-IS"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "is",
+      "favor": "region",
+      "want": "is"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "is",
+      "favor": "script",
+      "want": "is"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ka",
+      "want": "ka-Geor-GE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ka",
+      "favor": "region",
+      "want": "ka"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ka",
+      "favor": "script",
+      "want": "ka"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "kk",
+      "want": "kk-Cyrl-KZ"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "kk",
+      "favor": "region",
+      "want": "kk"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "kk",
+      "favor": "script",
+      "want": "kk"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "km",
+      "want": "km-Khmr-KH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "km",
+      "favor": "region",
+      "want": "km"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "km",
+      "favor": "script",
+      "want": "km"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "kn",
+      "want": "kn-Knda-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "kn",
+      "favor": "region",
+      "want": "kn"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "kn",
+      "favor": "script",
+      "want": "kn"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "lo",
+      "want": "lo-Laoo-LA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "lo",
+      "favor": "region",
+      "want": "lo"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "lo",
+      "favor": "script",
+      "want": "lo"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "lt",
+      "want": "lt-Latn-LT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "lt",
+      "favor": "region",
+      "want": "lt"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "lt",
+      "favor": "script",
+      "want": "lt"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "lv",
+      "want": "lv-Latn-LV"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "lv",
+      "favor": "region",
+      "want": "lv"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "lv",
+      "favor": "script",
+      "want": "lv"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "mk",
+      "want": "mk-Cyrl-MK"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "mk",
+      "favor": "region",
+      "want": "mk"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "mk",
+      "favor": "script",
+      "want": "mk"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "mr",
+      "want": "mr-Deva-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "mr",
+      "favor": "region",
+      "want": "mr"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "mr",
+      "favor": "script",
+      "want": "mr"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ms",
+      "want": "ms-Latn-MY"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ms",
+      "favor": "region",
+      "want": "ms"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ms",
+      "favor": "script",
+      "want": "ms"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "mt",
+      "want": "mt-Latn-MT"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "mt",
+      "favor": "region",
+      "want": "mt"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "mt",
+      "favor": "script",
+      "want": "mt"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "my",
+      "want": "my-Mymr-MM"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "my",
+      "favor": "region",
+      "want": "my"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "my",
+      "favor": "script",
+      "want": "my"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "nb",
+      "want": "nb-Latn-NO"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "nb",
+      "favor": "region",
+      "want": "nb"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "nb",
+      "favor": "script",
+      "want": "nb"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "nl",
+      "want": "nl-Latn-NL"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "nl",
+      "favor": "region",
+      "want": "nl"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "nl",
+      "favor": "script",
+      "want": "nl"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "pl",
+      "want": "pl-Latn-PL"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "pl",
+      "favor": "region",
+      "want": "pl"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "pl",
+      "favor": "script",
+      "want": "pl"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ro",
+      "want": "ro-Latn-RO"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ro",
+      "favor": "region",
+      "want": "ro"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ro",
+      "favor": "script",
+      "want": "ro"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sk",
+      "want": "sk-Latn-SK"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sk",
+      "favor": "region",
+      "want": "sk"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sk",
+      "favor": "script",
+      "want": "sk"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sl",
+      "want": "sl-Latn-SI"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sl",
+      "favor": "region",
+      "want": "sl"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sl",
+      "favor": "script",
+      "want": "sl"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sq",
+      "want": "sq-Latn-AL"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sq",
+      "favor": "region",
+      "want": "sq"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sq",
+      "favor": "script",
+      "want": "sq"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sr",
+      "want": "sr-Cyrl-RS"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sr",
+      "favor": "region",
+      "want": "sr"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sr",
+      "favor": "script",
+      "want": "sr"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sv",
+      "want": "sv-Latn-SE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sv",
+      "favor": "region",
+      "want": "sv"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sv",
+      "favor": "script",
+      "want": "sv"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "sw",
+      "want": "sw-Latn-TZ"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sw",
+      "favor": "region",
+      "want": "sw"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "sw",
+      "favor": "script",
+      "want": "sw"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ta",
+      "want": "ta-Taml-IN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ta",
+      "favor": "region",
+      "want": "ta"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ta",
+      "favor": "script",
+      "want": "ta"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "th",
+      "want": "th-Thai-TH"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "th",
+      "favor": "region",
+      "want": "th"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "th",
+      "favor": "script",
+      "want": "th"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "tr",
+      "want": "tr-Latn-TR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "tr",
+      "favor": "region",
+      "want": "tr"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "tr",
+      "favor": "script",
+      "want": "tr"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "uk",
+      "want": "uk-Cyrl-UA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "uk",
+      "favor": "region",
+      "want": "uk"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "uk",
+      "favor": "script",
+      "want": "uk"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "ur",
+      "want": "ur-Arab-PK"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ur",
+      "favor": "region",
+      "want": "ur"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "ur",
+      "favor": "script",
+      "want": "ur"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "vi",
+      "want": "vi-Latn-VN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "vi",
+      "favor": "region",
+      "want": "vi"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "vi",
+      "favor": "script",
+      "want": "vi"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "xh",
+      "want": "xh-Latn-ZA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "xh",
+      "favor": "region",
+      "want": "xh"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "xh",
+      "favor": "script",
+      "want": "xh"
+    },
+    {
+      "kind": "maximize",
+      "scope": "locale",
+      "locale": "zu",
+      "want": "zu-Latn-ZA"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "zu",
+      "favor": "region",
+      "want": "zu"
+    },
+    {
+      "kind": "minimize",
+      "scope": "locale",
+      "locale": "zu",
+      "favor": "script",
+      "want": "zu"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "abq-Latn",
+      "want": "abq-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "abq-TR",
+      "want": "abq-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "arc-Hatr",
+      "want": "arc-Hatr-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "arc-Nbat",
+      "want": "arc-Nbat-JO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "arc-Palm",
+      "want": "arc-Palm-SY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "az-Arab",
+      "want": "az-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "az-IQ",
+      "want": "az-Arab-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "az-IR",
+      "want": "az-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "az-RU",
+      "want": "az-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bap-Krai",
+      "want": "bap-Krai-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cu-Glag",
+      "want": "cu-Glag-BG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "en-Shaw",
+      "want": "en-Shaw-GB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ff-Adlm",
+      "want": "ff-Adlm-GN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ha-CM",
+      "want": "ha-Arab-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ha-SD",
+      "want": "ha-Arab-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hak-Hant",
+      "want": "hak-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hak-TW",
+      "want": "hak-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hnj-Hmng",
+      "want": "hnj-Hmng-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kk-AF",
+      "want": "kk-Arab-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kk-Arab",
+      "want": "kk-Arab-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kk-CN",
+      "want": "kk-Arab-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kk-IR",
+      "want": "kk-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kk-MN",
+      "want": "kk-Arab-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-AM",
+      "want": "ku-Cyrl-AM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-AZ",
+      "want": "ku-Cyrl-AZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-Arab",
+      "want": "ku-Arab-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-Cyrl",
+      "want": "ku-Cyrl-AM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-GE",
+      "want": "ku-Cyrl-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-IQ",
+      "want": "ku-Arab-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-IR",
+      "want": "ku-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-LB",
+      "want": "ku-Arab-LB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-TM",
+      "want": "ku-Cyrl-TM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ku-Yezi",
+      "want": "ku-Yezi-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ky-Arab",
+      "want": "ky-Arab-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ky-CN",
+      "want": "ky-Arab-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ky-Latn",
+      "want": "ky-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ky-TR",
+      "want": "ky-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lif-Limb",
+      "want": "lif-Limb-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lzz-GE",
+      "want": "lzz-Geor-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lzz-Geor",
+      "want": "lzz-Geor-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "man-Nkoo",
+      "want": "man-Nkoo-GN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mey-Latn",
+      "want": "mey-Latn-SN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mey-SN",
+      "want": "mey-Latn-SN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mn-CN",
+      "want": "mn-Mong-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mn-Mong",
+      "want": "mn-Mong-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ms-CC",
+      "want": "ms-Arab-CC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nan-Hant",
+      "want": "nan-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nan-MO",
+      "want": "nan-Hant-MO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nan-TW",
+      "want": "nan-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pa-Arab",
+      "want": "pa-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pa-PK",
+      "want": "pa-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pal-Phlp",
+      "want": "pal-Phlp-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-Deva",
+      "want": "pi-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-IN",
+      "want": "pi-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-LK",
+      "want": "pi-Sinh-LK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-MM",
+      "want": "pi-Mymr-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-Mymr",
+      "want": "pi-Mymr-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-Sinh",
+      "want": "pi-Sinh-LK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-TH",
+      "want": "pi-Thai-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pi-Thai",
+      "want": "pi-Thai-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pnt-Cyrl",
+      "want": "pnt-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pnt-Latn",
+      "want": "pnt-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pnt-RU",
+      "want": "pnt-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pnt-TR",
+      "want": "pnt-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sd-Deva",
+      "want": "sd-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sd-IN",
+      "want": "sd-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sd-Khoj",
+      "want": "sd-Khoj-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sd-Sind",
+      "want": "sd-Sind-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sr-ME",
+      "want": "sr-Latn-ME"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sr-RO",
+      "want": "sr-Latn-RO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sr-TR",
+      "want": "sr-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "stu-CN",
+      "want": "stu-Tale-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "stu-Tale",
+      "want": "stu-Tale-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tg-Arab",
+      "want": "tg-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tg-PK",
+      "want": "tg-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ug-Cyrl",
+      "want": "ug-Cyrl-KZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ug-KZ",
+      "want": "ug-Cyrl-KZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ug-MN",
+      "want": "ug-Cyrl-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-419",
+      "want": "es-Latn-419"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AD",
+      "want": "ca-Latn-AD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AE",
+      "want": "ar-Arab-AE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AF",
+      "want": "fa-Arab-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AL",
+      "want": "sq-Latn-AL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AM",
+      "want": "hy-Armn-AM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AO",
+      "want": "pt-Latn-AO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AR",
+      "want": "es-Latn-AR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AS",
+      "want": "sm-Latn-AS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AT",
+      "want": "de-Latn-AT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AW",
+      "want": "nl-Latn-AW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AX",
+      "want": "sv-Latn-AX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-AZ",
+      "want": "az-Latn-AZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Adlm",
+      "want": "ff-Adlm-GN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Aghb",
+      "want": "xag-Aghb-AZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ahom",
+      "want": "aho-Ahom-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab",
+      "want": "ar-Arab-EG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-AF",
+      "want": "fa-Arab-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-AZ",
+      "want": "az-Arab-AZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-BN",
+      "want": "ms-Arab-BN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-CC",
+      "want": "ms-Arab-CC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-CN",
+      "want": "ug-Arab-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-GB",
+      "want": "ur-Arab-GB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-ID",
+      "want": "ms-Arab-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-IN",
+      "want": "ur-Arab-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-IR",
+      "want": "fa-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-KH",
+      "want": "cja-Arab-KH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-MM",
+      "want": "rhg-Arab-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-MN",
+      "want": "kk-Arab-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-MU",
+      "want": "ur-Arab-MU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-NG",
+      "want": "ha-Arab-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-PK",
+      "want": "ur-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-TH",
+      "want": "mfa-Arab-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-TJ",
+      "want": "fa-Arab-TJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-TR",
+      "want": "apc-Arab-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Arab-YT",
+      "want": "swb-Arab-YT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Armi",
+      "want": "arc-Armi-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Armn",
+      "want": "hy-Armn-AM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Avst",
+      "want": "ae-Avst-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BA",
+      "want": "bs-Latn-BA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BD",
+      "want": "bn-Beng-BD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BE",
+      "want": "nl-Latn-BE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BF",
+      "want": "fr-Latn-BF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BG",
+      "want": "bg-Cyrl-BG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BH",
+      "want": "ar-Arab-BH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BI",
+      "want": "rn-Latn-BI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BJ",
+      "want": "fr-Latn-BJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BL",
+      "want": "fr-Latn-BL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BN",
+      "want": "ms-Latn-BN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BO",
+      "want": "es-Latn-BO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BQ",
+      "want": "pap-Latn-BQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BR",
+      "want": "pt-Latn-BR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BT",
+      "want": "dz-Tibt-BT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BV",
+      "want": "no-Latn-BV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-BY",
+      "want": "ru-Cyrl-BY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Bali",
+      "want": "ban-Bali-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Bamu",
+      "want": "bax-Bamu-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Bass",
+      "want": "bsq-Bass-LR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Batk",
+      "want": "bbc-Batk-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Beng",
+      "want": "bn-Beng-BD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Berf",
+      "want": "zag-Berf-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Bhks",
+      "want": "sa-Bhks-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Bopo",
+      "want": "zh-Bopo-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Brah",
+      "want": "pka-Brah-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Brai",
+      "want": "fr-Brai-FR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Bugi",
+      "want": "bug-Bugi-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Buhd",
+      "want": "bku-Buhd-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CC",
+      "want": "ms-Arab-CC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CD",
+      "want": "fr-Latn-CD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CF",
+      "want": "sg-Latn-CF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CG",
+      "want": "fr-Latn-CG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CH",
+      "want": "de-Latn-CH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CI",
+      "want": "fr-Latn-CI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CL",
+      "want": "es-Latn-CL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CM",
+      "want": "fr-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CN",
+      "want": "zh-Hans-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CO",
+      "want": "es-Latn-CO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CR",
+      "want": "es-Latn-CR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CU",
+      "want": "es-Latn-CU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CV",
+      "want": "pt-Latn-CV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CW",
+      "want": "pap-Latn-CW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CY",
+      "want": "el-Grek-CY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-CZ",
+      "want": "cs-Latn-CZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cakm",
+      "want": "ccp-Cakm-BD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cans",
+      "want": "iu-Cans-CA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cari",
+      "want": "xcr-Cari-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cham",
+      "want": "cjm-Cham-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cher",
+      "want": "chr-Cher-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Chrs",
+      "want": "xco-Chrs-UZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Copt",
+      "want": "cop-Copt-EG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cpmn",
+      "want": "und-Cpmn-CY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cprt",
+      "want": "ecy-Cprt-CY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl",
+      "want": "ru-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-AF",
+      "want": "kaa-Cyrl-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-AL",
+      "want": "mk-Cyrl-AL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-AZ",
+      "want": "az-Cyrl-AZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-BA",
+      "want": "sr-Cyrl-BA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-BG",
+      "want": "bg-Cyrl-BG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-GE",
+      "want": "ab-Cyrl-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-GR",
+      "want": "mk-Cyrl-GR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-IR",
+      "want": "kaa-Cyrl-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-JO",
+      "want": "ady-Cyrl-JO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-KG",
+      "want": "ky-Cyrl-KG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-MD",
+      "want": "uk-Cyrl-MD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-ME",
+      "want": "sr-Cyrl-ME"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-MK",
+      "want": "mk-Cyrl-MK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-MN",
+      "want": "mn-Cyrl-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-RO",
+      "want": "bg-Cyrl-RO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-RS",
+      "want": "sr-Cyrl-RS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-SK",
+      "want": "uk-Cyrl-SK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-TJ",
+      "want": "tg-Cyrl-TJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-TR",
+      "want": "kbd-Cyrl-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-UA",
+      "want": "uk-Cyrl-UA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-UZ",
+      "want": "uz-Cyrl-UZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Cyrl-XK",
+      "want": "sr-Cyrl-XK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-DE",
+      "want": "de-Latn-DE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-DJ",
+      "want": "fr-Latn-DJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-DK",
+      "want": "da-Latn-DK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-DO",
+      "want": "es-Latn-DO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-DZ",
+      "want": "ar-Arab-DZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Deva",
+      "want": "hi-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Deva-BT",
+      "want": "ne-Deva-BT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Deva-FJ",
+      "want": "hif-Deva-FJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Deva-MU",
+      "want": "bho-Deva-MU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Deva-NP",
+      "want": "ne-Deva-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Deva-PK",
+      "want": "btv-Deva-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Diak",
+      "want": "dv-Diak-MV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Dogr",
+      "want": "doi-Dogr-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Dupl",
+      "want": "fr-Dupl-FR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-EA",
+      "want": "es-Latn-EA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-EC",
+      "want": "es-Latn-EC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-EE",
+      "want": "et-Latn-EE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-EG",
+      "want": "ar-Arab-EG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-EH",
+      "want": "ar-Arab-EH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ER",
+      "want": "ti-Ethi-ER"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ES",
+      "want": "es-Latn-ES"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ET",
+      "want": "am-Ethi-ET"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Egyp",
+      "want": "egy-Egyp-EG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Elba",
+      "want": "sq-Elba-AL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Elym",
+      "want": "arc-Elym-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ethi",
+      "want": "am-Ethi-ET"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ethi-ER",
+      "want": "ti-Ethi-ER"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-FI",
+      "want": "fi-Latn-FI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-FO",
+      "want": "fo-Latn-FO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-FR",
+      "want": "fr-Latn-FR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GA",
+      "want": "fr-Latn-GA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GE",
+      "want": "ka-Geor-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GF",
+      "want": "fr-Latn-GF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GH",
+      "want": "ak-Latn-GH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GL",
+      "want": "kl-Latn-GL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GN",
+      "want": "fr-Latn-GN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GP",
+      "want": "fr-Latn-GP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GQ",
+      "want": "es-Latn-GQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GR",
+      "want": "el-Grek-GR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GT",
+      "want": "es-Latn-GT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-GW",
+      "want": "pt-Latn-GW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Gara",
+      "want": "wo-Gara-SN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Geor",
+      "want": "ka-Geor-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Glag",
+      "want": "cu-Glag-BG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Gong",
+      "want": "wsg-Gong-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Gonm",
+      "want": "esg-Gonm-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Goth",
+      "want": "got-Goth-UA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Gran",
+      "want": "sa-Gran-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Grek",
+      "want": "el-Grek-GR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Grek-TR",
+      "want": "bgx-Grek-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Gujr",
+      "want": "gu-Gujr-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Gukh",
+      "want": "gvr-Gukh-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Guru",
+      "want": "pa-Guru-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-HK",
+      "want": "zh-Hant-HK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-HN",
+      "want": "es-Latn-HN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-HR",
+      "want": "hr-Latn-HR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-HT",
+      "want": "ht-Latn-HT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-HU",
+      "want": "hu-Latn-HU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hanb",
+      "want": "zh-Hanb-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hang",
+      "want": "ko-Hang-KR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hani",
+      "want": "zh-Hani-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hano",
+      "want": "hnn-Hano-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hans",
+      "want": "zh-Hans-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hant",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hant-CA",
+      "want": "yue-Hant-CA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hant-CN",
+      "want": "yue-Hant-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hatr",
+      "want": "arc-Hatr-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hebr",
+      "want": "he-Hebr-IL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hebr-SE",
+      "want": "yi-Hebr-SE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hebr-UA",
+      "want": "yi-Hebr-UA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hebr-US",
+      "want": "yi-Hebr-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hira",
+      "want": "ja-Hira-JP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hluw",
+      "want": "hlu-Hluw-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmng",
+      "want": "hnj-Hmng-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp",
+      "want": "mww-Hmnp-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-AU",
+      "want": "hnj-Hmnp-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-FR",
+      "want": "hnj-Hmnp-FR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-GF",
+      "want": "hnj-Hmnp-GF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-LA",
+      "want": "hnj-Hmnp-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-MM",
+      "want": "hnj-Hmnp-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-SR",
+      "want": "hnj-Hmnp-SR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hmnp-TH",
+      "want": "hnj-Hmnp-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Hung",
+      "want": "hu-Hung-HU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IC",
+      "want": "es-Latn-IC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ID",
+      "want": "id-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IL",
+      "want": "he-Hebr-IL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IN",
+      "want": "hi-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IQ",
+      "want": "ar-Arab-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IR",
+      "want": "fa-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IS",
+      "want": "is-Latn-IS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-IT",
+      "want": "it-Latn-IT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ital",
+      "want": "ett-Ital-IT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-JO",
+      "want": "ar-Arab-JO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-JP",
+      "want": "ja-Jpan-JP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Jamo",
+      "want": "ko-Jamo-KR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Java",
+      "want": "jv-Java-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Jpan",
+      "want": "ja-Jpan-JP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Jurc",
+      "want": "juc-Jurc-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KE",
+      "want": "sw-Latn-KE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KG",
+      "want": "ky-Cyrl-KG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KH",
+      "want": "km-Khmr-KH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KM",
+      "want": "ar-Arab-KM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KP",
+      "want": "ko-Kore-KP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KR",
+      "want": "ko-Kore-KR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KW",
+      "want": "ar-Arab-KW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-KZ",
+      "want": "ru-Cyrl-KZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Kali",
+      "want": "eky-Kali-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Kana",
+      "want": "ja-Kana-JP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Kawi",
+      "want": "kaw-Kawi-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Khar",
+      "want": "pgd-Khar-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Khmr",
+      "want": "km-Khmr-KH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Khoj",
+      "want": "sd-Khoj-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Kits",
+      "want": "zkt-Kits-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Knda",
+      "want": "kn-Knda-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Kore",
+      "want": "ko-Kore-KR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Krai",
+      "want": "bap-Krai-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Kthi",
+      "want": "bho-Kthi-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LA",
+      "want": "lo-Laoo-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LB",
+      "want": "ar-Arab-LB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LI",
+      "want": "de-Latn-LI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LK",
+      "want": "si-Sinh-LK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LS",
+      "want": "st-Latn-LS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LT",
+      "want": "lt-Latn-LT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LU",
+      "want": "fr-Latn-LU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LV",
+      "want": "lv-Latn-LV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-LY",
+      "want": "ar-Arab-LY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lana",
+      "want": "nod-Lana-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lana-MM",
+      "want": "stu-Lana-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Laoo",
+      "want": "lo-Laoo-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-AE",
+      "want": "en-Latn-AE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-AF",
+      "want": "tk-Latn-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-AM",
+      "want": "ku-Latn-AM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-BD",
+      "want": "en-Latn-BD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-BG",
+      "want": "en-Latn-BG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-BT",
+      "want": "en-Latn-BT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-CC",
+      "want": "en-Latn-CC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-CN",
+      "want": "za-Latn-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-CY",
+      "want": "tr-Latn-CY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-DZ",
+      "want": "fr-Latn-DZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-EG",
+      "want": "en-Latn-EG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-ER",
+      "want": "en-Latn-ER"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-ET",
+      "want": "en-Latn-ET"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-GR",
+      "want": "en-Latn-GR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-HK",
+      "want": "en-Latn-HK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-IL",
+      "want": "en-Latn-IL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-IN",
+      "want": "en-Latn-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-IQ",
+      "want": "en-Latn-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-IR",
+      "want": "tk-Latn-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-JO",
+      "want": "en-Latn-JO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-KM",
+      "want": "fr-Latn-KM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-KZ",
+      "want": "en-Latn-KZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-LB",
+      "want": "en-Latn-LB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-LK",
+      "want": "en-Latn-LK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-MA",
+      "want": "fr-Latn-MA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-MK",
+      "want": "sq-Latn-MK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-MM",
+      "want": "kac-Latn-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-MO",
+      "want": "en-Latn-MO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-MR",
+      "want": "fr-Latn-MR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-MV",
+      "want": "en-Latn-MV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-NP",
+      "want": "en-Latn-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-PK",
+      "want": "en-Latn-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-RU",
+      "want": "en-Latn-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-SD",
+      "want": "en-Latn-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-SS",
+      "want": "en-Latn-SS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-SY",
+      "want": "ku-Latn-SY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-TD",
+      "want": "fr-Latn-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-TH",
+      "want": "en-Latn-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-TN",
+      "want": "fr-Latn-TN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-TW",
+      "want": "trv-Latn-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-UA",
+      "want": "pl-Latn-UA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Latn-YE",
+      "want": "en-Latn-YE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lepc",
+      "want": "lep-Lepc-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Limb",
+      "want": "lif-Limb-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lina",
+      "want": "lab-Lina-GR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Linb",
+      "want": "gmy-Linb-GR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lisu",
+      "want": "lis-Lisu-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lyci",
+      "want": "xlc-Lyci-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Lydi",
+      "want": "xld-Lydi-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MA",
+      "want": "ar-Arab-MA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MC",
+      "want": "fr-Latn-MC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MD",
+      "want": "ro-Latn-MD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ME",
+      "want": "sr-Latn-ME"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MF",
+      "want": "fr-Latn-MF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MG",
+      "want": "mg-Latn-MG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MK",
+      "want": "mk-Cyrl-MK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ML",
+      "want": "bm-Latn-ML"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MM",
+      "want": "my-Mymr-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MN",
+      "want": "mn-Cyrl-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MO",
+      "want": "zh-Hant-MO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MQ",
+      "want": "fr-Latn-MQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MR",
+      "want": "ar-Arab-MR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MT",
+      "want": "mt-Latn-MT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MU",
+      "want": "fr-Latn-MU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MV",
+      "want": "dv-Thaa-MV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MX",
+      "want": "es-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MY",
+      "want": "ms-Latn-MY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-MZ",
+      "want": "pt-Latn-MZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mahj",
+      "want": "hi-Mahj-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Maka",
+      "want": "mak-Maka-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mand",
+      "want": "myz-Mand-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mani",
+      "want": "xmn-Mani-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Marc",
+      "want": "bo-Marc-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Medf",
+      "want": "dmf-Medf-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mend",
+      "want": "men-Mend-SL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Merc",
+      "want": "xmr-Merc-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mero",
+      "want": "xmr-Mero-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mlym",
+      "want": "ml-Mlym-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Modi",
+      "want": "mr-Modi-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mong",
+      "want": "mn-Mong-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mroo",
+      "want": "mro-Mroo-BD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mtei",
+      "want": "mni-Mtei-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mult",
+      "want": "skr-Mult-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mymr",
+      "want": "my-Mymr-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mymr-IN",
+      "want": "kht-Mymr-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Mymr-TH",
+      "want": "mnw-Mymr-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NA",
+      "want": "af-Latn-NA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NC",
+      "want": "fr-Latn-NC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NE",
+      "want": "ha-Latn-NE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NI",
+      "want": "es-Latn-NI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NL",
+      "want": "nl-Latn-NL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NO",
+      "want": "nb-Latn-NO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-NP",
+      "want": "ne-Deva-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Nagm",
+      "want": "unr-Nagm-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Nand",
+      "want": "sa-Nand-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Narb",
+      "want": "xna-Narb-SA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Nbat",
+      "want": "arc-Nbat-JO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Newa",
+      "want": "new-Newa-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Nkoo",
+      "want": "man-Nkoo-GN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Nkoo-ML",
+      "want": "bm-Nkoo-ML"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-OM",
+      "want": "ar-Arab-OM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ogam",
+      "want": "sga-Ogam-IE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Olck",
+      "want": "sat-Olck-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Onao",
+      "want": "unr-Onao-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Orkh",
+      "want": "otk-Orkh-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Orya",
+      "want": "or-Orya-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Osge",
+      "want": "osa-Osge-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Osma",
+      "want": "so-Osma-SO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ougr",
+      "want": "oui-Ougr-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PA",
+      "want": "es-Latn-PA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PE",
+      "want": "es-Latn-PE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PF",
+      "want": "fr-Latn-PF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PG",
+      "want": "tpi-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PH",
+      "want": "fil-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PK",
+      "want": "ur-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PL",
+      "want": "pl-Latn-PL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PM",
+      "want": "fr-Latn-PM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PR",
+      "want": "es-Latn-PR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PS",
+      "want": "ar-Arab-PS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PT",
+      "want": "pt-Latn-PT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PW",
+      "want": "pau-Latn-PW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-PY",
+      "want": "gn-Latn-PY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Palm",
+      "want": "arc-Palm-SY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Pauc",
+      "want": "ctd-Pauc-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Pcun",
+      "want": "und-Pcun-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Perm",
+      "want": "kv-Perm-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Phag",
+      "want": "lzh-Phag-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Phli",
+      "want": "pal-Phli-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Phlp",
+      "want": "pal-Phlp-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Phnx",
+      "want": "phn-Phnx-LB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Plrd",
+      "want": "hmd-Plrd-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Prti",
+      "want": "xpr-Prti-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-QA",
+      "want": "ar-Arab-QA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-RE",
+      "want": "fr-Latn-RE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-RO",
+      "want": "ro-Latn-RO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-RS",
+      "want": "sr-Cyrl-RS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-RU",
+      "want": "ru-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-RW",
+      "want": "rw-Latn-RW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Rjng",
+      "want": "rej-Rjng-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Rohg",
+      "want": "rhg-Rohg-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Runr",
+      "want": "non-Runr-SE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SA",
+      "want": "ar-Arab-SA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SC",
+      "want": "fr-Latn-SC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SD",
+      "want": "ar-Arab-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SE",
+      "want": "sv-Latn-SE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SI",
+      "want": "sl-Latn-SI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SJ",
+      "want": "nb-Latn-SJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SK",
+      "want": "sk-Latn-SK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SM",
+      "want": "it-Latn-SM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SN",
+      "want": "wo-Latn-SN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SO",
+      "want": "so-Latn-SO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SR",
+      "want": "nl-Latn-SR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SS",
+      "want": "ar-Arab-SS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ST",
+      "want": "pt-Latn-ST"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SV",
+      "want": "es-Latn-SV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-SY",
+      "want": "ar-Arab-SY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Samr",
+      "want": "smp-Samr-IL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sarb",
+      "want": "xsa-Sarb-YE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Saur",
+      "want": "saz-Saur-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Seal",
+      "want": "och-Seal-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sgnw",
+      "want": "ase-Sgnw-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Shaw",
+      "want": "en-Shaw-GB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Shrd",
+      "want": "sa-Shrd-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sidd",
+      "want": "sa-Sidd-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sidt",
+      "want": "xsd-Sidt-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sind",
+      "want": "sd-Sind-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sinh",
+      "want": "si-Sinh-LK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sogd",
+      "want": "sog-Sogd-UZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sogo",
+      "want": "sog-Sogo-UZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sora",
+      "want": "srb-Sora-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Soyo",
+      "want": "cmg-Soyo-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sund",
+      "want": "su-Sund-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sunu",
+      "want": "suz-Sunu-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Sylo",
+      "want": "syl-Sylo-BD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Syrc",
+      "want": "syr-Syrc-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TD",
+      "want": "ar-Arab-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TF",
+      "want": "fr-Latn-TF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TG",
+      "want": "fr-Latn-TG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TH",
+      "want": "th-Thai-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TJ",
+      "want": "tg-Cyrl-TJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TK",
+      "want": "tkl-Latn-TK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TL",
+      "want": "pt-Latn-TL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TM",
+      "want": "tk-Latn-TM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TN",
+      "want": "ar-Arab-TN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TO",
+      "want": "to-Latn-TO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TR",
+      "want": "tr-Latn-TR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TV",
+      "want": "tvl-Latn-TV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TW",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-TZ",
+      "want": "sw-Latn-TZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tagb",
+      "want": "tbw-Tagb-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Takr",
+      "want": "doi-Takr-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tale",
+      "want": "tdd-Tale-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Talu",
+      "want": "khb-Talu-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Taml",
+      "want": "ta-Taml-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tang",
+      "want": "txg-Tang-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tavt",
+      "want": "blt-Tavt-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tayo",
+      "want": "tyj-Tayo-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Telu",
+      "want": "te-Telu-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tfng",
+      "want": "zgh-Tfng-MA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tglg",
+      "want": "fil-Tglg-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Thaa",
+      "want": "dv-Thaa-MV"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Thai",
+      "want": "th-Thai-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Thai-CN",
+      "want": "lcp-Thai-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Thai-KH",
+      "want": "kdt-Thai-KH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Thai-LA",
+      "want": "kdt-Thai-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tibt",
+      "want": "bo-Tibt-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tibt-BT",
+      "want": "dz-Tibt-BT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tirh",
+      "want": "mai-Tirh-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tnsa",
+      "want": "nst-Tnsa-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Todr",
+      "want": "sq-Todr-AL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tols",
+      "want": "kru-Tols-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Toto",
+      "want": "txo-Toto-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Tutg",
+      "want": "sa-Tutg-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-UA",
+      "want": "uk-Cyrl-UA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-UG",
+      "want": "sw-Latn-UG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-UY",
+      "want": "es-Latn-UY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-UZ",
+      "want": "uz-Latn-UZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Ugar",
+      "want": "uga-Ugar-SY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-VA",
+      "want": "it-Latn-VA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-VE",
+      "want": "es-Latn-VE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-VN",
+      "want": "vi-Latn-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-VU",
+      "want": "bi-Latn-VU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Vaii",
+      "want": "vai-Vaii-LR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Vith",
+      "want": "sq-Vith-AL"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-WF",
+      "want": "fr-Latn-WF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-WS",
+      "want": "sm-Latn-WS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Wara",
+      "want": "hoc-Wara-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Wcho",
+      "want": "nnp-Wcho-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-XK",
+      "want": "sq-Latn-XK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Xpeo",
+      "want": "peo-Xpeo-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Xsux",
+      "want": "akk-Xsux-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-YE",
+      "want": "ar-Arab-YE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-YT",
+      "want": "fr-Latn-YT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Yezi",
+      "want": "ku-Yezi-GE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Yiii",
+      "want": "ii-Yiii-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-ZW",
+      "want": "sn-Latn-ZW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "und-Zanb",
+      "want": "cmg-Zanb-MN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "unr-Deva",
+      "want": "unr-Deva-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "unr-NP",
+      "want": "unr-Deva-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "uz-AF",
+      "want": "uz-Arab-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "uz-Arab",
+      "want": "uz-Arab-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "uz-CN",
+      "want": "uz-Cyrl-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "yue-CN",
+      "want": "yue-Hans-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "yue-Hans",
+      "want": "yue-Hans-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-AU",
+      "want": "zh-Hant-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-BN",
+      "want": "zh-Hant-BN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-Bopo",
+      "want": "zh-Bopo-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-GB",
+      "want": "zh-Hant-GB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-GF",
+      "want": "zh-Hant-GF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-HK",
+      "want": "zh-Hant-HK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-Hanb",
+      "want": "zh-Hanb-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-Hant",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-ID",
+      "want": "zh-Hant-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-MO",
+      "want": "zh-Hant-MO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-PA",
+      "want": "zh-Hant-PA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-PF",
+      "want": "zh-Hant-PF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-PH",
+      "want": "zh-Hant-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-SR",
+      "want": "zh-Hant-SR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-TH",
+      "want": "zh-Hant-TH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-TW",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-US",
+      "want": "zh-Hant-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zh-VN",
+      "want": "zh-Hant-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "aa",
+      "want": "aa-Latn-ET"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "abo",
+      "want": "abo-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "add",
+      "want": "add-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "afe",
+      "want": "afe-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ahb",
+      "want": "ahb-Latn-VU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "aji",
+      "want": "aji-Latn-NC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "alj",
+      "want": "alj-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "amw",
+      "want": "amw-Syrc-SY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "aof",
+      "want": "aof-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "apy",
+      "want": "apy-Latn-BR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "asc",
+      "want": "asc-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "atu",
+      "want": "atu-Latn-SS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "avt",
+      "want": "avt-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ayh",
+      "want": "ayh-Arab-YE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bau",
+      "want": "bau-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bci",
+      "want": "bci-Latn-CI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bdu",
+      "want": "bdu-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bfh",
+      "want": "bfh-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bgz",
+      "want": "bgz-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bio",
+      "want": "bio-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bkd",
+      "want": "bkd-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "blp",
+      "want": "blp-Latn-SB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bna",
+      "want": "bna-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bop",
+      "want": "bop-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bqd",
+      "want": "bqd-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "brr",
+      "want": "brr-Latn-SB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bte",
+      "want": "bte-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bus",
+      "want": "bus-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bwf",
+      "want": "bwf-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bxw",
+      "want": "bxw-Latn-ML"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "bzp",
+      "want": "bzp-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cbd",
+      "want": "cbd-Latn-CO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cdz",
+      "want": "cdz-Beng-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "chy",
+      "want": "chy-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ckv",
+      "want": "ckv-Latn-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cnp",
+      "want": "cnp-Hans-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cpu",
+      "want": "cpu-Latn-PE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cso",
+      "want": "cso-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "cuu",
+      "want": "cuu-Lana-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "das",
+      "want": "das-Latn-CI"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "dds",
+      "want": "dds-Latn-ML"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "dhg",
+      "want": "dhg-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "dje",
+      "want": "dje-Latn-NE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "dmx",
+      "want": "dmx-Latn-MZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "dpp",
+      "want": "dpp-Latn-MY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "duc",
+      "want": "duc-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "dym",
+      "want": "dym-Latn-ML"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "eka",
+      "want": "eka-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "enl",
+      "want": "enl-Latn-PY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "etr",
+      "want": "etr-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "fbl",
+      "want": "fbl-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "fos",
+      "want": "fos-Latn-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gad",
+      "want": "gad-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gbr",
+      "want": "gbr-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gea",
+      "want": "gea-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ghs",
+      "want": "ghs-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "glh",
+      "want": "glh-Arab-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gnq",
+      "want": "gnq-Latn-MY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gra",
+      "want": "gra-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gul",
+      "want": "gul-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "gwn",
+      "want": "gwn-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hao",
+      "want": "hao-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hij",
+      "want": "hij-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hnd",
+      "want": "hnd-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "hrp",
+      "want": "hrp-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "huz",
+      "want": "huz-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "idd",
+      "want": "idd-Latn-BJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ijs",
+      "want": "ijs-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "inj",
+      "want": "inj-Latn-CO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "itb",
+      "want": "itb-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "jab",
+      "want": "jab-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "jeh",
+      "want": "jeh-Latn-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "jmc",
+      "want": "jmc-Latn-TZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "jul",
+      "want": "jul-Deva-NP"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kba",
+      "want": "kba-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kcl",
+      "want": "kcl-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kec",
+      "want": "kec-Latn-SD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kfq",
+      "want": "kfq-Deva-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "khj",
+      "want": "khj-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kix",
+      "want": "kix-Latn-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kki",
+      "want": "kki-Latn-TZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kls",
+      "want": "kls-Latn-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "knb",
+      "want": "knb-Latn-PH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kos",
+      "want": "kos-Latn-FM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kqg",
+      "want": "kqg-Latn-BF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "krs",
+      "want": "krs-Latn-SS"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ktd",
+      "want": "ktd-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kuo",
+      "want": "kuo-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kwa",
+      "want": "kwa-Latn-BR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kxp",
+      "want": "kxp-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "kzb",
+      "want": "kzb-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lar",
+      "want": "lar-Latn-GH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ldb",
+      "want": "ldb-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ley",
+      "want": "ley-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lig",
+      "want": "lig-Latn-GH"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lks",
+      "want": "lks-Latn-KE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lmq",
+      "want": "lmq-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lop",
+      "want": "lop-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lt",
+      "want": "lt-Latn-LT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "lvk",
+      "want": "lvk-Latn-SB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "max",
+      "want": "max-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mcj",
+      "want": "mcj-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mdv",
+      "want": "mdv-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mfj",
+      "want": "mfj-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mgt",
+      "want": "mgt-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mig",
+      "want": "mig-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mjw",
+      "want": "mjw-Latn-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mlj",
+      "want": "mlj-Latn-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mna",
+      "want": "mna-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mop",
+      "want": "mop-Latn-BZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mqa",
+      "want": "mqa-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mrn",
+      "want": "mrn-Latn-SB"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mt",
+      "want": "mt-Latn-MT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mum",
+      "want": "mum-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mwe",
+      "want": "mwe-Latn-TZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mxr",
+      "want": "mxr-Latn-MY"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "mzk",
+      "want": "mzk-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nb",
+      "want": "nb-Latn-NO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ncq",
+      "want": "ncq-Laoo-LA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nee",
+      "want": "nee-Latn-NC"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ngn",
+      "want": "ngn-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nid",
+      "want": "nid-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "njx",
+      "want": "njx-Latn-CG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nlo",
+      "want": "nlo-Latn-CD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nnc",
+      "want": "nnc-Latn-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nos",
+      "want": "nos-Yiii-CN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nrp",
+      "want": "nrp-Latn-IT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ntw",
+      "want": "ntw-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nwg",
+      "want": "nwg-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "nyq",
+      "want": "nyq-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ocu",
+      "want": "ocu-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "oku",
+      "want": "oku-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "onn",
+      "want": "onn-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "osi",
+      "want": "osi-Java-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pa",
+      "want": "pa-Guru-IN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pbs",
+      "want": "pbs-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "peo",
+      "want": "peo-Xpeo-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "pid",
+      "want": "pid-Latn-VE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "plg",
+      "want": "plg-Latn-AR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "png",
+      "want": "png-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ppe",
+      "want": "ppe-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "psq",
+      "want": "psq-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "puy",
+      "want": "puy-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "quv",
+      "want": "quv-Latn-GT"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "qya",
+      "want": "qya-Latn-001"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ren",
+      "want": "ren-Latn-VN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "rmg",
+      "want": "rmg-Latn-NO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "rpn",
+      "want": "rpn-Latn-VU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "rxw",
+      "want": "rxw-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sbn",
+      "want": "sbn-Arab-PK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sdf",
+      "want": "sdf-Arab-IQ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sez",
+      "want": "sez-Latn-MM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "shq",
+      "want": "shq-Latn-ZM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sje",
+      "want": "sje-Latn-SE"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sld",
+      "want": "sld-Latn-BF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "smz",
+      "want": "smz-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sor",
+      "want": "sor-Latn-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "sre",
+      "want": "sre-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ssu",
+      "want": "ssu-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "suj",
+      "want": "suj-Latn-TZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "swy",
+      "want": "swy-Latn-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tae",
+      "want": "tae-Latn-BR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tbv",
+      "want": "tbv-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tdl",
+      "want": "tdl-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tfi",
+      "want": "tfi-Latn-BJ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "thp",
+      "want": "thp-Latn-CA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tjo",
+      "want": "tjo-Arab-DZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tlp",
+      "want": "tlp-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tng",
+      "want": "tng-Latn-TD"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tow",
+      "want": "tow-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tre",
+      "want": "tre-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tsw",
+      "want": "tsw-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tuj",
+      "want": "tuj-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "two",
+      "want": "two-Latn-BW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "tyv",
+      "want": "tyv-Cyrl-RU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "uhn",
+      "want": "uhn-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ump",
+      "want": "ump-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "urw",
+      "want": "urw-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "vao",
+      "want": "vao-Latn-VU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "vkz",
+      "want": "vkz-Latn-NG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "vto",
+      "want": "vto-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "wbi",
+      "want": "wbi-Latn-TZ"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "wgg",
+      "want": "wgg-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "wli",
+      "want": "wli-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "wnu",
+      "want": "wnu-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "wsa",
+      "want": "wsa-Latn-ID"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "wyn",
+      "want": "wyn-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "xdk",
+      "want": "xdk-Latn-AU"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "xkj",
+      "want": "xkj-Arab-IR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "xmw",
+      "want": "xmw-Latn-MG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "xpk",
+      "want": "xpk-Latn-BR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "xsy",
+      "want": "xsy-Latn-TW"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "xwa",
+      "want": "xwa-Latn-BR"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "yal",
+      "want": "yal-Latn-GN"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "yee",
+      "want": "yee-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "ykm",
+      "want": "ykm-Latn-PG"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "yok",
+      "want": "yok-Latn-US"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "yup",
+      "want": "yup-Latn-CO"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zao",
+      "want": "zao-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zhw",
+      "want": "zhw-Latn-CM"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zmn",
+      "want": "zmn-Latn-GA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zpl",
+      "want": "zpl-Latn-MX"
+    },
+    {
+      "kind": "maximize",
+      "scope": "key",
+      "locale": "zu",
+      "want": "zu-Latn-ZA"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en-US",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-US",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-US",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en-Latn",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-Latn",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-Latn",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en-Latn-US",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-Latn-US",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-Latn-US",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "zh",
+      "want": "zh-Hans-CN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh",
+      "favor": "region",
+      "want": "zh"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh",
+      "favor": "script",
+      "want": "zh"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "zh-TW",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-TW",
+      "favor": "region",
+      "want": "zh-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-TW",
+      "favor": "script",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "zh-Hant",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-Hant",
+      "favor": "region",
+      "want": "zh-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-Hant",
+      "favor": "script",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "zh-Hant-TW",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-Hant-TW",
+      "favor": "region",
+      "want": "zh-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-Hant-TW",
+      "favor": "script",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "zh-Hans",
+      "want": "zh-Hans-CN"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-Hans",
+      "favor": "region",
+      "want": "zh"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-Hans",
+      "favor": "script",
+      "want": "zh"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "zh-HK",
+      "want": "zh-Hant-HK"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-HK",
+      "favor": "region",
+      "want": "zh-HK"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "zh-HK",
+      "favor": "script",
+      "want": "zh-HK"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "sr-ME",
+      "want": "sr-Latn-ME"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "sr-ME",
+      "favor": "region",
+      "want": "sr-ME"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "sr-ME",
+      "favor": "script",
+      "want": "sr-ME"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "de-Latn-DE",
+      "want": "de-Latn-DE"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "de-Latn-DE",
+      "favor": "region",
+      "want": "de"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "de-Latn-DE",
+      "favor": "script",
+      "want": "de"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "und",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "und-TW",
+      "want": "zh-Hant-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-TW",
+      "favor": "region",
+      "want": "zh-TW"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-TW",
+      "favor": "script",
+      "want": "zh-Hant"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "und-Arab-AF",
+      "want": "fa-Arab-AF"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-Arab-AF",
+      "favor": "region",
+      "want": "fa-AF"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-Arab-AF",
+      "favor": "script",
+      "want": "fa-AF"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "und-Latn-US",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-Latn-US",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-Latn-US",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en-ZZ",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-ZZ",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-ZZ",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en-Latn-ZZ",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-Latn-ZZ",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-Latn-ZZ",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "EN-us",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "EN-us",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "EN-us",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en_US",
+      "want": "en-Latn-US"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en_US",
+      "favor": "region",
+      "want": "en"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en_US",
+      "favor": "script",
+      "want": "en"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "abq-TR",
+      "want": "abq-Latn-TR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "abq-TR",
+      "favor": "region",
+      "want": "abq-TR"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "abq-TR",
+      "favor": "script",
+      "want": "abq-Latn"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "xx",
+      "want": null
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "xx",
+      "favor": "region",
+      "want": null
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "xx",
+      "favor": "script",
+      "want": null
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "xx-YY",
+      "want": null
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "xx-YY",
+      "favor": "region",
+      "want": null
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "xx-YY",
+      "favor": "script",
+      "want": null
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "xx-Latn",
+      "want": null
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "xx-Latn",
+      "favor": "region",
+      "want": null
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "xx-Latn",
+      "favor": "script",
+      "want": null
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "es-419",
+      "want": "es-Latn-419"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "es-419",
+      "favor": "region",
+      "want": "es-419"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "es-419",
+      "favor": "script",
+      "want": "es-419"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "en-001",
+      "want": "en-Latn-001"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-001",
+      "favor": "region",
+      "want": "en-001"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "en-001",
+      "favor": "script",
+      "want": "en-001"
+    },
+    {
+      "kind": "maximize",
+      "scope": "probe",
+      "locale": "und-419",
+      "want": "es-Latn-419"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-419",
+      "favor": "region",
+      "want": "es-419"
+    },
+    {
+      "kind": "minimize",
+      "scope": "probe",
+      "locale": "und-419",
+      "favor": "script",
+      "want": "es-419"
+    }
+  ]
+}

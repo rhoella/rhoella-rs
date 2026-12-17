@@ -297,6 +297,238 @@ pub fn measurement_data(locale: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
+#[derive(Default, Clone)]
+struct AliasFields {
+    l: Vec<String>,
+    s: Vec<String>,
+    r: Vec<String>,
+    v: Vec<String>,
+}
+
+fn alias_field_mut<'a>(fields: &'a mut AliasFields, name: &str) -> &'a mut Vec<String> {
+    match name {
+        "l" => &mut fields.l,
+        "s" => &mut fields.s,
+        "r" => &mut fields.r,
+        _ => &mut fields.v,
+    }
+}
+
+fn alias_field<'a>(fields: &'a AliasFields, name: &str) -> &'a Vec<String> {
+    match name {
+        "l" => &fields.l,
+        "s" => &fields.s,
+        "r" => &fields.r,
+        _ => &fields.v,
+    }
+}
+
+fn alias_rule_field<'a>(rule: &'a Value, side: &str, name: &str) -> Vec<&'a str> {
+    rule[side][name]
+        .as_array()
+        .map(|values| values.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default()
+}
+
+fn alias_rule_matches(rule: &Value, fields: &AliasFields) -> bool {
+    ["l", "s", "r", "v"].iter().all(|field| {
+        alias_rule_field(rule, "type", field)
+            .iter()
+            .all(|value| alias_field(fields, field).iter().any(|have| have == value))
+    })
+}
+
+fn alias_apply_rule(
+    rule: &Value,
+    fields: &mut AliasFields,
+    likely: &serde_json::Map<String, Value>,
+) {
+    for field in ["l", "s", "v"] {
+        let type_values = alias_rule_field(rule, "type", field);
+        let repl_values = alias_rule_field(rule, "repl", field);
+        if !type_values.is_empty() {
+            let mut next: Vec<String> = alias_field(fields, field)
+                .iter()
+                .filter(|value| !type_values.contains(&value.as_str()))
+                .cloned()
+                .collect();
+            for replacement in &repl_values {
+                if !next.iter().any(|value| value == replacement) {
+                    next.push((*replacement).to_string());
+                }
+            }
+            *alias_field_mut(fields, field) = next;
+        } else if alias_field(fields, field).is_empty() && !repl_values.is_empty() {
+            *alias_field_mut(fields, field) = repl_values.iter().map(|s| (*s).to_string()).collect();
+        }
+    }
+    let type_regions = alias_rule_field(rule, "type", "r");
+    let repl_regions = alias_rule_field(rule, "repl", "r");
+    let mut candidates: Vec<String> = if !type_regions.is_empty() {
+        let mut next: Vec<String> = fields
+            .r
+            .iter()
+            .filter(|value| !type_regions.contains(&value.as_str()))
+            .cloned()
+            .collect();
+        for replacement in &repl_regions {
+            if !next.iter().any(|value| value == replacement) {
+                next.push((*replacement).to_string());
+            }
+        }
+        next
+    } else if fields.r.is_empty() && !repl_regions.is_empty() {
+        repl_regions.iter().map(|s| (*s).to_string()).collect()
+    } else {
+        fields.r.clone()
+    };
+    if candidates.len() > 1 {
+        let chosen = alias_territory_exception(&candidates, fields, likely);
+        candidates = vec![chosen];
+    }
+    fields.r = candidates;
+}
+
+fn alias_territory_exception(
+    candidates: &[String],
+    fields: &AliasFields,
+    likely: &serde_json::Map<String, Value>,
+) -> String {
+    let Some(language) = fields.l.first() else {
+        return candidates[0].clone();
+    };
+    let key = match fields.s.first() {
+        Some(script) => format!("{language}-{script}"),
+        None => language.clone(),
+    };
+    let resolved = likely
+        .get(&key)
+        .and_then(Value::as_str)
+        .or_else(|| likely.get(language).and_then(Value::as_str));
+    if let Some(resolved) = resolved {
+        if let Some(region) = resolved.split('-').nth(2) {
+            if candidates.iter().any(|candidate| candidate == region) {
+                return region.to_string();
+            }
+        }
+    }
+    candidates[0].clone()
+}
+
+fn alias_script_subtag(part: &str) -> bool {
+    part.len() == 4 && part.chars().all(|c| c.is_ascii_alphabetic())
+}
+
+fn alias_region_subtag(part: &str) -> bool {
+    (part.len() == 2 && part.chars().all(|c| c.is_ascii_alphabetic()))
+        || (part.len() == 3 && part.chars().all(|c| c.is_ascii_digit()))
+}
+
+fn alias_title_case(part: &str) -> String {
+    let lower = part.to_ascii_lowercase();
+    let mut chars = lower.chars();
+    match chars.next() {
+        Some(first) => format!("{}{}", first.to_ascii_uppercase(), chars.as_str()),
+        None => String::new(),
+    }
+}
+
+fn canonical_fields(id: &str) -> Option<AliasFields> {
+    if id.is_empty() {
+        return None;
+    }
+    let parts: Vec<&str> = id.split('-').collect();
+    let mut fields = AliasFields::default();
+    let mut index = 0usize;
+    if parts[0].eq_ignore_ascii_case("root") {
+        fields.l.push(parts[0].to_string());
+        index = 1;
+    } else if alias_script_subtag(parts[0]) {
+        index = 0;
+    } else {
+        fields.l.push(parts[0].to_ascii_lowercase());
+        index = 1;
+    }
+    for part in &parts[index..] {
+        if fields.s.is_empty() && alias_script_subtag(part) {
+            fields.s.push(alias_title_case(part));
+        } else if fields.r.is_empty() && alias_region_subtag(part) {
+            fields.r.push(part.to_ascii_uppercase());
+        } else {
+            fields.v.push(part.to_ascii_lowercase());
+        }
+    }
+    fields.v.sort();
+    fields.v.dedup();
+    if fields.l.len() == 1 && fields.l[0] == "und" {
+        fields.l.clear();
+    }
+    Some(fields)
+}
+
+fn canonical_id(fields: &AliasFields) -> String {
+    let mut parts = vec![fields
+        .l
+        .first()
+        .cloned()
+        .unwrap_or_else(|| "und".to_string())];
+    if let Some(script) = fields.s.first() {
+        parts.push(script.clone());
+    }
+    if let Some(region) = fields.r.first() {
+        parts.push(region.clone());
+    }
+    let mut variants = fields.v.clone();
+    variants.sort();
+    parts.extend(variants);
+    parts.join("-")
+}
+
+/// The canonicalized locale id (rhoella/rhoella#215): TR35 Annex C — the
+/// syntax canonicalization, the BCP47 legacy-rule replacement, the ordered
+/// Alias Rules loop and the Territory Exception (a multi-replacement
+/// territory resolves via the language's likely territory, else the first).
+/// The plain language-script-region-variants id; extensions are out of
+/// scope.
+pub fn canonical_locale(locale: &str) -> Result<String, FluentError> {
+    let raw = locale.replace('_', "-");
+    let mut guard = state();
+    ensure_artifact(&mut guard, "locale-aliases.json")?;
+    ensure_artifact(&mut guard, "likely-subtags.json")?;
+    let artifact = guard
+        .artifacts
+        .get("locale-aliases.json")
+        .expect("locale-aliases.json loaded above");
+    if let Some(replacement) = artifact
+        .get("legacy")
+        .and_then(Value::as_object)
+        .and_then(|legacy| legacy.get(&raw.to_ascii_lowercase()))
+        .and_then(Value::as_str)
+    {
+        return Ok(replacement.to_string());
+    }
+    let Some(mut fields) = canonical_fields(&raw) else {
+        return Ok(raw);
+    };
+    let empty = serde_json::Map::new();
+    let likely = guard
+        .artifacts
+        .get("likely-subtags.json")
+        .and_then(|value| value.get("likely_subtags"))
+        .and_then(Value::as_object)
+        .unwrap_or(&empty);
+    let rules = artifact
+        .get("rules")
+        .and_then(Value::as_array)
+        .expect("locale-aliases.json carries rules");
+    for _ in 0..20 {
+        let rule = rules.iter().find(|rule| alias_rule_matches(rule, &fields));
+        let Some(rule) = rule else { break };
+        alias_apply_rule(rule, &mut fields, likely);
+    }
+    Ok(canonical_id(&fields))
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

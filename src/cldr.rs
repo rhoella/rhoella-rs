@@ -499,6 +499,66 @@ fn unit_preference_usage<'a>(
     usages.get("default")
 }
 
+/// The CLDR parent of a locale (rhoella/rhoella#206): the explicit
+/// parentLocale override when the package carries one (en-AU -> en-001,
+/// zh-Hant-MO -> zh-Hant-HK, hi-Latn -> en-IN), else the nonlikelyScript
+/// rule (a lang-script locale whose script is not the language's likely
+/// script has the root parent und), else the default truncation (the last
+/// subtag removed; a single-subtag locale's parent is und). Always a
+/// string.
+pub fn parent_locale(locale: &str) -> Result<String, FluentError> {
+    let mut guard = state();
+    let artifact = ensure_artifact(&mut guard, "parent-locales.json")?;
+    let id = locale.replace('_', "-");
+    if let Some(parent) = artifact
+        .get("parent_locales")
+        .and_then(Value::as_object)
+        .and_then(|parents| parents.get(&id))
+        .and_then(Value::as_str)
+    {
+        return Ok(parent.to_string());
+    }
+    let root = artifact
+        .get("nonlikely_script")
+        .and_then(Value::as_str)
+        .expect("parent-locales.json carries nonlikely_script");
+    let parts: Vec<&str> = id.split('-').collect();
+    if parts.len() == 2
+        && parts[1].len() == 4
+        && parts[1].chars().all(|c| c.is_ascii_alphabetic())
+    {
+        if let Some(likely) = artifact
+            .get("likely_scripts")
+            .and_then(Value::as_object)
+            .and_then(|scripts| scripts.get(parts[0]))
+            .and_then(Value::as_str)
+        {
+            if !likely.eq_ignore_ascii_case(parts[1]) {
+                return Ok(root.to_string());
+            }
+        }
+    }
+    if parts.len() <= 1 {
+        return Ok(root.to_string());
+    }
+    Ok(parts[..parts.len() - 1].join("-"))
+}
+
+/// The collation-component parent override of a locale
+/// (rhoella/rhoella#206): yue -> zh-Hant, yue-CN -> zh-Hans, ... None
+/// when the locale has no override.
+pub fn collation_parent(locale: &str) -> Result<Option<String>, FluentError> {
+    let mut guard = state();
+    let artifact = ensure_artifact(&mut guard, "parent-locales.json")?;
+    let id = locale.replace('_', "-");
+    Ok(artifact
+        .get("collations")
+        .and_then(Value::as_object)
+        .and_then(|table| table.get(&id))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
 /// The calendar ids the package bakes (rhoella/rhoella#169):
 /// gregorian plus the sixteen non-gregorian CLDR calendars.
 pub const CALENDARS: [&str; 17] = [

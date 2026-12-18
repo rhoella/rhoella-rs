@@ -982,6 +982,63 @@ pub fn person_list_gender(locale: &str) -> Result<Option<String>, FluentError> {
         .map(str::to_string))
 }
 
+/// The annotation locale keys from the manifest: the
+/// annotations/<locale>.json artifacts (the family manifest excluded).
+fn annotation_locale_keys(state: &mut State) -> Result<Vec<String>, FluentError> {
+    let manifest = manifest(state)?;
+    let mut keys: Vec<String> = manifest
+        .artifacts
+        .keys()
+        .filter_map(|path| path.strip_prefix("annotations/"))
+        .filter_map(|rest| rest.strip_suffix(".json"))
+        .filter(|key| *key != "manifest")
+        .map(str::to_string)
+        .collect();
+    keys.sort();
+    Ok(keys)
+}
+
+/// The emoji annotation record for one emoji (rhoella/rhoella#239): the
+/// {"default": [keywords...], "tts": [name]} record for the emoji — the
+/// locale's own annotation map first, then its parent subtag maps
+/// (en-AU -> en); None when no candidate carries the key.
+pub fn emoji_annotation(emoji: &str, locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    let keys = annotation_locale_keys(&mut guard)?;
+    let normalized = locale.replace('_', "-");
+    let mut parts: Vec<&str> = normalized.split('-').collect();
+    while !parts.is_empty() {
+        let candidate = parts.join("-");
+        if keys.iter().any(|key| key == &candidate) {
+            let path = format!("annotations/{candidate}.json");
+            let artifact = ensure_artifact(&mut guard, &path)?;
+            let map = artifact
+                .get("annotations")
+                .and_then(Value::as_object)
+                .expect("annotations/<locale>.json carries annotations");
+            if let Some(record) = map.get(emoji) {
+                return Ok(Some(record.clone()));
+            }
+        }
+        parts.pop();
+    }
+    Ok(None)
+}
+
+/// The emoji annotation map for a locale (rhoella/rhoella#239): the
+/// locale's annotations/<locale>.json map through the subtag ladder —
+/// the 78 baked CLDR annotation locales (some partial override maps).
+/// None for a locale the package lacks.
+pub fn emoji_annotations(locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    let keys = annotation_locale_keys(&mut guard)?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = ensure_artifact(&mut guard, &format!("annotations/{key}.json"))?;
+    Ok(artifact.get("annotations").cloned())
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

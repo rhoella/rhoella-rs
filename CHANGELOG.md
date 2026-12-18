@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.43](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.43) — 2026-12-18
+
+The Windows time zone mapping (rhoella/rhoella#224): `cldr_data::windows_zone(windows_id, territory)` returns the IANA time zone ids for the territory — the zone's territory entry when present (`Eastern Standard Time` / `CA` → `America/Toronto`, `America/Iqaluit`; `US` → `America/New_York`, `America/Detroit`, …), else the `001` default (`Eastern Standard Time` → `America/New_York`); `None` for an unknown Windows zone name. `cldr_data::windows_zones()` returns the whole 142-zone registry (505 territory entries), and `cldr_data::windows_zone_name(iana_id)` the reverse — the Windows zone name for an IANA id (`America/New_York` → `Eastern Standard Time`; `None` unknown). Fixture to rhoella-cldr v0.2.30; the 1,102-case oracle pins the surface.
+
 ## [v0.3.42](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.42) — 2026-12-18
 
 The territory containment (rhoella/rhoella#221): `cldr_data::territory_containment(code)` returns the container record — `contains`, the `grouping` / `deprecated` status child lists and `is_grouping` on the six grouping containers (`003`, `202`, `419`, `EU`, `EZ`, `UN`) — from the 35-container hierarchy (`001` World → `019 002 150 142 009`; `021` Northern America → `BM CA GL PM US`); `cldr_data::territory_contains(code)` returns its `contains` list; `cldr_data::territory_containers(code)` the inverse — the containers whose `contains` lists include the code, sorted (`US` → `021`, `UN`; `005` → `019`, `419`). Fixture to rhoella-cldr v0.2.29; the 371-case oracle pins the surface.

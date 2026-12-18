@@ -3663,6 +3663,7 @@ pub mod cldr_data {
         numbering_system, numbering_systems,
         default_numbering_system, other_numbering_systems,
         territory_containment, territory_contains, territory_containers,
+        windows_zone, windows_zones, windows_zone_name,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3887,6 +3888,28 @@ pub fn territory_contains(code: &str) -> Result<Option<serde_json::Value>, Fluen
 /// container carries.
 pub fn territory_containers(code: &str) -> Result<Vec<String>, FluentError> {
     cldr::territory_containers(code)
+}
+
+/// The Windows time zone mapping for a Windows zone id (rhoella/rhoella#224):
+/// the IANA time zone ids for the territory — the territory's entry when
+/// present, else the 001 default. None for an unknown Windows zone name.
+pub fn windows_zone(
+    windows_id: &str,
+    territory: &str,
+) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::windows_zone(windows_id, territory)
+}
+
+/// The whole Windows time zone mapping registry (rhoella/rhoella#224):
+/// Windows zone name -> {territory -> [IANA ids]} over the 142 zones.
+pub fn windows_zones() -> Result<serde_json::Value, FluentError> {
+    cldr::windows_zones()
+}
+
+/// The Windows zone name of an IANA time zone id (rhoella/rhoella#224): the
+/// reverse of the mapping. None for an unknown IANA id.
+pub fn windows_zone_name(iana_id: &str) -> Result<Option<String>, FluentError> {
+    cldr::windows_zone_name(iana_id)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

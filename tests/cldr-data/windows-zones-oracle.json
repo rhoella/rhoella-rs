@@ -1,0 +1,9297 @@
+{
+  "cldr_release": "49.0.0",
+  "zones": {
+    "AUS Central Standard Time": {
+      "001": [
+        "Australia/Darwin"
+      ],
+      "AU": [
+        "Australia/Darwin"
+      ]
+    },
+    "AUS Eastern Standard Time": {
+      "001": [
+        "Australia/Sydney"
+      ],
+      "AU": [
+        "Australia/Sydney",
+        "Australia/Melbourne"
+      ]
+    },
+    "Afghanistan Standard Time": {
+      "001": [
+        "Asia/Kabul"
+      ],
+      "AF": [
+        "Asia/Kabul"
+      ]
+    },
+    "Alaskan Standard Time": {
+      "001": [
+        "America/Anchorage"
+      ],
+      "US": [
+        "America/Anchorage",
+        "America/Juneau",
+        "America/Metlakatla",
+        "America/Nome",
+        "America/Sitka",
+        "America/Yakutat"
+      ]
+    },
+    "Alberta Standard Time": {
+      "001": [
+        "America/Edmonton"
+      ],
+      "CA": [
+        "America/Edmonton",
+        "America/Inuvik"
+      ]
+    },
+    "Aleutian Standard Time": {
+      "001": [
+        "America/Adak"
+      ],
+      "US": [
+        "America/Adak"
+      ]
+    },
+    "Altai Standard Time": {
+      "001": [
+        "Asia/Barnaul"
+      ],
+      "RU": [
+        "Asia/Barnaul"
+      ]
+    },
+    "Arab Standard Time": {
+      "001": [
+        "Asia/Riyadh"
+      ],
+      "BH": [
+        "Asia/Bahrain"
+      ],
+      "KW": [
+        "Asia/Kuwait"
+      ],
+      "QA": [
+        "Asia/Qatar"
+      ],
+      "SA": [
+        "Asia/Riyadh"
+      ],
+      "YE": [
+        "Asia/Aden"
+      ]
+    },
+    "Arabian Standard Time": {
+      "001": [
+        "Asia/Dubai"
+      ],
+      "AE": [
+        "Asia/Dubai"
+      ],
+      "OM": [
+        "Asia/Muscat"
+      ],
+      "ZZ": [
+        "Etc/GMT-4"
+      ]
+    },
+    "Arabic Standard Time": {
+      "001": [
+        "Asia/Baghdad"
+      ],
+      "IQ": [
+        "Asia/Baghdad"
+      ]
+    },
+    "Argentina Standard Time": {
+      "001": [
+        "America/Buenos_Aires"
+      ],
+      "AR": [
+        "America/Buenos_Aires",
+        "America/Argentina/La_Rioja",
+        "America/Argentina/Rio_Gallegos",
+        "America/Argentina/Salta",
+        "America/Argentina/San_Juan",
+        "America/Argentina/San_Luis",
+        "America/Argentina/Tucuman",
+        "America/Argentina/Ushuaia",
+        "America/Catamarca",
+        "America/Cordoba",
+        "America/Jujuy",
+        "America/Mendoza"
+      ]
+    },
+    "Astrakhan Standard Time": {
+      "001": [
+        "Europe/Astrakhan"
+      ],
+      "RU": [
+        "Europe/Astrakhan",
+        "Europe/Ulyanovsk"
+      ]
+    },
+    "Atlantic Standard Time": {
+      "001": [
+        "America/Halifax"
+      ],
+      "BM": [
+        "Atlantic/Bermuda"
+      ],
+      "CA": [
+        "America/Halifax",
+        "America/Glace_Bay",
+        "America/Goose_Bay",
+        "America/Moncton"
+      ],
+      "GL": [
+        "America/Thule"
+      ]
+    },
+    "Aus Central W. Standard Time": {
+      "001": [
+        "Australia/Eucla"
+      ],
+      "AU": [
+        "Australia/Eucla"
+      ]
+    },
+    "Azerbaijan Standard Time": {
+      "001": [
+        "Asia/Baku"
+      ],
+      "AZ": [
+        "Asia/Baku"
+      ]
+    },
+    "Azores Standard Time": {
+      "001": [
+        "Atlantic/Azores"
+      ],
+      "GL": [
+        "America/Scoresbysund"
+      ],
+      "PT": [
+        "Atlantic/Azores"
+      ]
+    },
+    "Bahia Standard Time": {
+      "001": [
+        "America/Bahia"
+      ],
+      "BR": [
+        "America/Bahia"
+      ]
+    },
+    "Bangladesh Standard Time": {
+      "001": [
+        "Asia/Dhaka"
+      ],
+      "BD": [
+        "Asia/Dhaka"
+      ],
+      "BT": [
+        "Asia/Thimphu"
+      ]
+    },
+    "Belarus Standard Time": {
+      "001": [
+        "Europe/Minsk"
+      ],
+      "BY": [
+        "Europe/Minsk"
+      ]
+    },
+    "Bougainville Standard Time": {
+      "001": [
+        "Pacific/Bougainville"
+      ],
+      "PG": [
+        "Pacific/Bougainville"
+      ]
+    },
+    "British Columbia Standard Time": {
+      "001": [
+        "America/Vancouver"
+      ],
+      "CA": [
+        "America/Vancouver"
+      ]
+    },
+    "Canada Central Standard Time": {
+      "001": [
+        "America/Regina"
+      ],
+      "CA": [
+        "America/Regina",
+        "America/Swift_Current"
+      ]
+    },
+    "Cape Verde Standard Time": {
+      "001": [
+        "Atlantic/Cape_Verde"
+      ],
+      "CV": [
+        "Atlantic/Cape_Verde"
+      ],
+      "ZZ": [
+        "Etc/GMT+1"
+      ]
+    },
+    "Caucasus Standard Time": {
+      "001": [
+        "Asia/Yerevan"
+      ],
+      "AM": [
+        "Asia/Yerevan"
+      ]
+    },
+    "Cen. Australia Standard Time": {
+      "001": [
+        "Australia/Adelaide"
+      ],
+      "AU": [
+        "Australia/Adelaide",
+        "Australia/Broken_Hill"
+      ]
+    },
+    "Central America Standard Time": {
+      "001": [
+        "America/Guatemala"
+      ],
+      "BZ": [
+        "America/Belize"
+      ],
+      "CR": [
+        "America/Costa_Rica"
+      ],
+      "EC": [
+        "Pacific/Galapagos"
+      ],
+      "GT": [
+        "America/Guatemala"
+      ],
+      "HN": [
+        "America/Tegucigalpa"
+      ],
+      "NI": [
+        "America/Managua"
+      ],
+      "SV": [
+        "America/El_Salvador"
+      ],
+      "ZZ": [
+        "Etc/GMT+6"
+      ]
+    },
+    "Central Asia Standard Time": {
+      "001": [
+        "Asia/Bishkek"
+      ],
+      "AQ": [
+        "Antarctica/Vostok"
+      ],
+      "CN": [
+        "Asia/Urumqi"
+      ],
+      "IO": [
+        "Indian/Chagos"
+      ],
+      "KG": [
+        "Asia/Bishkek"
+      ],
+      "ZZ": [
+        "Etc/GMT-6"
+      ]
+    },
+    "Central Brazilian Standard Time": {
+      "001": [
+        "America/Cuiaba"
+      ],
+      "BR": [
+        "America/Cuiaba",
+        "America/Campo_Grande"
+      ]
+    },
+    "Central Europe Standard Time": {
+      "001": [
+        "Europe/Budapest"
+      ],
+      "AL": [
+        "Europe/Tirane"
+      ],
+      "CZ": [
+        "Europe/Prague"
+      ],
+      "HU": [
+        "Europe/Budapest"
+      ],
+      "ME": [
+        "Europe/Podgorica"
+      ],
+      "RS": [
+        "Europe/Belgrade"
+      ],
+      "SI": [
+        "Europe/Ljubljana"
+      ],
+      "SK": [
+        "Europe/Bratislava"
+      ]
+    },
+    "Central European Standard Time": {
+      "001": [
+        "Europe/Warsaw"
+      ],
+      "BA": [
+        "Europe/Sarajevo"
+      ],
+      "HR": [
+        "Europe/Zagreb"
+      ],
+      "MK": [
+        "Europe/Skopje"
+      ],
+      "PL": [
+        "Europe/Warsaw"
+      ]
+    },
+    "Central Pacific Standard Time": {
+      "001": [
+        "Pacific/Guadalcanal"
+      ],
+      "AQ": [
+        "Antarctica/Casey"
+      ],
+      "FM": [
+        "Pacific/Ponape",
+        "Pacific/Kosrae"
+      ],
+      "NC": [
+        "Pacific/Noumea"
+      ],
+      "SB": [
+        "Pacific/Guadalcanal"
+      ],
+      "VU": [
+        "Pacific/Efate"
+      ],
+      "ZZ": [
+        "Etc/GMT-11"
+      ]
+    },
+    "Central Standard Time": {
+      "001": [
+        "America/Chicago"
+      ],
+      "CA": [
+        "America/Rankin_Inlet",
+        "America/Resolute"
+      ],
+      "MX": [
+        "America/Matamoros",
+        "America/Ojinaga"
+      ],
+      "US": [
+        "America/Chicago",
+        "America/Indiana/Knox",
+        "America/Indiana/Tell_City",
+        "America/Menominee",
+        "America/North_Dakota/Beulah",
+        "America/North_Dakota/Center",
+        "America/North_Dakota/New_Salem"
+      ]
+    },
+    "Central Standard Time (Mexico)": {
+      "001": [
+        "America/Mexico_City"
+      ],
+      "MX": [
+        "America/Mexico_City",
+        "America/Bahia_Banderas",
+        "America/Merida",
+        "America/Monterrey",
+        "America/Chihuahua"
+      ]
+    },
+    "Chatham Islands Standard Time": {
+      "001": [
+        "Pacific/Chatham"
+      ],
+      "NZ": [
+        "Pacific/Chatham"
+      ]
+    },
+    "China Standard Time": {
+      "001": [
+        "Asia/Shanghai"
+      ],
+      "CN": [
+        "Asia/Shanghai"
+      ],
+      "HK": [
+        "Asia/Hong_Kong"
+      ],
+      "MO": [
+        "Asia/Macau"
+      ]
+    },
+    "Cuba Standard Time": {
+      "001": [
+        "America/Havana"
+      ],
+      "CU": [
+        "America/Havana"
+      ]
+    },
+    "Dateline Standard Time": {
+      "001": [
+        "Etc/GMT+12"
+      ],
+      "ZZ": [
+        "Etc/GMT+12"
+      ]
+    },
+    "E. Africa Standard Time": {
+      "001": [
+        "Africa/Nairobi"
+      ],
+      "AQ": [
+        "Antarctica/Syowa"
+      ],
+      "DJ": [
+        "Africa/Djibouti"
+      ],
+      "ER": [
+        "Africa/Asmera"
+      ],
+      "ET": [
+        "Africa/Addis_Ababa"
+      ],
+      "KE": [
+        "Africa/Nairobi"
+      ],
+      "KM": [
+        "Indian/Comoro"
+      ],
+      "MG": [
+        "Indian/Antananarivo"
+      ],
+      "SO": [
+        "Africa/Mogadishu"
+      ],
+      "TZ": [
+        "Africa/Dar_es_Salaam"
+      ],
+      "UG": [
+        "Africa/Kampala"
+      ],
+      "YT": [
+        "Indian/Mayotte"
+      ],
+      "ZZ": [
+        "Etc/GMT-3"
+      ]
+    },
+    "E. Australia Standard Time": {
+      "001": [
+        "Australia/Brisbane"
+      ],
+      "AU": [
+        "Australia/Brisbane",
+        "Australia/Lindeman"
+      ]
+    },
+    "E. Europe Standard Time": {
+      "001": [
+        "Europe/Chisinau"
+      ],
+      "MD": [
+        "Europe/Chisinau"
+      ]
+    },
+    "E. South America Standard Time": {
+      "001": [
+        "America/Sao_Paulo"
+      ],
+      "BR": [
+        "America/Sao_Paulo"
+      ]
+    },
+    "Easter Island Standard Time": {
+      "001": [
+        "Pacific/Easter"
+      ],
+      "CL": [
+        "Pacific/Easter"
+      ]
+    },
+    "Eastern Standard Time": {
+      "001": [
+        "America/New_York"
+      ],
+      "BS": [
+        "America/Nassau"
+      ],
+      "CA": [
+        "America/Toronto",
+        "America/Iqaluit"
+      ],
+      "US": [
+        "America/New_York",
+        "America/Detroit",
+        "America/Indiana/Petersburg",
+        "America/Indiana/Vincennes",
+        "America/Indiana/Winamac",
+        "America/Kentucky/Monticello",
+        "America/Louisville"
+      ]
+    },
+    "Eastern Standard Time (Mexico)": {
+      "001": [
+        "America/Cancun"
+      ],
+      "MX": [
+        "America/Cancun"
+      ]
+    },
+    "Egypt Standard Time": {
+      "001": [
+        "Africa/Cairo"
+      ],
+      "EG": [
+        "Africa/Cairo"
+      ]
+    },
+    "Ekaterinburg Standard Time": {
+      "001": [
+        "Asia/Yekaterinburg"
+      ],
+      "RU": [
+        "Asia/Yekaterinburg"
+      ]
+    },
+    "FLE Standard Time": {
+      "001": [
+        "Europe/Kiev"
+      ],
+      "AX": [
+        "Europe/Mariehamn"
+      ],
+      "BG": [
+        "Europe/Sofia"
+      ],
+      "EE": [
+        "Europe/Tallinn"
+      ],
+      "FI": [
+        "Europe/Helsinki"
+      ],
+      "LT": [
+        "Europe/Vilnius"
+      ],
+      "LV": [
+        "Europe/Riga"
+      ],
+      "UA": [
+        "Europe/Kiev"
+      ]
+    },
+    "Fiji Standard Time": {
+      "001": [
+        "Pacific/Fiji"
+      ],
+      "FJ": [
+        "Pacific/Fiji"
+      ]
+    },
+    "GMT Standard Time": {
+      "001": [
+        "Europe/London"
+      ],
+      "ES": [
+        "Atlantic/Canary"
+      ],
+      "FO": [
+        "Atlantic/Faeroe"
+      ],
+      "GB": [
+        "Europe/London"
+      ],
+      "GG": [
+        "Europe/Guernsey"
+      ],
+      "IE": [
+        "Europe/Dublin"
+      ],
+      "IM": [
+        "Europe/Isle_of_Man"
+      ],
+      "JE": [
+        "Europe/Jersey"
+      ],
+      "PT": [
+        "Europe/Lisbon",
+        "Atlantic/Madeira"
+      ]
+    },
+    "GTB Standard Time": {
+      "001": [
+        "Europe/Bucharest"
+      ],
+      "CY": [
+        "Asia/Nicosia",
+        "Asia/Famagusta"
+      ],
+      "GR": [
+        "Europe/Athens"
+      ],
+      "RO": [
+        "Europe/Bucharest"
+      ]
+    },
+    "Georgian Standard Time": {
+      "001": [
+        "Asia/Tbilisi"
+      ],
+      "GE": [
+        "Asia/Tbilisi"
+      ]
+    },
+    "Greenland Standard Time": {
+      "001": [
+        "America/Godthab"
+      ],
+      "GL": [
+        "America/Godthab"
+      ]
+    },
+    "Greenwich Standard Time": {
+      "001": [
+        "Atlantic/Reykjavik"
+      ],
+      "BF": [
+        "Africa/Ouagadougou"
+      ],
+      "CI": [
+        "Africa/Abidjan"
+      ],
+      "GH": [
+        "Africa/Accra"
+      ],
+      "GL": [
+        "America/Danmarkshavn"
+      ],
+      "GM": [
+        "Africa/Banjul"
+      ],
+      "GN": [
+        "Africa/Conakry"
+      ],
+      "GW": [
+        "Africa/Bissau"
+      ],
+      "IS": [
+        "Atlantic/Reykjavik"
+      ],
+      "LR": [
+        "Africa/Monrovia"
+      ],
+      "ML": [
+        "Africa/Bamako"
+      ],
+      "MR": [
+        "Africa/Nouakchott"
+      ],
+      "SH": [
+        "Atlantic/St_Helena"
+      ],
+      "SL": [
+        "Africa/Freetown"
+      ],
+      "SN": [
+        "Africa/Dakar"
+      ],
+      "TG": [
+        "Africa/Lome"
+      ]
+    },
+    "Haiti Standard Time": {
+      "001": [
+        "America/Port-au-Prince"
+      ],
+      "HT": [
+        "America/Port-au-Prince"
+      ]
+    },
+    "Hawaiian Standard Time": {
+      "001": [
+        "Pacific/Honolulu"
+      ],
+      "CK": [
+        "Pacific/Rarotonga"
+      ],
+      "PF": [
+        "Pacific/Tahiti"
+      ],
+      "US": [
+        "Pacific/Honolulu"
+      ],
+      "ZZ": [
+        "Etc/GMT+10"
+      ]
+    },
+    "India Standard Time": {
+      "001": [
+        "Asia/Calcutta"
+      ],
+      "IN": [
+        "Asia/Calcutta"
+      ]
+    },
+    "Iran Standard Time": {
+      "001": [
+        "Asia/Tehran"
+      ],
+      "IR": [
+        "Asia/Tehran"
+      ]
+    },
+    "Israel Standard Time": {
+      "001": [
+        "Asia/Jerusalem"
+      ],
+      "IL": [
+        "Asia/Jerusalem"
+      ]
+    },
+    "Jordan Standard Time": {
+      "001": [
+        "Asia/Amman"
+      ],
+      "JO": [
+        "Asia/Amman"
+      ]
+    },
+    "Kaliningrad Standard Time": {
+      "001": [
+        "Europe/Kaliningrad"
+      ],
+      "RU": [
+        "Europe/Kaliningrad"
+      ]
+    },
+    "Korea Standard Time": {
+      "001": [
+        "Asia/Seoul"
+      ],
+      "KR": [
+        "Asia/Seoul"
+      ]
+    },
+    "Libya Standard Time": {
+      "001": [
+        "Africa/Tripoli"
+      ],
+      "LY": [
+        "Africa/Tripoli"
+      ]
+    },
+    "Line Islands Standard Time": {
+      "001": [
+        "Pacific/Kiritimati"
+      ],
+      "KI": [
+        "Pacific/Kiritimati"
+      ],
+      "ZZ": [
+        "Etc/GMT-14"
+      ]
+    },
+    "Lord Howe Standard Time": {
+      "001": [
+        "Australia/Lord_Howe"
+      ],
+      "AU": [
+        "Australia/Lord_Howe"
+      ]
+    },
+    "Magadan Standard Time": {
+      "001": [
+        "Asia/Magadan"
+      ],
+      "RU": [
+        "Asia/Magadan"
+      ]
+    },
+    "Magallanes Standard Time": {
+      "001": [
+        "America/Punta_Arenas"
+      ],
+      "CL": [
+        "America/Punta_Arenas",
+        "America/Coyhaique"
+      ]
+    },
+    "Manitoba Standard Time": {
+      "001": [
+        "America/Winnipeg"
+      ],
+      "CA": [
+        "America/Winnipeg"
+      ]
+    },
+    "Marquesas Standard Time": {
+      "001": [
+        "Pacific/Marquesas"
+      ],
+      "PF": [
+        "Pacific/Marquesas"
+      ]
+    },
+    "Mauritius Standard Time": {
+      "001": [
+        "Indian/Mauritius"
+      ],
+      "MU": [
+        "Indian/Mauritius"
+      ],
+      "RE": [
+        "Indian/Reunion"
+      ],
+      "SC": [
+        "Indian/Mahe"
+      ]
+    },
+    "Middle East Standard Time": {
+      "001": [
+        "Asia/Beirut"
+      ],
+      "LB": [
+        "Asia/Beirut"
+      ]
+    },
+    "Montevideo Standard Time": {
+      "001": [
+        "America/Montevideo"
+      ],
+      "UY": [
+        "America/Montevideo"
+      ]
+    },
+    "Morocco Standard Time": {
+      "001": [
+        "Africa/Casablanca"
+      ],
+      "EH": [
+        "Africa/El_Aaiun"
+      ],
+      "MA": [
+        "Africa/Casablanca"
+      ]
+    },
+    "Mountain Standard Time": {
+      "001": [
+        "America/Denver"
+      ],
+      "CA": [
+        "America/Cambridge_Bay"
+      ],
+      "MX": [
+        "America/Ciudad_Juarez"
+      ],
+      "US": [
+        "America/Denver",
+        "America/Boise"
+      ]
+    },
+    "Mountain Standard Time (Mexico)": {
+      "001": [
+        "America/Mazatlan"
+      ],
+      "MX": [
+        "America/Mazatlan"
+      ]
+    },
+    "Myanmar Standard Time": {
+      "001": [
+        "Asia/Rangoon"
+      ],
+      "CC": [
+        "Indian/Cocos"
+      ],
+      "MM": [
+        "Asia/Rangoon"
+      ]
+    },
+    "N. Central Asia Standard Time": {
+      "001": [
+        "Asia/Novosibirsk"
+      ],
+      "RU": [
+        "Asia/Novosibirsk"
+      ]
+    },
+    "Namibia Standard Time": {
+      "001": [
+        "Africa/Windhoek"
+      ],
+      "NA": [
+        "Africa/Windhoek"
+      ]
+    },
+    "Nepal Standard Time": {
+      "001": [
+        "Asia/Katmandu"
+      ],
+      "NP": [
+        "Asia/Katmandu"
+      ]
+    },
+    "New Zealand Standard Time": {
+      "001": [
+        "Pacific/Auckland"
+      ],
+      "AQ": [
+        "Antarctica/McMurdo"
+      ],
+      "NZ": [
+        "Pacific/Auckland"
+      ]
+    },
+    "Newfoundland Standard Time": {
+      "001": [
+        "America/St_Johns"
+      ],
+      "CA": [
+        "America/St_Johns"
+      ]
+    },
+    "Norfolk Standard Time": {
+      "001": [
+        "Pacific/Norfolk"
+      ],
+      "NF": [
+        "Pacific/Norfolk"
+      ]
+    },
+    "North Asia East Standard Time": {
+      "001": [
+        "Asia/Irkutsk"
+      ],
+      "RU": [
+        "Asia/Irkutsk"
+      ]
+    },
+    "North Asia Standard Time": {
+      "001": [
+        "Asia/Krasnoyarsk"
+      ],
+      "RU": [
+        "Asia/Krasnoyarsk",
+        "Asia/Novokuznetsk"
+      ]
+    },
+    "North Korea Standard Time": {
+      "001": [
+        "Asia/Pyongyang"
+      ],
+      "KP": [
+        "Asia/Pyongyang"
+      ]
+    },
+    "Omsk Standard Time": {
+      "001": [
+        "Asia/Omsk"
+      ],
+      "RU": [
+        "Asia/Omsk"
+      ]
+    },
+    "Pacific SA Standard Time": {
+      "001": [
+        "America/Santiago"
+      ],
+      "CL": [
+        "America/Santiago"
+      ]
+    },
+    "Pacific Standard Time": {
+      "001": [
+        "America/Los_Angeles"
+      ],
+      "US": [
+        "America/Los_Angeles"
+      ]
+    },
+    "Pacific Standard Time (Mexico)": {
+      "001": [
+        "America/Tijuana"
+      ],
+      "MX": [
+        "America/Tijuana"
+      ]
+    },
+    "Pakistan Standard Time": {
+      "001": [
+        "Asia/Karachi"
+      ],
+      "PK": [
+        "Asia/Karachi"
+      ]
+    },
+    "Paraguay Standard Time": {
+      "001": [
+        "America/Asuncion"
+      ],
+      "PY": [
+        "America/Asuncion"
+      ]
+    },
+    "Qyzylorda Standard Time": {
+      "001": [
+        "Asia/Qyzylorda"
+      ],
+      "KZ": [
+        "Asia/Qyzylorda"
+      ]
+    },
+    "Romance Standard Time": {
+      "001": [
+        "Europe/Paris"
+      ],
+      "BE": [
+        "Europe/Brussels"
+      ],
+      "DK": [
+        "Europe/Copenhagen"
+      ],
+      "ES": [
+        "Europe/Madrid",
+        "Africa/Ceuta"
+      ],
+      "FR": [
+        "Europe/Paris"
+      ]
+    },
+    "Russia Time Zone 10": {
+      "001": [
+        "Asia/Srednekolymsk"
+      ],
+      "RU": [
+        "Asia/Srednekolymsk"
+      ]
+    },
+    "Russia Time Zone 11": {
+      "001": [
+        "Asia/Kamchatka"
+      ],
+      "RU": [
+        "Asia/Kamchatka",
+        "Asia/Anadyr"
+      ]
+    },
+    "Russia Time Zone 3": {
+      "001": [
+        "Europe/Samara"
+      ],
+      "RU": [
+        "Europe/Samara"
+      ]
+    },
+    "Russian Standard Time": {
+      "001": [
+        "Europe/Moscow"
+      ],
+      "RU": [
+        "Europe/Moscow",
+        "Europe/Kirov"
+      ],
+      "UA": [
+        "Europe/Simferopol"
+      ]
+    },
+    "SA Eastern Standard Time": {
+      "001": [
+        "America/Cayenne"
+      ],
+      "AQ": [
+        "Antarctica/Rothera",
+        "Antarctica/Palmer"
+      ],
+      "BR": [
+        "America/Fortaleza",
+        "America/Belem",
+        "America/Maceio",
+        "America/Recife",
+        "America/Santarem"
+      ],
+      "FK": [
+        "Atlantic/Stanley"
+      ],
+      "GF": [
+        "America/Cayenne"
+      ],
+      "SR": [
+        "America/Paramaribo"
+      ],
+      "ZZ": [
+        "Etc/GMT+3"
+      ]
+    },
+    "SA Pacific Standard Time": {
+      "001": [
+        "America/Bogota"
+      ],
+      "BR": [
+        "America/Rio_Branco",
+        "America/Eirunepe"
+      ],
+      "CA": [
+        "America/Coral_Harbour"
+      ],
+      "CO": [
+        "America/Bogota"
+      ],
+      "EC": [
+        "America/Guayaquil"
+      ],
+      "JM": [
+        "America/Jamaica"
+      ],
+      "KY": [
+        "America/Cayman"
+      ],
+      "PA": [
+        "America/Panama"
+      ],
+      "PE": [
+        "America/Lima"
+      ],
+      "ZZ": [
+        "Etc/GMT+5"
+      ]
+    },
+    "SA Western Standard Time": {
+      "001": [
+        "America/La_Paz"
+      ],
+      "AG": [
+        "America/Antigua"
+      ],
+      "AI": [
+        "America/Anguilla"
+      ],
+      "AW": [
+        "America/Aruba"
+      ],
+      "BB": [
+        "America/Barbados"
+      ],
+      "BL": [
+        "America/St_Barthelemy"
+      ],
+      "BO": [
+        "America/La_Paz"
+      ],
+      "BQ": [
+        "America/Kralendijk"
+      ],
+      "BR": [
+        "America/Manaus",
+        "America/Boa_Vista",
+        "America/Porto_Velho"
+      ],
+      "CA": [
+        "America/Blanc-Sablon"
+      ],
+      "CW": [
+        "America/Curacao"
+      ],
+      "DM": [
+        "America/Dominica"
+      ],
+      "DO": [
+        "America/Santo_Domingo"
+      ],
+      "GD": [
+        "America/Grenada"
+      ],
+      "GP": [
+        "America/Guadeloupe"
+      ],
+      "GY": [
+        "America/Guyana"
+      ],
+      "KN": [
+        "America/St_Kitts"
+      ],
+      "LC": [
+        "America/St_Lucia"
+      ],
+      "MF": [
+        "America/Marigot"
+      ],
+      "MQ": [
+        "America/Martinique"
+      ],
+      "MS": [
+        "America/Montserrat"
+      ],
+      "PR": [
+        "America/Puerto_Rico"
+      ],
+      "SX": [
+        "America/Lower_Princes"
+      ],
+      "TT": [
+        "America/Port_of_Spain"
+      ],
+      "VC": [
+        "America/St_Vincent"
+      ],
+      "VG": [
+        "America/Tortola"
+      ],
+      "VI": [
+        "America/St_Thomas"
+      ],
+      "ZZ": [
+        "Etc/GMT+4"
+      ]
+    },
+    "SE Asia Standard Time": {
+      "001": [
+        "Asia/Bangkok"
+      ],
+      "AQ": [
+        "Antarctica/Davis"
+      ],
+      "CX": [
+        "Indian/Christmas"
+      ],
+      "ID": [
+        "Asia/Jakarta",
+        "Asia/Pontianak"
+      ],
+      "KH": [
+        "Asia/Phnom_Penh"
+      ],
+      "LA": [
+        "Asia/Vientiane"
+      ],
+      "TH": [
+        "Asia/Bangkok"
+      ],
+      "VN": [
+        "Asia/Saigon"
+      ],
+      "ZZ": [
+        "Etc/GMT-7"
+      ]
+    },
+    "Saint Pierre Standard Time": {
+      "001": [
+        "America/Miquelon"
+      ],
+      "PM": [
+        "America/Miquelon"
+      ]
+    },
+    "Sakhalin Standard Time": {
+      "001": [
+        "Asia/Sakhalin"
+      ],
+      "RU": [
+        "Asia/Sakhalin"
+      ]
+    },
+    "Samoa Standard Time": {
+      "001": [
+        "Pacific/Apia"
+      ],
+      "WS": [
+        "Pacific/Apia"
+      ]
+    },
+    "Sao Tome Standard Time": {
+      "001": [
+        "Africa/Sao_Tome"
+      ],
+      "ST": [
+        "Africa/Sao_Tome"
+      ]
+    },
+    "Saratov Standard Time": {
+      "001": [
+        "Europe/Saratov"
+      ],
+      "RU": [
+        "Europe/Saratov"
+      ]
+    },
+    "Singapore Standard Time": {
+      "001": [
+        "Asia/Singapore"
+      ],
+      "BN": [
+        "Asia/Brunei"
+      ],
+      "ID": [
+        "Asia/Makassar"
+      ],
+      "MY": [
+        "Asia/Kuala_Lumpur",
+        "Asia/Kuching"
+      ],
+      "PH": [
+        "Asia/Manila"
+      ],
+      "SG": [
+        "Asia/Singapore"
+      ],
+      "ZZ": [
+        "Etc/GMT-8"
+      ]
+    },
+    "South Africa Standard Time": {
+      "001": [
+        "Africa/Johannesburg"
+      ],
+      "BI": [
+        "Africa/Bujumbura"
+      ],
+      "BW": [
+        "Africa/Gaborone"
+      ],
+      "CD": [
+        "Africa/Lubumbashi"
+      ],
+      "LS": [
+        "Africa/Maseru"
+      ],
+      "MW": [
+        "Africa/Blantyre"
+      ],
+      "MZ": [
+        "Africa/Maputo"
+      ],
+      "RW": [
+        "Africa/Kigali"
+      ],
+      "SZ": [
+        "Africa/Mbabane"
+      ],
+      "ZA": [
+        "Africa/Johannesburg"
+      ],
+      "ZM": [
+        "Africa/Lusaka"
+      ],
+      "ZW": [
+        "Africa/Harare"
+      ],
+      "ZZ": [
+        "Etc/GMT-2"
+      ]
+    },
+    "South Sudan Standard Time": {
+      "001": [
+        "Africa/Juba"
+      ],
+      "SS": [
+        "Africa/Juba"
+      ]
+    },
+    "Sri Lanka Standard Time": {
+      "001": [
+        "Asia/Colombo"
+      ],
+      "LK": [
+        "Asia/Colombo"
+      ]
+    },
+    "Sudan Standard Time": {
+      "001": [
+        "Africa/Khartoum"
+      ],
+      "SD": [
+        "Africa/Khartoum"
+      ]
+    },
+    "Syria Standard Time": {
+      "001": [
+        "Asia/Damascus"
+      ],
+      "SY": [
+        "Asia/Damascus"
+      ]
+    },
+    "Taipei Standard Time": {
+      "001": [
+        "Asia/Taipei"
+      ],
+      "TW": [
+        "Asia/Taipei"
+      ]
+    },
+    "Tasmania Standard Time": {
+      "001": [
+        "Australia/Hobart"
+      ],
+      "AU": [
+        "Australia/Hobart",
+        "Antarctica/Macquarie"
+      ]
+    },
+    "Tocantins Standard Time": {
+      "001": [
+        "America/Araguaina"
+      ],
+      "BR": [
+        "America/Araguaina"
+      ]
+    },
+    "Tokyo Standard Time": {
+      "001": [
+        "Asia/Tokyo"
+      ],
+      "ID": [
+        "Asia/Jayapura"
+      ],
+      "JP": [
+        "Asia/Tokyo"
+      ],
+      "PW": [
+        "Pacific/Palau"
+      ],
+      "TL": [
+        "Asia/Dili"
+      ],
+      "ZZ": [
+        "Etc/GMT-9"
+      ]
+    },
+    "Tomsk Standard Time": {
+      "001": [
+        "Asia/Tomsk"
+      ],
+      "RU": [
+        "Asia/Tomsk"
+      ]
+    },
+    "Tonga Standard Time": {
+      "001": [
+        "Pacific/Tongatapu"
+      ],
+      "TO": [
+        "Pacific/Tongatapu"
+      ]
+    },
+    "Transbaikal Standard Time": {
+      "001": [
+        "Asia/Chita"
+      ],
+      "RU": [
+        "Asia/Chita"
+      ]
+    },
+    "Turkey Standard Time": {
+      "001": [
+        "Europe/Istanbul"
+      ],
+      "TR": [
+        "Europe/Istanbul"
+      ]
+    },
+    "Turks And Caicos Standard Time": {
+      "001": [
+        "America/Grand_Turk"
+      ],
+      "TC": [
+        "America/Grand_Turk"
+      ]
+    },
+    "US Eastern Standard Time": {
+      "001": [
+        "America/Indianapolis"
+      ],
+      "US": [
+        "America/Indianapolis",
+        "America/Indiana/Marengo",
+        "America/Indiana/Vevay"
+      ]
+    },
+    "US Mountain Standard Time": {
+      "001": [
+        "America/Phoenix"
+      ],
+      "CA": [
+        "America/Creston",
+        "America/Dawson_Creek",
+        "America/Fort_Nelson"
+      ],
+      "MX": [
+        "America/Hermosillo"
+      ],
+      "US": [
+        "America/Phoenix"
+      ],
+      "ZZ": [
+        "Etc/GMT+7"
+      ]
+    },
+    "UTC": {
+      "001": [
+        "Etc/UTC"
+      ],
+      "ZZ": [
+        "Etc/UTC",
+        "Etc/GMT"
+      ]
+    },
+    "UTC+12": {
+      "001": [
+        "Etc/GMT-12"
+      ],
+      "KI": [
+        "Pacific/Tarawa"
+      ],
+      "MH": [
+        "Pacific/Majuro",
+        "Pacific/Kwajalein"
+      ],
+      "NR": [
+        "Pacific/Nauru"
+      ],
+      "TV": [
+        "Pacific/Funafuti"
+      ],
+      "UM": [
+        "Pacific/Wake"
+      ],
+      "WF": [
+        "Pacific/Wallis"
+      ],
+      "ZZ": [
+        "Etc/GMT-12"
+      ]
+    },
+    "UTC+13": {
+      "001": [
+        "Etc/GMT-13"
+      ],
+      "KI": [
+        "Pacific/Enderbury"
+      ],
+      "TK": [
+        "Pacific/Fakaofo"
+      ],
+      "ZZ": [
+        "Etc/GMT-13"
+      ]
+    },
+    "UTC-02": {
+      "001": [
+        "Etc/GMT+2"
+      ],
+      "BR": [
+        "America/Noronha"
+      ],
+      "GS": [
+        "Atlantic/South_Georgia"
+      ],
+      "ZZ": [
+        "Etc/GMT+2"
+      ]
+    },
+    "UTC-08": {
+      "001": [
+        "Etc/GMT+8"
+      ],
+      "PN": [
+        "Pacific/Pitcairn"
+      ],
+      "ZZ": [
+        "Etc/GMT+8"
+      ]
+    },
+    "UTC-09": {
+      "001": [
+        "Etc/GMT+9"
+      ],
+      "PF": [
+        "Pacific/Gambier"
+      ],
+      "ZZ": [
+        "Etc/GMT+9"
+      ]
+    },
+    "UTC-11": {
+      "001": [
+        "Etc/GMT+11"
+      ],
+      "AS": [
+        "Pacific/Pago_Pago"
+      ],
+      "NU": [
+        "Pacific/Niue"
+      ],
+      "UM": [
+        "Pacific/Midway"
+      ],
+      "ZZ": [
+        "Etc/GMT+11"
+      ]
+    },
+    "Ulaanbaatar Standard Time": {
+      "001": [
+        "Asia/Ulaanbaatar"
+      ],
+      "MN": [
+        "Asia/Ulaanbaatar"
+      ]
+    },
+    "Venezuela Standard Time": {
+      "001": [
+        "America/Caracas"
+      ],
+      "VE": [
+        "America/Caracas"
+      ]
+    },
+    "Vladivostok Standard Time": {
+      "001": [
+        "Asia/Vladivostok"
+      ],
+      "RU": [
+        "Asia/Vladivostok",
+        "Asia/Ust-Nera"
+      ]
+    },
+    "Volgograd Standard Time": {
+      "001": [
+        "Europe/Volgograd"
+      ],
+      "RU": [
+        "Europe/Volgograd"
+      ]
+    },
+    "W. Australia Standard Time": {
+      "001": [
+        "Australia/Perth"
+      ],
+      "AU": [
+        "Australia/Perth"
+      ]
+    },
+    "W. Central Africa Standard Time": {
+      "001": [
+        "Africa/Lagos"
+      ],
+      "AO": [
+        "Africa/Luanda"
+      ],
+      "BJ": [
+        "Africa/Porto-Novo"
+      ],
+      "CD": [
+        "Africa/Kinshasa"
+      ],
+      "CF": [
+        "Africa/Bangui"
+      ],
+      "CG": [
+        "Africa/Brazzaville"
+      ],
+      "CM": [
+        "Africa/Douala"
+      ],
+      "DZ": [
+        "Africa/Algiers"
+      ],
+      "GA": [
+        "Africa/Libreville"
+      ],
+      "GQ": [
+        "Africa/Malabo"
+      ],
+      "NE": [
+        "Africa/Niamey"
+      ],
+      "NG": [
+        "Africa/Lagos"
+      ],
+      "TD": [
+        "Africa/Ndjamena"
+      ],
+      "TN": [
+        "Africa/Tunis"
+      ],
+      "ZZ": [
+        "Etc/GMT-1"
+      ]
+    },
+    "W. Europe Standard Time": {
+      "001": [
+        "Europe/Berlin"
+      ],
+      "AD": [
+        "Europe/Andorra"
+      ],
+      "AT": [
+        "Europe/Vienna"
+      ],
+      "CH": [
+        "Europe/Zurich"
+      ],
+      "DE": [
+        "Europe/Berlin",
+        "Europe/Busingen"
+      ],
+      "GI": [
+        "Europe/Gibraltar"
+      ],
+      "IT": [
+        "Europe/Rome"
+      ],
+      "LI": [
+        "Europe/Vaduz"
+      ],
+      "LU": [
+        "Europe/Luxembourg"
+      ],
+      "MC": [
+        "Europe/Monaco"
+      ],
+      "MT": [
+        "Europe/Malta"
+      ],
+      "NL": [
+        "Europe/Amsterdam"
+      ],
+      "NO": [
+        "Europe/Oslo"
+      ],
+      "SE": [
+        "Europe/Stockholm"
+      ],
+      "SJ": [
+        "Arctic/Longyearbyen"
+      ],
+      "SM": [
+        "Europe/San_Marino"
+      ],
+      "VA": [
+        "Europe/Vatican"
+      ]
+    },
+    "W. Mongolia Standard Time": {
+      "001": [
+        "Asia/Hovd"
+      ],
+      "MN": [
+        "Asia/Hovd"
+      ]
+    },
+    "West Asia Standard Time": {
+      "001": [
+        "Asia/Tashkent"
+      ],
+      "AQ": [
+        "Antarctica/Mawson"
+      ],
+      "KZ": [
+        "Asia/Oral",
+        "Asia/Almaty",
+        "Asia/Aqtau",
+        "Asia/Aqtobe",
+        "Asia/Atyrau",
+        "Asia/Qostanay"
+      ],
+      "MV": [
+        "Indian/Maldives"
+      ],
+      "TF": [
+        "Indian/Kerguelen"
+      ],
+      "TJ": [
+        "Asia/Dushanbe"
+      ],
+      "TM": [
+        "Asia/Ashgabat"
+      ],
+      "UZ": [
+        "Asia/Tashkent",
+        "Asia/Samarkand"
+      ],
+      "ZZ": [
+        "Etc/GMT-5"
+      ]
+    },
+    "West Bank Standard Time": {
+      "001": [
+        "Asia/Hebron"
+      ],
+      "PS": [
+        "Asia/Hebron",
+        "Asia/Gaza"
+      ]
+    },
+    "West Pacific Standard Time": {
+      "001": [
+        "Pacific/Port_Moresby"
+      ],
+      "AQ": [
+        "Antarctica/DumontDUrville"
+      ],
+      "FM": [
+        "Pacific/Truk"
+      ],
+      "GU": [
+        "Pacific/Guam"
+      ],
+      "MP": [
+        "Pacific/Saipan"
+      ],
+      "PG": [
+        "Pacific/Port_Moresby"
+      ],
+      "ZZ": [
+        "Etc/GMT-10"
+      ]
+    },
+    "Yakutsk Standard Time": {
+      "001": [
+        "Asia/Yakutsk"
+      ],
+      "RU": [
+        "Asia/Yakutsk",
+        "Asia/Khandyga"
+      ]
+    },
+    "Yukon Standard Time": {
+      "001": [
+        "America/Whitehorse"
+      ],
+      "CA": [
+        "America/Whitehorse",
+        "America/Dawson"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "kind": "zone",
+      "windows": "AUS Central Standard Time",
+      "want": [
+        "Australia/Darwin"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "AUS Eastern Standard Time",
+      "want": [
+        "Australia/Sydney"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Afghanistan Standard Time",
+      "want": [
+        "Asia/Kabul"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Alaskan Standard Time",
+      "want": [
+        "America/Anchorage"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Alberta Standard Time",
+      "want": [
+        "America/Edmonton"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Aleutian Standard Time",
+      "want": [
+        "America/Adak"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Altai Standard Time",
+      "want": [
+        "Asia/Barnaul"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Arab Standard Time",
+      "want": [
+        "Asia/Riyadh"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Arabian Standard Time",
+      "want": [
+        "Asia/Dubai"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Arabic Standard Time",
+      "want": [
+        "Asia/Baghdad"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Argentina Standard Time",
+      "want": [
+        "America/Buenos_Aires"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Astrakhan Standard Time",
+      "want": [
+        "Europe/Astrakhan"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Atlantic Standard Time",
+      "want": [
+        "America/Halifax"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Aus Central W. Standard Time",
+      "want": [
+        "Australia/Eucla"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Azerbaijan Standard Time",
+      "want": [
+        "Asia/Baku"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Azores Standard Time",
+      "want": [
+        "Atlantic/Azores"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Bahia Standard Time",
+      "want": [
+        "America/Bahia"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Bangladesh Standard Time",
+      "want": [
+        "Asia/Dhaka"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Belarus Standard Time",
+      "want": [
+        "Europe/Minsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Bougainville Standard Time",
+      "want": [
+        "Pacific/Bougainville"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "British Columbia Standard Time",
+      "want": [
+        "America/Vancouver"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Canada Central Standard Time",
+      "want": [
+        "America/Regina"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Cape Verde Standard Time",
+      "want": [
+        "Atlantic/Cape_Verde"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Caucasus Standard Time",
+      "want": [
+        "Asia/Yerevan"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Cen. Australia Standard Time",
+      "want": [
+        "Australia/Adelaide"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central America Standard Time",
+      "want": [
+        "America/Guatemala"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central Asia Standard Time",
+      "want": [
+        "Asia/Bishkek"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central Brazilian Standard Time",
+      "want": [
+        "America/Cuiaba"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central Europe Standard Time",
+      "want": [
+        "Europe/Budapest"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central European Standard Time",
+      "want": [
+        "Europe/Warsaw"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central Pacific Standard Time",
+      "want": [
+        "Pacific/Guadalcanal"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central Standard Time",
+      "want": [
+        "America/Chicago"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Central Standard Time (Mexico)",
+      "want": [
+        "America/Mexico_City"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Chatham Islands Standard Time",
+      "want": [
+        "Pacific/Chatham"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "China Standard Time",
+      "want": [
+        "Asia/Shanghai"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Cuba Standard Time",
+      "want": [
+        "America/Havana"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Dateline Standard Time",
+      "want": [
+        "Etc/GMT+12"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "E. Africa Standard Time",
+      "want": [
+        "Africa/Nairobi"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "E. Australia Standard Time",
+      "want": [
+        "Australia/Brisbane"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "E. Europe Standard Time",
+      "want": [
+        "Europe/Chisinau"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "E. South America Standard Time",
+      "want": [
+        "America/Sao_Paulo"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Easter Island Standard Time",
+      "want": [
+        "Pacific/Easter"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Eastern Standard Time",
+      "want": [
+        "America/New_York"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Eastern Standard Time (Mexico)",
+      "want": [
+        "America/Cancun"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Egypt Standard Time",
+      "want": [
+        "Africa/Cairo"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Ekaterinburg Standard Time",
+      "want": [
+        "Asia/Yekaterinburg"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "FLE Standard Time",
+      "want": [
+        "Europe/Kiev"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Fiji Standard Time",
+      "want": [
+        "Pacific/Fiji"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "GMT Standard Time",
+      "want": [
+        "Europe/London"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "GTB Standard Time",
+      "want": [
+        "Europe/Bucharest"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Georgian Standard Time",
+      "want": [
+        "Asia/Tbilisi"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Greenland Standard Time",
+      "want": [
+        "America/Godthab"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Greenwich Standard Time",
+      "want": [
+        "Atlantic/Reykjavik"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Haiti Standard Time",
+      "want": [
+        "America/Port-au-Prince"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Hawaiian Standard Time",
+      "want": [
+        "Pacific/Honolulu"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "India Standard Time",
+      "want": [
+        "Asia/Calcutta"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Iran Standard Time",
+      "want": [
+        "Asia/Tehran"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Israel Standard Time",
+      "want": [
+        "Asia/Jerusalem"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Jordan Standard Time",
+      "want": [
+        "Asia/Amman"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Kaliningrad Standard Time",
+      "want": [
+        "Europe/Kaliningrad"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Korea Standard Time",
+      "want": [
+        "Asia/Seoul"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Libya Standard Time",
+      "want": [
+        "Africa/Tripoli"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Line Islands Standard Time",
+      "want": [
+        "Pacific/Kiritimati"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Lord Howe Standard Time",
+      "want": [
+        "Australia/Lord_Howe"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Magadan Standard Time",
+      "want": [
+        "Asia/Magadan"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Magallanes Standard Time",
+      "want": [
+        "America/Punta_Arenas"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Manitoba Standard Time",
+      "want": [
+        "America/Winnipeg"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Marquesas Standard Time",
+      "want": [
+        "Pacific/Marquesas"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Mauritius Standard Time",
+      "want": [
+        "Indian/Mauritius"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Middle East Standard Time",
+      "want": [
+        "Asia/Beirut"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Montevideo Standard Time",
+      "want": [
+        "America/Montevideo"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Morocco Standard Time",
+      "want": [
+        "Africa/Casablanca"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Mountain Standard Time",
+      "want": [
+        "America/Denver"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Mountain Standard Time (Mexico)",
+      "want": [
+        "America/Mazatlan"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Myanmar Standard Time",
+      "want": [
+        "Asia/Rangoon"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "N. Central Asia Standard Time",
+      "want": [
+        "Asia/Novosibirsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Namibia Standard Time",
+      "want": [
+        "Africa/Windhoek"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Nepal Standard Time",
+      "want": [
+        "Asia/Katmandu"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "New Zealand Standard Time",
+      "want": [
+        "Pacific/Auckland"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Newfoundland Standard Time",
+      "want": [
+        "America/St_Johns"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Norfolk Standard Time",
+      "want": [
+        "Pacific/Norfolk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "North Asia East Standard Time",
+      "want": [
+        "Asia/Irkutsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "North Asia Standard Time",
+      "want": [
+        "Asia/Krasnoyarsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "North Korea Standard Time",
+      "want": [
+        "Asia/Pyongyang"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Omsk Standard Time",
+      "want": [
+        "Asia/Omsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Pacific SA Standard Time",
+      "want": [
+        "America/Santiago"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Pacific Standard Time",
+      "want": [
+        "America/Los_Angeles"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Pacific Standard Time (Mexico)",
+      "want": [
+        "America/Tijuana"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Pakistan Standard Time",
+      "want": [
+        "Asia/Karachi"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Paraguay Standard Time",
+      "want": [
+        "America/Asuncion"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Qyzylorda Standard Time",
+      "want": [
+        "Asia/Qyzylorda"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Romance Standard Time",
+      "want": [
+        "Europe/Paris"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Russia Time Zone 10",
+      "want": [
+        "Asia/Srednekolymsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Russia Time Zone 11",
+      "want": [
+        "Asia/Kamchatka"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Russia Time Zone 3",
+      "want": [
+        "Europe/Samara"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Russian Standard Time",
+      "want": [
+        "Europe/Moscow"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "SA Eastern Standard Time",
+      "want": [
+        "America/Cayenne"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "SA Pacific Standard Time",
+      "want": [
+        "America/Bogota"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "SA Western Standard Time",
+      "want": [
+        "America/La_Paz"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "SE Asia Standard Time",
+      "want": [
+        "Asia/Bangkok"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Saint Pierre Standard Time",
+      "want": [
+        "America/Miquelon"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Sakhalin Standard Time",
+      "want": [
+        "Asia/Sakhalin"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Samoa Standard Time",
+      "want": [
+        "Pacific/Apia"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Sao Tome Standard Time",
+      "want": [
+        "Africa/Sao_Tome"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Saratov Standard Time",
+      "want": [
+        "Europe/Saratov"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Singapore Standard Time",
+      "want": [
+        "Asia/Singapore"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "South Africa Standard Time",
+      "want": [
+        "Africa/Johannesburg"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "South Sudan Standard Time",
+      "want": [
+        "Africa/Juba"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Sri Lanka Standard Time",
+      "want": [
+        "Asia/Colombo"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Sudan Standard Time",
+      "want": [
+        "Africa/Khartoum"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Syria Standard Time",
+      "want": [
+        "Asia/Damascus"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Taipei Standard Time",
+      "want": [
+        "Asia/Taipei"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Tasmania Standard Time",
+      "want": [
+        "Australia/Hobart"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Tocantins Standard Time",
+      "want": [
+        "America/Araguaina"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Tokyo Standard Time",
+      "want": [
+        "Asia/Tokyo"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Tomsk Standard Time",
+      "want": [
+        "Asia/Tomsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Tonga Standard Time",
+      "want": [
+        "Pacific/Tongatapu"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Transbaikal Standard Time",
+      "want": [
+        "Asia/Chita"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Turkey Standard Time",
+      "want": [
+        "Europe/Istanbul"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Turks And Caicos Standard Time",
+      "want": [
+        "America/Grand_Turk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "US Eastern Standard Time",
+      "want": [
+        "America/Indianapolis"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "US Mountain Standard Time",
+      "want": [
+        "America/Phoenix"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC",
+      "want": [
+        "Etc/UTC"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC+12",
+      "want": [
+        "Etc/GMT-12"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC+13",
+      "want": [
+        "Etc/GMT-13"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC-02",
+      "want": [
+        "Etc/GMT+2"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC-08",
+      "want": [
+        "Etc/GMT+8"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC-09",
+      "want": [
+        "Etc/GMT+9"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "UTC-11",
+      "want": [
+        "Etc/GMT+11"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Ulaanbaatar Standard Time",
+      "want": [
+        "Asia/Ulaanbaatar"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Venezuela Standard Time",
+      "want": [
+        "America/Caracas"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Vladivostok Standard Time",
+      "want": [
+        "Asia/Vladivostok"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Volgograd Standard Time",
+      "want": [
+        "Europe/Volgograd"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "W. Australia Standard Time",
+      "want": [
+        "Australia/Perth"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "W. Central Africa Standard Time",
+      "want": [
+        "Africa/Lagos"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "W. Europe Standard Time",
+      "want": [
+        "Europe/Berlin"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "W. Mongolia Standard Time",
+      "want": [
+        "Asia/Hovd"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "West Asia Standard Time",
+      "want": [
+        "Asia/Tashkent"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "West Bank Standard Time",
+      "want": [
+        "Asia/Hebron"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "West Pacific Standard Time",
+      "want": [
+        "Pacific/Port_Moresby"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Yakutsk Standard Time",
+      "want": [
+        "Asia/Yakutsk"
+      ]
+    },
+    {
+      "kind": "zone",
+      "windows": "Yukon Standard Time",
+      "want": [
+        "America/Whitehorse"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "AUS Central Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Darwin"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "AUS Central Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Darwin"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "AUS Eastern Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Sydney"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "AUS Eastern Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Sydney",
+        "Australia/Melbourne"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Afghanistan Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Kabul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Afghanistan Standard Time",
+      "territory": "AF",
+      "want": [
+        "Asia/Kabul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Alaskan Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Anchorage"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Alaskan Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Anchorage",
+        "America/Juneau",
+        "America/Metlakatla",
+        "America/Nome",
+        "America/Sitka",
+        "America/Yakutat"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Alberta Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Edmonton"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Alberta Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Edmonton",
+        "America/Inuvik"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Aleutian Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Adak"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Aleutian Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Adak"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Altai Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Barnaul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Altai Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Barnaul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arab Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Riyadh"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arab Standard Time",
+      "territory": "BH",
+      "want": [
+        "Asia/Bahrain"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arab Standard Time",
+      "territory": "KW",
+      "want": [
+        "Asia/Kuwait"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arab Standard Time",
+      "territory": "QA",
+      "want": [
+        "Asia/Qatar"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arab Standard Time",
+      "territory": "SA",
+      "want": [
+        "Asia/Riyadh"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arab Standard Time",
+      "territory": "YE",
+      "want": [
+        "Asia/Aden"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arabian Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Dubai"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arabian Standard Time",
+      "territory": "AE",
+      "want": [
+        "Asia/Dubai"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arabian Standard Time",
+      "territory": "OM",
+      "want": [
+        "Asia/Muscat"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arabian Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-4"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arabic Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Baghdad"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Arabic Standard Time",
+      "territory": "IQ",
+      "want": [
+        "Asia/Baghdad"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Argentina Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Buenos_Aires"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Argentina Standard Time",
+      "territory": "AR",
+      "want": [
+        "America/Buenos_Aires",
+        "America/Argentina/La_Rioja",
+        "America/Argentina/Rio_Gallegos",
+        "America/Argentina/Salta",
+        "America/Argentina/San_Juan",
+        "America/Argentina/San_Luis",
+        "America/Argentina/Tucuman",
+        "America/Argentina/Ushuaia",
+        "America/Catamarca",
+        "America/Cordoba",
+        "America/Jujuy",
+        "America/Mendoza"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Astrakhan Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Astrakhan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Astrakhan Standard Time",
+      "territory": "RU",
+      "want": [
+        "Europe/Astrakhan",
+        "Europe/Ulyanovsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Atlantic Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Halifax"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Atlantic Standard Time",
+      "territory": "BM",
+      "want": [
+        "Atlantic/Bermuda"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Atlantic Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Halifax",
+        "America/Glace_Bay",
+        "America/Goose_Bay",
+        "America/Moncton"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Atlantic Standard Time",
+      "territory": "GL",
+      "want": [
+        "America/Thule"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Aus Central W. Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Eucla"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Aus Central W. Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Eucla"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Azerbaijan Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Baku"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Azerbaijan Standard Time",
+      "territory": "AZ",
+      "want": [
+        "Asia/Baku"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Azores Standard Time",
+      "territory": "001",
+      "want": [
+        "Atlantic/Azores"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Azores Standard Time",
+      "territory": "GL",
+      "want": [
+        "America/Scoresbysund"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Azores Standard Time",
+      "territory": "PT",
+      "want": [
+        "Atlantic/Azores"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bahia Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Bahia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bahia Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Bahia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bangladesh Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Dhaka"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bangladesh Standard Time",
+      "territory": "BD",
+      "want": [
+        "Asia/Dhaka"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bangladesh Standard Time",
+      "territory": "BT",
+      "want": [
+        "Asia/Thimphu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Belarus Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Minsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Belarus Standard Time",
+      "territory": "BY",
+      "want": [
+        "Europe/Minsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bougainville Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Bougainville"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Bougainville Standard Time",
+      "territory": "PG",
+      "want": [
+        "Pacific/Bougainville"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "British Columbia Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Vancouver"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "British Columbia Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Vancouver"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Canada Central Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Regina"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Canada Central Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Regina",
+        "America/Swift_Current"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cape Verde Standard Time",
+      "territory": "001",
+      "want": [
+        "Atlantic/Cape_Verde"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cape Verde Standard Time",
+      "territory": "CV",
+      "want": [
+        "Atlantic/Cape_Verde"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cape Verde Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+1"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Caucasus Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Yerevan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Caucasus Standard Time",
+      "territory": "AM",
+      "want": [
+        "Asia/Yerevan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cen. Australia Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Adelaide"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cen. Australia Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Adelaide",
+        "Australia/Broken_Hill"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Guatemala"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "BZ",
+      "want": [
+        "America/Belize"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "CR",
+      "want": [
+        "America/Costa_Rica"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "EC",
+      "want": [
+        "Pacific/Galapagos"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "GT",
+      "want": [
+        "America/Guatemala"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "HN",
+      "want": [
+        "America/Tegucigalpa"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "NI",
+      "want": [
+        "America/Managua"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "SV",
+      "want": [
+        "America/El_Salvador"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central America Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+6"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Asia Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Bishkek"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Asia Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/Vostok"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Asia Standard Time",
+      "territory": "CN",
+      "want": [
+        "Asia/Urumqi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Asia Standard Time",
+      "territory": "IO",
+      "want": [
+        "Indian/Chagos"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Asia Standard Time",
+      "territory": "KG",
+      "want": [
+        "Asia/Bishkek"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Asia Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-6"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Brazilian Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Cuiaba"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Brazilian Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Cuiaba",
+        "America/Campo_Grande"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Budapest"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "AL",
+      "want": [
+        "Europe/Tirane"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "CZ",
+      "want": [
+        "Europe/Prague"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "HU",
+      "want": [
+        "Europe/Budapest"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "ME",
+      "want": [
+        "Europe/Podgorica"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "RS",
+      "want": [
+        "Europe/Belgrade"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "SI",
+      "want": [
+        "Europe/Ljubljana"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Europe Standard Time",
+      "territory": "SK",
+      "want": [
+        "Europe/Bratislava"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central European Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Warsaw"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central European Standard Time",
+      "territory": "BA",
+      "want": [
+        "Europe/Sarajevo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central European Standard Time",
+      "territory": "HR",
+      "want": [
+        "Europe/Zagreb"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central European Standard Time",
+      "territory": "MK",
+      "want": [
+        "Europe/Skopje"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central European Standard Time",
+      "territory": "PL",
+      "want": [
+        "Europe/Warsaw"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Guadalcanal"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/Casey"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "FM",
+      "want": [
+        "Pacific/Ponape",
+        "Pacific/Kosrae"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "NC",
+      "want": [
+        "Pacific/Noumea"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "SB",
+      "want": [
+        "Pacific/Guadalcanal"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "VU",
+      "want": [
+        "Pacific/Efate"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Pacific Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-11"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Chicago"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Rankin_Inlet",
+        "America/Resolute"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Standard Time",
+      "territory": "MX",
+      "want": [
+        "America/Matamoros",
+        "America/Ojinaga"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Chicago",
+        "America/Indiana/Knox",
+        "America/Indiana/Tell_City",
+        "America/Menominee",
+        "America/North_Dakota/Beulah",
+        "America/North_Dakota/Center",
+        "America/North_Dakota/New_Salem"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Standard Time (Mexico)",
+      "territory": "001",
+      "want": [
+        "America/Mexico_City"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Central Standard Time (Mexico)",
+      "territory": "MX",
+      "want": [
+        "America/Mexico_City",
+        "America/Bahia_Banderas",
+        "America/Merida",
+        "America/Monterrey",
+        "America/Chihuahua"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Chatham Islands Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Chatham"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Chatham Islands Standard Time",
+      "territory": "NZ",
+      "want": [
+        "Pacific/Chatham"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "China Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Shanghai"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "China Standard Time",
+      "territory": "CN",
+      "want": [
+        "Asia/Shanghai"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "China Standard Time",
+      "territory": "HK",
+      "want": [
+        "Asia/Hong_Kong"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "China Standard Time",
+      "territory": "MO",
+      "want": [
+        "Asia/Macau"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cuba Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Havana"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Cuba Standard Time",
+      "territory": "CU",
+      "want": [
+        "America/Havana"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Dateline Standard Time",
+      "territory": "001",
+      "want": [
+        "Etc/GMT+12"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Dateline Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+12"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Nairobi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/Syowa"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "DJ",
+      "want": [
+        "Africa/Djibouti"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "ER",
+      "want": [
+        "Africa/Asmera"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "ET",
+      "want": [
+        "Africa/Addis_Ababa"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "KE",
+      "want": [
+        "Africa/Nairobi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "KM",
+      "want": [
+        "Indian/Comoro"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "MG",
+      "want": [
+        "Indian/Antananarivo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "SO",
+      "want": [
+        "Africa/Mogadishu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "TZ",
+      "want": [
+        "Africa/Dar_es_Salaam"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "UG",
+      "want": [
+        "Africa/Kampala"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "YT",
+      "want": [
+        "Indian/Mayotte"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Africa Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-3"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Australia Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Brisbane"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Australia Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Brisbane",
+        "Australia/Lindeman"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Europe Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Chisinau"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. Europe Standard Time",
+      "territory": "MD",
+      "want": [
+        "Europe/Chisinau"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. South America Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Sao_Paulo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "E. South America Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Sao_Paulo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Easter Island Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Easter"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Easter Island Standard Time",
+      "territory": "CL",
+      "want": [
+        "Pacific/Easter"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Eastern Standard Time",
+      "territory": "001",
+      "want": [
+        "America/New_York"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Eastern Standard Time",
+      "territory": "BS",
+      "want": [
+        "America/Nassau"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Eastern Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Toronto",
+        "America/Iqaluit"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Eastern Standard Time",
+      "territory": "US",
+      "want": [
+        "America/New_York",
+        "America/Detroit",
+        "America/Indiana/Petersburg",
+        "America/Indiana/Vincennes",
+        "America/Indiana/Winamac",
+        "America/Kentucky/Monticello",
+        "America/Louisville"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Eastern Standard Time (Mexico)",
+      "territory": "001",
+      "want": [
+        "America/Cancun"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Eastern Standard Time (Mexico)",
+      "territory": "MX",
+      "want": [
+        "America/Cancun"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Egypt Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Cairo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Egypt Standard Time",
+      "territory": "EG",
+      "want": [
+        "Africa/Cairo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Ekaterinburg Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Yekaterinburg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Ekaterinburg Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Yekaterinburg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Kiev"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "AX",
+      "want": [
+        "Europe/Mariehamn"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "BG",
+      "want": [
+        "Europe/Sofia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "EE",
+      "want": [
+        "Europe/Tallinn"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "FI",
+      "want": [
+        "Europe/Helsinki"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "LT",
+      "want": [
+        "Europe/Vilnius"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "LV",
+      "want": [
+        "Europe/Riga"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "FLE Standard Time",
+      "territory": "UA",
+      "want": [
+        "Europe/Kiev"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Fiji Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Fiji"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Fiji Standard Time",
+      "territory": "FJ",
+      "want": [
+        "Pacific/Fiji"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/London"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "ES",
+      "want": [
+        "Atlantic/Canary"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "FO",
+      "want": [
+        "Atlantic/Faeroe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "GB",
+      "want": [
+        "Europe/London"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "GG",
+      "want": [
+        "Europe/Guernsey"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "IE",
+      "want": [
+        "Europe/Dublin"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "IM",
+      "want": [
+        "Europe/Isle_of_Man"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "JE",
+      "want": [
+        "Europe/Jersey"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GMT Standard Time",
+      "territory": "PT",
+      "want": [
+        "Europe/Lisbon",
+        "Atlantic/Madeira"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GTB Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Bucharest"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GTB Standard Time",
+      "territory": "CY",
+      "want": [
+        "Asia/Nicosia",
+        "Asia/Famagusta"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GTB Standard Time",
+      "territory": "GR",
+      "want": [
+        "Europe/Athens"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "GTB Standard Time",
+      "territory": "RO",
+      "want": [
+        "Europe/Bucharest"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Georgian Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Tbilisi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Georgian Standard Time",
+      "territory": "GE",
+      "want": [
+        "Asia/Tbilisi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenland Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Godthab"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenland Standard Time",
+      "territory": "GL",
+      "want": [
+        "America/Godthab"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "001",
+      "want": [
+        "Atlantic/Reykjavik"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "BF",
+      "want": [
+        "Africa/Ouagadougou"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "CI",
+      "want": [
+        "Africa/Abidjan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "GH",
+      "want": [
+        "Africa/Accra"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "GL",
+      "want": [
+        "America/Danmarkshavn"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "GM",
+      "want": [
+        "Africa/Banjul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "GN",
+      "want": [
+        "Africa/Conakry"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "GW",
+      "want": [
+        "Africa/Bissau"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "IS",
+      "want": [
+        "Atlantic/Reykjavik"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "LR",
+      "want": [
+        "Africa/Monrovia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "ML",
+      "want": [
+        "Africa/Bamako"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "MR",
+      "want": [
+        "Africa/Nouakchott"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "SH",
+      "want": [
+        "Atlantic/St_Helena"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "SL",
+      "want": [
+        "Africa/Freetown"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "SN",
+      "want": [
+        "Africa/Dakar"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Greenwich Standard Time",
+      "territory": "TG",
+      "want": [
+        "Africa/Lome"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Haiti Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Port-au-Prince"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Haiti Standard Time",
+      "territory": "HT",
+      "want": [
+        "America/Port-au-Prince"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Hawaiian Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Honolulu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Hawaiian Standard Time",
+      "territory": "CK",
+      "want": [
+        "Pacific/Rarotonga"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Hawaiian Standard Time",
+      "territory": "PF",
+      "want": [
+        "Pacific/Tahiti"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Hawaiian Standard Time",
+      "territory": "US",
+      "want": [
+        "Pacific/Honolulu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Hawaiian Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+10"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "India Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Calcutta"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "India Standard Time",
+      "territory": "IN",
+      "want": [
+        "Asia/Calcutta"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Iran Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Tehran"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Iran Standard Time",
+      "territory": "IR",
+      "want": [
+        "Asia/Tehran"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Israel Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Jerusalem"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Israel Standard Time",
+      "territory": "IL",
+      "want": [
+        "Asia/Jerusalem"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Jordan Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Amman"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Jordan Standard Time",
+      "territory": "JO",
+      "want": [
+        "Asia/Amman"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Kaliningrad Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Kaliningrad"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Kaliningrad Standard Time",
+      "territory": "RU",
+      "want": [
+        "Europe/Kaliningrad"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Korea Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Seoul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Korea Standard Time",
+      "territory": "KR",
+      "want": [
+        "Asia/Seoul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Libya Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Tripoli"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Libya Standard Time",
+      "territory": "LY",
+      "want": [
+        "Africa/Tripoli"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Line Islands Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Kiritimati"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Line Islands Standard Time",
+      "territory": "KI",
+      "want": [
+        "Pacific/Kiritimati"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Line Islands Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-14"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Lord Howe Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Lord_Howe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Lord Howe Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Lord_Howe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Magadan Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Magadan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Magadan Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Magadan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Magallanes Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Punta_Arenas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Magallanes Standard Time",
+      "territory": "CL",
+      "want": [
+        "America/Punta_Arenas",
+        "America/Coyhaique"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Manitoba Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Winnipeg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Manitoba Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Winnipeg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Marquesas Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Marquesas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Marquesas Standard Time",
+      "territory": "PF",
+      "want": [
+        "Pacific/Marquesas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mauritius Standard Time",
+      "territory": "001",
+      "want": [
+        "Indian/Mauritius"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mauritius Standard Time",
+      "territory": "MU",
+      "want": [
+        "Indian/Mauritius"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mauritius Standard Time",
+      "territory": "RE",
+      "want": [
+        "Indian/Reunion"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mauritius Standard Time",
+      "territory": "SC",
+      "want": [
+        "Indian/Mahe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Middle East Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Beirut"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Middle East Standard Time",
+      "territory": "LB",
+      "want": [
+        "Asia/Beirut"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Montevideo Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Montevideo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Montevideo Standard Time",
+      "territory": "UY",
+      "want": [
+        "America/Montevideo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Morocco Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Casablanca"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Morocco Standard Time",
+      "territory": "EH",
+      "want": [
+        "Africa/El_Aaiun"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Morocco Standard Time",
+      "territory": "MA",
+      "want": [
+        "Africa/Casablanca"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mountain Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Denver"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mountain Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Cambridge_Bay"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mountain Standard Time",
+      "territory": "MX",
+      "want": [
+        "America/Ciudad_Juarez"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mountain Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Denver",
+        "America/Boise"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mountain Standard Time (Mexico)",
+      "territory": "001",
+      "want": [
+        "America/Mazatlan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Mountain Standard Time (Mexico)",
+      "territory": "MX",
+      "want": [
+        "America/Mazatlan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Myanmar Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Rangoon"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Myanmar Standard Time",
+      "territory": "CC",
+      "want": [
+        "Indian/Cocos"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Myanmar Standard Time",
+      "territory": "MM",
+      "want": [
+        "Asia/Rangoon"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "N. Central Asia Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Novosibirsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "N. Central Asia Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Novosibirsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Namibia Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Windhoek"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Namibia Standard Time",
+      "territory": "NA",
+      "want": [
+        "Africa/Windhoek"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Nepal Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Katmandu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Nepal Standard Time",
+      "territory": "NP",
+      "want": [
+        "Asia/Katmandu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "New Zealand Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Auckland"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "New Zealand Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/McMurdo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "New Zealand Standard Time",
+      "territory": "NZ",
+      "want": [
+        "Pacific/Auckland"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Newfoundland Standard Time",
+      "territory": "001",
+      "want": [
+        "America/St_Johns"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Newfoundland Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/St_Johns"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Norfolk Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Norfolk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Norfolk Standard Time",
+      "territory": "NF",
+      "want": [
+        "Pacific/Norfolk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "North Asia East Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Irkutsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "North Asia East Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Irkutsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "North Asia Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Krasnoyarsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "North Asia Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Krasnoyarsk",
+        "Asia/Novokuznetsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "North Korea Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Pyongyang"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "North Korea Standard Time",
+      "territory": "KP",
+      "want": [
+        "Asia/Pyongyang"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Omsk Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Omsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Omsk Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Omsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pacific SA Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Santiago"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pacific SA Standard Time",
+      "territory": "CL",
+      "want": [
+        "America/Santiago"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pacific Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Los_Angeles"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pacific Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Los_Angeles"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pacific Standard Time (Mexico)",
+      "territory": "001",
+      "want": [
+        "America/Tijuana"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pacific Standard Time (Mexico)",
+      "territory": "MX",
+      "want": [
+        "America/Tijuana"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pakistan Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Karachi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Pakistan Standard Time",
+      "territory": "PK",
+      "want": [
+        "Asia/Karachi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Paraguay Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Asuncion"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Paraguay Standard Time",
+      "territory": "PY",
+      "want": [
+        "America/Asuncion"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Qyzylorda Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Qyzylorda"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Qyzylorda Standard Time",
+      "territory": "KZ",
+      "want": [
+        "Asia/Qyzylorda"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Romance Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Paris"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Romance Standard Time",
+      "territory": "BE",
+      "want": [
+        "Europe/Brussels"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Romance Standard Time",
+      "territory": "DK",
+      "want": [
+        "Europe/Copenhagen"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Romance Standard Time",
+      "territory": "ES",
+      "want": [
+        "Europe/Madrid",
+        "Africa/Ceuta"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Romance Standard Time",
+      "territory": "FR",
+      "want": [
+        "Europe/Paris"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russia Time Zone 10",
+      "territory": "001",
+      "want": [
+        "Asia/Srednekolymsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russia Time Zone 10",
+      "territory": "RU",
+      "want": [
+        "Asia/Srednekolymsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russia Time Zone 11",
+      "territory": "001",
+      "want": [
+        "Asia/Kamchatka"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russia Time Zone 11",
+      "territory": "RU",
+      "want": [
+        "Asia/Kamchatka",
+        "Asia/Anadyr"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russia Time Zone 3",
+      "territory": "001",
+      "want": [
+        "Europe/Samara"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russia Time Zone 3",
+      "territory": "RU",
+      "want": [
+        "Europe/Samara"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russian Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Moscow"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russian Standard Time",
+      "territory": "RU",
+      "want": [
+        "Europe/Moscow",
+        "Europe/Kirov"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Russian Standard Time",
+      "territory": "UA",
+      "want": [
+        "Europe/Simferopol"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Cayenne"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/Rothera",
+        "Antarctica/Palmer"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Fortaleza",
+        "America/Belem",
+        "America/Maceio",
+        "America/Recife",
+        "America/Santarem"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "FK",
+      "want": [
+        "Atlantic/Stanley"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "GF",
+      "want": [
+        "America/Cayenne"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "SR",
+      "want": [
+        "America/Paramaribo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Eastern Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+3"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Bogota"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Rio_Branco",
+        "America/Eirunepe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Coral_Harbour"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "CO",
+      "want": [
+        "America/Bogota"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "EC",
+      "want": [
+        "America/Guayaquil"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "JM",
+      "want": [
+        "America/Jamaica"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "KY",
+      "want": [
+        "America/Cayman"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "PA",
+      "want": [
+        "America/Panama"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "PE",
+      "want": [
+        "America/Lima"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Pacific Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+5"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "001",
+      "want": [
+        "America/La_Paz"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "AG",
+      "want": [
+        "America/Antigua"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "AI",
+      "want": [
+        "America/Anguilla"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "AW",
+      "want": [
+        "America/Aruba"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "BB",
+      "want": [
+        "America/Barbados"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "BL",
+      "want": [
+        "America/St_Barthelemy"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "BO",
+      "want": [
+        "America/La_Paz"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "BQ",
+      "want": [
+        "America/Kralendijk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Manaus",
+        "America/Boa_Vista",
+        "America/Porto_Velho"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Blanc-Sablon"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "CW",
+      "want": [
+        "America/Curacao"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "DM",
+      "want": [
+        "America/Dominica"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "DO",
+      "want": [
+        "America/Santo_Domingo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "GD",
+      "want": [
+        "America/Grenada"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "GP",
+      "want": [
+        "America/Guadeloupe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "GY",
+      "want": [
+        "America/Guyana"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "KN",
+      "want": [
+        "America/St_Kitts"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "LC",
+      "want": [
+        "America/St_Lucia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "MF",
+      "want": [
+        "America/Marigot"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "MQ",
+      "want": [
+        "America/Martinique"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "MS",
+      "want": [
+        "America/Montserrat"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "PR",
+      "want": [
+        "America/Puerto_Rico"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "SX",
+      "want": [
+        "America/Lower_Princes"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "TT",
+      "want": [
+        "America/Port_of_Spain"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "VC",
+      "want": [
+        "America/St_Vincent"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "VG",
+      "want": [
+        "America/Tortola"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "VI",
+      "want": [
+        "America/St_Thomas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SA Western Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+4"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Bangkok"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/Davis"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "CX",
+      "want": [
+        "Indian/Christmas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "ID",
+      "want": [
+        "Asia/Jakarta",
+        "Asia/Pontianak"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "KH",
+      "want": [
+        "Asia/Phnom_Penh"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "LA",
+      "want": [
+        "Asia/Vientiane"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "TH",
+      "want": [
+        "Asia/Bangkok"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "VN",
+      "want": [
+        "Asia/Saigon"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "SE Asia Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-7"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Saint Pierre Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Miquelon"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Saint Pierre Standard Time",
+      "territory": "PM",
+      "want": [
+        "America/Miquelon"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sakhalin Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Sakhalin"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sakhalin Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Sakhalin"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Samoa Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Apia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Samoa Standard Time",
+      "territory": "WS",
+      "want": [
+        "Pacific/Apia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sao Tome Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Sao_Tome"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sao Tome Standard Time",
+      "territory": "ST",
+      "want": [
+        "Africa/Sao_Tome"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Saratov Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Saratov"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Saratov Standard Time",
+      "territory": "RU",
+      "want": [
+        "Europe/Saratov"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Singapore"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "BN",
+      "want": [
+        "Asia/Brunei"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "ID",
+      "want": [
+        "Asia/Makassar"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "MY",
+      "want": [
+        "Asia/Kuala_Lumpur",
+        "Asia/Kuching"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "PH",
+      "want": [
+        "Asia/Manila"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "SG",
+      "want": [
+        "Asia/Singapore"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Singapore Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-8"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Johannesburg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "BI",
+      "want": [
+        "Africa/Bujumbura"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "BW",
+      "want": [
+        "Africa/Gaborone"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "CD",
+      "want": [
+        "Africa/Lubumbashi"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "LS",
+      "want": [
+        "Africa/Maseru"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "MW",
+      "want": [
+        "Africa/Blantyre"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "MZ",
+      "want": [
+        "Africa/Maputo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "RW",
+      "want": [
+        "Africa/Kigali"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "SZ",
+      "want": [
+        "Africa/Mbabane"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "ZA",
+      "want": [
+        "Africa/Johannesburg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "ZM",
+      "want": [
+        "Africa/Lusaka"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "ZW",
+      "want": [
+        "Africa/Harare"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Africa Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-2"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Sudan Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Juba"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "South Sudan Standard Time",
+      "territory": "SS",
+      "want": [
+        "Africa/Juba"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sri Lanka Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Colombo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sri Lanka Standard Time",
+      "territory": "LK",
+      "want": [
+        "Asia/Colombo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sudan Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Khartoum"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Sudan Standard Time",
+      "territory": "SD",
+      "want": [
+        "Africa/Khartoum"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Syria Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Damascus"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Syria Standard Time",
+      "territory": "SY",
+      "want": [
+        "Asia/Damascus"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Taipei Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Taipei"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Taipei Standard Time",
+      "territory": "TW",
+      "want": [
+        "Asia/Taipei"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tasmania Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Hobart"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tasmania Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Hobart",
+        "Antarctica/Macquarie"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tocantins Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Araguaina"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tocantins Standard Time",
+      "territory": "BR",
+      "want": [
+        "America/Araguaina"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tokyo Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Tokyo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tokyo Standard Time",
+      "territory": "ID",
+      "want": [
+        "Asia/Jayapura"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tokyo Standard Time",
+      "territory": "JP",
+      "want": [
+        "Asia/Tokyo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tokyo Standard Time",
+      "territory": "PW",
+      "want": [
+        "Pacific/Palau"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tokyo Standard Time",
+      "territory": "TL",
+      "want": [
+        "Asia/Dili"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tokyo Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-9"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tomsk Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Tomsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tomsk Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Tomsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tonga Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Tongatapu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Tonga Standard Time",
+      "territory": "TO",
+      "want": [
+        "Pacific/Tongatapu"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Transbaikal Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Chita"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Transbaikal Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Chita"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Turkey Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Istanbul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Turkey Standard Time",
+      "territory": "TR",
+      "want": [
+        "Europe/Istanbul"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Turks And Caicos Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Grand_Turk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Turks And Caicos Standard Time",
+      "territory": "TC",
+      "want": [
+        "America/Grand_Turk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Eastern Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Indianapolis"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Eastern Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Indianapolis",
+        "America/Indiana/Marengo",
+        "America/Indiana/Vevay"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Mountain Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Phoenix"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Mountain Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Creston",
+        "America/Dawson_Creek",
+        "America/Fort_Nelson"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Mountain Standard Time",
+      "territory": "MX",
+      "want": [
+        "America/Hermosillo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Mountain Standard Time",
+      "territory": "US",
+      "want": [
+        "America/Phoenix"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "US Mountain Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+7"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC",
+      "territory": "001",
+      "want": [
+        "Etc/UTC"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC",
+      "territory": "ZZ",
+      "want": [
+        "Etc/UTC",
+        "Etc/GMT"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "001",
+      "want": [
+        "Etc/GMT-12"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "KI",
+      "want": [
+        "Pacific/Tarawa"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "MH",
+      "want": [
+        "Pacific/Majuro",
+        "Pacific/Kwajalein"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "NR",
+      "want": [
+        "Pacific/Nauru"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "TV",
+      "want": [
+        "Pacific/Funafuti"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "UM",
+      "want": [
+        "Pacific/Wake"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "WF",
+      "want": [
+        "Pacific/Wallis"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+12",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-12"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+13",
+      "territory": "001",
+      "want": [
+        "Etc/GMT-13"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+13",
+      "territory": "KI",
+      "want": [
+        "Pacific/Enderbury"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+13",
+      "territory": "TK",
+      "want": [
+        "Pacific/Fakaofo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC+13",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-13"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-02",
+      "territory": "001",
+      "want": [
+        "Etc/GMT+2"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-02",
+      "territory": "BR",
+      "want": [
+        "America/Noronha"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-02",
+      "territory": "GS",
+      "want": [
+        "Atlantic/South_Georgia"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-02",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+2"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-08",
+      "territory": "001",
+      "want": [
+        "Etc/GMT+8"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-08",
+      "territory": "PN",
+      "want": [
+        "Pacific/Pitcairn"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-08",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+8"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-09",
+      "territory": "001",
+      "want": [
+        "Etc/GMT+9"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-09",
+      "territory": "PF",
+      "want": [
+        "Pacific/Gambier"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-09",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+9"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-11",
+      "territory": "001",
+      "want": [
+        "Etc/GMT+11"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-11",
+      "territory": "AS",
+      "want": [
+        "Pacific/Pago_Pago"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-11",
+      "territory": "NU",
+      "want": [
+        "Pacific/Niue"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-11",
+      "territory": "UM",
+      "want": [
+        "Pacific/Midway"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "UTC-11",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT+11"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Ulaanbaatar Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Ulaanbaatar"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Ulaanbaatar Standard Time",
+      "territory": "MN",
+      "want": [
+        "Asia/Ulaanbaatar"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Venezuela Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Caracas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Venezuela Standard Time",
+      "territory": "VE",
+      "want": [
+        "America/Caracas"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Vladivostok Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Vladivostok"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Vladivostok Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Vladivostok",
+        "Asia/Ust-Nera"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Volgograd Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Volgograd"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Volgograd Standard Time",
+      "territory": "RU",
+      "want": [
+        "Europe/Volgograd"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Australia Standard Time",
+      "territory": "001",
+      "want": [
+        "Australia/Perth"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Australia Standard Time",
+      "territory": "AU",
+      "want": [
+        "Australia/Perth"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "001",
+      "want": [
+        "Africa/Lagos"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "AO",
+      "want": [
+        "Africa/Luanda"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "BJ",
+      "want": [
+        "Africa/Porto-Novo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "CD",
+      "want": [
+        "Africa/Kinshasa"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "CF",
+      "want": [
+        "Africa/Bangui"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "CG",
+      "want": [
+        "Africa/Brazzaville"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "CM",
+      "want": [
+        "Africa/Douala"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "DZ",
+      "want": [
+        "Africa/Algiers"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "GA",
+      "want": [
+        "Africa/Libreville"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "GQ",
+      "want": [
+        "Africa/Malabo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "NE",
+      "want": [
+        "Africa/Niamey"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "NG",
+      "want": [
+        "Africa/Lagos"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "TD",
+      "want": [
+        "Africa/Ndjamena"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "TN",
+      "want": [
+        "Africa/Tunis"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Central Africa Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-1"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "001",
+      "want": [
+        "Europe/Berlin"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "AD",
+      "want": [
+        "Europe/Andorra"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "AT",
+      "want": [
+        "Europe/Vienna"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "CH",
+      "want": [
+        "Europe/Zurich"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "DE",
+      "want": [
+        "Europe/Berlin",
+        "Europe/Busingen"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "GI",
+      "want": [
+        "Europe/Gibraltar"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "IT",
+      "want": [
+        "Europe/Rome"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "LI",
+      "want": [
+        "Europe/Vaduz"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "LU",
+      "want": [
+        "Europe/Luxembourg"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "MC",
+      "want": [
+        "Europe/Monaco"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "MT",
+      "want": [
+        "Europe/Malta"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "NL",
+      "want": [
+        "Europe/Amsterdam"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "NO",
+      "want": [
+        "Europe/Oslo"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "SE",
+      "want": [
+        "Europe/Stockholm"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "SJ",
+      "want": [
+        "Arctic/Longyearbyen"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "SM",
+      "want": [
+        "Europe/San_Marino"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Europe Standard Time",
+      "territory": "VA",
+      "want": [
+        "Europe/Vatican"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Mongolia Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Hovd"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "W. Mongolia Standard Time",
+      "territory": "MN",
+      "want": [
+        "Asia/Hovd"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Tashkent"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/Mawson"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "KZ",
+      "want": [
+        "Asia/Oral",
+        "Asia/Almaty",
+        "Asia/Aqtau",
+        "Asia/Aqtobe",
+        "Asia/Atyrau",
+        "Asia/Qostanay"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "MV",
+      "want": [
+        "Indian/Maldives"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "TF",
+      "want": [
+        "Indian/Kerguelen"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "TJ",
+      "want": [
+        "Asia/Dushanbe"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "TM",
+      "want": [
+        "Asia/Ashgabat"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "UZ",
+      "want": [
+        "Asia/Tashkent",
+        "Asia/Samarkand"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Asia Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-5"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Bank Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Hebron"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Bank Standard Time",
+      "territory": "PS",
+      "want": [
+        "Asia/Hebron",
+        "Asia/Gaza"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "001",
+      "want": [
+        "Pacific/Port_Moresby"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "AQ",
+      "want": [
+        "Antarctica/DumontDUrville"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "FM",
+      "want": [
+        "Pacific/Truk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "GU",
+      "want": [
+        "Pacific/Guam"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "MP",
+      "want": [
+        "Pacific/Saipan"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "PG",
+      "want": [
+        "Pacific/Port_Moresby"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "West Pacific Standard Time",
+      "territory": "ZZ",
+      "want": [
+        "Etc/GMT-10"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Yakutsk Standard Time",
+      "territory": "001",
+      "want": [
+        "Asia/Yakutsk"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Yakutsk Standard Time",
+      "territory": "RU",
+      "want": [
+        "Asia/Yakutsk",
+        "Asia/Khandyga"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Yukon Standard Time",
+      "territory": "001",
+      "want": [
+        "America/Whitehorse"
+      ]
+    },
+    {
+      "kind": "zone_territory",
+      "windows": "Yukon Standard Time",
+      "territory": "CA",
+      "want": [
+        "America/Whitehorse",
+        "America/Dawson"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "windows": "Eastern Standard Time",
+      "territory": "FR",
+      "want": [
+        "America/New_York"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "windows": "Afghanistan Standard Time",
+      "territory": "FR",
+      "want": [
+        "Asia/Kabul"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "windows": "China Standard Time",
+      "territory": "FR",
+      "want": [
+        "Asia/Shanghai"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "windows": "UTC-11",
+      "territory": "FR",
+      "want": [
+        "Etc/GMT+11"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "windows": "Pacific Standard Time",
+      "territory": "FR",
+      "want": [
+        "America/Los_Angeles"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "windows": "India Standard Time",
+      "territory": "FR",
+      "want": [
+        "Asia/Calcutta"
+      ]
+    },
+    {
+      "kind": "unknown_zone",
+      "windows": "Nope Standard Time",
+      "want": null
+    },
+    {
+      "kind": "unknown_zone",
+      "windows": "UTC+99",
+      "want": null
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Abidjan",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Accra",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Addis_Ababa",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Algiers",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Asmera",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Bamako",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Bangui",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Banjul",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Bissau",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Blantyre",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Brazzaville",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Bujumbura",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Cairo",
+      "want": "Egypt Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Casablanca",
+      "want": "Morocco Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Ceuta",
+      "want": "Romance Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Conakry",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Dakar",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Dar_es_Salaam",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Djibouti",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Douala",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/El_Aaiun",
+      "want": "Morocco Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Freetown",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Gaborone",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Harare",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Johannesburg",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Juba",
+      "want": "South Sudan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Kampala",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Khartoum",
+      "want": "Sudan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Kigali",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Kinshasa",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Lagos",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Libreville",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Lome",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Luanda",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Lubumbashi",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Lusaka",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Malabo",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Maputo",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Maseru",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Mbabane",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Mogadishu",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Monrovia",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Nairobi",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Ndjamena",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Niamey",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Nouakchott",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Ouagadougou",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Porto-Novo",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Sao_Tome",
+      "want": "Sao Tome Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Tripoli",
+      "want": "Libya Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Tunis",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Africa/Windhoek",
+      "want": "Namibia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Adak",
+      "want": "Aleutian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Anchorage",
+      "want": "Alaskan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Anguilla",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Antigua",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Araguaina",
+      "want": "Tocantins Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/La_Rioja",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/Rio_Gallegos",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/Salta",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/San_Juan",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/San_Luis",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/Tucuman",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Argentina/Ushuaia",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Aruba",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Asuncion",
+      "want": "Paraguay Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Bahia",
+      "want": "Bahia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Bahia_Banderas",
+      "want": "Central Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Barbados",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Belem",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Belize",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Blanc-Sablon",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Boa_Vista",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Bogota",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Boise",
+      "want": "Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Buenos_Aires",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Cambridge_Bay",
+      "want": "Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Campo_Grande",
+      "want": "Central Brazilian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Cancun",
+      "want": "Eastern Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Caracas",
+      "want": "Venezuela Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Catamarca",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Cayenne",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Cayman",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Chicago",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Chihuahua",
+      "want": "Central Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Ciudad_Juarez",
+      "want": "Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Coral_Harbour",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Cordoba",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Costa_Rica",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Coyhaique",
+      "want": "Magallanes Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Creston",
+      "want": "US Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Cuiaba",
+      "want": "Central Brazilian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Curacao",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Danmarkshavn",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Dawson",
+      "want": "Yukon Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Dawson_Creek",
+      "want": "US Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Denver",
+      "want": "Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Detroit",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Dominica",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Edmonton",
+      "want": "Alberta Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Eirunepe",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/El_Salvador",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Fort_Nelson",
+      "want": "US Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Fortaleza",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Glace_Bay",
+      "want": "Atlantic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Godthab",
+      "want": "Greenland Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Goose_Bay",
+      "want": "Atlantic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Grand_Turk",
+      "want": "Turks And Caicos Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Grenada",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Guadeloupe",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Guatemala",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Guayaquil",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Guyana",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Halifax",
+      "want": "Atlantic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Havana",
+      "want": "Cuba Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Hermosillo",
+      "want": "US Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Knox",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Marengo",
+      "want": "US Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Petersburg",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Tell_City",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Vevay",
+      "want": "US Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Vincennes",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indiana/Winamac",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Indianapolis",
+      "want": "US Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Inuvik",
+      "want": "Alberta Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Iqaluit",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Jamaica",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Jujuy",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Juneau",
+      "want": "Alaskan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Kentucky/Monticello",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Kralendijk",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/La_Paz",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Lima",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Los_Angeles",
+      "want": "Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Louisville",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Lower_Princes",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Maceio",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Managua",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Manaus",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Marigot",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Martinique",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Matamoros",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Mazatlan",
+      "want": "Mountain Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Mendoza",
+      "want": "Argentina Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Menominee",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Merida",
+      "want": "Central Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Metlakatla",
+      "want": "Alaskan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Mexico_City",
+      "want": "Central Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Miquelon",
+      "want": "Saint Pierre Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Moncton",
+      "want": "Atlantic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Monterrey",
+      "want": "Central Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Montevideo",
+      "want": "Montevideo Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Montserrat",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Nassau",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/New_York",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Nome",
+      "want": "Alaskan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Noronha",
+      "want": "UTC-02"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/North_Dakota/Beulah",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/North_Dakota/Center",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/North_Dakota/New_Salem",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Ojinaga",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Panama",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Paramaribo",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Phoenix",
+      "want": "US Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Port-au-Prince",
+      "want": "Haiti Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Port_of_Spain",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Porto_Velho",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Puerto_Rico",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Punta_Arenas",
+      "want": "Magallanes Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Rankin_Inlet",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Recife",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Regina",
+      "want": "Canada Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Resolute",
+      "want": "Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Rio_Branco",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Santarem",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Santiago",
+      "want": "Pacific SA Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Santo_Domingo",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Sao_Paulo",
+      "want": "E. South America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Scoresbysund",
+      "want": "Azores Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Sitka",
+      "want": "Alaskan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/St_Barthelemy",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/St_Johns",
+      "want": "Newfoundland Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/St_Kitts",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/St_Lucia",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/St_Thomas",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/St_Vincent",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Swift_Current",
+      "want": "Canada Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Tegucigalpa",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Thule",
+      "want": "Atlantic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Tijuana",
+      "want": "Pacific Standard Time (Mexico)"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Toronto",
+      "want": "Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Tortola",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Vancouver",
+      "want": "British Columbia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Whitehorse",
+      "want": "Yukon Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Winnipeg",
+      "want": "Manitoba Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "America/Yakutat",
+      "want": "Alaskan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Casey",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Davis",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/DumontDUrville",
+      "want": "West Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Macquarie",
+      "want": "Tasmania Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Mawson",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/McMurdo",
+      "want": "New Zealand Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Palmer",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Rothera",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Syowa",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Antarctica/Vostok",
+      "want": "Central Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Arctic/Longyearbyen",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Aden",
+      "want": "Arab Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Almaty",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Amman",
+      "want": "Jordan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Anadyr",
+      "want": "Russia Time Zone 11"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Aqtau",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Aqtobe",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Ashgabat",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Atyrau",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Baghdad",
+      "want": "Arabic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Bahrain",
+      "want": "Arab Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Baku",
+      "want": "Azerbaijan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Bangkok",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Barnaul",
+      "want": "Altai Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Beirut",
+      "want": "Middle East Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Bishkek",
+      "want": "Central Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Brunei",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Calcutta",
+      "want": "India Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Chita",
+      "want": "Transbaikal Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Colombo",
+      "want": "Sri Lanka Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Damascus",
+      "want": "Syria Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Dhaka",
+      "want": "Bangladesh Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Dili",
+      "want": "Tokyo Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Dubai",
+      "want": "Arabian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Dushanbe",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Famagusta",
+      "want": "GTB Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Gaza",
+      "want": "West Bank Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Hebron",
+      "want": "West Bank Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Hong_Kong",
+      "want": "China Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Hovd",
+      "want": "W. Mongolia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Irkutsk",
+      "want": "North Asia East Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Jakarta",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Jayapura",
+      "want": "Tokyo Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Jerusalem",
+      "want": "Israel Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Kabul",
+      "want": "Afghanistan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Kamchatka",
+      "want": "Russia Time Zone 11"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Karachi",
+      "want": "Pakistan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Katmandu",
+      "want": "Nepal Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Khandyga",
+      "want": "Yakutsk Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Krasnoyarsk",
+      "want": "North Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Kuala_Lumpur",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Kuching",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Kuwait",
+      "want": "Arab Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Macau",
+      "want": "China Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Magadan",
+      "want": "Magadan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Makassar",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Manila",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Muscat",
+      "want": "Arabian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Nicosia",
+      "want": "GTB Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Novokuznetsk",
+      "want": "North Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Novosibirsk",
+      "want": "N. Central Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Omsk",
+      "want": "Omsk Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Oral",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Phnom_Penh",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Pontianak",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Pyongyang",
+      "want": "North Korea Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Qatar",
+      "want": "Arab Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Qostanay",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Qyzylorda",
+      "want": "Qyzylorda Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Rangoon",
+      "want": "Myanmar Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Riyadh",
+      "want": "Arab Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Saigon",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Sakhalin",
+      "want": "Sakhalin Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Samarkand",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Seoul",
+      "want": "Korea Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Shanghai",
+      "want": "China Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Singapore",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Srednekolymsk",
+      "want": "Russia Time Zone 10"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Taipei",
+      "want": "Taipei Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Tashkent",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Tbilisi",
+      "want": "Georgian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Tehran",
+      "want": "Iran Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Thimphu",
+      "want": "Bangladesh Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Tokyo",
+      "want": "Tokyo Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Tomsk",
+      "want": "Tomsk Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Ulaanbaatar",
+      "want": "Ulaanbaatar Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Urumqi",
+      "want": "Central Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Ust-Nera",
+      "want": "Vladivostok Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Vientiane",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Vladivostok",
+      "want": "Vladivostok Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Yakutsk",
+      "want": "Yakutsk Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Yekaterinburg",
+      "want": "Ekaterinburg Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Asia/Yerevan",
+      "want": "Caucasus Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Azores",
+      "want": "Azores Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Bermuda",
+      "want": "Atlantic Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Canary",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Cape_Verde",
+      "want": "Cape Verde Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Faeroe",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Madeira",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Reykjavik",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/South_Georgia",
+      "want": "UTC-02"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/St_Helena",
+      "want": "Greenwich Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Atlantic/Stanley",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Adelaide",
+      "want": "Cen. Australia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Brisbane",
+      "want": "E. Australia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Broken_Hill",
+      "want": "Cen. Australia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Darwin",
+      "want": "AUS Central Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Eucla",
+      "want": "Aus Central W. Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Hobart",
+      "want": "Tasmania Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Lindeman",
+      "want": "E. Australia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Lord_Howe",
+      "want": "Lord Howe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Melbourne",
+      "want": "AUS Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Perth",
+      "want": "W. Australia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Australia/Sydney",
+      "want": "AUS Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT",
+      "want": "UTC"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+1",
+      "want": "Cape Verde Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+10",
+      "want": "Hawaiian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+11",
+      "want": "UTC-11"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+12",
+      "want": "Dateline Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+2",
+      "want": "UTC-02"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+3",
+      "want": "SA Eastern Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+4",
+      "want": "SA Western Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+5",
+      "want": "SA Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+6",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+7",
+      "want": "US Mountain Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+8",
+      "want": "UTC-08"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT+9",
+      "want": "UTC-09"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-1",
+      "want": "W. Central Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-10",
+      "want": "West Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-11",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-12",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-13",
+      "want": "UTC+13"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-14",
+      "want": "Line Islands Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-2",
+      "want": "South Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-3",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-4",
+      "want": "Arabian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-5",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-6",
+      "want": "Central Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-7",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-8",
+      "want": "Singapore Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/GMT-9",
+      "want": "Tokyo Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Etc/UTC",
+      "want": "UTC"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Amsterdam",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Andorra",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Astrakhan",
+      "want": "Astrakhan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Athens",
+      "want": "GTB Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Belgrade",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Berlin",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Bratislava",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Brussels",
+      "want": "Romance Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Bucharest",
+      "want": "GTB Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Budapest",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Busingen",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Chisinau",
+      "want": "E. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Copenhagen",
+      "want": "Romance Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Dublin",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Gibraltar",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Guernsey",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Helsinki",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Isle_of_Man",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Istanbul",
+      "want": "Turkey Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Jersey",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Kaliningrad",
+      "want": "Kaliningrad Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Kiev",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Kirov",
+      "want": "Russian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Lisbon",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Ljubljana",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/London",
+      "want": "GMT Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Luxembourg",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Madrid",
+      "want": "Romance Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Malta",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Mariehamn",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Minsk",
+      "want": "Belarus Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Monaco",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Moscow",
+      "want": "Russian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Oslo",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Paris",
+      "want": "Romance Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Podgorica",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Prague",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Riga",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Rome",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Samara",
+      "want": "Russia Time Zone 3"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/San_Marino",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Sarajevo",
+      "want": "Central European Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Saratov",
+      "want": "Saratov Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Simferopol",
+      "want": "Russian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Skopje",
+      "want": "Central European Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Sofia",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Stockholm",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Tallinn",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Tirane",
+      "want": "Central Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Ulyanovsk",
+      "want": "Astrakhan Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Vaduz",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Vatican",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Vienna",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Vilnius",
+      "want": "FLE Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Volgograd",
+      "want": "Volgograd Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Warsaw",
+      "want": "Central European Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Zagreb",
+      "want": "Central European Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Europe/Zurich",
+      "want": "W. Europe Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Antananarivo",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Chagos",
+      "want": "Central Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Christmas",
+      "want": "SE Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Cocos",
+      "want": "Myanmar Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Comoro",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Kerguelen",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Mahe",
+      "want": "Mauritius Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Maldives",
+      "want": "West Asia Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Mauritius",
+      "want": "Mauritius Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Mayotte",
+      "want": "E. Africa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Indian/Reunion",
+      "want": "Mauritius Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Apia",
+      "want": "Samoa Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Auckland",
+      "want": "New Zealand Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Bougainville",
+      "want": "Bougainville Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Chatham",
+      "want": "Chatham Islands Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Easter",
+      "want": "Easter Island Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Efate",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Enderbury",
+      "want": "UTC+13"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Fakaofo",
+      "want": "UTC+13"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Fiji",
+      "want": "Fiji Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Funafuti",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Galapagos",
+      "want": "Central America Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Gambier",
+      "want": "UTC-09"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Guadalcanal",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Guam",
+      "want": "West Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Honolulu",
+      "want": "Hawaiian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Kiritimati",
+      "want": "Line Islands Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Kosrae",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Kwajalein",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Majuro",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Marquesas",
+      "want": "Marquesas Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Midway",
+      "want": "UTC-11"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Nauru",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Niue",
+      "want": "UTC-11"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Norfolk",
+      "want": "Norfolk Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Noumea",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Pago_Pago",
+      "want": "UTC-11"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Palau",
+      "want": "Tokyo Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Pitcairn",
+      "want": "UTC-08"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Ponape",
+      "want": "Central Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Port_Moresby",
+      "want": "West Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Rarotonga",
+      "want": "Hawaiian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Saipan",
+      "want": "West Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Tahiti",
+      "want": "Hawaiian Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Tarawa",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Tongatapu",
+      "want": "Tonga Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Truk",
+      "want": "West Pacific Standard Time"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Wake",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "zone_name",
+      "iana": "Pacific/Wallis",
+      "want": "UTC+12"
+    },
+    {
+      "kind": "unknown_zone_name",
+      "iana": "Nope/Zone",
+      "want": null
+    },
+    {
+      "kind": "unknown_zone_name",
+      "iana": "Mars/Olympus_Mons",
+      "want": null
+    }
+  ]
+}

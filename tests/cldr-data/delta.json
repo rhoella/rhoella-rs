@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.28",
-  "to": "0.2.28",
+  "from": "v0.2.29",
+  "to": "0.2.29",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "territory-containment.json"
+      "windows-zones.json"
     ],
     "removed": [],
     "changed": []

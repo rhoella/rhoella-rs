@@ -739,6 +739,29 @@ pub fn subdivision_containment() -> Result<Value, FluentError> {
         .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
 }
 
+/// The character fallback record for a code point (rhoella/rhoella#230):
+/// the ordered substitute strings for a U+XXXX code point — U+00AD ->
+/// ["-"]; U+2015 -> ["—", "-"]; U+00A9 -> ["(C)"]. None for an unknown
+/// code point.
+pub fn character_fallback(code: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("character-fallbacks.json")?;
+    Ok(artifact
+        .get("fallbacks")
+        .and_then(Value::as_object)
+        .and_then(|fallbacks| fallbacks.get(code))
+        .cloned())
+}
+
+/// The whole character fallback registry (rhoella/rhoella#230): the 169
+/// code points -> ordered substitute strings.
+pub fn character_fallbacks() -> Result<Value, FluentError> {
+    let artifact = load_artifact("character-fallbacks.json")?;
+    Ok(artifact
+        .get("fallbacks")
+        .cloned()
+        .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

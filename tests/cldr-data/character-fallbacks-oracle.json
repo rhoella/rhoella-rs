@@ -1,0 +1,1737 @@
+{
+  "cldr_release": "49.0.0",
+  "fallbacks": {
+    "U+00A9": [
+      "(C)"
+    ],
+    "U+00AB": [
+      "<<"
+    ],
+    "U+00AD": [
+      "-"
+    ],
+    "U+00AE": [
+      "(R)"
+    ],
+    "U+00BB": [
+      ">>"
+    ],
+    "U+00BC": [
+      " 1/4"
+    ],
+    "U+00BD": [
+      " 1/2"
+    ],
+    "U+00BE": [
+      " 3/4"
+    ],
+    "U+00C6": [
+      "AE"
+    ],
+    "U+00DF": [
+      "ss"
+    ],
+    "U+00E6": [
+      "ae"
+    ],
+    "U+0149": [
+      "'n"
+    ],
+    "U+0152": [
+      "OE"
+    ],
+    "U+0153": [
+      "oe"
+    ],
+    "U+0218": [
+      "Ş"
+    ],
+    "U+0219": [
+      "ş"
+    ],
+    "U+021A": [
+      "Ţ"
+    ],
+    "U+021B": [
+      "ţ"
+    ],
+    "U+058F": [
+      "AMD"
+    ],
+    "U+05BE": [
+      "‐",
+      "-"
+    ],
+    "U+05F3": [
+      "'"
+    ],
+    "U+05F4": [
+      "\""
+    ],
+    "U+060B": [
+      "AFN"
+    ],
+    "U+066B": [
+      ","
+    ],
+    "U+066C": [
+      "'"
+    ],
+    "U+09F3": [
+      "BDT"
+    ],
+    "U+0E3F": [
+      "THB"
+    ],
+    "U+17DB": [
+      "KHR"
+    ],
+    "U+2010": [
+      "-"
+    ],
+    "U+2011": [
+      "-"
+    ],
+    "U+2012": [
+      "-"
+    ],
+    "U+2013": [
+      "-"
+    ],
+    "U+2014": [
+      "-"
+    ],
+    "U+2015": [
+      "—",
+      "-"
+    ],
+    "U+2018": [
+      "'"
+    ],
+    "U+2019": [
+      "'"
+    ],
+    "U+201A": [
+      ","
+    ],
+    "U+201B": [
+      "'"
+    ],
+    "U+201C": [
+      "\""
+    ],
+    "U+201D": [
+      "\""
+    ],
+    "U+201E": [
+      ",,"
+    ],
+    "U+201F": [
+      "\""
+    ],
+    "U+2022": [
+      "·"
+    ],
+    "U+2027": [
+      "·"
+    ],
+    "U+2044": [
+      "/"
+    ],
+    "U+20A0": [
+      "CE"
+    ],
+    "U+20A1": [
+      "CRC"
+    ],
+    "U+20A2": [
+      "Cr"
+    ],
+    "U+20A3": [
+      "Fr."
+    ],
+    "U+20A4": [
+      "L.",
+      "£"
+    ],
+    "U+20A6": [
+      "NGN"
+    ],
+    "U+20A7": [
+      "Pts"
+    ],
+    "U+20A9": [
+      "KRW"
+    ],
+    "U+20AA": [
+      "שח",
+      "ILS"
+    ],
+    "U+20AB": [
+      "đ",
+      "VND"
+    ],
+    "U+20AC": [
+      "EUR"
+    ],
+    "U+20AD": [
+      "LAK"
+    ],
+    "U+20AE": [
+      "MNT"
+    ],
+    "U+20AF": [
+      "GRD"
+    ],
+    "U+20B1": [
+      "PHP"
+    ],
+    "U+20B2": [
+      "PYG"
+    ],
+    "U+20B4": [
+      "UAH"
+    ],
+    "U+20B5": [
+      "¢",
+      "Ȼ",
+      "GHS"
+    ],
+    "U+20B8": [
+      "KZT"
+    ],
+    "U+20B9": [
+      "INR"
+    ],
+    "U+20BA": [
+      "TL"
+    ],
+    "U+20BC": [
+      "AZN"
+    ],
+    "U+20BD": [
+      "RUB"
+    ],
+    "U+20BE": [
+      "GEL"
+    ],
+    "U+211E": [
+      "Rx"
+    ],
+    "U+2153": [
+      " 1/3"
+    ],
+    "U+2154": [
+      " 2/3"
+    ],
+    "U+2155": [
+      " 1/5"
+    ],
+    "U+2156": [
+      " 2/5"
+    ],
+    "U+2157": [
+      " 3/5"
+    ],
+    "U+2158": [
+      " 4/5"
+    ],
+    "U+2159": [
+      " 1/6"
+    ],
+    "U+215A": [
+      " 5/6"
+    ],
+    "U+215B": [
+      " 1/8"
+    ],
+    "U+215C": [
+      " 3/8"
+    ],
+    "U+215D": [
+      " 5/8"
+    ],
+    "U+215E": [
+      " 7/8"
+    ],
+    "U+215F": [
+      " 1/"
+    ],
+    "U+220F": [
+      "Π"
+    ],
+    "U+2211": [
+      "Σ"
+    ],
+    "U+2212": [
+      "-"
+    ],
+    "U+2215": [
+      "/"
+    ],
+    "U+2216": [
+      "\\"
+    ],
+    "U+2223": [
+      "|"
+    ],
+    "U+2225": [
+      "‖",
+      "||"
+    ],
+    "U+3000": [
+      "  "
+    ],
+    "U+3378": [
+      "dm²"
+    ],
+    "U+3379": [
+      "dm³"
+    ],
+    "U+339F": [
+      "mm²"
+    ],
+    "U+33A0": [
+      "cm²"
+    ],
+    "U+33A1": [
+      "m²"
+    ],
+    "U+33A2": [
+      "km²"
+    ],
+    "U+33A3": [
+      "mm³"
+    ],
+    "U+33A4": [
+      "cm³"
+    ],
+    "U+33A5": [
+      "m³"
+    ],
+    "U+33A6": [
+      "km³"
+    ],
+    "U+33A7": [
+      "m/s"
+    ],
+    "U+33A8": [
+      "m∕s²",
+      "m/s²"
+    ],
+    "U+33AE": [
+      "rad/s"
+    ],
+    "U+33AF": [
+      "rad∕s²",
+      "rad/s²"
+    ],
+    "U+33C4": [
+      "CC"
+    ],
+    "U+33C6": [
+      "C/kg"
+    ],
+    "U+33D7": [
+      "pH"
+    ],
+    "U+33DE": [
+      "V/m"
+    ],
+    "U+33DF": [
+      "A/m"
+    ],
+    "U+FB05": [
+      "ſt"
+    ],
+    "U+FF5F": [
+      "(("
+    ],
+    "U+FF60": [
+      "))"
+    ],
+    "U+FF9E": [
+      "゛"
+    ],
+    "U+FF9F": [
+      "゜"
+    ],
+    "U+FFA0": [
+      "ㅤ"
+    ],
+    "U+FFA1": [
+      "ㄱ"
+    ],
+    "U+FFA2": [
+      "ㄲ"
+    ],
+    "U+FFA3": [
+      "ㄳ"
+    ],
+    "U+FFA4": [
+      "ㄴ"
+    ],
+    "U+FFA5": [
+      "ㄵ"
+    ],
+    "U+FFA6": [
+      "ㄶ"
+    ],
+    "U+FFA7": [
+      "ㄷ"
+    ],
+    "U+FFA8": [
+      "ㄸ"
+    ],
+    "U+FFA9": [
+      "ㄹ"
+    ],
+    "U+FFAA": [
+      "ㄺ"
+    ],
+    "U+FFAB": [
+      "ㄻ"
+    ],
+    "U+FFAC": [
+      "ㄼ"
+    ],
+    "U+FFAD": [
+      "ㄽ"
+    ],
+    "U+FFAE": [
+      "ㄾ"
+    ],
+    "U+FFAF": [
+      "ㄿ"
+    ],
+    "U+FFB0": [
+      "ㅀ"
+    ],
+    "U+FFB1": [
+      "ㅁ"
+    ],
+    "U+FFB2": [
+      "ㅂ"
+    ],
+    "U+FFB3": [
+      "ㅃ"
+    ],
+    "U+FFB4": [
+      "ㅄ"
+    ],
+    "U+FFB5": [
+      "ㅅ"
+    ],
+    "U+FFB6": [
+      "ㅆ"
+    ],
+    "U+FFB7": [
+      "ㅇ"
+    ],
+    "U+FFB8": [
+      "ㅈ"
+    ],
+    "U+FFB9": [
+      "ㅉ"
+    ],
+    "U+FFBA": [
+      "ㅊ"
+    ],
+    "U+FFBB": [
+      "ㅋ"
+    ],
+    "U+FFBC": [
+      "ㅌ"
+    ],
+    "U+FFBD": [
+      "ㅍ"
+    ],
+    "U+FFBE": [
+      "ㅎ"
+    ],
+    "U+FFC2": [
+      "ㅏ"
+    ],
+    "U+FFC3": [
+      "ㅐ"
+    ],
+    "U+FFC4": [
+      "ㅑ"
+    ],
+    "U+FFC5": [
+      "ㅒ"
+    ],
+    "U+FFC6": [
+      "ㅓ"
+    ],
+    "U+FFC7": [
+      "ㅔ"
+    ],
+    "U+FFCA": [
+      "ㅕ"
+    ],
+    "U+FFCB": [
+      "ㅖ"
+    ],
+    "U+FFCC": [
+      "ㅗ"
+    ],
+    "U+FFCD": [
+      "ㅘ"
+    ],
+    "U+FFCE": [
+      "ㅙ"
+    ],
+    "U+FFCF": [
+      "ㅚ"
+    ],
+    "U+FFD2": [
+      "ㅛ"
+    ],
+    "U+FFD3": [
+      "ㅜ"
+    ],
+    "U+FFD4": [
+      "ㅝ"
+    ],
+    "U+FFD5": [
+      "ㅞ"
+    ],
+    "U+FFD6": [
+      "ㅟ"
+    ],
+    "U+FFD7": [
+      "ㅠ"
+    ],
+    "U+FFDA": [
+      "ㅡ"
+    ],
+    "U+FFDB": [
+      "ㅢ"
+    ],
+    "U+FFDC": [
+      "ㅣ"
+    ],
+    "U+FFE3": [
+      "¯"
+    ],
+    "U+FFE6": [
+      "KRW"
+    ]
+  },
+  "cases": [
+    {
+      "kind": "fallback",
+      "code": "U+00A9",
+      "want": [
+        "(C)"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00AB",
+      "want": [
+        "<<"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00AD",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00AE",
+      "want": [
+        "(R)"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00BB",
+      "want": [
+        ">>"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00BC",
+      "want": [
+        " 1/4"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00BD",
+      "want": [
+        " 1/2"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00BE",
+      "want": [
+        " 3/4"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00C6",
+      "want": [
+        "AE"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00DF",
+      "want": [
+        "ss"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+00E6",
+      "want": [
+        "ae"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+0149",
+      "want": [
+        "'n"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+0152",
+      "want": [
+        "OE"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+0153",
+      "want": [
+        "oe"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+0218",
+      "want": [
+        "Ş"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+0219",
+      "want": [
+        "ş"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+021A",
+      "want": [
+        "Ţ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+021B",
+      "want": [
+        "ţ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+058F",
+      "want": [
+        "AMD"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+05BE",
+      "want": [
+        "‐",
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+05F3",
+      "want": [
+        "'"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+05F4",
+      "want": [
+        "\""
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+060B",
+      "want": [
+        "AFN"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+066B",
+      "want": [
+        ","
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+066C",
+      "want": [
+        "'"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+09F3",
+      "want": [
+        "BDT"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+0E3F",
+      "want": [
+        "THB"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+17DB",
+      "want": [
+        "KHR"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2010",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2011",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2012",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2013",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2014",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2015",
+      "want": [
+        "—",
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2018",
+      "want": [
+        "'"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2019",
+      "want": [
+        "'"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+201A",
+      "want": [
+        ","
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+201B",
+      "want": [
+        "'"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+201C",
+      "want": [
+        "\""
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+201D",
+      "want": [
+        "\""
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+201E",
+      "want": [
+        ",,"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+201F",
+      "want": [
+        "\""
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2022",
+      "want": [
+        "·"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2027",
+      "want": [
+        "·"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2044",
+      "want": [
+        "/"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A0",
+      "want": [
+        "CE"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A1",
+      "want": [
+        "CRC"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A2",
+      "want": [
+        "Cr"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A3",
+      "want": [
+        "Fr."
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A4",
+      "want": [
+        "L.",
+        "£"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A6",
+      "want": [
+        "NGN"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A7",
+      "want": [
+        "Pts"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20A9",
+      "want": [
+        "KRW"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20AA",
+      "want": [
+        "שח",
+        "ILS"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20AB",
+      "want": [
+        "đ",
+        "VND"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20AC",
+      "want": [
+        "EUR"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20AD",
+      "want": [
+        "LAK"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20AE",
+      "want": [
+        "MNT"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20AF",
+      "want": [
+        "GRD"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20B1",
+      "want": [
+        "PHP"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20B2",
+      "want": [
+        "PYG"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20B4",
+      "want": [
+        "UAH"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20B5",
+      "want": [
+        "¢",
+        "Ȼ",
+        "GHS"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20B8",
+      "want": [
+        "KZT"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20B9",
+      "want": [
+        "INR"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20BA",
+      "want": [
+        "TL"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20BC",
+      "want": [
+        "AZN"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20BD",
+      "want": [
+        "RUB"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+20BE",
+      "want": [
+        "GEL"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+211E",
+      "want": [
+        "Rx"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2153",
+      "want": [
+        " 1/3"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2154",
+      "want": [
+        " 2/3"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2155",
+      "want": [
+        " 1/5"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2156",
+      "want": [
+        " 2/5"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2157",
+      "want": [
+        " 3/5"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2158",
+      "want": [
+        " 4/5"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2159",
+      "want": [
+        " 1/6"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+215A",
+      "want": [
+        " 5/6"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+215B",
+      "want": [
+        " 1/8"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+215C",
+      "want": [
+        " 3/8"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+215D",
+      "want": [
+        " 5/8"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+215E",
+      "want": [
+        " 7/8"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+215F",
+      "want": [
+        " 1/"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+220F",
+      "want": [
+        "Π"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2211",
+      "want": [
+        "Σ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2212",
+      "want": [
+        "-"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2215",
+      "want": [
+        "/"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2216",
+      "want": [
+        "\\"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2223",
+      "want": [
+        "|"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+2225",
+      "want": [
+        "‖",
+        "||"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+3000",
+      "want": [
+        "  "
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+3378",
+      "want": [
+        "dm²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+3379",
+      "want": [
+        "dm³"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+339F",
+      "want": [
+        "mm²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A0",
+      "want": [
+        "cm²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A1",
+      "want": [
+        "m²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A2",
+      "want": [
+        "km²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A3",
+      "want": [
+        "mm³"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A4",
+      "want": [
+        "cm³"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A5",
+      "want": [
+        "m³"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A6",
+      "want": [
+        "km³"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A7",
+      "want": [
+        "m/s"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33A8",
+      "want": [
+        "m∕s²",
+        "m/s²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33AE",
+      "want": [
+        "rad/s"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33AF",
+      "want": [
+        "rad∕s²",
+        "rad/s²"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33C4",
+      "want": [
+        "CC"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33C6",
+      "want": [
+        "C/kg"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33D7",
+      "want": [
+        "pH"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33DE",
+      "want": [
+        "V/m"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+33DF",
+      "want": [
+        "A/m"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FB05",
+      "want": [
+        "ſt"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FF5F",
+      "want": [
+        "(("
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FF60",
+      "want": [
+        "))"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FF9E",
+      "want": [
+        "゛"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FF9F",
+      "want": [
+        "゜"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA0",
+      "want": [
+        "ㅤ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA1",
+      "want": [
+        "ㄱ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA2",
+      "want": [
+        "ㄲ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA3",
+      "want": [
+        "ㄳ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA4",
+      "want": [
+        "ㄴ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA5",
+      "want": [
+        "ㄵ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA6",
+      "want": [
+        "ㄶ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA7",
+      "want": [
+        "ㄷ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA8",
+      "want": [
+        "ㄸ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFA9",
+      "want": [
+        "ㄹ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFAA",
+      "want": [
+        "ㄺ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFAB",
+      "want": [
+        "ㄻ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFAC",
+      "want": [
+        "ㄼ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFAD",
+      "want": [
+        "ㄽ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFAE",
+      "want": [
+        "ㄾ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFAF",
+      "want": [
+        "ㄿ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB0",
+      "want": [
+        "ㅀ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB1",
+      "want": [
+        "ㅁ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB2",
+      "want": [
+        "ㅂ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB3",
+      "want": [
+        "ㅃ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB4",
+      "want": [
+        "ㅄ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB5",
+      "want": [
+        "ㅅ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB6",
+      "want": [
+        "ㅆ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB7",
+      "want": [
+        "ㅇ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB8",
+      "want": [
+        "ㅈ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFB9",
+      "want": [
+        "ㅉ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFBA",
+      "want": [
+        "ㅊ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFBB",
+      "want": [
+        "ㅋ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFBC",
+      "want": [
+        "ㅌ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFBD",
+      "want": [
+        "ㅍ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFBE",
+      "want": [
+        "ㅎ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFC2",
+      "want": [
+        "ㅏ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFC3",
+      "want": [
+        "ㅐ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFC4",
+      "want": [
+        "ㅑ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFC5",
+      "want": [
+        "ㅒ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFC6",
+      "want": [
+        "ㅓ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFC7",
+      "want": [
+        "ㅔ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFCA",
+      "want": [
+        "ㅕ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFCB",
+      "want": [
+        "ㅖ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFCC",
+      "want": [
+        "ㅗ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFCD",
+      "want": [
+        "ㅘ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFCE",
+      "want": [
+        "ㅙ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFCF",
+      "want": [
+        "ㅚ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFD2",
+      "want": [
+        "ㅛ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFD3",
+      "want": [
+        "ㅜ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFD4",
+      "want": [
+        "ㅝ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFD5",
+      "want": [
+        "ㅞ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFD6",
+      "want": [
+        "ㅟ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFD7",
+      "want": [
+        "ㅠ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFDA",
+      "want": [
+        "ㅡ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFDB",
+      "want": [
+        "ㅢ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFDC",
+      "want": [
+        "ㅣ"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFE3",
+      "want": [
+        "¯"
+      ]
+    },
+    {
+      "kind": "fallback",
+      "code": "U+FFE6",
+      "want": [
+        "KRW"
+      ]
+    },
+    {
+      "kind": "unknown",
+      "code": "U+0000",
+      "want": null
+    },
+    {
+      "kind": "unknown",
+      "code": "U+0041",
+      "want": null
+    },
+    {
+      "kind": "unknown",
+      "code": "U+1F600",
+      "want": null
+    },
+    {
+      "kind": "unknown",
+      "code": "nope",
+      "want": null
+    }
+  ]
+}

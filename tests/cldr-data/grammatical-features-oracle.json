@@ -1,0 +1,3172 @@
+{
+  "cldr_release": "49.0.0",
+  "grammatical_data": {
+    "cldr_release": "49.0.0",
+    "locales": {
+      "af": {},
+      "am": {
+        "grammatical_case": [
+          "nominative",
+          "accusative"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "ar": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "construct"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "az": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "bn": {
+        "grammatical_case": [
+          "nominative",
+          "accusative",
+          "genitive",
+          "locative"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "ca": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "cs": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "instrumental",
+            "locative"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      },
+      "da": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "common",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "unspecified"
+        ]
+      },
+      "de": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      },
+      "el": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "vocative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative"
+          ]
+        }
+      },
+      "en": {},
+      "es": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "fa": {
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "construct"
+        ]
+      },
+      "fi": {
+        "grammatical_case": [
+          "nominative",
+          "abessive",
+          "ablative",
+          "adessive",
+          "allative",
+          "comitative",
+          "elative",
+          "essive",
+          "genitive",
+          "illative",
+          "inessive",
+          "instrumental",
+          "partitive",
+          "translative"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "elative",
+            "illative",
+            "partitive",
+            "genitive"
+          ]
+        }
+      },
+      "fil": {},
+      "fr": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "gu": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental",
+          "vocative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [],
+          "grammatical_gender": []
+        }
+      },
+      "he": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "construct"
+        ]
+      },
+      "hi": {
+        "grammatical_case": [
+          "nominative",
+          "oblique"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "hr": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "instrumental"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      },
+      "hu": {
+        "grammatical_case": [
+          "nominative",
+          "ablative",
+          "accusative",
+          "adessive",
+          "allative",
+          "causal",
+          "dative",
+          "delative",
+          "elative",
+          "essive",
+          "illative",
+          "inessive",
+          "instrumental",
+          "sublative",
+          "superessive",
+          "terminative",
+          "translative"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "instrumental",
+            "terminative",
+            "translative"
+          ]
+        }
+      },
+      "hy": {
+        "grammatical_case": [
+          "nominative",
+          "ablative",
+          "dative",
+          "locative",
+          "instrumental"
+        ]
+      },
+      "id": {
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "is": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "it": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "ja": {},
+      "kk": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "kn": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental",
+          "vocative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "dative",
+            "locative"
+          ],
+          "grammatical_gender": [
+            "neuter"
+          ]
+        }
+      },
+      "ko": {},
+      "ky": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "lo": {},
+      "lt": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "instrumental",
+            "locative"
+          ]
+        }
+      },
+      "lv": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "locative"
+          ]
+        }
+      },
+      "ml": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "locative",
+          "comitative",
+          "locativecopulative",
+          "sociative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [],
+          "grammatical_gender": []
+        }
+      },
+      "mr": {
+        "grammatical_case": [
+          "nominative",
+          "accusative",
+          "dative",
+          "ergative",
+          "locative",
+          "ablative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      },
+      "ms": {},
+      "my": {},
+      "nb": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "ne": {},
+      "nl": {
+        "grammatical_gender": [
+          "common",
+          "neuter"
+        ]
+      },
+      "nn": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "no": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "pa": {
+        "grammatical_case": [
+          "nominative",
+          "oblique"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "pl": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "personal",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "accusative",
+            "genitive",
+            "nominative"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      },
+      "pt": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      },
+      "ro": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "ru": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "prepositional",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "dative",
+            "genitive",
+            "prepositional",
+            "instrumental"
+          ]
+        }
+      },
+      "si": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "ablative",
+          "accusative",
+          "dative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ],
+        "units": {
+          "grammatical_case": [],
+          "grammatical_gender": []
+        }
+      },
+      "sk": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "instrumental",
+            "locative"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      },
+      "sl": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "instrumental",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      },
+      "sr": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "instrumental"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      },
+      "sv": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "common",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      },
+      "ta": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental",
+          "ablative",
+          "vocative"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "dative",
+            "ablative"
+          ]
+        }
+      },
+      "te": {
+        "grammatical_case": [
+          "nominative",
+          "oblique",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "th": {},
+      "tr": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "uk": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "dative",
+            "locative",
+            "instrumental"
+          ]
+        }
+      },
+      "ur": {
+        "grammatical_case": [
+          "nominative",
+          "oblique"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "uz": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      },
+      "vi": {},
+      "zh": {}
+    },
+    "derivations": {
+      "de": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "accusative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      },
+      "fr": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "0"
+          }
+        },
+        "derive_component": {
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "compound",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "compound",
+              "value1": "compound"
+            }
+          }
+        }
+      },
+      "und": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    "person_list_gender": {
+      "af": "neutral",
+      "ar": "maleTaints",
+      "bg": "neutral",
+      "bn": "neutral",
+      "ca": "maleTaints",
+      "cs": "maleTaints",
+      "da": "neutral",
+      "de": "neutral",
+      "el": "mixedNeutral",
+      "en": "neutral",
+      "es": "maleTaints",
+      "et": "neutral",
+      "eu": "neutral",
+      "fa": "neutral",
+      "fi": "neutral",
+      "fil": "neutral",
+      "fr": "maleTaints",
+      "gu": "neutral",
+      "he": "maleTaints",
+      "hi": "maleTaints",
+      "hr": "maleTaints",
+      "hu": "neutral",
+      "id": "neutral",
+      "is": "mixedNeutral",
+      "it": "maleTaints",
+      "ja": "neutral",
+      "kn": "neutral",
+      "ko": "neutral",
+      "lij": "maleTaints",
+      "lt": "maleTaints",
+      "lv": "maleTaints",
+      "ml": "neutral",
+      "mr": "maleTaints",
+      "ms": "neutral",
+      "nl": "maleTaints",
+      "no": "neutral",
+      "pl": "maleTaints",
+      "pt": "maleTaints",
+      "ro": "maleTaints",
+      "ru": "maleTaints",
+      "sk": "maleTaints",
+      "sl": "maleTaints",
+      "sr": "maleTaints",
+      "sv": "neutral",
+      "sw": "neutral",
+      "ta": "neutral",
+      "te": "neutral",
+      "th": "neutral",
+      "tr": "neutral",
+      "uk": "maleTaints",
+      "ur": "maleTaints",
+      "vi": "neutral",
+      "zh": "maleTaints",
+      "zh-Hant": "maleTaints",
+      "zu": "neutral"
+    }
+  },
+  "cases": [
+    {
+      "kind": "features",
+      "locale": "af",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "am",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "accusative"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ar",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "construct"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "az",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "bn",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "accusative",
+          "genitive",
+          "locative"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ca",
+      "want": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "cs",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "instrumental",
+            "locative"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "da",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "common",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "unspecified"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "de",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "el",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "vocative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "en",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "es",
+      "want": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "fa",
+      "want": {
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "construct"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "fi",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "abessive",
+          "ablative",
+          "adessive",
+          "allative",
+          "comitative",
+          "elative",
+          "essive",
+          "genitive",
+          "illative",
+          "inessive",
+          "instrumental",
+          "partitive",
+          "translative"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "elative",
+            "illative",
+            "partitive",
+            "genitive"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "fil",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "fr",
+      "want": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "gu",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental",
+          "vocative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [],
+          "grammatical_gender": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "he",
+      "want": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite",
+          "construct"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "hi",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "oblique"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "hr",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "instrumental"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "hu",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "ablative",
+          "accusative",
+          "adessive",
+          "allative",
+          "causal",
+          "dative",
+          "delative",
+          "elative",
+          "essive",
+          "illative",
+          "inessive",
+          "instrumental",
+          "sublative",
+          "superessive",
+          "terminative",
+          "translative"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "instrumental",
+            "terminative",
+            "translative"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "hy",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "ablative",
+          "dative",
+          "locative",
+          "instrumental"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "id",
+      "want": {
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "is",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "it",
+      "want": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ja",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "kk",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "kn",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental",
+          "vocative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "dative",
+            "locative"
+          ],
+          "grammatical_gender": [
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ko",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "ky",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "lo",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "lt",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "instrumental",
+            "locative"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "lv",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "locative"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ml",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "locative",
+          "comitative",
+          "locativecopulative",
+          "sociative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [],
+          "grammatical_gender": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "mr",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "accusative",
+          "dative",
+          "ergative",
+          "locative",
+          "ablative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ms",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "my",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "nb",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ne",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "nl",
+      "want": {
+        "grammatical_gender": [
+          "common",
+          "neuter"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "nn",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "no",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "pa",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "oblique"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "pl",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "personal",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "accusative",
+            "genitive",
+            "nominative"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "pt",
+      "want": {
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ro",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ru",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "prepositional",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "dative",
+            "genitive",
+            "prepositional",
+            "instrumental"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "si",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "ablative",
+          "accusative",
+          "dative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ],
+        "units": {
+          "grammatical_case": [],
+          "grammatical_gender": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "sk",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "dative",
+            "accusative",
+            "instrumental",
+            "locative"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "sl",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "instrumental",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "sr",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "instrumental"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "sv",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "common",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ta",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental",
+          "ablative",
+          "vocative"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "dative",
+            "ablative"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "te",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "oblique",
+          "accusative",
+          "dative",
+          "locative",
+          "instrumental"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "th",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "tr",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "uk",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "dative",
+            "locative",
+            "instrumental"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ur",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "oblique"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "uz",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "ablative",
+          "locative"
+        ],
+        "units": {
+          "grammatical_case": []
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "vi",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "zh",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "de-DE",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "de-AT",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "ru-RU",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "prepositional",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "accusative",
+            "dative",
+            "genitive",
+            "prepositional",
+            "instrumental"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "en-US",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "ja-JP",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "zh-Hant",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "zh-Hant-TW",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "zh-Hans-CN",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "fil-PH",
+      "want": {}
+    },
+    {
+      "kind": "features",
+      "locale": "nb-NO",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "nn-NO",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "no-NO",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive"
+        ],
+        "grammatical_gender": [
+          "masculine",
+          "feminine",
+          "neuter"
+        ],
+        "grammatical_definiteness": [
+          "definite",
+          "indefinite"
+        ]
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "sr-Cyrl-ME",
+      "want": {
+        "grammatical_case": [
+          "nominative",
+          "genitive",
+          "dative",
+          "accusative",
+          "instrumental",
+          "vocative",
+          "locative"
+        ],
+        "grammatical_gender": [
+          "animate",
+          "inanimate",
+          "feminine",
+          "neuter"
+        ],
+        "units": {
+          "grammatical_case": [
+            "nominative",
+            "genitive",
+            "accusative",
+            "instrumental"
+          ],
+          "grammatical_gender": [
+            "inanimate",
+            "feminine",
+            "neuter"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "features",
+      "locale": "xx",
+      "want": null
+    },
+    {
+      "kind": "features",
+      "locale": "qaa",
+      "want": null
+    },
+    {
+      "kind": "derivations",
+      "locale": "de",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "accusative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "fr",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "0"
+          }
+        },
+        "derive_component": {
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "compound",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "compound",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "und",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "de-AT",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "accusative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "fr-CA",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "0"
+          }
+        },
+        "derive_component": {
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "compound",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "compound",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "es",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "ja",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "en-US",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "und-US",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "xx",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "nominative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "derivations",
+      "locale": "de-Latn-DE",
+      "want": {
+        "derive_compound": {
+          "gender": {
+            "per": "0",
+            "power": "0",
+            "prefix": "0",
+            "times": "1"
+          }
+        },
+        "derive_component": {
+          "case": {
+            "per": {
+              "value0": "compound",
+              "value1": "accusative"
+            },
+            "power": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "nominative",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "nominative",
+              "value1": "compound"
+            }
+          },
+          "plural": {
+            "per": {
+              "value0": "compound",
+              "value1": "one"
+            },
+            "power": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "prefix": {
+              "value0": "one",
+              "value1": "compound"
+            },
+            "times": {
+              "value0": "one",
+              "value1": "compound"
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "af",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ar",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "bg",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "bn",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ca",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "cs",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "da",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "de",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "el",
+      "want": "mixedNeutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "en",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "es",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "et",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "eu",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "fa",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "fi",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "fil",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "fr",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "gu",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "he",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "hi",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "hr",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "hu",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "id",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "is",
+      "want": "mixedNeutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "it",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ja",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "kn",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ko",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "lij",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "lt",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "lv",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ml",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "mr",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ms",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "nl",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "no",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "pl",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "pt",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ro",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ru",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "sk",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "sl",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "sr",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "sv",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "sw",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ta",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "te",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "th",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "tr",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "uk",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "ur",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "vi",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zh",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zh-Hant",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zu",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zh-Hant-TW",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zh-Hant-HK",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zh-Hans-CN",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "zh-CN",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "en-GB",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "de-DE",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "fil-PH",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "lij-IT",
+      "want": "maleTaints"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "nb-NO",
+      "want": null
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "no-NO",
+      "want": "neutral"
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "xx",
+      "want": null
+    },
+    {
+      "kind": "person_list_gender",
+      "locale": "qaa",
+      "want": null
+    }
+  ]
+}

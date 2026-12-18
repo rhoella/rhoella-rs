@@ -3667,6 +3667,8 @@ pub mod cldr_data {
         subdivision_contains, subdivision_container, subdivision_containment,
         character_fallback, character_fallbacks,
         language_matching, language_match_distance,
+        grammatical_data, grammatical_features, grammatical_derivations,
+        person_list_gender,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3958,6 +3960,35 @@ pub fn language_matching() -> Result<serde_json::Value, FluentError> {
 /// language-matching table. An integer.
 pub fn language_match_distance(desired: &str, supported: &str) -> Result<i64, FluentError> {
     cldr::language_match_distance(desired, supported)
+}
+
+/// The grammatical-features data record (rhoella/rhoella#236): the whole
+/// baked grammatical-features resource — the 61 nominal-target locale
+/// records, the three derivation records (und, de, fr) and the 55-locale
+/// person-list gender policy.
+pub fn grammatical_data() -> Result<serde_json::Value, FluentError> {
+    cldr::grammatical_data()
+}
+
+/// The nominal grammatical-feature record for a locale
+/// (rhoella/rhoella#236): the grammatical features the language's
+/// nominals inflect, through the locale ladder. None for a locale the
+/// package lacks.
+pub fn grammatical_features(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::grammatical_features(locale)
+}
+
+/// The grammatical derivation rules for a locale (rhoella/rhoella#236):
+/// the derive_compound / derive_component rules — the locale's own record
+/// where CLDR carries one (de, fr), else the root und record.
+pub fn grammatical_derivations(locale: &str) -> Result<serde_json::Value, FluentError> {
+    cldr::grammatical_derivations(locale)
+}
+
+/// The person-list gender policy for a locale (rhoella/rhoella#236):
+/// neutral / mixedNeutral / maleTaints, through the locale ladder.
+pub fn person_list_gender(locale: &str) -> Result<Option<String>, FluentError> {
+    cldr::person_list_gender(locale)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

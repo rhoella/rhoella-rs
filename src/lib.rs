@@ -3665,6 +3665,7 @@ pub mod cldr_data {
         territory_containment, territory_contains, territory_containers,
         windows_zone, windows_zones, windows_zone_name,
         subdivision_contains, subdivision_container, subdivision_containment,
+        character_fallback, character_fallbacks,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3929,6 +3930,19 @@ pub fn subdivision_container(code: &str) -> Result<Option<String>, FluentError> 
 /// container code -> [subdivision codes] over the 413 containers.
 pub fn subdivision_containment() -> Result<serde_json::Value, FluentError> {
     cldr::subdivision_containment()
+}
+
+/// The character fallback record for a code point (rhoella/rhoella#230):
+/// the ordered substitute strings for a U+XXXX code point. None for an
+/// unknown code point.
+pub fn character_fallback(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::character_fallback(code)
+}
+
+/// The whole character fallback registry (rhoella/rhoella#230): the 169
+/// code points -> ordered substitute strings.
+pub fn character_fallbacks() -> Result<serde_json::Value, FluentError> {
+    cldr::character_fallbacks()
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

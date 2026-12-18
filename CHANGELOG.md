@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.45](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.45) — 2026-12-18
+
+The character fallbacks (rhoella/rhoella#230): `cldr_data::character_fallback(code)` returns the ordered substitute strings for a `U+XXXX` code point — `U+00AD` → `-`, `U+2015` → `—` then `-`, `U+00A9` → `(C)`, `U+20B5` → `¢`, `Ȼ`, `GHS`; `None` for an unknown code point. `cldr_data::character_fallbacks()` returns the whole 169-entry map (179 substitute strings). Fixture to rhoella-cldr v0.2.32; the 173-case oracle pins the surface.
+
 ## [v0.3.44](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.44) — 2026-12-18
 
 The subdivision containment (rhoella/rhoella#227): `cldr_data::subdivision_contains(code)` returns a container's contained subdivision codes — `GB` → `gbeng gbnir gbsct gbwls`; `US` → 57 subdivisions; the nested `aznx` → `azbab azcul azkan aznv azord azsad azsah azsar`; `None` for an unknown code. `cldr_data::subdivision_container(code)` returns the unique container of a subdivision (`usak` → `US`; `azbab` → `aznx`; `aznx` → `AZ`; `None` for a code no container carries) and `cldr_data::subdivision_containment()` the whole 413-container map (5,046 subdivisions). Fixture to rhoella-cldr v0.2.31; the 5,464-case oracle pins the surface.

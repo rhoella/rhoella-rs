@@ -1039,6 +1039,56 @@ pub fn emoji_annotations(locale: &str) -> Result<Option<Value>, FluentError> {
     Ok(artifact.get("annotations").cloned())
 }
 
+/// The whole BCP 47 extension keyword registry (rhoella/rhoella#242):
+/// the u and t extension tables (29 u keys, 8 t keys, 1,080 values).
+pub fn bcp47_keywords() -> Result<Value, FluentError> {
+    let artifact = load_artifact("bcp47-keywords.json")?;
+    Ok(artifact.get("keywords").cloned().unwrap_or(Value::Null))
+}
+
+/// The BCP 47 keyword record for a key (rhoella/rhoella#242): the
+/// {description, alias?, value_type?, values} record; the key is looked
+/// up across the u then t extension tables. None for an unknown key.
+pub fn bcp47_keyword(key: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("bcp47-keywords.json")?;
+    let keywords = artifact
+        .get("keywords")
+        .and_then(Value::as_object)
+        .expect("bcp47-keywords.json carries keywords");
+    for extension in ["u", "t"] {
+        if let Some(record) = keywords
+            .get(extension)
+            .and_then(Value::as_object)
+            .and_then(|table| table.get(key))
+        {
+            return Ok(Some(record.clone()));
+        }
+    }
+    Ok(None)
+}
+
+/// The subdivision alias record for a code (rhoella/rhoella#242):
+/// {"replacement": ..., "reason": ...}; None for an unknown code.
+pub fn subdivision_alias(code: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("subdivision-zone-aliases.json")?;
+    Ok(artifact
+        .get("subdivision_aliases")
+        .and_then(Value::as_object)
+        .and_then(|table| table.get(code))
+        .cloned())
+}
+
+/// The time zone alias record for a zone id (rhoella/rhoella#242):
+/// {"replacement": ..., "reason": ...}; None for an unknown zone.
+pub fn zone_alias(zone_id: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("subdivision-zone-aliases.json")?;
+    Ok(artifact
+        .get("zone_aliases")
+        .and_then(Value::as_object)
+        .and_then(|table| table.get(zone_id))
+        .cloned())
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

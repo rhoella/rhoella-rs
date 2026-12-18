@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.50](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.50) — 2026-12-18
+
+The person names (rhoella/rhoella#245): `cldr_data::person_names(locale)` returns the locale's personNames record through the subtag ladder — the `givenFirst` / `surnameFirst` lists, the default `formality` and `length`, the space replacements, the `initial` / `initialSequence` patterns, the `personName` pattern graph and `sampleName`; `cldr_data::person_name_order(locale)` the locale's default name order (`givenFirst` or `surnameFirst`); `cldr_data::person_name_pattern(locale, order, length, usage, formality)` one pattern from the graph (defaults: the locale's order / length / formality, the `referring` usage). Fixture to rhoella-cldr v0.2.37; the 287-case oracle pins the surface.
+
 ## [v0.3.49](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.49) — 2026-12-18
 
 The BCP 47 keyword registry and the subdivision/zone aliases (rhoella/rhoella#242): `cldr_data::bcp47_keyword(key)` returns one extension keyword record (description, optional alias/value_type, the value table — `ca` → calendar: `buddhist` "Thai Buddhist calendar", `gregory` alias `gregorian`; `m0` the transform mechanism) across the `u` and `t` tables, `cldr_data::bcp47_keywords()` the whole baked registry (29 `u` keys, 8 `t` keys, 1,080 values). `cldr_data::subdivision_alias(code)` returns the subdivision alias record (`cn11` → `cnbj`, `lud` → `lucl ludi lurd luvd luwi`) and `cldr_data::zone_alias(zone_id)` the time zone alias record (`Africa/Timbuktu` → `Africa/Bamako`, `CST6CDT` → `America/Chicago`); `None` for unknown codes. Fixture to rhoella-cldr v0.2.36; the 232-case oracle pins the surface.

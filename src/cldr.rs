@@ -1089,6 +1089,119 @@ pub fn zone_alias(zone_id: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
+/// The person-name locale keys from the manifest: the
+/// person-names/<locale>.json artifacts (the family manifest excluded).
+fn person_name_locale_keys(state: &mut State) -> Result<Vec<String>, FluentError> {
+    let manifest = manifest(state)?;
+    let mut keys: Vec<String> = manifest
+        .artifacts
+        .keys()
+        .filter_map(|path| path.strip_prefix("person-names/"))
+        .filter_map(|rest| rest.strip_suffix(".json"))
+        .filter(|key| *key != "manifest")
+        .map(str::to_string)
+        .collect();
+    keys.sort();
+    Ok(keys)
+}
+
+/// The person-names record for a locale (rhoella/rhoella#245): the
+/// personNames record through the subtag ladder. None for a locale the
+/// package lacks.
+pub fn person_names(locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    let keys = person_name_locale_keys(&mut guard)?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = ensure_artifact(&mut guard, &format!("person-names/{key}.json"))?;
+    Ok(artifact.get("person_names").cloned())
+}
+
+fn person_name_is_surname_first(record: &serde_json::Map<String, Value>, key: &str) -> bool {
+    let language = key.split('-').next().unwrap_or("");
+    record
+        .get("surnameFirst")
+        .and_then(Value::as_array)
+        .map(|list| list.iter().any(|value| value.as_str() == Some(language)))
+        .unwrap_or(false)
+}
+
+/// The locale's default name order (rhoella/rhoella#245):
+/// "surnameFirst" when the record's surnameFirst list carries the
+/// locale's language, else "givenFirst". None for a locale the package
+/// lacks.
+pub fn person_name_order(locale: &str) -> Result<Option<String>, FluentError> {
+    let mut guard = state();
+    let keys = person_name_locale_keys(&mut guard)?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = ensure_artifact(&mut guard, &format!("person-names/{key}.json"))?;
+    let record = artifact
+        .get("person_names")
+        .and_then(Value::as_object)
+        .expect("person-names/<locale>.json carries person_names");
+    Ok(Some(
+        if person_name_is_surname_first(record, &key) {
+            "surnameFirst"
+        } else {
+            "givenFirst"
+        }
+        .to_string(),
+    ))
+}
+
+/// One person-name pattern (rhoella/rhoella#245): the pattern string
+/// from the personName graph (order x length x usage x formality).
+/// Defaults: order = person_name_order(locale), length and formality =
+/// the record's defaults, usage = "referring". None for a locale the
+/// package lacks or a combination the locale does not carry.
+pub fn person_name_pattern(
+    locale: &str,
+    order: Option<&str>,
+    length: Option<&str>,
+    usage: Option<&str>,
+    formality: Option<&str>,
+) -> Result<Option<String>, FluentError> {
+    let mut guard = state();
+    let keys = person_name_locale_keys(&mut guard)?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = ensure_artifact(&mut guard, &format!("person-names/{key}.json"))?;
+    let record = artifact
+        .get("person_names")
+        .and_then(Value::as_object)
+        .expect("person-names/<locale>.json carries person_names");
+    let default_order = if person_name_is_surname_first(record, &key) {
+        "surnameFirst"
+    } else {
+        "givenFirst"
+    };
+    let chosen_order = order.unwrap_or(default_order);
+    let chosen_length = length
+        .or_else(|| record.get("length").and_then(Value::as_str))
+        .unwrap_or("");
+    let chosen_usage = usage.unwrap_or("referring");
+    let chosen_formality = formality
+        .or_else(|| record.get("formality").and_then(Value::as_str))
+        .unwrap_or("");
+    let pattern = record
+        .get("personName")
+        .and_then(Value::as_object)
+        .and_then(|graph| graph.get(chosen_order))
+        .and_then(Value::as_object)
+        .and_then(|graph| graph.get(chosen_length))
+        .and_then(Value::as_object)
+        .and_then(|graph| graph.get(chosen_usage))
+        .and_then(Value::as_object)
+        .and_then(|graph| graph.get(chosen_formality))
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    Ok(pattern)
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

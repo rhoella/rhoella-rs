@@ -3670,6 +3670,7 @@ pub mod cldr_data {
         grammatical_data, grammatical_features, grammatical_derivations,
         person_list_gender,
         emoji_annotation, emoji_annotations,
+        bcp47_keyword, bcp47_keywords, subdivision_alias, zone_alias,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -4004,6 +4005,27 @@ pub fn emoji_annotation(emoji: &str, locale: &str) -> Result<Option<serde_json::
 /// the subtag ladder; None for a locale the package lacks.
 pub fn emoji_annotations(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::emoji_annotations(locale)
+}
+
+/// The whole BCP 47 extension keyword registry (rhoella/rhoella#242).
+pub fn bcp47_keywords() -> Result<serde_json::Value, FluentError> {
+    cldr::bcp47_keywords()
+}
+
+/// The BCP 47 keyword record for a key (rhoella/rhoella#242): None for
+/// an unknown key.
+pub fn bcp47_keyword(key: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::bcp47_keyword(key)
+}
+
+/// The subdivision alias record for a code (rhoella/rhoella#242).
+pub fn subdivision_alias(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::subdivision_alias(code)
+}
+
+/// The time zone alias record for a zone id (rhoella/rhoella#242).
+pub fn zone_alias(zone_id: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::zone_alias(zone_id)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

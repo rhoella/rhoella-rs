@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.49](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.49) — 2026-12-18
+
+The BCP 47 keyword registry and the subdivision/zone aliases (rhoella/rhoella#242): `cldr_data::bcp47_keyword(key)` returns one extension keyword record (description, optional alias/value_type, the value table — `ca` → calendar: `buddhist` "Thai Buddhist calendar", `gregory` alias `gregorian`; `m0` the transform mechanism) across the `u` and `t` tables, `cldr_data::bcp47_keywords()` the whole baked registry (29 `u` keys, 8 `t` keys, 1,080 values). `cldr_data::subdivision_alias(code)` returns the subdivision alias record (`cn11` → `cnbj`, `lud` → `lucl ludi lurd luvd luwi`) and `cldr_data::zone_alias(zone_id)` the time zone alias record (`Africa/Timbuktu` → `Africa/Bamako`, `CST6CDT` → `America/Chicago`); `None` for unknown codes. Fixture to rhoella-cldr v0.2.36; the 232-case oracle pins the surface.
+
 ## [v0.3.48](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.48) — 2026-12-18
 
 The emoji annotations (rhoella/rhoella#239): `cldr_data::emoji_annotations(locale)` returns the locale's annotation map through the subtag ladder (the 78 baked CLDR annotation locales; 65 complete 1,975-entry maps and 13 partial override maps — `en-AU` 310, `en-001` 492, `de-CH` 188, `es-419` 1,405; `en-US` → `en`, `de-AT` → `de`; `None` for `bo`, `eo`, `nb-NO`, `xx`). `cldr_data::emoji_annotation(emoji, locale)` returns one emoji's `{"default": [keywords…], "tts": [name]}` record with per-key ladder fallback (the locale's own map first, then its parent subtag maps: `😀` in `en-AU` → `en`; `😃` → the `en-AU` override) and `None` for an unknown emoji. Fixture to rhoella-cldr v0.2.35; the 385-case oracle pins the surface.

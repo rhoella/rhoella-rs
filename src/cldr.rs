@@ -1202,6 +1202,179 @@ pub fn person_name_pattern(
     Ok(pattern)
 }
 
+/// The Unicode locale extension (-u-) keywords of a locale id
+/// (rhoella/rhoella#248): the keyword map (a valueless key maps to
+/// true; multi-subtag values join with "-"). None when the locale
+/// carries no -u- extension.
+pub fn locale_keywords(locale: &str) -> Result<Option<Value>, FluentError> {
+    let normalized = locale.replace('_', "-");
+    let parts: Vec<&str> = normalized.split('-').collect();
+    let start = parts
+        .iter()
+        .enumerate()
+        .skip(1)
+        .find(|(_, part)| part.len() == 1)
+        .map(|(index, _)| index);
+    let Some(start) = start else {
+        return Ok(None);
+    };
+    if !parts[start].eq_ignore_ascii_case("u") {
+        return Ok(None);
+    }
+    let mut keywords = serde_json::Map::new();
+    let mut key: Option<String> = None;
+    let mut value: Option<String> = None;
+    let flush = |keywords: &mut serde_json::Map<String, Value>, key: &mut Option<String>, value: &mut Option<String>| {
+        if let Some(name) = key.take() {
+            let entry = match value.take() {
+                Some(text) => Value::String(text),
+                None => Value::Bool(true),
+            };
+            keywords.insert(name, entry);
+        }
+    };
+    for part in parts[(start + 1)..].iter() {
+        if part.len() == 1 {
+            break;
+        }
+        if part.len() == 2 {
+            flush(&mut keywords, &mut key, &mut value);
+            key = Some((*part).to_string());
+            value = None;
+        } else if key.is_some() {
+            value = Some(match value.take() {
+                Some(existing) => format!("{existing}-{part}"),
+                None => (*part).to_string(),
+            });
+        }
+    }
+    flush(&mut keywords, &mut key, &mut value);
+    Ok(Some(Value::Object(keywords)))
+}
+
+/// The segmentation metadata for a locale (rhoella/rhoella#249): the
+/// break-type records (SentenceBreak / LineBreak / WordBreak /
+/// GraphemeClusterBreak) through the subtag ladder. None for a locale
+/// the package lacks.
+pub fn segmentations(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("segmentations.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("segmentations.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys).and_then(|key| table.get(&key)).cloned())
+}
+
+/// The SentenceBreak suppression list for a locale (rhoella/rhoella#249):
+/// the abbreviations that do not end a sentence, through the subtag
+/// ladder. None when the locale carries no SentenceBreak standard list
+/// (or is unknown).
+pub fn sentence_suppressions(locale: &str) -> Result<Option<Value>, FluentError> {
+    let record = segmentations(locale)?;
+    Ok(record
+        .as_ref()
+        .and_then(|value| value.get("SentenceBreak"))
+        .and_then(|value| value.get("standard"))
+        .cloned())
+}
+
+/// The unit's grammatical gender (rhoella/rhoella#250): the per-unit
+/// gender of the form's entry, or None when the locale/unit carries
+/// none.
+pub fn unit_gender(unit: &str, locale: &str, form: &str) -> Result<Option<String>, FluentError> {
+    let entry = unit_entry(unit, locale, form)?;
+    Ok(entry
+        .and_then(|value| value.get("gender").and_then(Value::as_str).map(str::to_string)))
+}
+
+/// The case-qualified unit pattern (rhoella/rhoella#250): the pattern
+/// for a grammatical case and count (a number or a plural-category
+/// name) from the entry's grammatical map, the "other" category
+/// fallback. None when the locale/unit carries no such case pattern.
+pub fn unit_grammatical_pattern(
+    unit: &str,
+    count: &str,
+    locale: &str,
+    form: &str,
+    grammatical_case: &str,
+) -> Result<Option<String>, FluentError> {
+    let entry = unit_entry(unit, locale, form)?;
+    let Some(entry) = entry else {
+        return Ok(None);
+    };
+    let Some(table) = entry
+        .get("grammatical")
+        .and_then(Value::as_object)
+        .and_then(|grammatical| grammatical.get(grammatical_case))
+    else {
+        return Ok(None);
+    };
+    let category = count_category(count, locale)?;
+    Ok(table
+        .get(&category)
+        .or_else(|| table.get("other"))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
+/// The derived-annotation locale keys from the manifest: the
+/// annotations-derived/<locale>.json artifacts (the family manifest
+/// excluded).
+fn derived_annotation_locale_keys(state: &mut State) -> Result<Vec<String>, FluentError> {
+    let manifest = manifest(state)?;
+    let mut keys: Vec<String> = manifest
+        .artifacts
+        .keys()
+        .filter_map(|path| path.strip_prefix("annotations-derived/"))
+        .filter_map(|rest| rest.strip_suffix(".json"))
+        .filter(|key| *key != "manifest")
+        .map(str::to_string)
+        .collect();
+    keys.sort();
+    Ok(keys)
+}
+
+/// The derived emoji annotation record for one emoji
+/// (rhoella/rhoella#251): the {"default": [...], "tts": [...]} record
+/// over the derived-annotation maps with the per-key ladder fallback.
+/// None when no candidate carries the key.
+pub fn emoji_derived_annotation(emoji: &str, locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    let keys = derived_annotation_locale_keys(&mut guard)?;
+    let normalized = locale.replace('_', "-");
+    let mut parts: Vec<&str> = normalized.split('-').collect();
+    while !parts.is_empty() {
+        let candidate = parts.join("-");
+        if keys.iter().any(|key| key == &candidate) {
+            let path = format!("annotations-derived/{candidate}.json");
+            let artifact = ensure_artifact(&mut guard, &path)?;
+            let map = artifact
+                .get("annotations")
+                .and_then(Value::as_object)
+                .expect("annotations-derived/<locale>.json carries annotations");
+            if let Some(record) = map.get(emoji) {
+                return Ok(Some(record.clone()));
+            }
+        }
+        parts.pop();
+    }
+    Ok(None)
+}
+
+/// The derived emoji annotation map for a locale (rhoella/rhoella#251):
+/// the locale's annotations-derived map through the subtag ladder.
+/// None for a locale the package lacks.
+pub fn emoji_derived_annotations(locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    let keys = derived_annotation_locale_keys(&mut guard)?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = ensure_artifact(&mut guard, &format!("annotations-derived/{key}.json"))?;
+    Ok(artifact.get("annotations").cloned())
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

@@ -686,6 +686,59 @@ pub fn windows_zone_name(iana_id: &str) -> Result<Option<String>, FluentError> {
     Ok(None)
 }
 
+/// The subdivision containment record for a code (rhoella/rhoella#227): the
+/// container code's contained subdivision codes — AD -> ad02 ...;
+/// aznx -> azbab azcul azkan aznv azord azsad azsah azsar. None for an
+/// unknown code.
+pub fn subdivision_contains(code: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    ensure_artifact(&mut guard, "subdivision-containment.json")?;
+    let artifact = guard
+        .artifacts
+        .get("subdivision-containment.json")
+        .expect("subdivision-containment.json loaded above");
+    Ok(artifact
+        .get("containers")
+        .and_then(Value::as_object)
+        .and_then(|containers| containers.get(code))
+        .cloned())
+}
+
+/// The container of a subdivision code (rhoella/rhoella#227): the reverse
+/// of the containment map — usak -> US; azbab -> aznx. None for an unknown
+/// subdivision code.
+pub fn subdivision_container(code: &str) -> Result<Option<String>, FluentError> {
+    let mut guard = state();
+    ensure_artifact(&mut guard, "subdivision-containment.json")?;
+    let artifact = guard
+        .artifacts
+        .get("subdivision-containment.json")
+        .expect("subdivision-containment.json loaded above");
+    let containers = artifact
+        .get("containers")
+        .and_then(Value::as_object)
+        .expect("subdivision-containment.json carries containers");
+    for (container, subdivisions) in containers {
+        let hit = subdivisions
+            .as_array()
+            .is_some_and(|list| list.iter().any(|item| item.as_str() == Some(code)));
+        if hit {
+            return Ok(Some(container.clone()));
+        }
+    }
+    Ok(None)
+}
+
+/// The whole subdivision containment registry (rhoella/rhoella#227):
+/// container code -> [subdivision codes] over the 413 containers.
+pub fn subdivision_containment() -> Result<Value, FluentError> {
+    let artifact = load_artifact("subdivision-containment.json")?;
+    Ok(artifact
+        .get("containers")
+        .cloned()
+        .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

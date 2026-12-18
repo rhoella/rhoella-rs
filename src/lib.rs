@@ -3664,6 +3664,7 @@ pub mod cldr_data {
         default_numbering_system, other_numbering_systems,
         territory_containment, territory_contains, territory_containers,
         windows_zone, windows_zones, windows_zone_name,
+        subdivision_contains, subdivision_container, subdivision_containment,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3910,6 +3911,24 @@ pub fn windows_zones() -> Result<serde_json::Value, FluentError> {
 /// reverse of the mapping. None for an unknown IANA id.
 pub fn windows_zone_name(iana_id: &str) -> Result<Option<String>, FluentError> {
     cldr::windows_zone_name(iana_id)
+}
+
+/// The subdivision containment record for a code (rhoella/rhoella#227): the
+/// container code's contained subdivision codes. None for an unknown code.
+pub fn subdivision_contains(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::subdivision_contains(code)
+}
+
+/// The container of a subdivision code (rhoella/rhoella#227): the unique
+/// reverse lookup. None for an unknown subdivision code.
+pub fn subdivision_container(code: &str) -> Result<Option<String>, FluentError> {
+    cldr::subdivision_container(code)
+}
+
+/// The whole subdivision containment registry (rhoella/rhoella#227):
+/// container code -> [subdivision codes] over the 413 containers.
+pub fn subdivision_containment() -> Result<serde_json::Value, FluentError> {
+    cldr::subdivision_containment()
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

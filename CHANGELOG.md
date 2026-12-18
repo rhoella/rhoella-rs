@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.44](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.44) — 2026-12-18
+
+The subdivision containment (rhoella/rhoella#227): `cldr_data::subdivision_contains(code)` returns a container's contained subdivision codes — `GB` → `gbeng gbnir gbsct gbwls`; `US` → 57 subdivisions; the nested `aznx` → `azbab azcul azkan aznv azord azsad azsah azsar`; `None` for an unknown code. `cldr_data::subdivision_container(code)` returns the unique container of a subdivision (`usak` → `US`; `azbab` → `aznx`; `aznx` → `AZ`; `None` for a code no container carries) and `cldr_data::subdivision_containment()` the whole 413-container map (5,046 subdivisions). Fixture to rhoella-cldr v0.2.31; the 5,464-case oracle pins the surface.
+
 ## [v0.3.43](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.43) — 2026-12-18
 
 The Windows time zone mapping (rhoella/rhoella#224): `cldr_data::windows_zone(windows_id, territory)` returns the IANA time zone ids for the territory — the zone's territory entry when present (`Eastern Standard Time` / `CA` → `America/Toronto`, `America/Iqaluit`; `US` → `America/New_York`, `America/Detroit`, …), else the `001` default (`Eastern Standard Time` → `America/New_York`); `None` for an unknown Windows zone name. `cldr_data::windows_zones()` returns the whole 142-zone registry (505 territory entries), and `cldr_data::windows_zone_name(iana_id)` the reverse — the Windows zone name for an IANA id (`America/New_York` → `Eastern Standard Time`; `None` unknown). Fixture to rhoella-cldr v0.2.30; the 1,102-case oracle pins the surface.

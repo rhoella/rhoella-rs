@@ -635,6 +635,57 @@ pub fn territory_containers(code: &str) -> Result<Vec<String>, FluentError> {
     Ok(hits)
 }
 
+/// The Windows time zone mapping for a Windows zone id (rhoella/rhoella#224):
+/// the IANA time zone ids for the territory — the territory's entry when
+/// present, else the 001 default. None for an unknown Windows zone name.
+pub fn windows_zone(windows_id: &str, territory: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("windows-zones.json")?;
+    let Some(records) = artifact
+        .get("zones")
+        .and_then(Value::as_object)
+        .and_then(|zones| zones.get(windows_id))
+    else {
+        return Ok(None);
+    };
+    Ok(records
+        .get(territory)
+        .or_else(|| records.get("001"))
+        .cloned())
+}
+
+/// The whole Windows time zone mapping registry (rhoella/rhoella#224):
+/// Windows zone name -> {territory -> [IANA ids]} over the 142 zones.
+pub fn windows_zones() -> Result<Value, FluentError> {
+    let artifact = load_artifact("windows-zones.json")?;
+    Ok(artifact
+        .get("zones")
+        .cloned()
+        .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
+}
+
+/// The Windows zone name of an IANA time zone id (rhoella/rhoella#224): the
+/// reverse of the mapping (every IANA id belongs to one Windows zone).
+/// None for an unknown IANA id.
+pub fn windows_zone_name(iana_id: &str) -> Result<Option<String>, FluentError> {
+    let artifact = load_artifact("windows-zones.json")?;
+    let zones = artifact
+        .get("zones")
+        .and_then(Value::as_object)
+        .expect("windows-zones.json carries zones");
+    for (windows_id, records) in zones {
+        let hit = records.as_object().is_some_and(|records| {
+            records.values().any(|ids| {
+                ids.as_array()
+                    .is_some_and(|list| list.iter().any(|item| item.as_str() == Some(iana_id)))
+            })
+        });
+        if hit {
+            return Ok(Some(windows_id.clone()));
+        }
+    }
+    Ok(None)
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

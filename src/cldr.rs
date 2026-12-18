@@ -762,6 +762,149 @@ pub fn character_fallbacks() -> Result<Value, FluentError> {
         .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
 }
 
+/// The language-matching data record (rhoella/rhoella#233): the whole baked
+/// language-matching resource — paradigm_locales, match_variables,
+/// match_variable_regions and the 381 language_match rules in table order.
+pub fn language_matching() -> Result<Value, FluentError> {
+    load_artifact("language-matching.json")
+}
+
+/// The language-matching distance (rhoella/rhoella#233): TR35's matching
+/// distance (MD) between a desired and a supported locale over the written
+/// language-matching table — both locales maximized (Likely Subtags; und is
+/// not maximized), then per differing subtag in {language, script, region}
+/// the first matching rule's distance (the `*` wildcards; the $variables
+/// over their expanded region sets; oneway rules in the desired ->
+/// supported direction only). An integer.
+pub fn language_match_distance(desired: &str, supported: &str) -> Result<i64, FluentError> {
+    let mut guard = state();
+    ensure_artifact(&mut guard, "language-matching.json")?;
+    ensure_artifact(&mut guard, "likely-subtags.json")?;
+    let data = guard
+        .artifacts
+        .get("language-matching.json")
+        .expect("language-matching.json loaded above");
+    let likely = guard
+        .artifacts
+        .get("likely-subtags.json")
+        .and_then(|artifact| artifact.get("likely_subtags"))
+        .and_then(Value::as_object)
+        .expect("likely-subtags.json carries likely_subtags");
+    let desired_fields = language_match_fields(desired, likely);
+    let supported_fields = language_match_fields(supported, likely);
+    let rules = data
+        .get("language_match")
+        .and_then(Value::as_array)
+        .expect("language-matching.json carries language_match");
+    let regions = data
+        .get("match_variable_regions")
+        .and_then(Value::as_object)
+        .expect("language-matching.json carries match_variable_regions");
+    let mut distance = 0i64;
+    for level in 0..3usize {
+        if desired_fields[level] == supported_fields[level] {
+            continue;
+        }
+        let rule = rules.iter().find(|rule| {
+            let pattern = rule.get("desired").and_then(Value::as_str).unwrap_or("");
+            pattern.matches('-').count() == level
+                && language_match_rule_matches(rule, &desired_fields, &supported_fields, regions)
+        });
+        if let Some(rule) = rule {
+            distance += rule.get("distance").and_then(Value::as_i64).unwrap_or(0);
+        }
+    }
+    Ok(distance)
+}
+
+fn language_match_fields(
+    locale: &str,
+    likely: &serde_json::Map<String, Value>,
+) -> [Option<String>; 3] {
+    let (language, script, region) = parse_locale_id(locale);
+    if language != "und" {
+        if let Some(maximum) = maximize_locale_in(likely, locale) {
+            let (max_language, max_script, max_region) = parse_locale_id(&maximum);
+            return [Some(max_language), max_script, max_region];
+        }
+    }
+    [Some(language), script, region]
+}
+
+fn language_match_rule_matches(
+    rule: &Value,
+    desired_fields: &[Option<String>; 3],
+    supported_fields: &[Option<String>; 3],
+    regions: &serde_json::Map<String, Value>,
+) -> bool {
+    let desired_pattern: Vec<&str> = rule
+        .get("desired")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .split('-')
+        .collect();
+    let supported_pattern: Vec<&str> = rule
+        .get("supported")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .split('-')
+        .collect();
+    if language_match_pattern(&desired_pattern, desired_fields, regions)
+        && language_match_pattern(&supported_pattern, supported_fields, regions)
+    {
+        return true;
+    }
+    if rule.get("oneway").and_then(Value::as_bool).unwrap_or(false) {
+        return false;
+    }
+    language_match_pattern(&desired_pattern, supported_fields, regions)
+        && language_match_pattern(&supported_pattern, desired_fields, regions)
+}
+
+fn language_match_pattern(
+    pattern: &[&str],
+    fields: &[Option<String>; 3],
+    regions: &serde_json::Map<String, Value>,
+) -> bool {
+    pattern.iter().enumerate().all(|(index, part)| {
+        language_match_field(
+            part,
+            fields.get(index).and_then(|value| value.as_deref()),
+            regions,
+        )
+    })
+}
+
+fn language_match_field(
+    part: &str,
+    value: Option<&str>,
+    regions: &serde_json::Map<String, Value>,
+) -> bool {
+    if part == "*" {
+        return true;
+    }
+    if let Some(name) = part.strip_prefix("$!") {
+        let items = regions.get(&format!("${name}")).and_then(Value::as_array);
+        let present = match (items, value) {
+            (Some(items), Some(value)) => {
+                items.iter().any(|item| item.as_str() == Some(value))
+            }
+            _ => false,
+        };
+        return !present;
+    }
+    if let Some(name) = part.strip_prefix('$') {
+        let items = regions.get(&format!("${name}")).and_then(Value::as_array);
+        return match (items, value) {
+            (Some(items), Some(value)) => {
+                items.iter().any(|item| item.as_str() == Some(value))
+            }
+            _ => false,
+        };
+    }
+    value == Some(part)
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

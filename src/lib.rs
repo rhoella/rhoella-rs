@@ -3666,6 +3666,7 @@ pub mod cldr_data {
         windows_zone, windows_zones, windows_zone_name,
         subdivision_contains, subdivision_container, subdivision_containment,
         character_fallback, character_fallbacks,
+        language_matching, language_match_distance,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3943,6 +3944,20 @@ pub fn character_fallback(code: &str) -> Result<Option<serde_json::Value>, Fluen
 /// code points -> ordered substitute strings.
 pub fn character_fallbacks() -> Result<serde_json::Value, FluentError> {
     cldr::character_fallbacks()
+}
+
+/// The language-matching data record (rhoella/rhoella#233): the whole baked
+/// language-matching resource — paradigm_locales, match_variables,
+/// match_variable_regions and the 381 language_match rules.
+pub fn language_matching() -> Result<serde_json::Value, FluentError> {
+    cldr::language_matching()
+}
+
+/// The language-matching distance (rhoella/rhoella#233): TR35's matching
+/// distance (MD) between a desired and a supported locale over the written
+/// language-matching table. An integer.
+pub fn language_match_distance(desired: &str, supported: &str) -> Result<i64, FluentError> {
+    cldr::language_match_distance(desired, supported)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

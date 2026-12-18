@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "from": "v0.2.31",
-  "to": "0.2.31",
+  "from": "v0.2.32",
+  "to": "0.2.32",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "character-fallbacks.json"
+      "language-matching.json"
     ],
     "removed": [],
     "changed": []

@@ -3669,6 +3669,7 @@ pub mod cldr_data {
         language_matching, language_match_distance,
         grammatical_data, grammatical_features, grammatical_derivations,
         person_list_gender,
+        emoji_annotation, emoji_annotations,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -3989,6 +3990,20 @@ pub fn grammatical_derivations(locale: &str) -> Result<serde_json::Value, Fluent
 /// neutral / mixedNeutral / maleTaints, through the locale ladder.
 pub fn person_list_gender(locale: &str) -> Result<Option<String>, FluentError> {
     cldr::person_list_gender(locale)
+}
+
+/// The emoji annotation record for one emoji (rhoella/rhoella#239): the
+/// {"default": [keywords...], "tts": [name]} record for the emoji — the
+/// locale's own annotation map first, then its parent subtag maps
+/// (en-AU -> en); None when no candidate carries the key.
+pub fn emoji_annotation(emoji: &str, locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::emoji_annotation(emoji, locale)
+}
+
+/// The emoji annotation map for a locale (rhoella/rhoella#239): through
+/// the subtag ladder; None for a locale the package lacks.
+pub fn emoji_annotations(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::emoji_annotations(locale)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

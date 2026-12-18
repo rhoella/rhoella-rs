@@ -3671,6 +3671,7 @@ pub mod cldr_data {
         person_list_gender,
         emoji_annotation, emoji_annotations,
         bcp47_keyword, bcp47_keywords, subdivision_alias, zone_alias,
+        person_names, person_name_order, person_name_pattern,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -4026,6 +4027,28 @@ pub fn subdivision_alias(code: &str) -> Result<Option<serde_json::Value>, Fluent
 /// The time zone alias record for a zone id (rhoella/rhoella#242).
 pub fn zone_alias(zone_id: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::zone_alias(zone_id)
+}
+
+/// The person-names record for a locale (rhoella/rhoella#245).
+pub fn person_names(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::person_names(locale)
+}
+
+/// The locale's default name order (rhoella/rhoella#245): "givenFirst"
+/// or "surnameFirst".
+pub fn person_name_order(locale: &str) -> Result<Option<String>, FluentError> {
+    cldr::person_name_order(locale)
+}
+
+/// One person-name pattern from the locale's graph (rhoella/rhoella#245).
+pub fn person_name_pattern(
+    locale: &str,
+    order: Option<&str>,
+    length: Option<&str>,
+    usage: Option<&str>,
+    formality: Option<&str>,
+) -> Result<Option<String>, FluentError> {
+    cldr::person_name_pattern(locale, order, length, usage, formality)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

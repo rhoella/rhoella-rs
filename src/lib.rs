@@ -3672,6 +3672,9 @@ pub mod cldr_data {
         emoji_annotation, emoji_annotations,
         bcp47_keyword, bcp47_keywords, subdivision_alias, zone_alias,
         person_names, person_name_order, person_name_pattern,
+        locale_keywords, segmentations, sentence_suppressions,
+        unit_gender, unit_grammatical_pattern,
+        emoji_derived_annotation, emoji_derived_annotations,
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
@@ -4049,6 +4052,51 @@ pub fn person_name_pattern(
     formality: Option<&str>,
 ) -> Result<Option<String>, FluentError> {
     cldr::person_name_pattern(locale, order, length, usage, formality)
+}
+
+/// The Unicode locale extension (-u-) keywords of a locale id
+/// (rhoella/rhoella#248).
+pub fn locale_keywords(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::locale_keywords(locale)
+}
+
+/// The segmentation metadata for a locale (rhoella/rhoella#249).
+pub fn segmentations(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::segmentations(locale)
+}
+
+/// The SentenceBreak suppression list for a locale (rhoella/rhoella#249).
+pub fn sentence_suppressions(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::sentence_suppressions(locale)
+}
+
+/// The unit's grammatical gender (rhoella/rhoella#250).
+pub fn unit_gender(unit: &str, locale: &str, form: &str) -> Result<Option<String>, FluentError> {
+    cldr::unit_gender(unit, locale, form)
+}
+
+/// The case-qualified unit pattern (rhoella/rhoella#250).
+pub fn unit_grammatical_pattern(
+    unit: &str,
+    count: &str,
+    locale: &str,
+    form: &str,
+    grammatical_case: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::unit_grammatical_pattern(unit, count, locale, form, grammatical_case)
+}
+
+/// The derived emoji annotation record for one emoji (rhoella/rhoella#251).
+pub fn emoji_derived_annotation(
+    emoji: &str,
+    locale: &str,
+) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::emoji_derived_annotation(emoji, locale)
+}
+
+/// The derived emoji annotation map for a locale (rhoella/rhoella#251).
+pub fn emoji_derived_annotations(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::emoji_derived_annotations(locale)
 }
 
 /// The currency fraction metadata for a code (rhoella/rhoella#193):

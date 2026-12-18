@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.51](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.51) — 2026-12-18
+
+The last extension surfaces (rhoella/rhoella#248-#251): `cldr_data::locale_keywords(locale)` parses the BCP 47 `-u-` extension (`de-u-co-phonebk` → {"co": "phonebk"}, `en-US-u-ca-gregory-nu-latn` → {"ca": "gregory", "nu": "latn"}, valueless keys → true, multi-subtag values joined with "-", None without a `-u-` extension); `cldr_data::segmentations(locale)` / `cldr_data::sentence_suppressions(locale)` read the segmentation metadata (SentenceBreak suppressions `en` 151, `de` 241, `es` 164, `fr` 82, `it` 45, `pt`, `ru`; variables; segment_rules); `cldr_data::unit_gender(unit, locale, form)` and `cldr_data::unit_grammatical_pattern(unit, count, locale, form, grammatical_case)` expose the units grammatical variants (`length-kilometer`/`de` → masculine; dative/other → `{0} Kilometern`); `cldr_data::emoji_derived_annotation(emoji, locale)` / `emoji_derived_annotations(locale)` the derived emoji annotation maps (77 locales, per-key ladder fallback). Fixture to rhoella-cldr v0.2.38; the 123-case extensions oracle pins the surface.
+
 ## [v0.3.50](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.50) — 2026-12-18
 
 The person names (rhoella/rhoella#245): `cldr_data::person_names(locale)` returns the locale's personNames record through the subtag ladder — the `givenFirst` / `surnameFirst` lists, the default `formality` and `length`, the space replacements, the `initial` / `initialSequence` patterns, the `personName` pattern graph and `sampleName`; `cldr_data::person_name_order(locale)` the locale's default name order (`givenFirst` or `surnameFirst`); `cldr_data::person_name_pattern(locale, order, length, usage, formality)` one pattern from the graph (defaults: the locale's order / length / formality, the `referring` usage). Fixture to rhoella-cldr v0.2.37; the 287-case oracle pins the surface.

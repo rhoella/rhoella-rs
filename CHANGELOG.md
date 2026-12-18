@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.47](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.47) — 2026-12-18
+
+The grammatical features (rhoella/rhoella#236): `cldr_data::grammatical_features(locale)` returns the locale's nominal grammatical-feature record — `grammatical_case` (`de` → nominative genitive dative accusative; `ru` → 8 cases), `grammatical_gender` (`de` → masculine feminine neuter), `grammatical_definiteness` (`he` → definite indefinite construct), and the `units` scope restricted lists (`ru` units → nominative accusative dative genitive prepositional instrumental) — through the locale ladder; `None` for an unknown locale, `{}` for the twelve featureless locales (`en`, `ja`, `zh`, …). `cldr_data::grammatical_derivations(locale)` returns the `derive_compound`/`derive_component` rules (the `de`/`fr` own records, else the root `und` record), `cldr_data::person_list_gender(locale)` the gender-list policy (`neutral`/`mixedNeutral`/`maleTaints`), and `cldr_data::grammatical_data()` the whole baked record (61 locales, 3 derivations, 55 person-list entries). Fixture to rhoella-cldr v0.2.34; the 154-case oracle pins the surface.
+
 ## [v0.3.46](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.46) — 2026-12-18
 
 The language matching (rhoella/rhoella#233): `cldr_data::language_match_distance(desired, supported)` returns TR35's matching distance (MD) over the written language-matching table — the maximized locales compared per subtag (language, script, region): the cluster rules (`en-AU` → `en-GB` 3; `en-US` → `en-GB` 5), the script and language distances (`zh-Hant` vs `zh-Hans` 54; `nb` → `no` 1), the oneway direction (`ja-Hrkt` → `ja-Jpan` 5, the reverse 50), the `*` wildcard defaults (80/50/4), `und` unmaximized (134), and the $variables over their expanded region sets. `cldr_data::language_matching()` returns the whole baked record (381 rules, 6 paradigm locales, 4 match variables). Fixture to rhoella-cldr v0.2.33; the 2,601-case oracle pins the surface.

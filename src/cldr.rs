@@ -905,6 +905,83 @@ fn language_match_field(
     value == Some(part)
 }
 
+/// The grammatical-features data record (rhoella/rhoella#236): the whole
+/// baked grammatical-features resource — the 61 nominal-target locale
+/// records, the three derivation records (und, de, fr) and the 55-locale
+/// person-list gender policy.
+pub fn grammatical_data() -> Result<Value, FluentError> {
+    load_artifact("grammatical-features.json")
+}
+
+/// The nominal grammatical-feature record for a locale
+/// (rhoella/rhoella#236): the grammatical features the language's
+/// nominals inflect — grammatical_case / grammatical_gender /
+/// grammatical_definiteness value lists, the units scope restricted
+/// lists under "units" — through the locale ladder. None for a locale
+/// the package does not carry; the empty record for the twelve locales
+/// listed with no features.
+pub fn grammatical_features(locale: &str) -> Result<Option<Value>, FluentError> {
+    let mut guard = state();
+    ensure_artifact(&mut guard, "grammatical-features.json")?;
+    let artifact = guard
+        .artifacts
+        .get("grammatical-features.json")
+        .expect("grammatical-features.json loaded above");
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("grammatical-features.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
+/// The grammatical derivation rules for a locale (rhoella/rhoella#236):
+/// the derive_compound gender rules and the derive_component
+/// plural/case rules per compound structure — the locale's own record
+/// where CLDR carries one (de, fr), else the root und record.
+pub fn grammatical_derivations(locale: &str) -> Result<Value, FluentError> {
+    let mut guard = state();
+    ensure_artifact(&mut guard, "grammatical-features.json")?;
+    let artifact = guard
+        .artifacts
+        .get("grammatical-features.json")
+        .expect("grammatical-features.json loaded above");
+    let table = artifact
+        .get("derivations")
+        .and_then(Value::as_object)
+        .expect("grammatical-features.json carries derivations");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    let record = resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .or_else(|| table.get("und"))
+        .cloned();
+    Ok(record.unwrap_or(Value::Null))
+}
+
+/// The person-list gender policy for a locale (rhoella/rhoella#236):
+/// neutral / mixedNeutral / maleTaints — the personList value through
+/// the locale ladder (zh-Hant included). None for a locale the table
+/// does not carry.
+pub fn person_list_gender(locale: &str) -> Result<Option<String>, FluentError> {
+    let mut guard = state();
+    ensure_artifact(&mut guard, "grammatical-features.json")?;
+    let artifact = guard
+        .artifacts
+        .get("grammatical-features.json")
+        .expect("grammatical-features.json loaded above");
+    let table = artifact
+        .get("person_list_gender")
+        .and_then(Value::as_object)
+        .expect("grammatical-features.json carries person_list_gender");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
 /// The currency fraction metadata for a code (rhoella/rhoella#193): the
 /// resolved record — digits, rounding, cash_digits, cash_rounding —
 /// from the global currency-fractions.json table. A code the table does

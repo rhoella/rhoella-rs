@@ -31,3 +31,19 @@ jobs:
       # runner — 123 pass / 56 skipped.
       - name: Upstream behavior conformance
         run: cargo test --test behavior -- --nocapture
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: cargo install wasm-pack --locked
+      - name: Build the wasm crate
+        run: wasm-pack build crates/wasm --target nodejs
+      - name: The wasm smoke (Bundle parse/format over WebAssembly)
+        run: node crates/wasm/test.cjs

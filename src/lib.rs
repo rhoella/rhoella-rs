@@ -3678,6 +3678,9 @@ pub mod cldr_data {
         day_period, day_period_rules,
         unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
         parent_locale, collation_parent,
+        locale_layout, context_transforms, context_transform,
+        character_labels, character_label, character_label_pattern,
+        typographic_names, typographic_name, exemplar_characters,
         maximize_locale, minimize_locale,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
@@ -3846,6 +3849,61 @@ pub fn week_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError>
 /// temperature_system, paper_size. None for a locale the package lacks.
 pub fn measurement_data(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::measurement_data(locale)
+}
+
+/// The locale layout facts (rhoella/rhoella#259): character_order and
+/// line_order. None for a locale the package lacks.
+pub fn locale_layout(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::locale_layout(locale)
+}
+
+/// The context transforms for a locale (rhoella/rhoella#256): the
+/// usage → context → transform map. None for a locale the package lacks.
+pub fn context_transforms(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::context_transforms(locale)
+}
+
+/// One context transform (rhoella/rhoella#256); None when unlisted.
+pub fn context_transform(
+    locale: &str,
+    usage: &str,
+    context: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::context_transform(locale, usage, context)
+}
+
+/// The character labels for a locale (rhoella/rhoella#257): the
+/// {"labels", "patterns"} record. None for a locale the package lacks.
+pub fn character_labels(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::character_labels(locale)
+}
+
+/// One character label (rhoella/rhoella#257); None for an unknown key.
+pub fn character_label(locale: &str, key: &str) -> Result<Option<String>, FluentError> {
+    cldr::character_label(locale, key)
+}
+
+/// One character-label pattern (rhoella/rhoella#257); None unknown.
+pub fn character_label_pattern(locale: &str, key: &str) -> Result<Option<String>, FluentError> {
+    cldr::character_label_pattern(locale, key)
+}
+
+/// The typographic names for a locale (rhoella/rhoella#258): the
+/// axis_names / style_names / feature_names record. None unknown.
+pub fn typographic_names(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::typographic_names(locale)
+}
+
+/// One typographic name (rhoella/rhoella#258): an axis, style or
+/// feature code. None unknown.
+pub fn typographic_name(locale: &str, code: &str) -> Result<Option<String>, FluentError> {
+    cldr::typographic_name(locale, code)
+}
+
+/// The exemplar character sets for a locale (rhoella/rhoella#255): the
+/// characters record. None for a locale the package lacks.
+pub fn exemplar_characters(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::exemplar_characters(locale)
 }
 
 /// The canonicalized locale id (rhoella/rhoella#215): TR35 Annex C — the

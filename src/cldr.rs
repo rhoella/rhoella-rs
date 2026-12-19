@@ -297,6 +297,119 @@ pub fn measurement_data(locale: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
+/// A global artifact's `locales` map through the locale ladder — the
+/// closed lookup every baked-locale map shares (None for a locale the
+/// package lacks).
+fn locale_record(artifact: &str, locale: &str) -> Result<Option<Value>, FluentError> {
+    let data = load_artifact(artifact)?;
+    let table = data
+        .get("locales")
+        .and_then(Value::as_object)
+        .unwrap_or_else(|| panic!("{artifact} carries locales"));
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
+/// The locale layout facts (rhoella/rhoella#259): character_order
+/// (left-to-right / right-to-left) and line_order (top-to-bottom),
+/// through the locale ladder. None for a locale the package lacks.
+pub fn locale_layout(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("layout.json", locale)
+}
+
+/// The context transforms for a locale (rhoella/rhoella#256): the
+/// usage → context → transform map from context-transforms.json. The
+/// locales whose ladder declares none take the empty record {}; None
+/// for a locale the package lacks.
+pub fn context_transforms(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("context-transforms.json", locale)
+}
+
+/// One context transform (rhoella/rhoella#256): the transform for a
+/// usage in a context ("stand_alone" / "ui_list_or_menu"). None when
+/// the locale, usage or context has no entry.
+pub fn context_transform(
+    locale: &str,
+    usage: &str,
+    context: &str,
+) -> Result<Option<String>, FluentError> {
+    let Some(transforms) = context_transforms(locale)? else {
+        return Ok(None);
+    };
+    Ok(transforms
+        .get(usage)
+        .and_then(|contexts| contexts.get(context))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
+/// The character labels for a locale (rhoella/rhoella#257): the
+/// {"labels", "patterns"} record from character-labels.json. None for
+/// a locale the package lacks.
+pub fn character_labels(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("character-labels.json", locale)
+}
+
+/// One character label (rhoella/rhoella#257) from the locale's labels
+/// map. None for an unknown key or locale.
+pub fn character_label(locale: &str, key: &str) -> Result<Option<String>, FluentError> {
+    let Some(labels) = character_labels(locale)? else {
+        return Ok(None);
+    };
+    Ok(labels
+        .get("labels")
+        .and_then(|map| map.get(key))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
+/// One character-label pattern (rhoella/rhoella#257) from the locale's
+/// patterns map. None for an unknown key or locale.
+pub fn character_label_pattern(locale: &str, key: &str) -> Result<Option<String>, FluentError> {
+    let Some(labels) = character_labels(locale)? else {
+        return Ok(None);
+    };
+    Ok(labels
+        .get("patterns")
+        .and_then(|map| map.get(key))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
+/// The typographic names for a locale (rhoella/rhoella#258): the
+/// axis_names / style_names / feature_names record from
+/// typographic-names.json. None for a locale the package lacks.
+pub fn typographic_names(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("typographic-names.json", locale)
+}
+
+/// One typographic name (rhoella/rhoella#258): an axis, style or
+/// feature code. None for an unknown code or locale.
+pub fn typographic_name(locale: &str, code: &str) -> Result<Option<String>, FluentError> {
+    let Some(names) = typographic_names(locale)? else {
+        return Ok(None);
+    };
+    Ok(["axis_names", "style_names", "feature_names"]
+        .iter()
+        .find_map(|section| {
+            names
+                .get(*section)
+                .and_then(|map| map.get(code))
+                .and_then(Value::as_str)
+        })
+        .map(str::to_string))
+}
+
+/// The exemplar character sets for a locale (rhoella/rhoella#255): the
+/// characters record (exemplar_characters, auxiliary, index, numbers,
+/// punctuation, …) from exemplar-characters.json. None for a locale
+/// the package lacks.
+pub fn exemplar_characters(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("exemplar-characters.json", locale)
+}
+
 #[derive(Default, Clone)]
 struct AliasFields {
     l: Vec<String>,

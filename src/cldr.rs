@@ -168,9 +168,14 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
 
 fn artifact_locale_keys(kind: &str) -> Result<Vec<String>, FluentError> {
     let mut state = state();
+    artifact_locale_keys_in(&mut state, kind)
+}
+
+/// `artifact_locale_keys` for callers that already hold the state lock.
+fn artifact_locale_keys_in(state: &mut State, kind: &str) -> Result<Vec<String>, FluentError> {
     let prefix = format!("{kind}/");
     let mut keys = Vec::new();
-    for path in manifest(&mut state)?.artifacts.keys() {
+    for path in manifest(state)?.artifacts.keys() {
         if let Some(rest) = path.strip_prefix(&prefix) {
             if let Some(locale) = rest.strip_suffix(".json") {
                 keys.push(locale.to_string());
@@ -216,8 +221,9 @@ pub fn plural_rules(
     locale: &str,
     plural_type: &str,
 ) -> Result<Option<Vec<(String, String)>>, FluentError> {
-    let table = load_artifact("plural-rules.json")?;
-    let Some(table) = table.get(plural_type).and_then(|t| t.as_object()) else {
+    let mut state = state();
+    let artifact = ensure_artifact(&mut state, "plural-rules.json")?;
+    let Some(table) = artifact.get(plural_type).and_then(|t| t.as_object()) else {
         return Ok(None);
     };
     let keys: Vec<String> = table.keys().cloned().collect();
@@ -2027,8 +2033,9 @@ pub fn list_patterns() -> Result<Value, FluentError> {
 /// needs (the plurimath surface). `None` for locales the package
 /// lacks (the fallback law, like plurals).
 pub fn number_symbols(locale: &str) -> Result<Option<Value>, FluentError> {
-    let table = load_artifact("number-symbols.json")?;
-    let Some(records) = table.get("locales").and_then(Value::as_object) else {
+    let mut state = state();
+    let artifact = ensure_artifact(&mut state, "number-symbols.json")?;
+    let Some(records) = artifact.get("locales").and_then(Value::as_object) else {
         return Ok(None);
     };
     let available: Vec<String> = records.keys().cloned().collect();
@@ -2454,11 +2461,12 @@ fn unit_locales() -> Result<Vec<String>, FluentError> {
 /// locale the package lacks, a CldrError for a unit it does not carry.
 fn unit_entry(unit: &str, locale: &str, form: &str) -> Result<Option<Value>, FluentError> {
     let form = unit_form(form)?;
-    let keys = unit_locales()?;
+    let mut state = state();
+    let keys = artifact_locale_keys_in(&mut state, "units")?;
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    let artifact = ensure_artifact(&mut state, &format!("units/{key}.json"))?;
     match artifact
         .get("forms")
         .and_then(|forms| forms.get(form))
@@ -3152,11 +3160,12 @@ pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<Strin
             )))
         }
     };
-    let keys = artifact_locale_keys("display-names")?;
+    let mut state = state();
+    let keys = artifact_locale_keys_in(&mut state, "display-names")?;
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("display-names/{key}.json"))?;
+    let artifact = ensure_artifact(&mut state, &format!("display-names/{key}.json"))?;
     if table == "types" {
         // A setting VALUE is addressed by its compound "key@value"
         // code ("calendar@buddhist") — the types map is nested.

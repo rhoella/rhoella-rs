@@ -43,3 +43,40 @@ load verifies the artifact seals; a corrupted copy fails loudly with a
 checksum mismatch instead of serving wrong locale data. Rule syntax
 beyond the RBNF evaluator's documented spellout subset raises
 `UnsupportedRuleError` rather than approximated output.
+
+## Performance
+
+Criterion benches cover the hot paths: `benches/fluent.rs` (parse — small
+and large-400-messages, format with variables / isolation / select,
+references, the budget-bomb clamp) and `benches/cldr.rs` (the seal
+verification over the fixture tree and the per-surface lookups). The
+`bench` workflow runs both on every PR, saves a criterion baseline on
+main and fails a benchmark that regresses past +25% against it
+(`critcmp`).
+
+The cross-engine comparison (same 16.4 KB junk corpus, same catalog,
+best of 3) lives in the rhoella gem's `bench/README.md`: rhoella-rs
+parses in ~98 µs — about 1.5× fluent-rs 0.16's 64 µs. The residual is
+the owned-text parse-tree shape (the materialized `Message` tree with
+owned ids and elements) against fluent-rs's fully borrowed AST; closing
+it needs an API-level change (borrowed messages), not a line-machine
+tweak. Format is a tie at 0.10 µs/op; the TypeScript and Python legs
+beat their reference runtimes (1.4× and 7.4× on parse).
+
+The CLDR lookups borrow the cached, seal-verified artifact values (no
+per-call artifact clone). Criterion, darwin arm64, release — after the
+lookup optimization (0.3.55):
+
+| bench | before | after |
+|---|---:|---:|
+| `cldr/surface/plural-category` | ~577 µs | ~19 µs |
+| `cldr/surface/plural-rules` | ~357 µs | ~6 µs |
+| `cldr/surface/unit-name` | ~1.85 ms | ~37 µs |
+| `cldr/surface/unit-pattern` | ~2.27 ms | ~34 µs |
+| `cldr/surface/display-name` | ~330 µs | ~17 µs |
+| `cldr/surface/number-format` | ~232 µs | ~25 µs |
+| `cldr/surface/date-pattern` | ~98 µs | ~16 µs |
+| `cldr/surface/collation-sort-key` | ~37 µs | ~10 µs |
+
+`cldr/verify/seal-all-artifacts` (the full 1,316-artifact seal pass) is
+under a second — the one-time eager cost of `load_cldr_data`.

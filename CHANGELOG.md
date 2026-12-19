@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.53](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.53) — 2026-12-19
+
+The numbers.json families (rhoella/rhoella#254, #260, #262): `cldr_data::compact_decimal_formats(locale)` returns the short/long compact decimal magnitude maps ({style → magnitude → count → pattern}); `cldr_data::compact_decimal_pattern(locale, magnitude, count, style)` one pattern (the count falls back to other; `en` 1000 short → "0K", `fr` 1000 long count "1" → "mille"; None for an unknown style, magnitude or locale); `cldr_data::currency_spacing(locale)` the before_currency / after_currency rules (currency_match, surrounding_match, insert_between); `cldr_data::number_symbols_for(locale, numbering_system)` the per-numbering-system symbol record (the five symbols + the decimal, percent and currency standard patterns; `ar`/`arab`, `hi`/`deva`, `zh`/`hanidec`, …). Fixture to rhoella-cldr v0.2.40; the 738-case numbers-families oracle pins the surface.
+
 ## [v0.3.52](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.52) — 2026-12-19
 
 The cldr-misc families (rhoella/rhoella#255-#259): `cldr_data::locale_layout(locale)` returns the locale's text-direction facts (`character_order` left-to-right / right-to-left, `line_order` top-to-bottom) through the subtag ladder; `cldr_data::context_transforms(locale)` / `cldr_data::context_transform(locale, usage, context)` the usage → context → transform maps (`fr` languages/ui_list_or_menu → "titlecase-firstword"; the data-less locales take `{}`); `cldr_data::character_labels(locale)` / `character_label(locale, key)` / `character_label_pattern(locale, key)` the character-label maps (`digits` → "digit", `strokes_count_one` → "{0} stroke"); `cldr_data::typographic_names(locale)` / `typographic_name(locale, code)` the axis/style/feature names (`ital` → italic, `ital-subtype-1` → cursive, `de` → "Kursivstellung"); `cldr_data::exemplar_characters(locale)` the characters record. Fixture to rhoella-cldr v0.2.39; the 3,681-case cldr-misc oracle pins the surface.

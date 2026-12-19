@@ -410,6 +410,61 @@ pub fn exemplar_characters(locale: &str) -> Result<Option<Value>, FluentError> {
     locale_record("exemplar-characters.json", locale)
 }
 
+/// The compact decimal patterns for a locale (rhoella/rhoella#254): the
+/// short/long magnitude maps — {style => {magnitude => {count =>
+/// pattern}}}. None for a locale the package lacks.
+pub fn compact_decimal_formats(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("compact-decimals.json", locale)
+}
+
+/// One compact decimal pattern (rhoella/rhoella#254): the pattern for a
+/// magnitude, a count key (a plural category or CLDR's literal "1"
+/// exception) and a style. The count falls back to other; None for an
+/// unknown style, magnitude or locale.
+pub fn compact_decimal_pattern(
+    locale: &str,
+    magnitude: &str,
+    count: &str,
+    style: &str,
+) -> Result<Option<String>, FluentError> {
+    let Some(formats) = compact_decimal_formats(locale)? else {
+        return Ok(None);
+    };
+    let Some(entry) = formats
+        .get(style)
+        .and_then(|table| table.get(magnitude))
+        .and_then(Value::as_object)
+    else {
+        return Ok(None);
+    };
+    Ok(entry
+        .get(count)
+        .or_else(|| entry.get("other"))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
+/// The currency spacing rules for a locale (rhoella/rhoella#260): the
+/// before_currency / after_currency records. None for a locale the
+/// package lacks.
+pub fn currency_spacing(locale: &str) -> Result<Option<Value>, FluentError> {
+    locale_record("currency-spacing.json", locale)
+}
+
+/// The per-numbering-system symbol record for a locale
+/// (rhoella/rhoella#262): the symbols and the decimal / percent /
+/// currency standard patterns for a numbering system the locale carries.
+/// None for an unknown system or locale.
+pub fn number_symbols_for(
+    locale: &str,
+    numbering_system: &str,
+) -> Result<Option<Value>, FluentError> {
+    let Some(record) = locale_record("numbering-system-symbols.json", locale)? else {
+        return Ok(None);
+    };
+    Ok(record.get(numbering_system).cloned())
+}
+
 #[derive(Default, Clone)]
 struct AliasFields {
     l: Vec<String>,

@@ -1,0 +1,1694 @@
+{
+  "schema": 1,
+  "generator": "tools/fuzz_parity.rb",
+  "seed": 20261219,
+  "count": 30,
+  "cases": [
+    {
+      "source": "-unit = world { $name }\n    .tag = text\nbeta = hello text { UNKNOWN_FN($name) }\n    .tag = é\n    .tag = { $n }\n",
+      "errors": [],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "beta",
+          "vars": {
+            "name": "N",
+            "count": "one",
+            "n": "1",
+            "x": "a"
+          },
+          "expected": "hello text {UNKNOWN_FN()}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "beta",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"beta\""
+        }
+      ],
+      "id": "seed-20261219-000"
+    },
+    {
+      "source": "msg-a =\n    .hint = only the attribute\ncyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\n-title = 日本語 { $count }\n    .note = é\ngamma = ipsum naïve\n",
+      "errors": [],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": true,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "cyc-b",
+          "vars": {
+            "n": "1.5"
+          },
+          "expected": "back to point to {cyc-b}"
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "x": "a"
+          },
+          "expected": null
+        },
+        {
+          "id": "cyc-a",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "point to back to {cyc-a}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "msg-a",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"msg-a\""
+        }
+      ],
+      "id": "seed-20261219-001"
+    },
+    {
+      "source": "msg-b =\nmsg-a = iso ⁨mark⁩ text { $count }\ndelta =\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "no value on msg-b"
+        },
+        {
+          "type": "Parser",
+          "desc": "no value on delta"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-b",
+          "vars": {
+            "name": "N"
+          },
+          "expected": null
+        },
+        {
+          "id": "delta",
+          "vars": {
+            "n": "2"
+          },
+          "expected": null
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "iso ⁨mark⁩ text {$count}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-002"
+    },
+    {
+      "source": "## 日本語 33\nmsg-a = world { -unit.note } world\ndelta = see { gamma } and { gamma.tag }\nmsg-a = 日本語 text { $n }\n    .hint = lorem\n    .tag = { $x }\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message msg-a is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": true,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "world {-unit.note} world"
+        },
+        {
+          "id": "delta",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "see {gamma} and {gamma.tag}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-003"
+    },
+    {
+      "source": "???\nmsg-a =\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "junk line \"???\""
+        },
+        {
+          "type": "Parser",
+          "desc": "no value on msg-a"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "2"
+          },
+          "expected": null
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-004"
+    },
+    {
+      "source": "{ no id\n] stray\ndelta = first lorem\ndelta = second lorem\n\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "junk line \"{ no id\""
+        },
+        {
+          "type": "Parser",
+          "desc": "junk line \"] stray\""
+        },
+        {
+          "type": "Overriding",
+          "desc": "message delta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": true,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "delta",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "first lorem"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-005"
+    },
+    {
+      "source": "broken-i = { NUMBER }\ndelta =\n    .tag = only the attribute\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-i"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": true,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "delta",
+          "vars": {
+            "count": "one"
+          },
+          "expected": null
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "delta",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"delta\""
+        }
+      ],
+      "id": "seed-20261219-006"
+    },
+    {
+      "source": "msg-a =\nalpha = { 782 } hello 日本語\n    .tag = hello\n    .tag = { $x }\nmsg-a =\n    line one { $count }\n\n    line two é\nbroken-c = { \"bad \\q escape\" }\nmsg-b = { 929 } text 日本語\n## ipsum 46\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "no value on msg-a"
+        },
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-c"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message msg-a is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": true,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-a",
+          "vars": {},
+          "expected": null
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "name": "N",
+            "count": "one",
+            "n": "1",
+            "x": "a"
+          },
+          "expected": "929 text 日本語"
+        },
+        {
+          "id": "alpha",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "782 hello 日本語"
+        },
+        {
+          "id": "alpha",
+          "vars": {
+            "count": "2"
+          },
+          "attribute": "tag",
+          "expected": "{$x}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "alpha",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"alpha\""
+        }
+      ],
+      "id": "seed-20261219-007"
+    },
+    {
+      "source": "msg-a = hello text { \"\\u2028 sep\" }\nbeta = fluent { 317 } world\n    .hint = text\n    .note = { $x }\ndelta = iso ⁨mark⁩ text { $x }\ndelta = see { alpha } and { beta.note }\ndelta = 日本語 text { $count }\ndelta = iso ⁨mark⁩ text { $x }\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message delta is already defined"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message delta is already defined"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message delta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": false,
+        "delta": true,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "delta",
+          "vars": {
+            "n": "2"
+          },
+          "expected": "iso ⁨mark⁩ text {$x}"
+        },
+        {
+          "id": "beta",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "fluent 317 world"
+        },
+        {
+          "id": "beta",
+          "vars": {
+            "count": "3"
+          },
+          "attribute": "note",
+          "expected": "{$x}"
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "hello text   sep"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "beta",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"beta\""
+        }
+      ],
+      "id": "seed-20261219-008"
+    },
+    {
+      "source": "cyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\nbeta = first world\nbeta = second naïve\n\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message beta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "beta",
+          "vars": {
+            "n": "2"
+          },
+          "expected": "first world"
+        },
+        {
+          "id": "cyc-b",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "back to point to {cyc-b}"
+        },
+        {
+          "id": "cyc-a",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "point to back to {cyc-a}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-009"
+    },
+    {
+      "source": "msg-b = first hello\nmsg-b = second ipsum\n\ndelta =\n    line one { $name }\n    line two ruby\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message msg-b is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": true,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "delta",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "line one N\nline two ruby"
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "x": "a"
+          },
+          "expected": "first hello"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-010"
+    },
+    {
+      "source": "beta = first lorem\nbeta = second fluent\n\ngamma = ruby world\n   .dangling = x\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message beta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": true,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "gamma",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "ruby world"
+        },
+        {
+          "id": "beta",
+          "vars": {},
+          "expected": "first lorem"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "gamma",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"gamma\""
+        }
+      ],
+      "id": "seed-20261219-011"
+    },
+    {
+      "source": "gamma = lorem { NUMBER($name) } fluent\n-title = text { $x }\n    .tag = text\nmsg-b = { \"\\U01F602\" } hello world\nbeta =\n    .hint = only the attribute\nbroken-f = { 1 2 }\nbeta = { $x ->\n    [one] one item\n    [3] three\n   *[other] other { $x }\n}\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-f"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message beta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": true,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "beta",
+          "vars": {
+            "name": "N"
+          },
+          "expected": null
+        },
+        {
+          "id": "beta",
+          "vars": {
+            "name": "N"
+          },
+          "attribute": "hint",
+          "expected": "only the attribute"
+        },
+        {
+          "id": "gamma",
+          "vars": {
+            "name": "N",
+            "count": "one",
+            "n": "1",
+            "x": "a"
+          },
+          "expected": "lorem NUMBER() fluent"
+        },
+        {
+          "id": "msg-b",
+          "vars": {},
+          "expected": "😂 hello world"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "beta",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"beta\""
+        }
+      ],
+      "id": "seed-20261219-012"
+    },
+    {
+      "source": "msg-b = see { msg-b } and { msg-b.hint }\nmsg-a = é ruby\n    .tag = lorem\n    .hint = { $n }\nmsg-a = first é\nmsg-a = second world\n\n## lorem 70\nmsg-a = hello 😀 { $name }\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message msg-a is already defined"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message msg-a is already defined"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message msg-a is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "é ruby"
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "3"
+          },
+          "attribute": "hint",
+          "expected": "{$n}"
+        },
+        {
+          "id": "msg-b",
+          "vars": {},
+          "expected": "see {msg-b} and {msg-b.hint}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "msg-a",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"msg-a\""
+        }
+      ],
+      "id": "seed-20261219-013"
+    },
+    {
+      "source": "alpha = see { delta } and { msg-a.tag }\ncyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\nbroken-e = { $x.attr }\n## ruby 70\nbeta =\n    .tag = only the attribute\nmsg-b = see { alpha } and { msg-b.note }\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-e"
+        }
+      ],
+      "has_message": {
+        "alpha": true,
+        "beta": true,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "alpha",
+          "vars": {},
+          "expected": "see {delta} and {msg-a.tag}"
+        },
+        {
+          "id": "msg-b",
+          "vars": {},
+          "expected": "see see {delta} and {msg-a.tag} and {msg-b.note}"
+        },
+        {
+          "id": "cyc-b",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "back to point to {cyc-b}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-014"
+    },
+    {
+      "source": "delta =\nbroken-f = { 1 2 }\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "no value on delta"
+        },
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-f"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "delta",
+          "vars": {
+            "count": "2"
+          },
+          "expected": null
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-015"
+    },
+    {
+      "source": "msg-b = combining é text { $x }\ngamma = first lorem\ngamma = second ipsum\n\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message gamma is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": true,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "gamma",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "first lorem"
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "x": "a"
+          },
+          "expected": "combining é text a"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-016"
+    },
+    {
+      "source": "msg-a =\n    .note = only the attribute\n## lorem 29\ndelta = { $count } ipsum é\ndelta = ruby { 922 } naïve\n    .tag = é\n    .hint = { $n }\nbeta = see { msg-b } and { msg-a.tag }\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message delta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": false,
+        "delta": true,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "one"
+          },
+          "expected": null
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "one"
+          },
+          "attribute": "note",
+          "expected": "only the attribute"
+        },
+        {
+          "id": "delta",
+          "vars": {
+            "name": "N",
+            "count": "one",
+            "n": "1",
+            "x": "a"
+          },
+          "expected": "one ipsum é"
+        },
+        {
+          "id": "beta",
+          "vars": {
+            "n": "2"
+          },
+          "expected": "see {msg-b} and {msg-a.tag}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "msg-a",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"msg-a\""
+        }
+      ],
+      "id": "seed-20261219-017"
+    },
+    {
+      "source": "gamma =\ndelta =\n    line one { $n }\n    line two ruby\nbeta =\n## world 7\ndelta = combining é text { $x }\nmsg-b = { $name ->\n    [one] one item\n    [3] three\n   *[other] other { $name }\n}\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "no value on gamma"
+        },
+        {
+          "type": "Parser",
+          "desc": "no value on beta"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message delta is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": true,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-b",
+          "vars": {
+            "x": "a"
+          },
+          "expected": "other {$name}"
+        },
+        {
+          "id": "delta",
+          "vars": {
+            "name": "N"
+          },
+          "expected": "line one {$n}\nline two ruby"
+        },
+        {
+          "id": "beta",
+          "vars": {
+            "x": "a"
+          },
+          "expected": null
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-018"
+    },
+    {
+      "source": "broken-g = { }\n] stray\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-g"
+        },
+        {
+          "type": "Parser",
+          "desc": "junk line \"] stray\""
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-019"
+    },
+    {
+      "source": "msg-b =\n    .tag = only the attribute\ncyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\n## ipsum 7\n",
+      "errors": [],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "cyc-a",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "point to back to {cyc-a}"
+        },
+        {
+          "id": "cyc-b",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "back to point to {cyc-b}"
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "count": "one"
+          },
+          "expected": null
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "count": "one"
+          },
+          "attribute": "tag",
+          "expected": "only the attribute"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "msg-b",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"msg-b\""
+        }
+      ],
+      "id": "seed-20261219-020"
+    },
+    {
+      "source": "alpha = hello 😀 { $count }\ngamma = see { msg-b } and { msg-b.note }\ncyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\nbeta = { $count ->\n    [one] one item\n    [3] three\n   *[other] other { $count }\n}\n",
+      "errors": [],
+      "has_message": {
+        "alpha": true,
+        "beta": true,
+        "gamma": true,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "alpha",
+          "vars": {
+            "n": "1.5"
+          },
+          "expected": "hello 😀 {$count}"
+        },
+        {
+          "id": "cyc-b",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "back to point to {cyc-b}"
+        },
+        {
+          "id": "cyc-a",
+          "vars": {
+            "n": "2"
+          },
+          "expected": "point to back to {cyc-a}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-021"
+    },
+    {
+      "source": "{ no id\nbeta = ipsum world { UNKNOWN_FN($n) }\n-brand = text { $n }\n    .note = é\nmsg-b =\n## fluent 36\nbroken-d = { lowercase() }\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "junk line \"{ no id\""
+        },
+        {
+          "type": "Parser",
+          "desc": "no value on msg-b"
+        },
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-d"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": true,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-b",
+          "vars": {
+            "x": "a"
+          },
+          "expected": null
+        },
+        {
+          "id": "beta",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "ipsum world {UNKNOWN_FN()}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-022"
+    },
+    {
+      "source": "gamma = { -brand } naïve naïve\n    .hint = fluent\n    .hint = { $x }\nmsg-b =\n    .hint = only the attribute\nalpha = iso ⁨mark⁩ text { $n }\n",
+      "errors": [],
+      "has_message": {
+        "alpha": true,
+        "beta": false,
+        "gamma": true,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "alpha",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "iso ⁨mark⁩ text {$n}"
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "x": "a"
+          },
+          "expected": null
+        },
+        {
+          "id": "gamma",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "{-brand} naïve naïve"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "msg-b",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"msg-b\""
+        }
+      ],
+      "id": "seed-20261219-023"
+    },
+    {
+      "source": "gamma = first ipsum\ngamma = second é\n\nalpha = hello { -brand.hint } ipsum\n    .note = ruby\n    .tag = { $x }\ncyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\n",
+      "errors": [
+        {
+          "type": "Overriding",
+          "desc": "message gamma is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": true,
+        "beta": false,
+        "gamma": true,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "cyc-a",
+          "vars": {},
+          "expected": "point to back to {cyc-a}"
+        },
+        {
+          "id": "gamma",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "first ipsum"
+        },
+        {
+          "id": "alpha",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "hello {-brand.hint} ipsum"
+        },
+        {
+          "id": "alpha",
+          "vars": {
+            "count": "2"
+          },
+          "attribute": "note",
+          "expected": "ruby"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "alpha",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"alpha\""
+        }
+      ],
+      "id": "seed-20261219-024"
+    },
+    {
+      "source": "gamma =\ngamma = iso ⁨mark⁩ text { $count }\ngamma =\n    line one { $count }\n    line two ruby\nmsg-b = world ipsum { delta.tag }\nmsg-a = é 日本語\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "no value on gamma"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message gamma is already defined"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message gamma is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": true,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "msg-a",
+          "vars": {
+            "n": "2"
+          },
+          "expected": "é 日本語"
+        },
+        {
+          "id": "gamma",
+          "vars": {
+            "count": "2"
+          },
+          "expected": null
+        },
+        {
+          "id": "msg-b",
+          "vars": {
+            "count": "2"
+          },
+          "expected": "world ipsum {delta.tag}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-025"
+    },
+    {
+      "source": "## world 81\nbroken-d = { lowercase() }\ncyc-a = point to { cyc-b }\ncyc-b = back to { cyc-a }\nmsg-a =\n    .note = only the attribute\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-d"
+        }
+      ],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": true,
+        "cyc-b": true,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "cyc-a",
+          "vars": {
+            "x": "a"
+          },
+          "expected": "point to back to {cyc-a}"
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "2"
+          },
+          "expected": null
+        },
+        {
+          "id": "cyc-b",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "back to point to {cyc-b}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "msg-a",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"msg-a\""
+        }
+      ],
+      "id": "seed-20261219-026"
+    },
+    {
+      "source": "beta = { $count ->\n    [one] one item\n    [3] three\n   *[other] other { $count }\n}\ngamma = { $name ->\n    [one] one item\n    [3] three\n   *[other] other { $name }\n}\nmsg-a =\n    line one { $name }\n\n    line two 日本語\nalpha =\n    line one { $name }\n\n    line two text\n",
+      "errors": [],
+      "has_message": {
+        "alpha": true,
+        "beta": true,
+        "gamma": true,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "alpha",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "line one {$name}\n\nline two text"
+        },
+        {
+          "id": "beta",
+          "vars": {},
+          "expected": "other {$count}"
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "3"
+          },
+          "expected": "line one {$name}\n\nline two 日本語"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-027"
+    },
+    {
+      "source": "alpha =\n    .note = only the attribute\ndelta = see { gamma } and { beta.note }\ngamma = first naïve\ngamma = second text\n\n## 日本語 38\nbroken-f = { 1 2 }\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-f"
+        },
+        {
+          "type": "Overriding",
+          "desc": "message gamma is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": true,
+        "beta": false,
+        "gamma": true,
+        "delta": true,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "alpha",
+          "vars": {},
+          "expected": null
+        },
+        {
+          "id": "gamma",
+          "vars": {
+            "n": "1.5"
+          },
+          "expected": "first naïve"
+        },
+        {
+          "id": "delta",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "see first naïve and {beta.note}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        },
+        {
+          "id": "alpha",
+          "vars": {},
+          "attribute": "absent-attr",
+          "error": "ResolutionError",
+          "error_message": "unknown attribute \"absent-attr\" on \"alpha\""
+        }
+      ],
+      "id": "seed-20261219-028"
+    },
+    {
+      "source": "broken-d = { lowercase() }\n] stray\nalpha = first fluent\nalpha = second world\n\nmsg-a = iso ⁨mark⁩ text { $n }\n-brand = lorem { $name }\n    .note = hello\n",
+      "errors": [
+        {
+          "type": "Parser",
+          "desc": "broken value on broken-d"
+        },
+        {
+          "type": "Parser",
+          "desc": "junk line \"] stray\""
+        },
+        {
+          "type": "Overriding",
+          "desc": "message alpha is already defined"
+        }
+      ],
+      "has_message": {
+        "alpha": true,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": true,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "alpha",
+          "vars": {},
+          "expected": "first fluent"
+        },
+        {
+          "id": "msg-a",
+          "vars": {
+            "count": "one"
+          },
+          "expected": "iso ⁨mark⁩ text {$n}"
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "seed-20261219-029"
+    },
+    {
+      "source": "m = a { \"\" }\n",
+      "errors": [],
+      "has_message": {
+        "alpha": false,
+        "beta": false,
+        "gamma": false,
+        "delta": false,
+        "msg-a": false,
+        "msg-b": false,
+        "-brand": false,
+        "-unit": false,
+        "-title": false,
+        "cyc-a": false,
+        "cyc-b": false,
+        "absent-id": false
+      },
+      "format": [
+        {
+          "id": "m",
+          "vars": {},
+          "expected": "a "
+        },
+        {
+          "id": "absent-id",
+          "vars": {},
+          "error": "ResolutionError",
+          "error_message": "unknown message \"absent-id\""
+        }
+      ],
+      "id": "regression-empty-string-literal"
+    }
+  ]
+}

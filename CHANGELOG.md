@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.55](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.55) — 2026-12-19
+
+The performance gate (rhoella/rhoella#268): criterion benches now cover the sealed CLDR layer too (`benches/cldr.rs` — the seal verification over the fixture tree and the per-surface lookups; the `bench` workflow runs `cargo bench --bench fluent --bench cldr` in the same critcmp gate). The CLDR lookups borrow the cached, seal-verified artifact values instead of cloning the whole artifact per call: `plural_rules` ~94 → 5 µs, `unit_name` ~645 → 11 µs, `display_name` ~120 → 10 µs, `number_format` ~100 → 4 µs (darwin arm64, release). The parse residual (~1.5× fluent-rs) is the owned-text tree shape and is documented in the README (closing it is an API-level borrowed-message change).
+
 ## [v0.3.54](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.54) — 2026-12-19
 
 The rgScope supplemental (rhoella/rhoella#261): `cldr_data::rg_scope()` returns the 16 ordered rgPath XPath declarations from the CLDR repository's supplemental rgScope.xml (an XML-only supplemental, not projected into cldr-json) — the region-grouped value arrays (currencyData/fractions, calendarPreferenceData, weekData, timeData, measurementData, unitPreferenceData). Fixture to rhoella-cldr v0.2.41; the 16-path rg-scope oracle pins the surface.

@@ -3636,6 +3636,9 @@ mod rbnf;
 mod sha256;
 
 mod punctuation;
+pub mod mf2;
+
+pub use mf2::mf2_format;
 
 pub mod punctuation_data {
     //! The construct-typed punctuation profiles (the reference's

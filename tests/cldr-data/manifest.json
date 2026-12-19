@@ -3448,8 +3448,8 @@
       "bytes": 12532
     },
     "delta.json": {
-      "sha256": "afd87282f81c5a9165e11907e69e407f42dd041a7351a6377ae6573e96a30d5b",
-      "bytes": 4366
+      "sha256": "f12936fc22f692c1253f76bbdb2ca72d5163a54ec95fe12deed932d20e3fa8b4",
+      "bytes": 343
     },
     "time-zones/en.json": {
       "sha256": "ccb2c1e0e51016ba3a80138864c7bf11ab6d180c3c0c253b8525eeab0f05b35b",
@@ -5326,6 +5326,26 @@
     "annotations-derived/manifest.json": {
       "sha256": "7acac21dd022866f1de8965b2c590bdcf4a239f10d58e3d4085f2e0ac94eafcc",
       "bytes": 10096
+    },
+    "layout.json": {
+      "sha256": "ce7a498a4d420f1391d1a3db45606ead70bc381139bc8c501a25588eb817fb76",
+      "bytes": 6855
+    },
+    "context-transforms.json": {
+      "sha256": "08f72b2aa887eae6b920a50fa5469066ff738a558bdcc83d87c33a0c70879a96",
+      "bytes": 20808
+    },
+    "character-labels.json": {
+      "sha256": "d52d93dced1136991652edc8f02b6bff6f40e9cadcfdb8077fcbaae51422dbf7",
+      "bytes": 351206
+    },
+    "typographic-names.json": {
+      "sha256": "25420f3abbb832a932517e5c11a0bfb12211d3544cba25070030544a8b298594",
+      "bytes": 247014
+    },
+    "exemplar-characters.json": {
+      "sha256": "c05be5e124c6948d37cb5ca2a3edfa64f545f6d0f3b4995cafb562ac86574ad2",
+      "bytes": 212610
     }
   }
 }

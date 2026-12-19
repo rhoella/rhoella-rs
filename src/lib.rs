@@ -3681,6 +3681,7 @@ pub mod cldr_data {
         locale_layout, context_transforms, context_transform,
         character_labels, character_label, character_label_pattern,
         typographic_names, typographic_name, exemplar_characters,
+        compact_decimal_formats, compact_decimal_pattern, currency_spacing, number_symbols_for,
         maximize_locale, minimize_locale,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
@@ -3904,6 +3905,37 @@ pub fn typographic_name(locale: &str, code: &str) -> Result<Option<String>, Flue
 /// characters record. None for a locale the package lacks.
 pub fn exemplar_characters(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::exemplar_characters(locale)
+}
+
+/// The compact decimal patterns for a locale (rhoella/rhoella#254): the
+/// short/long magnitude maps. None for a locale the package lacks.
+pub fn compact_decimal_formats(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::compact_decimal_formats(locale)
+}
+
+/// One compact decimal pattern (rhoella/rhoella#254); None unknown.
+pub fn compact_decimal_pattern(
+    locale: &str,
+    magnitude: &str,
+    count: &str,
+    style: &str,
+) -> Result<Option<String>, FluentError> {
+    cldr::compact_decimal_pattern(locale, magnitude, count, style)
+}
+
+/// The currency spacing rules for a locale (rhoella/rhoella#260). None
+/// for a locale the package lacks.
+pub fn currency_spacing(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::currency_spacing(locale)
+}
+
+/// The per-numbering-system symbol record for a locale
+/// (rhoella/rhoella#262); None for an unknown system or locale.
+pub fn number_symbols_for(
+    locale: &str,
+    numbering_system: &str,
+) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::number_symbols_for(locale, numbering_system)
 }
 
 /// The canonicalized locale id (rhoella/rhoella#215): TR35 Annex C — the

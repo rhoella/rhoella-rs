@@ -3448,8 +3448,8 @@
       "bytes": 12532
     },
     "delta.json": {
-      "sha256": "d2416781dfeca5c898a09fb024fc5cac22441f8f861653896a9671afec7ddacc",
-      "bytes": 293
+      "sha256": "9bd40ea41e7b802cc567b350c890c423bb398a91c063b790de7c1ed0558ed38f",
+      "bytes": 215
     },
     "time-zones/en.json": {
       "sha256": "ccb2c1e0e51016ba3a80138864c7bf11ab6d180c3c0c253b8525eeab0f05b35b",
@@ -5358,6 +5358,10 @@
     "numbering-system-symbols.json": {
       "sha256": "9e715cf3ce98a09b12d4ce12355e0aa7c225b6cac899cc8b167b28ad2b204575",
       "bytes": 22029
+    },
+    "rg-scope.json": {
+      "sha256": "b909a89841ad7bc27a88ca9828ad41f35a94e7bfc6b3a25fb6bbe8c6ef17deed",
+      "bytes": 1566
     }
   }
 }

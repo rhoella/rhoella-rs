@@ -1,0 +1,18 @@
+[package]
+name = "rhoella-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "rhoella-wasm — the rhoella Fluent engine compiled to WebAssembly (wasm-bindgen) for browsers and edge runtimes: Bundle parse/format, has_message, and the construction-error records."
+license = "BSD-2-Clause"
+repository = "https://github.com/rhoella/rhoella-rs"
+homepage = "https://www.rhoella.org"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rhoella = { path = "../.." }
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+serde-wasm-bindgen = "0.6"

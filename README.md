@@ -80,3 +80,29 @@ lookup optimization (0.3.55):
 
 `cldr/verify/seal-all-artifacts` (the full 1,316-artifact seal pass) is
 under a second — the one-time eager cost of `load_cldr_data`.
+
+## WebAssembly
+
+`crates/wasm` (`rhoella-wasm`) compiles the engines core to WebAssembly
+with wasm-bindgen for browsers and edge runtimes — the same `Bundle`
+contract as the native bindings:
+
+```bash
+wasm-pack build crates/wasm --target nodejs   # or --target web
+node crates/wasm/test.cjs                     # the Node smoke
+```
+
+```js
+const { WasmBundle } = require("./crates/wasm/pkg/rhoella_wasm.js");
+const bundle = new WasmBundle("en-US");
+bundle.add_resource("hello = Hello, { $name }!");
+bundle.format("hello", null, { name: "rhoella" });  // "Hello, rhoella!"
+```
+
+`WasmBundle`: `new(locale)`, `add_resource(source)`, `format(id,
+attribute, vars)` (vars is a plain string map; returns the rendered
+string, null for a no-value message), `has_message(id)`, `errors()`
+(`[{ type, desc }]` — the Parser / Overriding records). The engine core
+needs no CLDR data: locale-dependent surfaces (a numeric plural select)
+still require the host to supply the sealed package (a wasm-side data
+seam is not wired yet; core engine first).

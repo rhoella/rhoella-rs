@@ -1,12 +1,12 @@
 [package]
 name = "rhoella"
-version = "0.3.55"
+version = "0.3.56"
 edition = "2021"
 description = "Rhoella — the localization engine for normative publishing: Fluent + sealed locale data + the CLDR number config + UCA collation (the Rust core)"
 license = "BSD-2-Clause"
 repository = "https://github.com/rhoella/rhoella-rs"
 homepage = "https://www.rhoella.org"
-exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**"]
+exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**", "crates/**"]
 
 [lib]
 path = "src/lib.rs"

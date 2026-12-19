@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.56](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.56) — 2026-12-19
+
+The WebAssembly build (rhoella/rhoella#266): `crates/wasm` (`rhoella-wasm`) compiles the core to wasm with wasm-bindgen — `WasmBundle` (`new(locale)`, `add_resource(source)`, `format(id, attribute, vars)`, `has_message(id)`, `errors()`) over the same Bundle contract as the native bindings; a Node smoke test (`crates/wasm/test.cjs`); a `wasm` CI job builds the crate (`wasm-pack build crates/wasm --target nodejs`) and runs the smoke. The core crate's `exclude` list gains `crates/**` (the wasm crate ships as its own package).
+
 ## [v0.3.55](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.55) — 2026-12-19
 
 The performance gate (rhoella/rhoella#268): criterion benches now cover the sealed CLDR layer too (`benches/cldr.rs` — the seal verification over the fixture tree and the per-surface lookups; the `bench` workflow runs `cargo bench --bench fluent --bench cldr` in the same critcmp gate). The CLDR lookups borrow the cached, seal-verified artifact values instead of cloning the whole artifact per call: `plural_rules` ~94 → 5 µs, `unit_name` ~645 → 11 µs, `display_name` ~120 → 10 µs, `number_format` ~100 → 4 µs (darwin arm64, release). The parse residual (~1.5× fluent-rs) is the owned-text tree shape and is documented in the README (closing it is an API-level borrowed-message change).

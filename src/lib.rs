@@ -2497,8 +2497,11 @@ impl<'s, 'e> Machine<'s, 'e> {
                         }
                     } else {
                         // Junk outside any message: consumed, recorded
-                        // (the line itself, no Debug formatting).
-                        self.errors.push(BundleError::parser(&src[pos..line_end]));
+                        // with the reference's `junk line` wording
+                        // (rhoella/rhoella#264).
+                        let line = &src[pos..line_end];
+                        self.errors
+                            .push(BundleError::parser(format!("junk line {line:?}")));
                     }
                 }
                 c if c.is_ascii_alphabetic() || c == b'-' => {
@@ -2593,10 +2596,12 @@ impl<'s, 'e> Machine<'s, 'e> {
             );
         } else {
             self.close_block();
-            // The desc keeps the line itself — no Debug formatting on
-            // the junk-heavy parse path.
+            // The reference's construction-error text: `junk line` plus
+            // the line quoted as the reference's inspect prints it
+            // (rhoella/rhoella#264 — the fuzz corpus pins the wording).
+            let line = &self.src[line_start..line_end];
             self.errors
-                .push(BundleError::parser(&self.src[line_start..line_end]));
+                .push(BundleError::parser(format!("junk line {line:?}")));
         }
     }
 

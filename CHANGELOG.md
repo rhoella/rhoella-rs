@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.57](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.57) — 2026-12-19
+
+Differential fuzzing (rhoella/rhoella#264): the fuzzing-corpus replay (`tests/fuzz_corpus.rs` — the reference-generated corpus `tests/fuzz-corpus.json`: construction-error records, has_message answers, format results) and the CLDR all-locales sweep (`tests/cldr_sweep.rs` — 31 locale surfaces × 96 baked locales, `tests/cldr-data/cldr-sweep.json`). Fix found by the fuzzer: the junk-line construction error `desc` now carries the reference's wording — `junk line "<line>"` — where the core emitted the raw line text alone (every other leg follows the reference).
+
 ## [v0.3.56](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.56) — 2026-12-19
 
 The WebAssembly build (rhoella/rhoella#266): `crates/wasm` (`rhoella-wasm`) compiles the core to wasm with wasm-bindgen — `WasmBundle` (`new(locale)`, `add_resource(source)`, `format(id, attribute, vars)`, `has_message(id)`, `errors()`) over the same Bundle contract as the native bindings; a Node smoke test (`crates/wasm/test.cjs`); a `wasm` CI job builds the crate (`wasm-pack build crates/wasm --target nodejs`) and runs the smoke. The core crate's `exclude` list gains `crates/**` (the wasm crate ships as its own package).

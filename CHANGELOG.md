@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.58](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.58) — 2026-12-19
+
+MessageFormat 2 — the v1 core subset (rhoella/rhoella#269): `rhoella::mf2_format(source, &params, locale)` (plus `rhoella::mf2::parse` for the AST) — patterns, escapes, placeholders, `.input`/`.local` declarations, the mapped `:number`/`:string`/`:spellout`/`:ordinal` registry and the fallbacks (a syntax error is `FluentError::Parse`). `tests/mf2.rs` replays the 67-case oracle (`tests/mf2-oracle.json`).
+
 ## [v0.3.57](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.57) — 2026-12-19
 
 Differential fuzzing (rhoella/rhoella#264): the fuzzing-corpus replay (`tests/fuzz_corpus.rs` — the reference-generated corpus `tests/fuzz-corpus.json`: construction-error records, has_message answers, format results) and the CLDR all-locales sweep (`tests/cldr_sweep.rs` — 31 locale surfaces × 96 baked locales, `tests/cldr-data/cldr-sweep.json`). Fix found by the fuzzer: the junk-line construction error `desc` now carries the reference's wording — `junk line "<line>"` — where the core emitted the raw line text alone (every other leg follows the reference).

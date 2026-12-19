@@ -465,6 +465,17 @@ pub fn number_symbols_for(
     Ok(record.get(numbering_system).cloned())
 }
 
+/// The CLDR regional-grouping scope table (rhoella/rhoella#261): the
+/// ordered rgPath declarations from the supplemental rgScope.xml (an
+/// XML-only supplemental, not in cldr-json).
+pub fn rg_scope() -> Result<Value, FluentError> {
+    let data = load_artifact("rg-scope.json")?;
+    Ok(data
+        .get("paths")
+        .cloned()
+        .expect("rg-scope.json carries paths"))
+}
+
 #[derive(Default, Clone)]
 struct AliasFields {
     l: Vec<String>,

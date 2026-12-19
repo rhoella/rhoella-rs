@@ -3682,6 +3682,7 @@ pub mod cldr_data {
         character_labels, character_label, character_label_pattern,
         typographic_names, typographic_name, exemplar_characters,
         compact_decimal_formats, compact_decimal_pattern, currency_spacing, number_symbols_for,
+        rg_scope,
         maximize_locale, minimize_locale,
         metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
         time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
@@ -3936,6 +3937,12 @@ pub fn number_symbols_for(
     numbering_system: &str,
 ) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::number_symbols_for(locale, numbering_system)
+}
+
+/// The CLDR regional-grouping scope table (rhoella/rhoella#261): the
+/// ordered rgPath declarations of the supplemental rgScope.xml.
+pub fn rg_scope() -> Result<serde_json::Value, FluentError> {
+    cldr::rg_scope()
 }
 
 /// The canonicalized locale id (rhoella/rhoella#215): TR35 Annex C — the

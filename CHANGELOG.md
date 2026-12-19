@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.54](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.54) — 2026-12-19
+
+The rgScope supplemental (rhoella/rhoella#261): `cldr_data::rg_scope()` returns the 16 ordered rgPath XPath declarations from the CLDR repository's supplemental rgScope.xml (an XML-only supplemental, not projected into cldr-json) — the region-grouped value arrays (currencyData/fractions, calendarPreferenceData, weekData, timeData, measurementData, unitPreferenceData). Fixture to rhoella-cldr v0.2.41; the 16-path rg-scope oracle pins the surface.
+
 ## [v0.3.53](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.53) — 2026-12-19
 
 The numbers.json families (rhoella/rhoella#254, #260, #262): `cldr_data::compact_decimal_formats(locale)` returns the short/long compact decimal magnitude maps ({style → magnitude → count → pattern}); `cldr_data::compact_decimal_pattern(locale, magnitude, count, style)` one pattern (the count falls back to other; `en` 1000 short → "0K", `fr` 1000 long count "1" → "mille"; None for an unknown style, magnitude or locale); `cldr_data::currency_spacing(locale)` the before_currency / after_currency rules (currency_match, surrounding_match, insert_between); `cldr_data::number_symbols_for(locale, numbering_system)` the per-numbering-system symbol record (the five symbols + the decimal, percent and currency standard patterns; `ar`/`arab`, `hi`/`deva`, `zh`/`hanidec`, …). Fixture to rhoella-cldr v0.2.40; the 738-case numbers-families oracle pins the surface.

@@ -3,7 +3,7 @@
 //! browsers and edge runtimes. The Fluent surface rides the same
 //! `Bundle` as the native bindings: parse FTL resources, format messages
 //! and attributes with string variables, read the construction-error
-//! records.
+//! records. The MessageFormat 2 v1 core subset rides `mf2_format`.
 
 use std::collections::HashMap;
 
@@ -91,4 +91,18 @@ impl WasmBundle {
         }
         array
     }
+}
+
+/// Format a MessageFormat 2 message (the v1 core subset, rhoella/rhoella#269)
+/// — the same contract as `rhoella::mf2_format`: the source pattern, a
+/// string params map (omitted or null for none), and a locale (default
+/// "en-US"). A malformed message is a JS error (the syntax error message).
+#[wasm_bindgen]
+pub fn mf2_format(
+    source: &str,
+    params: Option<JsValue>,
+    locale: Option<String>,
+) -> Result<String, JsValue> {
+    let params = vars_from(params)?;
+    rhoella::mf2_format(source, &params, locale.as_deref().unwrap_or("en-US")).map_err(js_error)
 }

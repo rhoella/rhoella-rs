@@ -2367,6 +2367,48 @@ pub fn collation_compare(
     Ok(table.compare(&collation_cps(a), &collation_cps(b)))
 }
 
+/// The UCA sort key bytes under the runtime options
+/// (rhoella/rhoella#270): strength levels, case level, case-first
+/// override, numeric digit ordering, ignore-punctuation.
+pub fn collation_sort_key_with(
+    input: &str,
+    locale: Option<&str>,
+    options: &crate::collation::CollationOptions,
+) -> Result<Vec<u8>, FluentError> {
+    let table = collation_for(locale)?;
+    if options.is_default() {
+        return Ok(table.sort_key(&collation_cps(input)));
+    }
+    Ok(table.sort_key_options(&collation_cps(input), options))
+}
+
+/// Byte-level collation under the runtime options (rhoella/rhoella#270).
+pub fn collation_compare_with(
+    a: &str,
+    b: &str,
+    locale: Option<&str>,
+    options: &crate::collation::CollationOptions,
+) -> Result<std::cmp::Ordering, FluentError> {
+    let table = collation_for(locale)?;
+    if options.is_default() {
+        return Ok(table.compare(&collation_cps(a), &collation_cps(b)));
+    }
+    Ok(table.compare_options(&collation_cps(a), &collation_cps(b), options))
+}
+
+/// Collation-based substring search (rhoella/rhoella#270): the first
+/// match of `needle` in `haystack` under the options — (start, end) as
+/// code-point offsets, or None.
+pub fn collation_search(
+    haystack: &str,
+    needle: &str,
+    locale: Option<&str>,
+    options: &crate::collation::CollationOptions,
+) -> Result<Option<(usize, usize)>, FluentError> {
+    let table = collation_for(locale)?;
+    Ok(table.search(&collation_cps(haystack), &collation_cps(needle), options))
+}
+
 /// The codepoint-array surface (the gate path — arrays may carry
 /// unassigned codepoints a &str cannot).
 pub fn collation_sort_key_cps(cps: &[u32], locale: Option<&str>) -> Result<Vec<u8>, FluentError> {

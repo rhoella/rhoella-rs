@@ -48,6 +48,10 @@ struct Seal {
 struct State {
     /// The explicit data directory (load_cldr_data / set_data_dir).
     data_dir: Option<PathBuf>,
+    /// Host-supplied manifest text (no-filesystem hosts: WebAssembly, edge).
+    manifest_text: Option<String>,
+    /// Host-supplied artifact texts keyed by their manifest path.
+    artifact_texts: HashMap<String, String>,
     manifest: Option<Manifest>,
     artifacts: HashMap<String, Value>,
     groups: HashMap<String, Group>,
@@ -76,6 +80,8 @@ fn cldr_error(message: impl Into<String>) -> FluentError {
 pub fn set_data_dir(dir: Option<PathBuf>) {
     let mut state = state();
     state.data_dir = dir;
+    state.manifest_text = None;
+    state.artifact_texts.clear();
     state.manifest = None;
     state.artifacts.clear();
     state.groups.clear();
@@ -89,6 +95,36 @@ pub fn load_cldr_data(path: impl AsRef<Path>) -> Result<(), FluentError> {
     set_data_dir(Some(path.as_ref().to_path_buf()));
     verify()?;
     Ok(())
+}
+
+/// Supplies the sealed package from in-memory strings — for hosts without
+/// a filesystem (WebAssembly, edge runtimes). `manifest` is the package's
+/// `manifest.json` text; register each artifact's JSON text with
+/// `set_artifact_text`, keyed by its manifest path ("plural-rules.json",
+/// "units/en.json", …). Every read stays checksum-verified against the
+/// manifest seal, exactly like the directory source. Resets the caches
+/// and detaches any directory.
+pub fn load_cldr_data_text(manifest: &str) -> Result<(), FluentError> {
+    let parsed: Manifest = serde_json::from_str(manifest)
+        .map_err(|error| cldr_error(format!("malformed manifest.json: {error}")))?;
+    let mut state = state();
+    state.data_dir = None;
+    state.manifest_text = Some(manifest.to_string());
+    state.manifest = Some(parsed);
+    state.artifacts.clear();
+    state.groups.clear();
+    state.collation = None;
+    state.tailored.clear();
+    Ok(())
+}
+
+/// Registers one artifact's JSON text for the in-memory package (see
+/// `load_cldr_data_text`), keyed by its manifest path. The content is
+/// seal-verified on first read; a later registration replaces it.
+pub fn set_artifact_text(path: &str, text: &str) {
+    let mut state = state();
+    state.artifact_texts.insert(path.to_string(), text.to_string());
+    state.artifacts.remove(path);
 }
 
 /// The discovery order: the explicit directory, then the
@@ -109,7 +145,9 @@ fn resolve_dir(state: &State) -> Result<PathBuf, FluentError> {
 
 fn manifest(state: &mut State) -> Result<&Manifest, FluentError> {
     if state.manifest.is_none() {
-        let text = {
+        let text = if let Some(text) = &state.manifest_text {
+            text.clone()
+        } else {
             let dir = resolve_dir(state)?;
             std::fs::read_to_string(dir.join("manifest.json")).map_err(|error| {
                 cldr_error(format!("cannot read manifest.json from {dir:?}: {error}"))
@@ -146,12 +184,20 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
                 })?
                 .clone()
         };
-        let dir = resolve_dir(state)?;
-        let content = std::fs::read_to_string(dir.join(path)).map_err(|error| {
-            cldr_error(format!(
-                "cannot read artifact {path:?} from {dir:?}: {error}"
-            ))
-        })?;
+        let content = if let Some(text) = state.artifact_texts.get(path) {
+            text.clone()
+        } else if state.manifest_text.is_some() {
+            return Err(cldr_error(format!(
+                "artifact {path:?} was not supplied — register its text with set_artifact_text (the in-memory package has no directory)"
+            )));
+        } else {
+            let dir = resolve_dir(state)?;
+            std::fs::read_to_string(dir.join(path)).map_err(|error| {
+                cldr_error(format!(
+                    "cannot read artifact {path:?} from {dir:?}: {error}"
+                ))
+            })?
+        };
         let actual = sha256_hex(content.as_bytes());
         if actual != entry.sha256 {
             return Err(cldr_error(format!(
@@ -3335,4 +3381,34 @@ pub fn rbnf_rulesets(locale: &str) -> Result<Value, FluentError> {
     table.insert("roles".to_string(), Value::Object(roles));
     table.insert("rulesets".to_string(), Value::Array(names));
     Ok(Value::Object(table))
+}
+
+#[cfg(test)]
+mod memory_source_tests {
+    use super::*;
+
+    #[test]
+    fn in_memory_package_supplies_the_manifest_and_artifacts() {
+        // A tiny sealed package: one artifact, seal = its sha256, and a
+        // manifest that names it.
+        let artifact = r#"{"cardinal":{"en":{"one":"i = 1 and v = 0","other":""}}}"#;
+        let sha = sha256_hex(artifact.as_bytes());
+        let manifest = format!(
+            r#"{{"cldr_release":"0.0-test","locales":["en"],"artifacts":{{"plural-rules.json":{{"sha256":"{sha}"}}}}}}"#
+        );
+        load_cldr_data_text(&manifest).expect("manifest parses");
+        // A read before the artifact is supplied is a loud error.
+        assert!(plural_rules("en", "cardinal").is_err());
+        set_artifact_text("plural-rules.json", artifact);
+        let rules = plural_rules("en", "cardinal").expect("rules").expect("locale");
+        assert_eq!(rules[0].0, "one");
+        assert_eq!(rules[0].1, "i = 1 and v = 0");
+        assert_eq!(release().unwrap(), "0.0-test");
+        assert_eq!(locales().unwrap(), vec!["en".to_string()]);
+        // A tampered artifact is refused by the seal.
+        set_artifact_text("plural-rules.json", "{}");
+        assert!(plural_rules("en", "cardinal").is_err());
+        // Back to the empty state for the rest of this test binary.
+        set_data_dir(None);
+    }
 }

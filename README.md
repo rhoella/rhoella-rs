@@ -103,9 +103,18 @@ bundle.format("hello", null, { name: "rhoella" });  // "Hello, rhoella!"
 attribute, vars)` (vars is a plain string map; returns the rendered
 string, null for a no-value message), `has_message(id)`, `errors()`
 (`[{ type, desc }]` — the Parser / Overriding records). The engine core
-needs no CLDR data: locale-dependent surfaces (a numeric plural select)
-still require the host to supply the sealed package (a wasm-side data
-seam is not wired yet; core engine first).
+needs no CLDR data; the locale surfaces (a numeric plural select, an MF2
+`:number`) need the sealed package, which the host supplies from strings
+— `set_cldr_manifest(manifestText)` then `add_cldr_artifact(path, text)`
+for each artifact by its manifest path (`plural-rules.json`,
+`number-symbols.json`, `units/en.json`, …). Reads stay checksum-verified
+against the manifest seal (a mismatch is a JS error).
+
+```js
+const { set_cldr_manifest, add_cldr_artifact } = require("./crates/wasm/pkg/rhoella_wasm.js");
+set_cldr_manifest(manifestText);
+add_cldr_artifact("plural-rules.json", pluralRulesText);
+```
 
 **MessageFormat 2** (the v1 core subset, rhoella/rhoella#269) rides the
 same module: `mf2_format(source, params, locale)` — the same contract as

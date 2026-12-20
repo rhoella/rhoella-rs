@@ -106,3 +106,23 @@ pub fn mf2_format(
     let params = vars_from(params)?;
     rhoella::mf2_format(source, &params, locale.as_deref().unwrap_or("en-US")).map_err(js_error)
 }
+
+/// Supply the sealed CLDR data package from host strings — there is no
+/// filesystem in the browser: pass the package's `manifest.json` text
+/// first, then each artifact's JSON text by its manifest path with
+/// `add_cldr_artifact`. Reads stay checksum-verified against the manifest
+/// seal (a mismatch is a JS error). With the package attached, the
+/// locale surfaces work in wasm: Fluent's numeric plural select and
+/// MF2's `:number` / `:spellout` / `:ordinal`.
+#[wasm_bindgen]
+pub fn set_cldr_manifest(manifest: &str) -> Result<(), JsValue> {
+    rhoella::cldr_data::load_cldr_data_text(manifest).map_err(js_error)
+}
+
+/// Register one CLDR artifact's JSON text for the in-memory package
+/// (see `set_cldr_manifest`), keyed by its manifest path — for example
+/// `plural-rules.json`, `number-symbols.json`, `units/en.json`.
+#[wasm_bindgen]
+pub fn add_cldr_artifact(path: &str, text: &str) {
+    rhoella::cldr_data::set_artifact_text(path, text)
+}

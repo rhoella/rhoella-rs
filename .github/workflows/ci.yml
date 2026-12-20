@@ -47,3 +47,7 @@ jobs:
         run: wasm-pack build crates/wasm --target nodejs
       - name: The wasm smoke (Bundle parse/format over WebAssembly)
         run: node crates/wasm/test.cjs
+      - name: Build the wasm crate (web target — the npm package build)
+        run: wasm-pack build crates/wasm --target web --out-dir pkg-web
+      - name: The web-target smoke (init from bytes)
+        run: node crates/wasm/test-web.cjs

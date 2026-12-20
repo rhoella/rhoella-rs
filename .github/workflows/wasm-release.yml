@@ -1,0 +1,38 @@
+name: wasm-release
+
+# Publishes the rhoella-wasm npm package (crates/wasm) via npm Trusted
+# Publishing (OIDC; npm 11.5.1+ auto-detects the Actions OIDC token — no
+# auth token). The npm package registers this repo, workflow filename and
+# (blank) environment as its trusted publisher. Bump crates/wasm's version
+# in Cargo.toml before dispatching.
+#
+# Bootstrap: npm cannot create a brand-new package through OIDC — the
+# first publish of `rhoella-wasm` is a manual `npm publish` from the
+# built package (crates/wasm/pkg, --target web); trusted publishing then
+# covers every later version.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org/"
+      - run: cargo install wasm-pack --locked
+      - name: Build the wasm package (web target)
+        run: wasm-pack build crates/wasm --target web
+      - name: The package smoke (init from bytes)
+        run: node crates/wasm/test-web.cjs "$PWD/crates/wasm/pkg"
+      - name: Publish to npm
+        run: npm publish ./crates/wasm/pkg --access public

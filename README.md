@@ -37,6 +37,11 @@ it in one of two ways (checked in this order):
 2. the `RHOELLA_CLDR_DATA` environment variable pointing at such a
    directory.
 
+For hosts without a filesystem (WebAssembly, edge runtimes), supply the
+package from strings instead: `load_cldr_data_text(manifestText)` then
+`set_artifact_text(path, text)` for each artifact — the same manifest and
+checksum verification as the directory source.
+
 Without data the locale functions raise the named `CldrError` — loud,
 never silently wrong; the core Fluent functions are unaffected. Every
 load verifies the artifact seals; a corrupted copy fails loudly with a

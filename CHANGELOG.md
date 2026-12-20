@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.60](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.60) — 2026-12-20
+
+The concrete syntax tree and the incremental parser (rhoella/rhoella#271): `rhoella::cst` — `parse(source)` (the lossless, span-carrying CST: contiguous entries with comment/blank trivia, message nodes with id/id_span/attributes and junk; code-point spans, 1-based line/column), `print` (round-trip), `diagnostics` (the parser's error records with line/column/span) and `CstStream` (`feed`/`finish` — the incremental parser: chunk boundaries never split a node, the emitted entries equal `parse` of the whole input). `tests/cst.rs` replays the oracle (`tests/cst-oracle.json`: 39 fixtures + 11 chunked stream runs + 4 diagnostics).
+
 ## [v0.3.59](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.59) — 2026-12-20
 
 Runtime collation options and collation-based string search (rhoella/rhoella#270): `CollationOptions` — `strength` (primary .. identical), `case_level`, `case_first` (upper/lower override), `numeric` digit ordering and `ignore_punctuation` — over the 7-field element view of both comparator modes: `collation_compare_with` (the optioned level streams), `collation_sort_key_with` (the fixed-width v2 eight-byte-token key) and `collation_search` (the first match as code-point offsets). `tests/collation_options.rs` replays the ICU-gated oracle (`tests/cldr-data/collation-options-oracle.json`: 12 option sets x 1,540 pairs and 16 search vectors).

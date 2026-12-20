@@ -802,3 +802,339 @@ fn case_rank(t: u32) -> u8 {
         1
     }
 }
+
+// ---------------------------------------------------------------------------
+// runtime collation options (rhoella/rhoella#270) — the Ruby reference's
+// option pipeline (reference/ruby/rhoella/collation.rb): strength levels
+// (primary .. identical), the case level, case-first override, numeric
+// digit ordering and ignore-punctuation, over the 7-field element view
+// of both comparator modes; plus the collation-based string search.
+// ---------------------------------------------------------------------------
+
+/// The collation strength levels (rhoella/rhoella#270).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CollationStrength {
+    Primary,
+    Secondary,
+    Tertiary,
+    Quaternary,
+    Identical,
+}
+
+/// The runtime collation options (rhoella/rhoella#270).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CollationOptions {
+    pub strength: CollationStrength,
+    pub case_first: Option<String>,
+    pub case_level: bool,
+    pub numeric: bool,
+    pub ignore_punctuation: bool,
+}
+
+impl Default for CollationOptions {
+    fn default() -> Self {
+        Self {
+            strength: CollationStrength::Tertiary,
+            case_first: None,
+            case_level: false,
+            numeric: false,
+            ignore_punctuation: false,
+        }
+    }
+}
+
+impl CollationOptions {
+    pub fn is_default(&self) -> bool {
+        *self == Self::default()
+    }
+
+    /// Parse the JSON options object shared by every binding:
+    /// `{"strength": "primary", "case_first": "upper", "case_level": true,
+    ///   "numeric": true, "ignore_punctuation": true}`.
+    pub fn from_json_str(json: &str) -> Result<Self, String> {
+        let value: serde_json::Value =
+            serde_json::from_str(json).map_err(|error| format!("invalid collation options JSON: {error}"))?;
+        let object = value
+            .as_object()
+            .ok_or_else(|| "collation options must be a JSON object".to_string())?;
+        let mut options = CollationOptions::default();
+        for (key, value) in object {
+            match key.as_str() {
+                "strength" => {
+                    options.strength = match value.as_str() {
+                        Some("primary") => CollationStrength::Primary,
+                        Some("secondary") => CollationStrength::Secondary,
+                        Some("tertiary") => CollationStrength::Tertiary,
+                        Some("quaternary") => CollationStrength::Quaternary,
+                        Some("identical") => CollationStrength::Identical,
+                        other => return Err(format!("unknown strength {other:?}")),
+                    };
+                }
+                "case_first" => {
+                    options.case_first = match value.as_str() {
+                        Some("upper") => Some("upper".to_string()),
+                        Some("lower") => Some("lower".to_string()),
+                        None if value.is_null() => None,
+                        other => return Err(format!("unknown case_first {other:?}")),
+                    };
+                }
+                "case_level" => {
+                    options.case_level = value
+                        .as_bool()
+                        .ok_or_else(|| "case_level must be a boolean".to_string())?;
+                }
+                "numeric" => {
+                    options.numeric = value
+                        .as_bool()
+                        .ok_or_else(|| "numeric must be a boolean".to_string())?;
+                }
+                "ignore_punctuation" => {
+                    options.ignore_punctuation = value
+                        .as_bool()
+                        .ok_or_else(|| "ignore_punctuation must be a boolean".to_string())?;
+                }
+                other => return Err(format!("unknown collation option {other:?}")),
+            }
+        }
+        Ok(options)
+    }
+}
+
+impl Collation {
+    fn option_elements(&self, cps: &[u32]) -> Vec<[u32; 7]> {
+        if self.tailoring.is_some() {
+            self.elements_seven(cps).iter().map(|seven| seven.0).collect()
+        } else {
+            self.elements(cps)
+                .iter()
+                .map(|el| [el.p, 0, el.s, 0, el.t, 0, el.v])
+                .collect()
+        }
+    }
+
+    fn digit_primaries(&self) -> [u32; 10] {
+        let mut out = [0u32; 10];
+        for digit in 0..10u32 {
+            let key = format!("{:x}", 0x30 + digit);
+            if let Some(els) = self.weights.get(&key) {
+                if let Some(el) = els.first() {
+                    out[digit as usize] = el.p;
+                }
+            }
+        }
+        out
+    }
+
+    fn option_level_pairs(
+        &self,
+        els: &[[u32; 7]],
+        level: usize,
+        opts: &CollationOptions,
+    ) -> Vec<(u32, u32)> {
+        let tailoring = self.tailoring.as_ref();
+        let tailoring_case_first = if tailoring.map(|t| t.case_first_upper).unwrap_or(false) {
+            Some("upper".to_string())
+        } else {
+            None
+        };
+        let case_first = opts.case_first.clone().or(tailoring_case_first);
+        let mut pairs: Vec<(u32, u32)> = Vec::new();
+        for el in els {
+            let mut base = el[level];
+            let sub = el[level + 1];
+            if base == 0 && sub == 0 {
+                continue;
+            }
+            if level < 4 && tailoring.map(|t| t.alternate_shifted).unwrap_or(false) && el[6] == 1 {
+                continue;
+            }
+            if level == 0 {
+                if let Some(t) = tailoring {
+                    if !t.reorder_map.is_empty() {
+                        base = reorder_primary(t, base);
+                    }
+                }
+            } else if level == 4 && case_first.as_deref() == Some("upper") {
+                base = (u64::from(case_rank(base) as u32) << 16) as u32 | base;
+            }
+            pairs.push((base, sub));
+        }
+        if level == 2 && tailoring.map(|t| t.backwards_secondary).unwrap_or(false) {
+            pairs.reverse();
+        }
+        pairs
+    }
+
+    fn option_case_stream(&self, els: &[[u32; 7]], opts: &CollationOptions) -> Vec<(u32, u32)> {
+        let tailoring_upper = self
+            .tailoring
+            .as_ref()
+            .map(|t| t.case_first_upper)
+            .unwrap_or(false);
+        let upper_first = match &opts.case_first {
+            Some(value) => value == "upper",
+            None => tailoring_upper,
+        };
+        els.iter()
+            .filter_map(|el| {
+                // a combining mark (primary 0) carries no case
+                if el[0] == 0 {
+                    return None;
+                }
+                let bit = if case_rank(el[4]) == 0 { 2 } else { 1 };
+                let bit = if upper_first { 3 - bit } else { bit };
+                Some((bit, 0))
+            })
+            .collect()
+    }
+
+    fn numeric_token(&self, digits: &[u32]) -> Vec<(u32, u32)> {
+        let digit_primaries = self.digit_primaries();
+        let mut start = 0usize;
+        while start < digits.len() && digits[start] == 0x30 {
+            start += 1;
+        }
+        let significant: &[u32] = if start == digits.len() {
+            &[0x30]
+        } else {
+            &digits[start..]
+        };
+        let mut token = vec![
+            (digit_primaries[0], 0),
+            (0x10000 + significant.len() as u32, 0),
+        ];
+        for cp in significant {
+            token.push((digit_primaries[(cp - 0x30) as usize], 0));
+        }
+        token
+    }
+
+    fn digit_segments(cps: &[u32]) -> Vec<(bool, &[u32])> {
+        let mut segments = Vec::new();
+        let mut i = 0usize;
+        while i < cps.len() {
+            let is_digit = (0x30..=0x39).contains(&cps[i]);
+            let mut j = i;
+            while j < cps.len() && ((0x30..=0x39).contains(&cps[j]) == is_digit) {
+                j += 1;
+            }
+            segments.push((is_digit, &cps[i..j]));
+            i = j;
+        }
+        segments
+    }
+
+    /// The optioned level sequences: primary, secondary, [case level],
+    /// tertiary, variable (v sum), [code points for :identical].
+    pub fn option_levels(
+        &self,
+        cps: &[u32],
+        opts: &CollationOptions,
+    ) -> Vec<Vec<(u32, u32)>> {
+        let mut els: Vec<[u32; 7]> = Vec::new();
+        let mut primary: Vec<(u32, u32)> = Vec::new();
+        if opts.numeric {
+            for (is_digit, data) in Self::digit_segments(cps) {
+                if is_digit {
+                    primary.extend(self.numeric_token(data));
+                } else {
+                    let mut seg_els = self.option_elements(data);
+                    if opts.ignore_punctuation {
+                        seg_els.retain(|el| el[6] == 0);
+                    }
+                    els.extend(seg_els.iter().copied());
+                    primary.extend(self.option_level_pairs(&seg_els, 0, opts));
+                }
+            }
+        } else {
+            let mut e = self.option_elements(cps);
+            if opts.ignore_punctuation {
+                e.retain(|el| el[6] == 0);
+            }
+            els = e;
+            primary = self.option_level_pairs(&els, 0, opts);
+        }
+
+        let mut levels = vec![primary];
+        if opts.strength != CollationStrength::Primary {
+            levels.push(self.option_level_pairs(&els, 2, opts));
+        }
+        if opts.case_level
+            && matches!(
+                opts.strength,
+                CollationStrength::Primary | CollationStrength::Secondary
+            )
+        {
+            levels.push(self.option_case_stream(&els, opts));
+        }
+        if matches!(
+            opts.strength,
+            CollationStrength::Tertiary
+                | CollationStrength::Quaternary
+                | CollationStrength::Identical
+        ) {
+            levels.push(self.option_level_pairs(&els, 4, opts));
+            let v: u32 = els.iter().map(|el| el[6]).sum();
+            levels.push(vec![(v + 1, 0)]);
+        }
+        if opts.strength == CollationStrength::Identical {
+            levels.push(cps.iter().map(|&cp| (cp + 1, 0)).collect());
+        }
+        levels
+    }
+
+    pub fn compare_options(
+        &self,
+        a: &[u32],
+        b: &[u32],
+        opts: &CollationOptions,
+    ) -> Ordering {
+        let la = self.option_levels(a, opts);
+        let lb = self.option_levels(b, opts);
+        for (va, vb) in la.iter().zip(lb.iter()) {
+            if va != vb {
+                return va.cmp(vb);
+            }
+        }
+        Ordering::Equal
+    }
+
+    /// The fixed-width v2 sort key for the runtime options: 8-byte
+    /// tokens (base u32 BE, sub u32 BE), each level terminated by a
+    /// zero token.
+    pub fn sort_key_options(&self, cps: &[u32], opts: &CollationOptions) -> Vec<u8> {
+        let mut key: Vec<u8> = Vec::new();
+        for level in self.option_levels(cps, opts) {
+            for (base, sub) in level {
+                let token = (u64::from(base) << 32) | u64::from(sub);
+                key.extend_from_slice(&token.to_be_bytes());
+            }
+            key.extend_from_slice(&0u64.to_be_bytes());
+        }
+        key
+    }
+
+    /// Collation-based substring search: the first match of `needle`
+    /// in `haystack` at the optioned level streams — `(start, end)` as
+    /// code-point offsets (end exclusive), or None. An empty needle has
+    /// no match.
+    pub fn search(
+        &self,
+        haystack: &[u32],
+        needle: &[u32],
+        opts: &CollationOptions,
+    ) -> Option<(usize, usize)> {
+        if needle.is_empty() {
+            return None;
+        }
+        let target = self.option_levels(needle, opts);
+        for start in 0..haystack.len() {
+            for stop in (start + 1)..=haystack.len() {
+                if self.option_levels(&haystack[start..stop], opts) == target {
+                    return Some((start, stop));
+                }
+            }
+        }
+        None
+    }
+}

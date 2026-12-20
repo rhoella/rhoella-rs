@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.59](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.59) — 2026-12-20
+
+Runtime collation options and collation-based string search (rhoella/rhoella#270): `CollationOptions` — `strength` (primary .. identical), `case_level`, `case_first` (upper/lower override), `numeric` digit ordering and `ignore_punctuation` — over the 7-field element view of both comparator modes: `collation_compare_with` (the optioned level streams), `collation_sort_key_with` (the fixed-width v2 eight-byte-token key) and `collation_search` (the first match as code-point offsets). `tests/collation_options.rs` replays the ICU-gated oracle (`tests/cldr-data/collation-options-oracle.json`: 12 option sets x 1,540 pairs and 16 search vectors).
+
 ## [v0.3.58](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.58) — 2026-12-19
 
 MessageFormat 2 — the v1 core subset (rhoella/rhoella#269): `rhoella::mf2_format(source, &params, locale)` (plus `rhoella::mf2::parse` for the AST) — patterns, escapes, placeholders, `.input`/`.local` declarations, the mapped `:number`/`:string`/`:spellout`/`:ordinal` registry and the fallbacks (a syntax error is `FluentError::Parse`). `tests/mf2.rs` replays the 67-case oracle (`tests/mf2-oracle.json`).

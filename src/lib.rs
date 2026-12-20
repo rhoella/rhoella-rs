@@ -3630,7 +3630,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
 mod cldr;
 mod collation;
 
-pub use collation::Collation;
+pub use collation::{Collation, CollationOptions, CollationStrength};
 mod plural_rules;
 mod rbnf;
 mod sha256;
@@ -3655,8 +3655,10 @@ pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
         calendar_symbols, calendar_symbols_in, collation_compare, collation_compare_cps,
+        collation_compare_with, collation_search,
         collation_sort_key,
-        collation_sort_key_cps, currency_name, currency_pattern, currency_symbol, date_field_name,
+        collation_sort_key_cps, collation_sort_key_with, currency_name, currency_pattern,
+        currency_symbol, date_field_name,
         code_pattern, date_interval_pattern, date_interval_patterns, date_pattern,
         date_skeleton, delimiters, display_name, interval_format_fallback, list, list_patterns,
         load_cldr_data, locales,

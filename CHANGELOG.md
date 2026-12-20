@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.61](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.61) — 2026-12-20
+
+The in-memory CLDR data source for hosts without a filesystem (rhoella/rhoella#266): `rhoella::cldr_data::load_cldr_data_text(manifest)` then `set_artifact_text(path, text)` per artifact supply the sealed package from host strings — the same manifest and sha256 seal verification as the directory source (a tampered artifact is refused while the manifest is attached).
+
 ## [v0.3.60](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.60) — 2026-12-20
 
 The concrete syntax tree and the incremental parser (rhoella/rhoella#271): `rhoella::cst` — `parse(source)` (the lossless, span-carrying CST: contiguous entries with comment/blank trivia, message nodes with id/id_span/attributes and junk; code-point spans, 1-based line/column), `print` (round-trip), `diagnostics` (the parser's error records with line/column/span) and `CstStream` (`feed`/`finish` — the incremental parser: chunk boundaries never split a node, the emitted entries equal `parse` of the whole input). `tests/cst.rs` replays the oracle (`tests/cst-oracle.json`: 39 fixtures + 11 chunked stream runs + 4 diagnostics).

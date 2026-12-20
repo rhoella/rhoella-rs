@@ -6,7 +6,7 @@ Release objects are the canonical record — this file mirrors them
 
 ## [v0.3.61](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.61) — 2026-12-20
 
-The in-memory CLDR data source for hosts without a filesystem (rhoella/rhoella#266): `rhoella::cldr_data::load_cldr_data_text(manifest)` then `set_artifact_text(path, text)` per artifact supply the sealed package from host strings — the same manifest and sha256 seal verification as the directory source (a tampered artifact is refused while the manifest is attached).
+The in-memory CLDR data source for hosts without a filesystem (rhoella/rhoella#266): `rhoella::cldr_data::load_cldr_data_text(manifest)` then `set_artifact_text(path, text)` per artifact supply the sealed package from host strings — the same manifest and sha256 seal verification as the directory source (a tampered artifact is refused while the manifest is attached). The wasm crate (`crates/wasm`, `rhoella-wasm`) moved to the TypeScript runtime's repo — rhoella/rhoella-ts.
 
 ## [v0.3.60](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.60) — 2026-12-20
 

@@ -106,3 +106,14 @@ string, null for a no-value message), `has_message(id)`, `errors()`
 needs no CLDR data: locale-dependent surfaces (a numeric plural select)
 still require the host to supply the sealed package (a wasm-side data
 seam is not wired yet; core engine first).
+
+**MessageFormat 2** (the v1 core subset, rhoella/rhoella#269) rides the
+same module: `mf2_format(source, params, locale)` — the same contract as
+`rhoella::mf2_format`, a string params map and a locale (default
+`"en-US"`), the formatted string or the parse error thrown. Without CLDR
+data a `:number` call falls back to the placeholder source.
+
+```js
+const { mf2_format } = require("./crates/wasm/pkg/rhoella_wasm.js");
+mf2_format("hello {$place}", { place: "world" }, "en-US");  // "hello world"
+```

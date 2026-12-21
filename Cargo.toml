@@ -6,6 +6,9 @@ description = "Rhoella — the localization engine for normative publishing: Flu
 license = "BSD-2-Clause"
 repository = "https://github.com/rhoella/rhoella-rs"
 homepage = "https://www.rhoella.org"
+documentation = "https://www.rhoella.org"
+keywords = ["fluent", "l10n", "i18n", "localization", "cldr"]
+categories = ["internationalization", "localization", "parser-implementations"]
 exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**", "crates/**"]
 
 [lib]

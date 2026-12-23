@@ -49,6 +49,19 @@ checksum mismatch instead of serving wrong locale data. Rule syntax
 beyond the RBNF evaluator's documented spellout subset raises
 `UnsupportedRuleError` rather than approximated output.
 
+### Context architecture
+
+State follows the Context architecture (owner ruling 2026-12-23):
+global read-only content is shared, context information is not shared
+unless explicitly useful and safe. `cldr.rs` keeps two explicit layers
+behind the one lock — `Data` (the source location, the sealed manifest
+and the parsed artifacts: read-only, shared by every caller) and
+`Context` (the state compiled FROM the data — the RBNF rule groups and
+the collation comparators; immutable `Arc` objects, cleared whole
+whenever the source changes: `set_data_dir`, `load_cldr_data_text`, and
+conservatively `set_artifact_text`). `plural_rules::rule_overrides` is
+explicit host configuration, not one of the layers.
+
 ## Performance
 
 Criterion benches cover the hot paths: `benches/fluent.rs` (parse — small

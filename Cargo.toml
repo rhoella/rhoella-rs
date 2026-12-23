@@ -1,6 +1,6 @@
 [package]
 name = "rhoella"
-version = "0.3.61"
+version = "0.3.62"
 edition = "2021"
 description = "Rhoella — the localization engine for normative publishing: Fluent + sealed locale data + the CLDR number config + UCA collation (the Rust core)"
 license = "BSD-2-Clause"
@@ -9,7 +9,7 @@ homepage = "https://www.rhoella.org"
 documentation = "https://www.rhoella.org"
 keywords = ["fluent", "l10n", "i18n", "localization", "cldr"]
 categories = ["internationalization", "localization", "parser-implementations"]
-exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**", "crates/**"]
+exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**"]
 
 [lib]
 path = "src/lib.rs"

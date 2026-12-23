@@ -40,6 +40,17 @@
 //! message's value resolves); attributes-only messages have no value;
 //! and the number of placeable resolutions per format is bounded by a
 //! budget.
+//!
+//! Context architecture (owner ruling 2026-12-23): global read-only
+//! content CAN be shared; context information is NOT shared unless
+//! explicitly useful and safe. The CLDR state in `cldr.rs` is therefore
+//! two explicit layers behind one lock: `Data` — the source location,
+//! the sealed manifest and the parsed artifacts (read-only, shared by
+//! every thread) — and `Context` — the state compiled FROM that data
+//! (RBNF rule groups, collation comparators; immutable `Arc` objects,
+//! safe to share, cleared whole whenever the source changes).
+//! `plural_rules::rule_overrides` is explicit host configuration, not
+//! either layer. Per-call state never lives in a global.
 
 use std::collections::HashMap;
 

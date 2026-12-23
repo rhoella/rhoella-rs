@@ -44,8 +44,13 @@ struct Seal {
     sha256: String,
 }
 
+/// DATA — global read-only content (the Context architecture, owner
+/// ruling 2026-12-23): the source location, the sealed manifest (text
+/// and parsed), the in-memory artifact texts and the parsed artifacts.
+/// Loaded once, immutable once loaded, reset only when the source
+/// changes; every caller shares it.
 #[derive(Default)]
-struct State {
+struct Data {
     /// The explicit data directory (load_cldr_data / set_data_dir).
     data_dir: Option<PathBuf>,
     /// Host-supplied manifest text (no-filesystem hosts: WebAssembly, edge).
@@ -54,11 +59,40 @@ struct State {
     artifact_texts: HashMap<String, String>,
     manifest: Option<Manifest>,
     artifacts: HashMap<String, Value>,
+}
+
+/// CONTEXT — state compiled FROM the data: the RBNF rule groups and
+/// the collation comparators. Context information is not shared unless
+/// that is explicitly useful and safe; these are immutable once built
+/// (behind an `Arc`), so serving them to every caller is safe — but
+/// the layer stays explicit and never survives its data: every change
+/// of source clears it whole. Per-call state never lives here.
+#[derive(Default)]
+struct Context {
     groups: HashMap<String, Group>,
     collation: Option<std::sync::Arc<crate::collation::Collation>>,
     /// Per-locale tailored comparators (rhoella#38), keyed by the
     /// resolved locale ("root" for the untailored comparator).
     tailored: HashMap<String, std::sync::Arc<crate::collation::Collation>>,
+}
+
+impl Context {
+    /// Drops every compiled value: nothing compiled from the previous
+    /// source may serve a read against the new one.
+    fn clear(&mut self) {
+        self.groups.clear();
+        self.collation = None;
+        self.tailored.clear();
+    }
+}
+
+/// The process state: the DATA layer and the CONTEXT layer behind ONE
+/// lock, so "the source changed → the compiled state resets" stays a
+/// single atomic step.
+#[derive(Default)]
+struct State {
+    data: Data,
+    context: Context,
 }
 
 fn state() -> std::sync::MutexGuard<'static, State> {
@@ -79,14 +113,12 @@ fn cldr_error(message: impl Into<String>) -> FluentError {
 /// supplied (the core Fluent functions are unaffected).
 pub fn set_data_dir(dir: Option<PathBuf>) {
     let mut state = state();
-    state.data_dir = dir;
-    state.manifest_text = None;
-    state.artifact_texts.clear();
-    state.manifest = None;
-    state.artifacts.clear();
-    state.groups.clear();
-    state.collation = None;
-    state.tailored.clear();
+    state.data.data_dir = dir;
+    state.data.manifest_text = None;
+    state.data.artifact_texts.clear();
+    state.data.manifest = None;
+    state.data.artifacts.clear();
+    state.context.clear();
 }
 
 /// Points the loader at an explicit rhoella-cldr data directory and
@@ -108,23 +140,25 @@ pub fn load_cldr_data_text(manifest: &str) -> Result<(), FluentError> {
     let parsed: Manifest = serde_json::from_str(manifest)
         .map_err(|error| cldr_error(format!("malformed manifest.json: {error}")))?;
     let mut state = state();
-    state.data_dir = None;
-    state.manifest_text = Some(manifest.to_string());
-    state.manifest = Some(parsed);
-    state.artifacts.clear();
-    state.groups.clear();
-    state.collation = None;
-    state.tailored.clear();
+    state.data.data_dir = None;
+    state.data.manifest_text = Some(manifest.to_string());
+    state.data.manifest = Some(parsed);
+    state.data.artifacts.clear();
+    state.context.clear();
     Ok(())
 }
 
 /// Registers one artifact's JSON text for the in-memory package (see
 /// `load_cldr_data_text`), keyed by its manifest path. The content is
 /// seal-verified on first read; a later registration replaces it.
+/// Compiles context state from the replaced artifact's previous content
+/// is dropped: a group or comparator compiled from the old text must
+/// not survive the replacement.
 pub fn set_artifact_text(path: &str, text: &str) {
     let mut state = state();
-    state.artifact_texts.insert(path.to_string(), text.to_string());
-    state.artifacts.remove(path);
+    state.data.artifact_texts.insert(path.to_string(), text.to_string());
+    state.data.artifacts.remove(path);
+    state.context.clear();
 }
 
 /// The discovery order: the explicit directory, then the
@@ -132,7 +166,7 @@ pub fn set_artifact_text(path: &str, text: &str) {
 /// the rhoella-cldr data crate ships, hosts point one of these at its
 /// artifact directory.
 fn resolve_dir(state: &State) -> Result<PathBuf, FluentError> {
-    if let Some(dir) = &state.data_dir {
+    if let Some(dir) = &state.data.data_dir {
         return Ok(dir.clone());
     }
     if let Ok(env) = std::env::var("RHOELLA_CLDR_DATA") {
@@ -144,8 +178,8 @@ fn resolve_dir(state: &State) -> Result<PathBuf, FluentError> {
 }
 
 fn manifest(state: &mut State) -> Result<&Manifest, FluentError> {
-    if state.manifest.is_none() {
-        let text = if let Some(text) = &state.manifest_text {
+    if state.data.manifest.is_none() {
+        let text = if let Some(text) = &state.data.manifest_text {
             text.clone()
         } else {
             let dir = resolve_dir(state)?;
@@ -153,12 +187,12 @@ fn manifest(state: &mut State) -> Result<&Manifest, FluentError> {
                 cldr_error(format!("cannot read manifest.json from {dir:?}: {error}"))
             })?
         };
-        state.manifest = Some(
+        state.data.manifest = Some(
             serde_json::from_str::<Manifest>(&text)
                 .map_err(|error| cldr_error(format!("malformed manifest.json: {error}")))?,
         );
     }
-    Ok(state.manifest.as_ref().expect("manifest set above"))
+    Ok(state.data.manifest.as_ref().expect("manifest set above"))
 }
 
 fn load_artifact(path: &str) -> Result<Value, FluentError> {
@@ -173,7 +207,7 @@ fn load_artifact(path: &str) -> Result<Value, FluentError> {
 /// callers that extract one record out of a large artifact without
 /// cloning the whole value.
 fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, FluentError> {
-    if !state.artifacts.contains_key(path) {
+    if !state.data.artifacts.contains_key(path) {
         let entry: Seal = {
             let manifest = manifest(state)?;
             manifest
@@ -184,9 +218,9 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
                 })?
                 .clone()
         };
-        let content = if let Some(text) = state.artifact_texts.get(path) {
+        let content = if let Some(text) = state.data.artifact_texts.get(path) {
             text.clone()
-        } else if state.manifest_text.is_some() {
+        } else if state.data.manifest_text.is_some() {
             return Err(cldr_error(format!(
                 "artifact {path:?} was not supplied — register its text with set_artifact_text (the in-memory package has no directory)"
             )));
@@ -207,9 +241,9 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
         }
         let parsed: Value = serde_json::from_str(&content)
             .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
-        state.artifacts.insert(path.to_string(), parsed);
+        state.data.artifacts.insert(path.to_string(), parsed);
     }
-    Ok(state.artifacts.get(path).expect("artifact loaded above"))
+    Ok(state.data.artifacts.get(path).expect("artifact loaded above"))
 }
 
 fn artifact_locale_keys(kind: &str) -> Result<Vec<String>, FluentError> {
@@ -727,7 +761,7 @@ pub fn canonical_locale(locale: &str) -> Result<String, FluentError> {
     ensure_artifact(&mut guard, "locale-aliases.json")?;
     ensure_artifact(&mut guard, "likely-subtags.json")?;
     let artifact = guard
-        .artifacts
+        .data.artifacts
         .get("locale-aliases.json")
         .expect("locale-aliases.json loaded above");
     if let Some(replacement) = artifact
@@ -743,7 +777,7 @@ pub fn canonical_locale(locale: &str) -> Result<String, FluentError> {
     };
     let empty = serde_json::Map::new();
     let likely = guard
-        .artifacts
+        .data.artifacts
         .get("likely-subtags.json")
         .and_then(|value| value.get("likely_subtags"))
         .and_then(Value::as_object)
@@ -925,7 +959,7 @@ pub fn subdivision_contains(code: &str) -> Result<Option<Value>, FluentError> {
     let mut guard = state();
     ensure_artifact(&mut guard, "subdivision-containment.json")?;
     let artifact = guard
-        .artifacts
+        .data.artifacts
         .get("subdivision-containment.json")
         .expect("subdivision-containment.json loaded above");
     Ok(artifact
@@ -942,7 +976,7 @@ pub fn subdivision_container(code: &str) -> Result<Option<String>, FluentError> 
     let mut guard = state();
     ensure_artifact(&mut guard, "subdivision-containment.json")?;
     let artifact = guard
-        .artifacts
+        .data.artifacts
         .get("subdivision-containment.json")
         .expect("subdivision-containment.json loaded above");
     let containers = artifact
@@ -1012,11 +1046,11 @@ pub fn language_match_distance(desired: &str, supported: &str) -> Result<i64, Fl
     ensure_artifact(&mut guard, "language-matching.json")?;
     ensure_artifact(&mut guard, "likely-subtags.json")?;
     let data = guard
-        .artifacts
+        .data.artifacts
         .get("language-matching.json")
         .expect("language-matching.json loaded above");
     let likely = guard
-        .artifacts
+        .data.artifacts
         .get("likely-subtags.json")
         .and_then(|artifact| artifact.get("likely_subtags"))
         .and_then(Value::as_object)
@@ -1155,7 +1189,7 @@ pub fn grammatical_features(locale: &str) -> Result<Option<Value>, FluentError> 
     let mut guard = state();
     ensure_artifact(&mut guard, "grammatical-features.json")?;
     let artifact = guard
-        .artifacts
+        .data.artifacts
         .get("grammatical-features.json")
         .expect("grammatical-features.json loaded above");
     let table = artifact
@@ -1176,7 +1210,7 @@ pub fn grammatical_derivations(locale: &str) -> Result<Value, FluentError> {
     let mut guard = state();
     ensure_artifact(&mut guard, "grammatical-features.json")?;
     let artifact = guard
-        .artifacts
+        .data.artifacts
         .get("grammatical-features.json")
         .expect("grammatical-features.json loaded above");
     let table = artifact
@@ -1199,7 +1233,7 @@ pub fn person_list_gender(locale: &str) -> Result<Option<String>, FluentError> {
     let mut guard = state();
     ensure_artifact(&mut guard, "grammatical-features.json")?;
     let artifact = guard
-        .artifacts
+        .data.artifacts
         .get("grammatical-features.json")
         .expect("grammatical-features.json loaded above");
     let table = artifact
@@ -2271,7 +2305,7 @@ fn format_rbnf(
     // the state mutex must stay free) and returns afterwards.
     {
         let mut state = state();
-        if !state.groups.contains_key(&cache_key) {
+        if !state.context.groups.contains_key(&cache_key) {
             let group_data = artifact
                 .get(group_name)
                 .and_then(|value| value.as_object())
@@ -2279,12 +2313,12 @@ fn format_rbnf(
                     cldr_error(format!("the artifact lacks the {group_name:?} group"))
                 })?;
             let group = Group::new(group_data, locale)?;
-            state.groups.insert(cache_key.clone(), group);
+            state.context.groups.insert(cache_key.clone(), group);
         }
     }
-    let mut group = state().groups.remove(&cache_key).expect("inserted above");
+    let mut group = state().context.groups.remove(&cache_key).expect("inserted above");
     let rendered = group.format_number(number, set_name);
-    state().groups.insert(cache_key, group);
+    state().context.groups.insert(cache_key, group);
     rendered
 }
 
@@ -2300,7 +2334,7 @@ fn format_rbnf_decimal(
     let cache_key = format!("{locale}/{group_name}");
     {
         let mut state = state();
-        if !state.groups.contains_key(&cache_key) {
+        if !state.context.groups.contains_key(&cache_key) {
             let group_data = artifact
                 .get(group_name)
                 .and_then(|value| value.as_object())
@@ -2308,12 +2342,12 @@ fn format_rbnf_decimal(
                     cldr_error(format!("the artifact lacks the {group_name:?} group"))
                 })?;
             let group = Group::new(group_data, locale)?;
-            state.groups.insert(cache_key.clone(), group);
+            state.context.groups.insert(cache_key.clone(), group);
         }
     }
-    let mut group = state().groups.remove(&cache_key).expect("inserted above");
+    let mut group = state().context.groups.remove(&cache_key).expect("inserted above");
     let rendered = group.format_decimal(number, set_name);
-    state().groups.insert(cache_key, group);
+    state().context.groups.insert(cache_key, group);
     rendered
 }
 
@@ -2378,7 +2412,7 @@ pub fn rbnf(locale: &str) -> Result<Option<Value>, FluentError> {
 fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, FluentError> {
     {
         let state = state();
-        if let Some(cached) = &state.collation {
+        if let Some(cached) = &state.context.collation {
             return Ok(cached.clone());
         }
     }
@@ -2386,7 +2420,7 @@ fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, Flue
     let root: crate::collation::RootData = serde_json::from_value(value)
         .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
     let table = std::sync::Arc::new(crate::collation::Collation::from_root(root));
-    state().collation = Some(table.clone());
+    state().context.collation = Some(table.clone());
     Ok(table)
 }
 
@@ -2487,7 +2521,7 @@ fn collation_for(
     };
     {
         let state = state();
-        if let Some(cached) = state.tailored.get(&key) {
+        if let Some(cached) = state.context.tailored.get(&key) {
             return Ok(cached.clone());
         }
     }
@@ -2507,7 +2541,7 @@ fn collation_for(
             Some(tailoring),
         ))
     };
-    state().tailored.insert(key, table.clone());
+    state().context.tailored.insert(key, table.clone());
     Ok(table)
 }
 
@@ -3384,11 +3418,24 @@ pub fn rbnf_rulesets(locale: &str) -> Result<Value, FluentError> {
 }
 
 #[cfg(test)]
-mod memory_source_tests {
+mod global_state_tests {
     use super::*;
+    use std::sync::{Mutex, MutexGuard};
+
+    // The CLDR state is process-global: tests that touch it serialize here.
+    static STATE_LOCK: Mutex<()> = Mutex::new(());
+
+    fn lock() -> MutexGuard<'static, ()> {
+        STATE_LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
+    fn fixture_dir() -> std::path::PathBuf {
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/cldr-data")
+    }
 
     #[test]
     fn in_memory_package_supplies_the_manifest_and_artifacts() {
+        let _serial = lock();
         // A tiny sealed package: one artifact, seal = its sha256, and a
         // manifest that names it.
         let artifact = r#"{"cardinal":{"en":{"one":"i = 1 and v = 0","other":""}}}"#;
@@ -3409,6 +3456,54 @@ mod memory_source_tests {
         set_artifact_text("plural-rules.json", "{}");
         assert!(plural_rules("en", "cardinal").is_err());
         // Back to the empty state for the rest of this test binary.
+        set_data_dir(None);
+    }
+
+    // The Context architecture (owner ruling 2026-12-23): the Data layer
+    // (read-only package content) and the Context layer (state compiled
+    // from it) are explicit and always reset together.
+    #[test]
+    fn source_change_clears_data_and_context_together() {
+        let _serial = lock();
+        load_cldr_data(fixture_dir()).expect("fixture package loads");
+        assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
+        {
+            let guard = state();
+            assert!(!guard.data.artifacts.is_empty(), "loaded artifacts are Data");
+            assert!(!guard.context.groups.is_empty(), "compiled groups are Context");
+        }
+        set_data_dir(None);
+        let guard = state();
+        assert!(guard.data.manifest.is_none(), "the manifest is dropped");
+        assert!(guard.data.artifacts.is_empty(), "the artifacts are dropped");
+        assert!(guard.context.groups.is_empty(), "the compiled groups are dropped");
+        assert!(guard.context.collation.is_none());
+        assert!(guard.context.tailored.is_empty());
+        drop(guard);
+        // Re-attaching rebuilds both layers from scratch.
+        load_cldr_data(fixture_dir()).expect("fixture package reloads");
+        assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
+        set_data_dir(None);
+    }
+
+    #[test]
+    fn replacing_an_artifact_drops_the_compiled_state() {
+        let _serial = lock();
+        let rbnf_ja = std::fs::read_to_string(fixture_dir().join("rbnf/ja.json"))
+            .expect("fixture rbnf artifact");
+        let sha = sha256_hex(rbnf_ja.as_bytes());
+        let manifest = format!(
+            r#"{{"cldr_release":"0.0-test","locales":["ja"],"artifacts":{{"rbnf/ja.json":{{"sha256":"{sha}"}}}}}}"#
+        );
+        load_cldr_data_text(&manifest).expect("manifest parses");
+        set_artifact_text("rbnf/ja.json", &rbnf_ja);
+        assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
+        assert!(!state().context.groups.is_empty(), "the group compiled into Context");
+        // Replacing the artifact's text is conservative: the compiled
+        // state dies with the content it was compiled from.
+        set_artifact_text("rbnf/ja.json", &rbnf_ja);
+        assert!(state().context.groups.is_empty(), "replacing an artifact clears Context");
+        assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
         set_data_dir(None);
     }
 }

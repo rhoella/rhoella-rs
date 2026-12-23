@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.62](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.62) — 2026-12-23
+
+The wasm crate's removal from this repository lands after v0.3.61's release (rhoella/rhoella#266): `crates/wasm` (`rhoella-wasm`) is gone from the tree — the WebAssembly build lives in the TypeScript runtime's repo (rhoella/rhoella-ts `crates/wasm`, shipped inside the `rhoella` npm package as the `rhoella/wasm` export) — with its CI job and README section, and the core crate's `exclude` list drops the dead `crates/**` path. Registry metadata: `Cargo.toml` carries the crate's `keywords`, `categories`, `documentation` and `homepage`, so crates.io lists the crate with its topics and docs link. No library API changed — `src/` is the v0.3.61 source.
+
 ## [v0.3.61](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.61) — 2026-12-20
 
 The in-memory CLDR data source for hosts without a filesystem (rhoella/rhoella#266): `rhoella::cldr_data::load_cldr_data_text(manifest)` then `set_artifact_text(path, text)` per artifact supply the sealed package from host strings — the same manifest and sha256 seal verification as the directory source (a tampered artifact is refused while the manifest is attached). The wasm crate (`crates/wasm`, `rhoella-wasm`) moved to the TypeScript runtime's repo — rhoella/rhoella-ts.

@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.63](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.63) — 2026-12-23
+
+The Context architecture (owner ruling 2026-12-23): the CLDR state splits into two explicit layers behind the one lock — `Data` (the source location, the sealed manifest, the in-memory artifact texts and the parsed artifacts; global read-only content, shared by every caller) and `Context` (the state compiled FROM the data — the RBNF rule groups and the root + tailored collation comparators; immutable `Arc` objects, cleared whole whenever the source changes: `set_data_dir`, `load_cldr_data_text`, and conservatively `set_artifact_text`). The public API is unchanged; unit tests pin the layer contract (a source change drops both layers together; replacing an artifact drops the compiled groups).
+
 ## [v0.3.62](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.62) — 2026-12-23
 
 The wasm crate's removal from this repository lands after v0.3.61's release (rhoella/rhoella#266): `crates/wasm` (`rhoella-wasm`) is gone from the tree — the WebAssembly build lives in the TypeScript runtime's repo (rhoella/rhoella-ts `crates/wasm`, shipped inside the `rhoella` npm package as the `rhoella/wasm` export) — with its CI job and README section, and the core crate's `exclude` list drops the dead `crates/**` path. Registry metadata: `Cargo.toml` carries the crate's `keywords`, `categories`, `documentation` and `homepage`, so crates.io lists the crate with its topics and docs link. No library API changed — `src/` is the v0.3.61 source.

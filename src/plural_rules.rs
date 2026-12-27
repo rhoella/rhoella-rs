@@ -9,9 +9,16 @@
 //! pluggability contract): an entry here wins over the package, so a
 //! host can pin or patch a locale without re-baking. "other" is
 //! implicit (CLDR never lists a rule for it) and the fallback.
+//!
+//! Each locale's rules are COMPILED once into a condition tree
+//! (rhoella-rs#101) and kept in the Context layer (`cldr::Context`,
+//! dropped with every change of the data source): a category lookup
+//! parses the number's operands and walks the tree — no rule text is
+//! re-parsed per call, where the data-driven path cost ~20x fluent-rs.
+//! Override rules (host configuration, rare) compile on the fly.
 
 use std::collections::HashMap;
-use std::sync::{OnceLock, RwLock};
+use std::sync::{Arc, OnceLock, RwLock};
 
 use crate::cldr;
 
@@ -68,6 +75,24 @@ impl Decimal {
         Decimal { num: value, den: 1 }
     }
 
+    /// The same value as `parse` of "{int}.{frac}", built without the
+    /// string concatenation (the operands path, per call).
+    fn from_parts(int_digits: &str, frac: &str, negative: bool) -> Option<Decimal> {
+        let mut num = int_digits.parse::<i128>().ok()?;
+        if !frac.is_empty() {
+            num = num
+                .checked_mul(10i128.pow(frac.len() as u32))?
+                .checked_add(frac.parse::<i128>().ok()?)?;
+        }
+        if negative && num > 0 {
+            num = -num;
+        }
+        Some(Decimal {
+            num,
+            den: 10i128.pow(frac.len() as u32),
+        })
+    }
+
     fn compare(&self, other: &Decimal) -> std::cmp::Ordering {
         (self.num * other.den).cmp(&(other.num * self.den))
     }
@@ -93,33 +118,166 @@ pub fn category(
     plural_type: &str,
 ) -> Result<String, crate::FluentError> {
     let language = language_of(locale);
-    let rules = package_rules(language, plural_type)?;
+    let rules = compiled_rules(language, plural_type)?;
     let Some(rules) = rules else {
         return Ok("other".into());
     };
     let Some(operands) = operands_for(number) else {
         return Ok("other".into());
     };
-    for (key, rule) in &rules {
-        if rule_match(rule, &operands) {
+    for (key, condition) in rules.iter() {
+        if condition_matches(condition, &operands) {
             return Ok(key.clone());
         }
     }
     Ok("other".into())
 }
 
-fn package_rules(
+/// A locale's rules in CLDR evaluation order with each rule compiled.
+pub(crate) type CompiledRules = Vec<(String, Condition)>;
+
+/// The compiled rules for a language and CLDR table: the Context
+/// layer's cache for the package rules (rhoella-rs#101); an override
+/// table for the language — host configuration — compiles on the fly.
+/// None: the package carries no table for the language.
+fn compiled_rules(
     language: &str,
     plural_type: &str,
-) -> Result<Option<Vec<(String, String)>>, crate::FluentError> {
-    let overrides = rule_overrides().read().unwrap();
-    if let Some(table) = overrides.get(language) {
-        return Ok(Some(
-            table.iter().map(|(k, v)| (k.clone(), v.clone())).collect(),
-        ));
+) -> Result<Option<Arc<CompiledRules>>, crate::FluentError> {
+    {
+        let overrides = rule_overrides().read().unwrap();
+        if let Some(table) = overrides.get(language) {
+            let compiled = table
+                .iter()
+                .map(|(key, rule)| (key.clone(), compile_rule(rule)))
+                .collect();
+            return Ok(Some(Arc::new(compiled)));
+        }
     }
-    drop(overrides);
-    cldr::plural_rules(language, plural_type)
+    cldr::compiled_plural_rules(language, plural_type)
+}
+
+/// A compiled rule: the `or` of `and` lists of relations.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum Condition {
+    Or(Vec<Condition>),
+    And(Vec<Condition>),
+    Relation(Relation),
+    /// A relation the grammar does not accept: the string evaluator
+    /// scores it false, so the compiled tree does too.
+    Never,
+}
+
+/// One relation `operand [% int] (=|!=) value-list`.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Relation {
+    operand: u8,
+    modulus: Option<i128>,
+    negated: bool,
+    bounds: Vec<RangeBound>,
+}
+
+/// Compiles a CLDR rule string (the samples after `@` dropped, as in
+/// matching): the same split and relation grammar `rule_match` walks.
+pub(crate) fn compile_rule(rule: &str) -> Condition {
+    let head = rule.split('@').next().unwrap_or("");
+    let disjunctions: Vec<Condition> = split_word(head, "or")
+        .into_iter()
+        .map(|disjunction| {
+            Condition::And(
+                split_word(disjunction, "and")
+                    .into_iter()
+                    .map(|relation| match parse_relation(relation.trim()) {
+                        Some(relation) => Condition::Relation(relation),
+                        None => Condition::Never,
+                    })
+                    .collect(),
+            )
+        })
+        .collect();
+    if disjunctions.len() == 1 {
+        disjunctions.into_iter().next().expect("one disjunction")
+    } else {
+        Condition::Or(disjunctions)
+    }
+}
+
+pub(crate) fn condition_matches(condition: &Condition, operands: &Operands) -> bool {
+    match condition {
+        Condition::Or(list) => list.iter().any(|c| condition_matches(c, operands)),
+        Condition::And(list) => list.iter().all(|c| condition_matches(c, operands)),
+        Condition::Relation(relation) => relation_matches(relation, operands),
+        Condition::Never => false,
+    }
+}
+
+fn parse_relation(relation: &str) -> Option<Relation> {
+    let bytes = relation.as_bytes();
+    if bytes.is_empty() || !bytes[0].is_ascii_alphabetic() {
+        return None;
+    }
+    // The operand letter — an unknown one falls back to `e` (the
+    // reference: operands[letter] || operands["e"]; every known letter
+    // is present, so the fallback never fires for the real set).
+    let operand = bytes[0];
+    let mut at = 1;
+    let mut modulus: Option<i128> = None;
+    // Optional `% int`.
+    let trimmed_rest = &relation[at..];
+    let after_trim = trimmed_rest.trim_start();
+    if after_trim.starts_with('%') {
+        at = relation.len() - after_trim.len() + 1;
+        let rest = relation[at..].trim_start();
+        let digits: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
+        if digits.is_empty() {
+            return None;
+        }
+        modulus = digits.parse().ok();
+        at = relation.len() - rest.len() + digits.len();
+    }
+    let rest = relation[at..].trim_start();
+    // "!=" negates the relation ("=" matches on a hit — the
+    // reference's `match[3] == "=" ? hit : !hit`).
+    let (negated, remainder) = if let Some(r) = rest.strip_prefix("!=") {
+        (true, r)
+    } else if let Some(r) = rest.strip_prefix('=') {
+        (false, r)
+    } else {
+        return None;
+    };
+    let value_text = remainder.trim();
+    if value_text.is_empty() {
+        return None;
+    }
+    let bounds = range_list(value_text);
+    if bounds.is_empty() {
+        return None;
+    }
+    Some(Relation {
+        operand,
+        modulus,
+        negated,
+        bounds,
+    })
+}
+
+fn relation_matches(relation: &Relation, operands: &Operands) -> bool {
+    let mut value = operands.pick(relation.operand);
+    if let Some(m) = relation.modulus {
+        value = value.floored_mod(m);
+    }
+    let hit = relation.bounds.iter().any(|bound| match bound {
+        RangeBound::Range(begin, end) => {
+            value.compare(begin) != std::cmp::Ordering::Less
+                && value.compare(end) != std::cmp::Ordering::Greater
+        }
+        RangeBound::Value(expected) => value.compare(expected) == std::cmp::Ordering::Equal,
+    });
+    if relation.negated {
+        !hit
+    } else {
+        hit
+    }
 }
 
 fn language_of(locale: &str) -> &str {
@@ -166,9 +324,9 @@ fn operands_for(number: &str) -> Option<Operands> {
     }
     let trimmed = frac.trim_end_matches('0');
     // n is the number itself, sign and decimal point included (the
-    // reference's `Rational(match[0])`) — the parse keeps the
-    // magnitude over the power-of-ten denominator, exact.
-    let n = Decimal::parse(text)?;
+    // reference's `Rational(match[0])`) — the magnitude over the
+    // power-of-ten denominator, exact.
+    let n = Decimal::from_parts(int_digits, frac, text.starts_with('-'))?;
     let i = int_digits.trim_start_matches('0');
     Some(Operands {
         n,
@@ -208,6 +366,8 @@ impl Operands {
 /// is a comma-separated list of integers, decimals and a..b ranges.
 /// The `@integer`/`@decimal` samples trailing a rule are not part of
 /// matching and are dropped (the baked rules ship without them).
+/// The per-call path is the compiled tree ([`compile_rule`]); this
+/// string walk is the reference the compiler is checked against.
 pub(crate) fn rule_match(rule: &str, operands: &Operands) -> bool {
     let head = rule.split('@').next().unwrap_or("");
     disjunctions(head).iter().any(|disjunction| {
@@ -227,7 +387,7 @@ fn conjunctions(text: &str) -> Vec<&str> {
     split_word(text, "and")
 }
 
-fn split_word<'a>(text: &'a str, word: &str) -> Vec<&'a str> {
+pub(crate) fn split_word<'a>(text: &'a str, word: &str) -> Vec<&'a str> {
     let mut parts = Vec::new();
     let mut rest = text;
     loop {
@@ -320,12 +480,13 @@ fn relation_match(relation: &str, operands: &Operands) -> bool {
     }
 }
 
-enum RangeBound {
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum RangeBound {
     Range(Decimal, Decimal),
     Value(Decimal),
 }
 
-fn range_list(text: &str) -> Vec<RangeBound> {
+pub(crate) fn range_list(text: &str) -> Vec<RangeBound> {
     let mut bounds = Vec::new();
     for part in text.split(',') {
         let part = part.trim();
@@ -338,4 +499,77 @@ fn range_list(text: &str) -> Vec<RangeBound> {
         }
     }
     bounds
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Every distinct rule string in the CLDR fixture package (cardinal
+    /// and ordinal, every locale).
+    fn fixture_rules() -> Vec<String> {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/cldr-data/plural-rules.json");
+        let text = std::fs::read_to_string(path).expect("plural-rules.json fixture");
+        let value: serde_json::Value = serde_json::from_str(&text).expect("fixture json");
+        let mut rules: Vec<String> = Vec::new();
+        for kind in ["cardinal", "ordinal"] {
+            if let Some(table) = value.get(kind).and_then(|t| t.as_object()) {
+                for locale_rules in table.values() {
+                    if let Some(map) = locale_rules.as_object() {
+                        for rule in map.values().filter_map(|r| r.as_str()) {
+                            if !rules.iter().any(|seen| seen == rule) {
+                                rules.push(rule.to_string());
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        rules
+    }
+
+    // The compiled tree must be the string evaluator, decision for
+    // decision, over every rule shape the CLDR tables carry (ranges,
+    // comma lists, % moduli, !=, and/or, the e/w/f/t operands).
+    #[test]
+    fn compiled_rules_match_the_string_evaluator() {
+        let rules = fixture_rules();
+        assert!(rules.len() > 50, "the fixture carries the CLDR tables ({} rules)", rules.len());
+        let numbers = [
+            "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "21", "100",
+            "101", "1000000", "0.0", "0.1", "0.5", "1.0", "1.5", "2.0", "2.5", "10.0", "11.5",
+            "1000000.5", "0.25", "1.25", "10.5", "99", "1000", "1001",
+        ];
+        for rule in &rules {
+            let compiled = compile_rule(rule);
+            for number in numbers {
+                let operands = operands_for(number).expect("operands");
+                assert_eq!(
+                    condition_matches(&compiled, &operands),
+                    rule_match(rule, &operands),
+                    "rule {rule:?} on {number}"
+                );
+            }
+        }
+    }
+
+
+    #[test]
+    fn decimal_from_parts_equals_parse() {
+        for text in ["0", "1", "12", "-7", "0.5", "1.0", "1234.567", "-0.25", "1000000.5"] {
+            let (int_part, frac) = match text.split_once('.') {
+                Some((a, b)) => (a, b),
+                None => (text, ""),
+            };
+            let (negative, int_digits) = match int_part.strip_prefix('-') {
+                Some(rest) => (true, rest),
+                None => (false, int_part),
+            };
+            assert_eq!(
+                Decimal::from_parts(int_digits, frac, negative),
+                Decimal::parse(text),
+                "{text}"
+            );
+        }
+    }
 }

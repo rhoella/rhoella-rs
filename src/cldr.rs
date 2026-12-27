@@ -74,6 +74,10 @@ struct Context {
     /// Per-locale tailored comparators (rhoella#38), keyed by the
     /// resolved locale ("root" for the untailored comparator).
     tailored: HashMap<String, std::sync::Arc<crate::collation::Collation>>,
+    /// Compiled plural-rule trees (rhoella-rs#101), keyed by
+    /// (language, plural table). None caches "the package has no table
+    /// for this language".
+    plural_rules: HashMap<(String, String), Option<std::sync::Arc<crate::plural_rules::CompiledRules>>>,
 }
 
 impl Context {
@@ -83,6 +87,7 @@ impl Context {
         self.groups.clear();
         self.collation = None;
         self.tailored.clear();
+        self.plural_rules.clear();
     }
 }
 
@@ -302,7 +307,15 @@ pub fn plural_rules(
     plural_type: &str,
 ) -> Result<Option<Vec<(String, String)>>, FluentError> {
     let mut state = state();
-    let artifact = ensure_artifact(&mut state, "plural-rules.json")?;
+    plural_rules_in(&mut state, locale, plural_type)
+}
+
+fn plural_rules_in(
+    state: &mut State,
+    locale: &str,
+    plural_type: &str,
+) -> Result<Option<Vec<(String, String)>>, FluentError> {
+    let artifact = ensure_artifact(state, "plural-rules.json")?;
     let Some(table) = artifact.get(plural_type).and_then(|t| t.as_object()) else {
         return Ok(None);
     };
@@ -322,6 +335,38 @@ pub fn plural_rules(
                 .collect()
         })
     }))
+}
+
+/// The compiled plural rules for a language and CLDR table
+/// (rhoella-rs#101): each rule text of the package is parsed once
+/// into a condition tree and kept in the Context layer — the category
+/// lookup walks the tree instead of re-parsing rule strings per call.
+/// None: the package has no table for the language (cached too).
+pub(crate) fn compiled_plural_rules(
+    language: &str,
+    plural_type: &str,
+) -> Result<Option<std::sync::Arc<crate::plural_rules::CompiledRules>>, FluentError> {
+    let mut state = state();
+    let key = (language.to_string(), plural_type.to_string());
+    if let Some(cached) = state.context.plural_rules.get(&key) {
+        return Ok(cached.clone());
+    }
+    let rules = plural_rules_in(&mut state, language, plural_type)?;
+    let compiled = rules.map(|rules| {
+        std::sync::Arc::new(
+            rules
+                .into_iter()
+                .map(|(category, rule)| {
+                    (category, crate::plural_rules::compile_rule(&rule))
+                })
+                .collect::<crate::plural_rules::CompiledRules>(),
+        )
+    });
+    state
+        .context
+        .plural_rules
+        .insert(key, compiled.clone());
+    Ok(compiled)
 }
 
 /// The plural category for a range (rhoella/rhoella#187): the TR35
@@ -3467,10 +3512,12 @@ mod global_state_tests {
         let _serial = lock();
         load_cldr_data(fixture_dir()).expect("fixture package loads");
         assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
+        assert_eq!(crate::plural_rules::category("1", "en", "cardinal").expect("plural"), "one");
         {
             let guard = state();
             assert!(!guard.data.artifacts.is_empty(), "loaded artifacts are Data");
             assert!(!guard.context.groups.is_empty(), "compiled groups are Context");
+            assert!(!guard.context.plural_rules.is_empty(), "compiled plural rules are Context");
         }
         set_data_dir(None);
         let guard = state();
@@ -3479,6 +3526,7 @@ mod global_state_tests {
         assert!(guard.context.groups.is_empty(), "the compiled groups are dropped");
         assert!(guard.context.collation.is_none());
         assert!(guard.context.tailored.is_empty());
+        assert!(guard.context.plural_rules.is_empty(), "the compiled plural rules are dropped");
         drop(guard);
         // Re-attaching rebuilds both layers from scratch.
         load_cldr_data(fixture_dir()).expect("fixture package reloads");

@@ -103,6 +103,140 @@ pub struct Mf2Parts {
     pub errors: Vec<Mf2Issue>,
 }
 
+// ---- host functions (rhoella/rhoella#411) -----------------------------------
+
+/// A resolved operand/option value as a host function sees it (the mirror
+/// of the Ruby reference's `Rhoella::MF2::Value#unwrap`).
+#[derive(Debug, Clone, PartialEq)]
+pub enum Mf2HostOperand {
+    Number(f64),
+    Text(String),
+    Bool(bool),
+}
+
+/// The operand of a host function.
+pub enum Mf2HostOperandRef<'a> {
+    /// A value produced by another host function (a chained call).
+    Host(&'a dyn Mf2HostValue),
+    Number(f64),
+    Text(&'a str),
+    /// A non-string parameter value (a boolean or a raw number).
+    Unknown(&'a str),
+    /// An unresolved operand (a fallback).
+    Fallback(&'a str),
+}
+
+/// The context a host function resolves in (the Ruby `ctx`): the emitted
+/// recoverable errors and the message locale.
+pub struct Mf2HostContext<'a> {
+    pub locale: &'a str,
+    errors: &'a mut Vec<Mf2Issue>,
+}
+
+impl Mf2HostContext<'_> {
+    /// Emits a recoverable error (the Ruby `ctx.emit`).
+    pub fn emit(&mut self, kind: &str, message: impl Into<String>) {
+        self.errors.push(Mf2Issue {
+            kind: kind.to_string(),
+            message: message.into(),
+        });
+    }
+}
+
+/// One option as a host function sees it: the resolved value and whether it
+/// was written as a literal.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Mf2HostOption {
+    pub value: Mf2HostOperand,
+    pub literal: bool,
+}
+
+/// A value a host function resolves to (the Ruby `Rhoella::MF2::Value`):
+/// formatting, the hooks selection asks (selectable, matches, better_than)
+/// and the direction.
+pub trait Mf2HostValue: std::fmt::Debug + Send + Sync {
+    /// Downcast hook for the host's own concrete value type.
+    fn as_any(&self) -> &dyn std::any::Any;
+    /// The value used when this value is an option value.
+    fn unwrap_value(&self) -> Mf2HostOperand;
+    /// The value formatted as text; `Err((type, message))` is a format
+    /// error — it is emitted as a recoverable error and the expression
+    /// falls back.
+    fn format(&self) -> Result<String, (String, String)>;
+    /// The part type the value formats to (the suite's test values: "test").
+    fn part_type(&self) -> &str;
+    /// The parts the value formats to; the default is one part carrying the
+    /// formatted text.
+    fn parts(&self) -> Result<Vec<Json>, (String, String)> {
+        Ok(vec![
+            json!({ "type": self.part_type(), "value": self.format()? }),
+        ])
+    }
+    fn selectable(&self) -> bool {
+        false
+    }
+    fn matches(&self, _key: &str) -> bool {
+        false
+    }
+    fn better_than(&self, _k1: &str, _k2: &str) -> bool {
+        false
+    }
+    /// None: unknown direction (FSI); Some(true): LTR; Some(false): RTL.
+    fn is_ltr(&self) -> Option<bool> {
+        None
+    }
+}
+
+/// A host-provided MF2 function (rhoella/rhoella#411), looked up before the
+/// builtins. `None` is the fallback (after emitting through `ctx`).
+pub trait Mf2HostFunction: Send + Sync {
+    fn resolve(
+        &self,
+        operand: Option<Mf2HostOperandRef<'_>>,
+        options: &HashMap<String, Mf2HostOption>,
+        ctx: &mut Mf2HostContext<'_>,
+    ) -> Option<std::sync::Arc<dyn Mf2HostValue>>;
+}
+
+/// The host-function registry type: a name -> function map.
+pub type Mf2HostFunctions = HashMap<String, std::sync::Arc<dyn Mf2HostFunction>>;
+
+/// Format an MF2 message with a host-function registry (host names win over
+/// the builtins): the formatted string plus the recoverable errors emitted.
+pub fn mf2_format_with_functions(
+    source: &str,
+    params: &HashMap<String, Mf2Value>,
+    locale: &str,
+    isolation: Mf2BidiIsolation,
+    functions: &Mf2HostFunctions,
+) -> Result<Mf2Formatted, FluentError> {
+    let message = parse(source)?;
+    let mut evaluator = Evaluator::new(&message, locale, params, isolation, Some(functions));
+    let text = evaluator.format();
+    Ok(Mf2Formatted {
+        text,
+        errors: evaluator.errors,
+    })
+}
+
+/// Format an MF2 message with a host-function registry to its structured
+/// parts (plus the recoverable errors emitted).
+pub fn mf2_format_parts_with_functions(
+    source: &str,
+    params: &HashMap<String, Mf2Value>,
+    locale: &str,
+    isolation: Mf2BidiIsolation,
+    functions: &Mf2HostFunctions,
+) -> Result<Mf2Parts, FluentError> {
+    let message = parse(source)?;
+    let mut evaluator = Evaluator::new(&message, locale, params, isolation, Some(functions));
+    let parts = evaluator.format_parts();
+    Ok(Mf2Parts {
+        parts,
+        errors: evaluator.errors,
+    })
+}
+
 fn syntax(message: impl Into<String>) -> FluentError {
     FluentError::Parse(format!("mf2: {}", message.into()))
 }
@@ -131,7 +265,7 @@ pub fn mf2_format_with(
     isolation: Mf2BidiIsolation,
 ) -> Result<Mf2Formatted, FluentError> {
     let message = parse(source)?;
-    let mut evaluator = Evaluator::new(&message, locale, params, isolation);
+    let mut evaluator = Evaluator::new(&message, locale, params, isolation, None);
     let text = evaluator.format();
     Ok(Mf2Formatted {
         text,
@@ -148,7 +282,7 @@ pub fn mf2_format_parts(
     isolation: Mf2BidiIsolation,
 ) -> Result<Mf2Parts, FluentError> {
     let message = parse(source)?;
-    let mut evaluator = Evaluator::new(&message, locale, params, isolation);
+    let mut evaluator = Evaluator::new(&message, locale, params, isolation, None);
     let parts = evaluator.format_parts();
     Ok(Mf2Parts {
         parts,
@@ -2425,6 +2559,8 @@ enum RKind {
     Unknown {
         value: String,
     },
+    /// A host function's value (rhoella/rhoella#411).
+    Host(std::sync::Arc<dyn Mf2HostValue>),
 }
 
 #[derive(Debug, Clone)]
@@ -2512,12 +2648,22 @@ impl RVal {
             RKind::Num(n) => Some(n.value.to_plain_string()),
             RKind::Date(d) => Some(format_date(&d.components, d.kind, &d.options, &d.locale)),
             RKind::Unknown { value } => Some(value.clone()),
+            RKind::Host(h) => Some(match h.unwrap_value() {
+                Mf2HostOperand::Text(text) => text,
+                Mf2HostOperand::Number(n) => format!("{n}"),
+                Mf2HostOperand::Bool(b) => b.to_string(),
+            }),
         }
     }
 
     fn direction(&self) -> Dir {
         match &self.kind {
             RKind::Num(_) => Dir::Ltr,
+            RKind::Host(h) => match h.is_ltr() {
+                Some(true) => Dir::Ltr,
+                Some(false) => Dir::Rtl,
+                None => Dir::Unknown,
+            },
             _ => Dir::Unknown,
         }
     }
@@ -2538,6 +2684,7 @@ impl RVal {
     fn selectable(&self) -> bool {
         matches!(&self.kind, RKind::Str { .. })
             || matches!(&self.kind, RKind::Num(n) if n.select_mode.is_some())
+            || matches!(&self.kind, RKind::Host(h) if h.selectable())
     }
 
     fn to_text(&self, locale: &str) -> Result<String, (String, String)> {
@@ -2564,6 +2711,7 @@ impl RVal {
                 },
             )),
             RKind::Unknown { value } => Ok(value.clone()),
+            RKind::Host(h) => h.format(),
         }
     }
 
@@ -2613,6 +2761,7 @@ impl RVal {
                 })]
             }
             RKind::Unknown { .. } => vec![json!({ "type": "unknown" })],
+            RKind::Host(h) => h.parts().unwrap_or_default(),
         }
     }
 }
@@ -2696,6 +2845,13 @@ impl OptValue {
 
 // ---- the evaluator ----------------------------------------------------------
 
+/// The function a name resolves to: a host entry (an owned Arc, so the
+/// borrow of the evaluator ends) or a builtin.
+enum FunctionKind {
+    Host(std::sync::Arc<dyn Mf2HostFunction>),
+    Builtin(&'static str),
+}
+
 struct Evaluator<'a> {
     message: &'a Mf2Message,
     locale: String,
@@ -2705,6 +2861,9 @@ struct Evaluator<'a> {
     errors: Vec<Mf2Issue>,
     isolation: Mf2BidiIsolation,
     msgdir: Dir,
+    /// The host-function registry (rhoella/rhoella#411); None on the
+    /// builtin-only entry points.
+    functions: Option<&'a Mf2HostFunctions>,
 }
 
 impl<'a> Evaluator<'a> {
@@ -2713,6 +2872,7 @@ impl<'a> Evaluator<'a> {
         locale: &str,
         params: &HashMap<String, Mf2Value>,
         isolation: Mf2BidiIsolation,
+        functions: Option<&'a Mf2HostFunctions>,
     ) -> Self {
         let loc = if locale.is_empty() {
             "en-US".to_string()
@@ -2745,6 +2905,7 @@ impl<'a> Evaluator<'a> {
             errors: Vec::new(),
             isolation,
             msgdir,
+            functions,
         }
     }
 
@@ -2849,6 +3010,7 @@ impl<'a> Evaluator<'a> {
 
     fn value_match(&mut self, value: &RVal, key: &str) -> bool {
         match &value.kind {
+            RKind::Host(h) => h.matches(key),
             RKind::Str { value: text, .. } => key == canonical_key(text),
             RKind::Num(n) => {
                 if dec_is_number_literal(key) {
@@ -2870,6 +3032,7 @@ impl<'a> Evaluator<'a> {
     fn value_better_than(&self, value: &RVal, k1: &str, k2: &str) -> bool {
         match &value.kind {
             RKind::Num(_) => dec_is_number_literal(k1) && !dec_is_number_literal(k2),
+            RKind::Host(h) => h.better_than(k1, k2),
             _ => false,
         }
     }
@@ -2951,20 +3114,26 @@ impl<'a> Evaluator<'a> {
         }
     }
 
-    fn find_function(&self, name: &str) -> Option<&'static str> {
-        // The default registry (the Rust core has no host-function registry).
+    fn find_function(&self, name: &str) -> Option<FunctionKind> {
+        // The host registry wins (rhoella/rhoella#411), then the default
+        // builtins.
+        if let Some(functions) = self.functions {
+            if let Some(host) = functions.get(name) {
+                return Some(FunctionKind::Host(host.clone()));
+            }
+        }
         match name {
-            "string" => Some("string"),
-            "number" => Some("number"),
-            "integer" => Some("integer"),
-            "percent" => Some("percent"),
-            "offset" => Some("offset"),
-            "currency" => Some("currency"),
-            "date" => Some("date"),
-            "time" => Some("time"),
-            "datetime" => Some("datetime"),
-            "spellout" => Some("spellout"),
-            "ordinal" => Some("ordinal"),
+            "string" => Some(FunctionKind::Builtin("string")),
+            "number" => Some(FunctionKind::Builtin("number")),
+            "integer" => Some(FunctionKind::Builtin("integer")),
+            "percent" => Some(FunctionKind::Builtin("percent")),
+            "offset" => Some(FunctionKind::Builtin("offset")),
+            "currency" => Some(FunctionKind::Builtin("currency")),
+            "date" => Some(FunctionKind::Builtin("date")),
+            "time" => Some(FunctionKind::Builtin("time")),
+            "datetime" => Some(FunctionKind::Builtin("datetime")),
+            "spellout" => Some(FunctionKind::Builtin("spellout")),
+            "ordinal" => Some(FunctionKind::Builtin("ordinal")),
             _ => None,
         }
     }
@@ -2978,8 +3147,16 @@ impl<'a> Evaluator<'a> {
         let source = fallback_source(expr);
         let handler = self.find_function(&function.name);
 
+        // An unresolved operand falls back for every builtin but :string;
+        // a host function sees the fallback operand and decides (the
+        // Ruby reference's handler contract).
         let operand_is_fallback = matches!(&operand, Some(v) if v.is_fallback());
-        if operand_is_fallback && !(handler == Some("string")) {
+        if operand_is_fallback
+            && !matches!(
+                handler,
+                Some(FunctionKind::Host(_)) | Some(FunctionKind::Builtin("string"))
+            )
+        {
             if handler.is_none() {
                 self.emit(
                     "unknown-function",
@@ -3003,7 +3180,54 @@ impl<'a> Evaluator<'a> {
 
         let mut options = self.resolve_options(&function.options);
         let (dir_option, id) = self.extract_u_options(&mut options, false);
-        let mut result = self.call_builtin(handler, operand.as_ref(), &options, &source);
+        let mut result = match handler {
+            FunctionKind::Builtin(name) => {
+                self.call_builtin(name, operand.as_ref(), &options, &source)
+            }
+            FunctionKind::Host(host) => {
+                let host_operand = operand.as_ref().map(|value| match &value.kind {
+                    RKind::Host(h) => Mf2HostOperandRef::Host(h.as_ref()),
+                    RKind::Num(n) => Mf2HostOperandRef::Number(
+                        n.value.to_plain_string().parse::<f64>().unwrap_or(f64::NAN),
+                    ),
+                    RKind::Str { value, .. } => Mf2HostOperandRef::Text(value),
+                    RKind::Unknown { value } => Mf2HostOperandRef::Unknown(value),
+                    RKind::Fallback(source) => Mf2HostOperandRef::Fallback(source),
+                    RKind::Date(_) => Mf2HostOperandRef::Unknown(""),
+                });
+                let host_options: HashMap<String, Mf2HostOption> = options
+                    .iter()
+                    .map(|(name, ropt)| {
+                        let value = match &ropt.value {
+                            OptValue::Text(text) => Mf2HostOperand::Text(text.clone()),
+                            OptValue::Num(dec) => Mf2HostOperand::Number(
+                                dec.to_plain_string().parse::<f64>().unwrap_or(f64::NAN),
+                            ),
+                            OptValue::Bool(flag) => Mf2HostOperand::Bool(*flag),
+                        };
+                        (
+                            name.clone(),
+                            Mf2HostOption {
+                                value,
+                                literal: ropt.literal,
+                            },
+                        )
+                    })
+                    .collect();
+                let mut ctx = Mf2HostContext {
+                    locale: &self.locale,
+                    errors: &mut self.errors,
+                };
+                match host.resolve(host_operand, &host_options, &mut ctx) {
+                    Some(value) => RVal {
+                        kind: RKind::Host(value),
+                        dir_option: None,
+                        id: None,
+                    },
+                    None => RVal::fallback(source),
+                }
+            }
+        };
         if let Some(dir) = dir_option {
             result.dir_option = Some(dir);
         }
@@ -3039,6 +3263,17 @@ impl<'a> Evaluator<'a> {
                         RKind::Num(n) => OptValue::Num(n.value.clone()),
                         RKind::Str { value, .. } => OptValue::Text(value.clone()),
                         RKind::Unknown { value } => OptValue::Bool(value == "true"),
+                        RKind::Host(h) => match h.unwrap_value() {
+                            Mf2HostOperand::Text(text) => OptValue::Text(text),
+                            Mf2HostOperand::Number(n) => {
+                                OptValue::Num(Dec::parse(&format!("{n}")).unwrap_or(Dec {
+                                    neg: false,
+                                    digits: vec![0],
+                                    exp: 0,
+                                }))
+                            }
+                            Mf2HostOperand::Bool(flag) => OptValue::Bool(flag),
+                        },
                         _ => OptValue::Text(value.unwrap_text().unwrap_or_default()),
                     };
                     result.insert(
@@ -3321,6 +3556,9 @@ impl<'a> Evaluator<'a> {
                     Some(self.locale.clone()),
                 ),
                 RKind::Unknown { value } => RVal::string(value.clone(), Some(self.locale.clone())),
+                RKind::Host(h) => {
+                    RVal::string(h.format().unwrap_or_default(), Some(self.locale.clone()))
+                }
             },
         }
     }

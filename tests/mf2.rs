@@ -1,9 +1,12 @@
-//! MessageFormat 2 — the v1 core subset (rhoella/rhoella#269): the
-//! oracle cases from the Ruby reference (tests/mf2-oracle.json) —
-//! patterns, escapes, placeholders, `.input`/`.local` declarations and
-//! the mapped function registry — must be reproduced exactly.
+//! MessageFormat 2 — the full specification (rhoella/rhoella#269, #405):
+//! the oracle cases from the Ruby reference (tests/mf2-oracle.json,
+//! version 2) — the formatted string, the emitted errors in order, the
+//! structured parts, the data-model errors and the syntax errors — must
+//! be reproduced exactly.
 
-use rhoella::mf2_format;
+use rhoella::{
+    load_cldr_data, mf2_format_parts, mf2_format_with, FluentError, Mf2BidiIsolation, Mf2Value,
+};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::path::Path;
@@ -11,8 +14,17 @@ use std::path::Path;
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"));
 
 fn attach_cldr_data() {
-    rhoella::load_cldr_data(Path::new(&format!("{ROOT}/tests/cldr-data")))
+    load_cldr_data(Path::new(&format!("{ROOT}/tests/cldr-data")))
         .expect("the sealed cldr fixtures verify");
+}
+
+fn param_value(value: &Value) -> Mf2Value {
+    match value {
+        Value::String(text) => Mf2Value::Text(text.clone()),
+        Value::Number(number) => Mf2Value::Number(number.as_f64().unwrap_or(0.0)),
+        Value::Bool(b) => Mf2Value::Bool(*b),
+        other => panic!("unsupported param value {other:?}"),
+    }
 }
 
 #[test]
@@ -22,31 +34,74 @@ fn mf2_oracle_matches_the_ruby_reference() {
         &std::fs::read_to_string(format!("{ROOT}/tests/mf2-oracle.json")).expect("oracle"),
     )
     .expect("oracle parses");
+    assert_eq!(oracle["version"].as_u64(), Some(2), "the version-2 oracle");
 
     let mut checked = 0;
     for case in oracle["cases"].as_array().expect("cases") {
         let name = case["name"].as_str().expect("name");
         let source = case["source"].as_str().expect("source");
         let locale = case["locale"].as_str().expect("locale");
-        let params: HashMap<String, String> = case["params"]
+        let isolation = match case["bidi_isolation"].as_str().unwrap_or("none") {
+            "default" => Mf2BidiIsolation::Default,
+            _ => Mf2BidiIsolation::None,
+        };
+        let params: HashMap<String, Mf2Value> = case["params"]
             .as_object()
             .expect("params")
             .iter()
-            .map(|(k, v)| (k.clone(), v.as_str().expect("param value").to_string()))
+            .map(|(k, v)| (k.clone(), param_value(v)))
             .collect();
-        let result = mf2_format(source, &params, locale);
-        if case["error"].as_str() == Some("syntax") {
-            assert!(
-                matches!(result, Err(rhoella::FluentError::Parse(_))),
-                "{name}: expected a syntax error, got {result:?}"
-            );
-        } else {
-            let want = case["want"].as_str().expect("want");
-            assert_eq!(
-                result.unwrap_or_else(|e| panic!("{name}: {e}")),
-                want,
-                "{name}"
-            );
+        let want_errors: Vec<String> = case["errors"]
+            .as_array()
+            .map(|errors| {
+                errors
+                    .iter()
+                    .map(|e| e.as_str().expect("error type").to_string())
+                    .collect()
+            })
+            .unwrap_or_default();
+
+        match case["error"].as_str() {
+            Some("syntax") => {
+                let err = mf2_format_with(source, &params, locale, isolation).expect_err(name);
+                assert!(
+                    matches!(err, FluentError::Parse(_)),
+                    "{name}: expected a syntax error, got {err:?}"
+                );
+            }
+            Some("data-model") => {
+                let err = mf2_format_with(source, &params, locale, isolation).expect_err(name);
+                let want = case["error_type"].as_str().expect("error_type");
+                match err {
+                    FluentError::DataModel(ref message) => {
+                        assert!(
+                            message.starts_with(&format!("{want}:")),
+                            "{name}: {message}"
+                        )
+                    }
+                    other => panic!("{name}: expected the data-model error {want}, got {other:?}"),
+                }
+            }
+            _ => {
+                let result = mf2_format_with(source, &params, locale, isolation)
+                    .unwrap_or_else(|e| panic!("{name}: {e}"));
+                assert_eq!(result.text, case["want"].as_str().expect("want"), "{name}");
+                let got_errors: Vec<String> =
+                    result.errors.iter().map(|e| e.kind.clone()).collect();
+                assert_eq!(got_errors, want_errors, "{name} errors");
+                if let Some(parts) = case["parts"].as_array() {
+                    let parts_result = mf2_format_parts(source, &params, locale, isolation)
+                        .unwrap_or_else(|e| panic!("{name}: {e}"));
+                    assert_eq!(
+                        Value::Array(parts_result.parts.clone()),
+                        Value::Array(parts.clone()),
+                        "{name} parts"
+                    );
+                    let part_errors: Vec<String> =
+                        parts_result.errors.iter().map(|e| e.kind.clone()).collect();
+                    assert_eq!(part_errors, want_errors, "{name} part errors");
+                }
+            }
         }
         checked += 1;
     }

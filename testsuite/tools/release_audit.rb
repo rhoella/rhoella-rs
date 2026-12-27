@@ -5,7 +5,9 @@
 # GitHub Release — and for the rhoella gem, the whole platform set must be
 # on rubygems.org with every platform variant published BEFORE the `ruby`
 # variant, so a resolve can never land on a version without its
-# precompiled builds (rhoella/rhoella#74).
+# precompiled builds (rhoella/rhoella#74). One upstream trigger is watched
+# too: the stable rake-compiler-dock release that carries Ruby 4.1.0 final
+# is the cue to move the gem's cross build off the rc image.
 #
 #   ruby tools/release_audit.rb
 #
@@ -21,9 +23,13 @@ require "time"
 
 RETRIES = 5
 RETRY_WAIT = 30
+# The rhoella gem's platform set since 0.3.81: the glibc Linux builds are
+# tagged -linux-gnu beside the -linux-musl ones — never the generic -linux
+# tag beside -linux-musl (rake-compiler-dock#117: the generic tag matches
+# musl hosts too). Versions ≤ 0.3.80 keep the old -linux set on rubygems.
 GEM_PLATFORMS = %w[
-  ruby aarch64-linux aarch64-linux-musl aarch64-mingw-ucrt arm-linux
-  arm-linux-musl arm64-darwin x64-mingw-ucrt x86_64-darwin x86_64-linux
+  ruby aarch64-linux-gnu aarch64-linux-musl aarch64-mingw-ucrt arm-linux-gnu
+  arm-linux-musl arm64-darwin x64-mingw-ucrt x86_64-darwin x86_64-linux-gnu
   x86_64-linux-musl
 ].freeze
 
@@ -218,6 +224,87 @@ end
     failures << "#{repo}: #{e.message}"
     report << ["#{name} core lock", path, "-", "-", "FAIL"]
   end
+end
+
+# --- the Ruby 4.1 platform rebuild: the stable dock release is the trigger --
+# The gem's 4.1 platform binary is cross-built by the rake-compiler-dock
+# image its release workflow pins — `docker-rake-compiler-dock-1.13`, the
+# rc1 image whose Ruby is 4.1.0-preview1. The binary loads on 4.1.0 final
+# (a released Ruby compiles out the prerelease-only extension ABI check,
+# rhoella/rhoella#379), but it is to be rebuilt against the 4.1.0 final
+# headers once rake-compiler-dock ships them in a stable release
+# (rake-compiler-dock#222). Until that release exists the row is a wait;
+# from then on the release workflow must have left the rc image.
+DOCK_WITH_RUBY_4_1_0_FINAL = [1, 13, 0].freeze
+RC_DOCK_IMAGE_TAG = "docker-rake-compiler-dock-1.13".freeze
+begin
+  stable = gh("repos/rake-compiler/rake-compiler-dock/releases?per_page=30")
+            .reject { |release| release["prerelease"] || release["draft"] }
+            .map { |release| release["tag_name"].delete_prefix("v") }
+            .select { |version| version.match?(/\A\d+\.\d+\.\d+\z/) }
+            .max_by { |version| version.split(".").map(&:to_i) }
+  raise "no stable rake-compiler-dock release listed" unless stable
+
+  dock = stable.split(".").first(3).map(&:to_i)
+  if (dock <=> DOCK_WITH_RUBY_4_1_0_FINAL).negative?
+    report << ["rhoella 4.1 dock", "rake-compiler-dock", "stable >= 1.13.0",
+               "stable #{stable} (the rc image: preview1)", "ok (waiting)"]
+  else
+    workflow = Base64.decode64(gh("repos/rhoella/rhoella/contents/.github/workflows/release.yml").fetch("content"))
+    moved = !workflow.include?(RC_DOCK_IMAGE_TAG)
+    unless moved
+      failures << "rake-compiler-dock #{stable} carries Ruby 4.1.0 final but rhoella's release.yml still " \
+                  "pins the #{RC_DOCK_IMAGE_TAG} rc image — move the cross-gem build to " \
+                  "ghcr.io/rake-compiler/rake-compiler-dock-image:#{stable}-mri-<platform> (tag/RCD_IMAGE + " \
+                  "RUBY_CC_VERSION) and release a new rhoella patch (rhoella/rhoella#379)"
+    end
+    report << ["rhoella 4.1 dock", "rake-compiler-dock", "release.yml off the rc image",
+               "stable #{stable}; #{moved ? 'rc image pin gone' : 'still pins the rc image'}",
+               moved ? "ok" : "FAIL"]
+  end
+rescue StandardError => e
+  failures << "rake-compiler-dock: #{e.message}"
+  report << ["rhoella 4.1 dock", "rake-compiler-dock", "-", "-", "FAIL"]
+end
+
+# --- the pinned Rust: the toolchain drift watch (rhoella#395) ----------------
+# The gem pins one Rust channel — rust-toolchain.toml, every
+# docker/Dockerfile.* RUSTUP_DEFAULT_TOOLCHAIN and the native CI job (the
+# release-invariant step keeps the three equal): 1.100.1, the release before
+# Rust 1.101.0 enabled native TLS on *-windows-gnu, which the x64-mingw-ucrt
+# image's binutils cannot link yet (rhoella/rhoella#390). A pin that nobody
+# watches rots: once it trails the latest stable by more than one minor
+# release, fail with the bump runbook.
+PINNED_RUST_MAX_MINOR_LAG = 1
+RUST_STABLE_CHANNEL = "https://static.rust-lang.org/dist/channel-rust-stable.toml".freeze
+begin
+  toolchain = Base64.decode64(gh("repos/rhoella/rhoella/contents/rust-toolchain.toml").fetch("content"))
+  pinned = toolchain[/^channel\s*=\s*"(\d+\.\d+\.\d+)"/, 1]
+  raise "rust-toolchain.toml names no release channel" unless pinned
+
+  manifest = URI.parse(RUST_STABLE_CHANNEL).open("User-Agent" => "rhoella-release-audit").read
+  stable = manifest[/^\[pkg\.rustc\][^\[]*?^version = "(\d+\.\d+\.\d+)/m, 1]
+  raise "no stable rustc version in #{RUST_STABLE_CHANNEL}" unless stable
+
+  pinned_parts = pinned.split(".").first(2).map(&:to_i)
+  stable_parts = stable.split(".").first(2).map(&:to_i)
+  lag = if (stable_parts[0] - pinned_parts[0]).positive?
+          99
+        else
+          stable_parts[1] - pinned_parts[1]
+        end
+  drifted = lag > PINNED_RUST_MAX_MINOR_LAG
+  if drifted
+    failures << "the rhoella Rust pin #{pinned} trails stable #{stable} by #{lag} minor releases — bump " \
+                "rust-toolchain.toml, every docker/Dockerfile.* RUSTUP_DEFAULT_TOOLCHAIN and the ci.yml " \
+                "native job together, run the cross-image matrix (platform-smoke and container-smoke are " \
+                "the gate), and release a rhoella patch (rhoella/rhoella#395)"
+  end
+  report << ["rhoella rust pin", "rust-lang stable", "pin <= #{PINNED_RUST_MAX_MINOR_LAG} minor behind",
+             "pinned #{pinned}; stable #{stable} (#{lag} behind)", drifted ? "FAIL" : "ok"]
+rescue StandardError => e
+  failures << "rust pin: #{e.message}"
+  report << ["rhoella rust pin", "rust-lang stable", "-", "-", "FAIL"]
 end
 
 puts format("%-14s %-30s %-24s %-52s %s", "release", "registry", "expected", "found", "verdict")

@@ -3652,12 +3652,14 @@ mod plural_rules;
 mod rbnf;
 mod sha256;
 
-mod punctuation;
 pub mod cst;
 pub mod mf2;
+mod punctuation;
 
 pub use mf2::{
-    mf2_format, mf2_format_parts, mf2_format_with, Mf2BidiIsolation, Mf2Formatted, Mf2Issue,
+    mf2_format, mf2_format_parts, mf2_format_parts_with_functions, mf2_format_with,
+    mf2_format_with_functions, Mf2BidiIsolation, Mf2Formatted, Mf2HostContext, Mf2HostFunction,
+    Mf2HostFunctions, Mf2HostOperand, Mf2HostOperandRef, Mf2HostOption, Mf2HostValue, Mf2Issue,
     Mf2Parts, Mf2Value,
 };
 
@@ -3675,48 +3677,33 @@ pub mod punctuation_data {
 pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
-        calendar_symbols, calendar_symbols_in, collation_compare, collation_compare_cps,
-        collation_compare_with, collation_search,
-        collation_sort_key,
-        collation_sort_key_cps, collation_sort_key_with, currency_name, currency_pattern,
-        currency_symbol, date_field_name,
-        code_pattern, date_interval_pattern, date_interval_patterns, date_pattern,
-        date_skeleton, delimiters, display_name, interval_format_fallback, list, list_patterns,
-        load_cldr_data, load_cldr_data_text, locales,
-        number_format, number_symbols, ordinal, plural_range, plural_rules, rbnf, rbnf_rulesets,
-        relative_date,
-        relative_time_pattern, release, set_artifact_text, set_data_dir, spellout,
-        coordinate_unit_name, coordinate_unit_pattern, duration_pattern, unit_compound_pattern,
-        ordinal_decimal, spellout_decimal, unit_name, unit_pattern, unit_sequence, verify,
-        week_data, currency_fraction, calendar_preference, time_data,
-        measurement_data,
-        canonical_locale,
-        numbering_system, numbering_systems,
-        default_numbering_system, other_numbering_systems,
-        territory_containment, territory_contains, territory_containers,
-        windows_zone, windows_zones, windows_zone_name,
-        subdivision_contains, subdivision_container, subdivision_containment,
-        character_fallback, character_fallbacks,
-        language_matching, language_match_distance,
-        grammatical_data, grammatical_features, grammatical_derivations,
-        person_list_gender,
-        emoji_annotation, emoji_annotations,
-        bcp47_keyword, bcp47_keywords, subdivision_alias, zone_alias,
-        person_names, person_name_order, person_name_pattern,
-        locale_keywords, segmentations, sentence_suppressions,
-        unit_gender, unit_grammatical_pattern,
-        emoji_derived_annotation, emoji_derived_annotations,
-        day_period, day_period_rules,
-        unit_preference, unit_preferences, UNIT_PREFERENCE_CATEGORIES,
-        parent_locale, collation_parent,
-        locale_layout, context_transforms, context_transform,
-        character_labels, character_label, character_label_pattern,
-        typographic_names, typographic_name, exemplar_characters,
-        compact_decimal_formats, compact_decimal_pattern, currency_spacing, number_symbols_for,
-        rg_scope,
-        maximize_locale, minimize_locale,
-        metazone_name, time_zone_exemplar_city, time_zone_formats, time_zone_metazone,
-        time_zone_name, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS,
+        bcp47_keyword, bcp47_keywords, calendar_preference, calendar_symbols, calendar_symbols_in,
+        canonical_locale, character_fallback, character_fallbacks, character_label,
+        character_label_pattern, character_labels, code_pattern, collation_compare,
+        collation_compare_cps, collation_compare_with, collation_parent, collation_search,
+        collation_sort_key, collation_sort_key_cps, collation_sort_key_with,
+        compact_decimal_formats, compact_decimal_pattern, context_transform, context_transforms,
+        coordinate_unit_name, coordinate_unit_pattern, currency_fraction, currency_name,
+        currency_pattern, currency_spacing, currency_symbol, date_field_name,
+        date_interval_pattern, date_interval_patterns, date_pattern, date_skeleton, day_period,
+        day_period_rules, default_numbering_system, delimiters, display_name, duration_pattern,
+        emoji_annotation, emoji_annotations, emoji_derived_annotation, emoji_derived_annotations,
+        exemplar_characters, grammatical_data, grammatical_derivations, grammatical_features,
+        interval_format_fallback, language_match_distance, language_matching, list, list_patterns,
+        load_cldr_data, load_cldr_data_text, locale_keywords, locale_layout, locales,
+        maximize_locale, measurement_data, metazone_name, minimize_locale, number_format,
+        number_symbols, number_symbols_for, numbering_system, numbering_systems, ordinal,
+        ordinal_decimal, other_numbering_systems, parent_locale, person_list_gender,
+        person_name_order, person_name_pattern, person_names, plural_range, plural_rules, rbnf,
+        rbnf_rulesets, relative_date, relative_time_pattern, release, rg_scope, segmentations,
+        sentence_suppressions, set_artifact_text, set_data_dir, spellout, spellout_decimal,
+        subdivision_alias, subdivision_container, subdivision_containment, subdivision_contains,
+        territory_containers, territory_containment, territory_contains, time_data,
+        time_zone_exemplar_city, time_zone_formats, time_zone_metazone, time_zone_name,
+        typographic_name, typographic_names, unit_compound_pattern, unit_gender,
+        unit_grammatical_pattern, unit_name, unit_pattern, unit_preference, unit_preferences,
+        unit_sequence, verify, week_data, windows_zone, windows_zone_name, windows_zones,
+        zone_alias, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS, UNIT_PREFERENCE_CATEGORIES,
     };
 }
 
@@ -4129,7 +4116,10 @@ pub fn person_list_gender(locale: &str) -> Result<Option<String>, FluentError> {
 /// {"default": [keywords...], "tts": [name]} record for the emoji — the
 /// locale's own annotation map first, then its parent subtag maps
 /// (en-AU -> en); None when no candidate carries the key.
-pub fn emoji_annotation(emoji: &str, locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+pub fn emoji_annotation(
+    emoji: &str,
+    locale: &str,
+) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::emoji_annotation(emoji, locale)
 }
 

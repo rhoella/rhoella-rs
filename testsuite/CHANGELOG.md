@@ -4,6 +4,14 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.18](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.18) — 2026-12-27
+
+The official Unicode MessageFormat 2 conformance suite is vendored under `mf2/` (rhoella/rhoella#411): the 16 `unicode-org/message-format-wg` `test/tests/*.json` files at `f7de92a0593b` (462 cases), byte for byte, with `mf2/manifest.json` recording the commit and each file's sha256. The four legs read this snapshot's copy (seal-verified) and run it against their MF2 engines.
+
+## [v0.1.17](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.17) — 2026-12-14
+
+The punctuation family adds the `reading_comma` role to `pause.roles` across all 11 profiles (`word` on `ara/deu/eng/est/fra/rus/spa`, `clause` on `jpn/zho-*`, `rhoella/rhoella#162`) and expands `expected/punctuation.json` lookup vectors for scriptful structural matching (`en-Latn`, `en-Latn-US`, `ja-Jpan`, `ja-Jpan-JP`).
+
 ## [v0.1.16](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.16) — 2026-12-14
 
 The punctuation family carries the complete role vocabulary alignment (rhoella/rhoella#158): every profile's every variant binds `pause.roles` (core + optional set, explicit `null` where the tradition lacks a role), `range.roles` (`numeric_range`, `related_item_span`, `compound_name`, `word_internal_join` — the Latin profiles' dangling `en_dash_no_spaces`/`hyphen` targets rename to the real form keys `one_char`/`short` with `no_spaces: true`; `jpn-Jpan` gains `range.forms`/`roles`; `zho-Hant-TW` binds the census-attested 甲式 roles; `zho-Hant-HK` aligns with GB/T 4.13), `dash.roles.flow_break` (explicit `null` under jis — JIS prescribes no dash construct), `ellipsis.roles.omission`, and `boundary_spacing.roles.cjk_latin_separator` with explicit `between: [cjk, latin]` rules (aki in Japanese, none in Chinese). The canonical-JSON family and lookup digests move with the profile bytes; the ports re-embed from this snapshot.

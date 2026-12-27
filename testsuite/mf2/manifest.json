@@ -1,0 +1,71 @@
+{
+  "commit": "f7de92a0593b2700e57bddc28233f17ea0876549",
+  "files": {
+    "bidi.json": {
+      "bytes": 5176,
+      "sha256": "fa3ebcd416dbdadab63731ee7a18a25b531773e4cc159dbe22da4ca1cba64afb"
+    },
+    "data-model-errors.json": {
+      "bytes": 4156,
+      "sha256": "6b8d8527b5248af76bca3f61d7c58c3339c91b05555f2fc11727efc81b94e615"
+    },
+    "fallback.json": {
+      "bytes": 2142,
+      "sha256": "9654322cdaed27660b53d91e7142795aa62ce2da87a99e7ce6a471549139c010"
+    },
+    "functions/currency.json": {
+      "bytes": 1417,
+      "sha256": "12c38d70bfea75c016427ad9623122dd19efdd1cb848b72fcf54dd72292abdea"
+    },
+    "functions/date.json": {
+      "bytes": 921,
+      "sha256": "8b8c76dd1e44b625e97185a04b73f6b416b98931bc1d532325b50f1ff9bfe219"
+    },
+    "functions/datetime.json": {
+      "bytes": 1223,
+      "sha256": "f7f15c40eba40e972a2d84bf9f7e54a12f4d5b7a65ae9b316e8fe7cc2aae20cd"
+    },
+    "functions/integer.json": {
+      "bytes": 2151,
+      "sha256": "bc6f05c8df8252e656cff58f70bdc976fd813f306ab063aac87c474c6f8b58c1"
+    },
+    "functions/number.json": {
+      "bytes": 7694,
+      "sha256": "13fe17281e72a65d0cee73f923077db3d9d2c513cf7b0f2258f657d09b57cc9e"
+    },
+    "functions/offset.json": {
+      "bytes": 1902,
+      "sha256": "e9e3057e12d11028d41c387858e6262c3a1a698018b9f69401d9d37e296e81d5"
+    },
+    "functions/percent.json": {
+      "bytes": 1382,
+      "sha256": "6167bccb70e03c209cc86ea0244197c8138a18271696868ca996c04382756654"
+    },
+    "functions/string.json": {
+      "bytes": 2365,
+      "sha256": "399c7f8529e044e334ba91c33691eacd4bc0b63a8127e3714901b6e24ca04618"
+    },
+    "functions/time.json": {
+      "bytes": 909,
+      "sha256": "8215b8f822de2750256baf125229c3b80d1f2206e2a5cb8551b6996181e96a50"
+    },
+    "pattern-selection.json": {
+      "bytes": 4283,
+      "sha256": "510a7e054f7d86eee645877bbfe8739bcd7ccabfa4290c8fbd93d64e3a89dadc"
+    },
+    "syntax-errors.json": {
+      "bytes": 6154,
+      "sha256": "26a090b1eb1fdda98d578362c7a49184350a5f80fd919ad54a1735e00786909b"
+    },
+    "syntax.json": {
+      "bytes": 22541,
+      "sha256": "4311db5ee6cfc307fa0505a7484ce7cf9e326dd770cc1c85772a35b3fdbdb810"
+    },
+    "u-options.json": {
+      "bytes": 3243,
+      "sha256": "6931deea81ec7c2a282e48428fee3250b3b27ee74690573e3c2ed23747d1f64a"
+    }
+  },
+  "path": "test/tests",
+  "suite": "unicode-org/message-format-wg"
+}

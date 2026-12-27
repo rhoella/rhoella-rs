@@ -140,6 +140,7 @@
             "list_item_open": null,
             "ordinal_after": null,
             "parallel_clauses": "clause",
+            "reading_comma": "word",
             "word_boundary": "word"
           },
           "spacing": "after",

@@ -30,6 +30,10 @@ serde_json = "1"
 # The upstream behavior fixtures are YAML (aliases/anchors within a
 # document) — see testsuite/upstream/behavior/IMPORT.md.
 serde_yaml = "0.9"
+# The head-to-head bench (benches/head2head.rs, rhoella#396): the same
+# Fluent sources formatted through fluent-rs, the reference implementation.
+fluent = "0.17"
+unic-langid = { version = "0.9", features = ["macros"] }
 
 [[bench]]
 name = "fluent"
@@ -37,6 +41,10 @@ harness = false
 
 [[bench]]
 name = "cldr"
+harness = false
+
+[[bench]]
+name = "head2head"
 harness = false
 
 # criterion benches (benches/fluent.rs, rhoella#15): publish keeps the

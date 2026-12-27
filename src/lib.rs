@@ -78,6 +78,10 @@ pub enum FluentError {
     /// violates the fixed construct inventory) — loud, never a silent
     /// fallback to another locale's punctuation (rhoella#90/#93).
     Punctuation(String),
+    /// A MessageFormat 2 message that is well-formed but violates the
+    /// specification's data model (rhoella/rhoella#405); the payload is
+    /// the error's hyphenated type and the detail ("duplicate-declaration: …").
+    DataModel(String),
 }
 
 impl std::fmt::Display for FluentError {
@@ -90,6 +94,7 @@ impl std::fmt::Display for FluentError {
             FluentError::Profile(m) => write!(f, "ProfileError: {m}"),
             FluentError::UnsupportedRule(m) => write!(f, "UnsupportedRuleError: {m}"),
             FluentError::Punctuation(m) => write!(f, "PunctuationError: {m}"),
+            FluentError::DataModel(m) => write!(f, "DataModelError: {m}"),
         }
     }
 }
@@ -108,6 +113,7 @@ impl FluentError {
             FluentError::Profile(_) => "ProfileError",
             FluentError::UnsupportedRule(_) => "UnsupportedRuleError",
             FluentError::Punctuation(_) => "PunctuationError",
+            FluentError::DataModel(_) => "DataModelError",
         }
     }
 }
@@ -3650,7 +3656,10 @@ mod punctuation;
 pub mod cst;
 pub mod mf2;
 
-pub use mf2::mf2_format;
+pub use mf2::{
+    mf2_format, mf2_format_parts, mf2_format_with, Mf2BidiIsolation, Mf2Formatted, Mf2Issue,
+    Mf2Parts, Mf2Value,
+};
 
 pub mod punctuation_data {
     //! The construct-typed punctuation profiles (the reference's

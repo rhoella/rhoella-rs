@@ -145,6 +145,7 @@
             "list_item_open": null,
             "ordinal_after": null,
             "parallel_clauses": "clause_separator",
+            "reading_comma": "clause",
             "word_boundary": "word"
           },
           "word": "、",
@@ -446,6 +447,7 @@
             "list_item_open": null,
             "ordinal_after": null,
             "parallel_clauses": "clause_separator",
+            "reading_comma": "clause",
             "word_boundary": "word"
           },
           "word": "、",

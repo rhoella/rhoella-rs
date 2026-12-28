@@ -318,8 +318,11 @@ impl Indexed {
         if self.materialized.borrow()[ordinal as usize].is_some() {
             return;
         }
-        let mut pending = vec![ordinal];
-        while let Some(current) = pending.pop() {
+        // A leaf message (the common case) allocates nothing: the
+        // closure stack allocates only when a reference exists.
+        let mut stack: Vec<u32> = Vec::new();
+        let mut next = Some(ordinal);
+        while let Some(current) = next.take().or_else(|| stack.pop()) {
             if self.materialized.borrow()[current as usize].is_some() {
                 continue;
             }
@@ -348,7 +351,7 @@ impl Indexed {
                 Some(Box::new(MatMessage { pattern, attributes }));
             for id in referenced {
                 if let Some(ordinal) = self.index.get(&id) {
-                    pending.push(*ordinal);
+                    stack.push(*ordinal);
                 }
             }
         }
@@ -514,7 +517,7 @@ pub struct Bundle {
     /// The bundle locale: the CLDR plural-category source for the
     /// numeric SELECT arm (the reference's `locales.first`). `None`
     /// means the default `en-US`.
-    locale: Option<std::sync::Arc<str>>,
+    locale: Option<String>,
     /// The construction-error list. Parser errors record as resources
     /// parse; Overriding errors record when the id index resolves
     /// duplicates (the lazy fold — hashing at `add_resource` time cost
@@ -572,7 +575,7 @@ impl Bundle {
     /// Sets the bundle locale — the CLDR plural category source for
     /// the numeric SELECT arm (the reference's `locales.first`).
     pub fn set_locale(&mut self, locale: impl Into<String>) -> &mut Self {
-        self.locale = Some(std::sync::Arc::from(locale.into().as_str()));
+        self.locale = Some(locale.into());
         self
     }
 
@@ -3048,7 +3051,7 @@ fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
     Machine {
         src,
         text: src.to_string(),
-        messages: Vec::with_capacity(64),
+        messages: Vec::new(),
         errors,
         block: None,
         pending_blank: false,

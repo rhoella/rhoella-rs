@@ -125,8 +125,8 @@ fn the_reference_closure_materializes_across_resources_and_after_indexing() {
     bundle
         .add_resource("a = A sees { b } and { -t(x: \"from-arg\") }")
         .expect("adds");
-    // Index the store before the referenced resources arrive (has_message
-    // folds Linear into Indexed).
+    // The store is still linear: has_message reads the spans directly, and
+    // the first format's linear scan finds references across resources.
     assert!(bundle.has_message("a"));
     assert!(!bundle.has_message("b"));
     bundle
@@ -137,6 +137,26 @@ fn the_reference_closure_materializes_across_resources_and_after_indexing() {
     assert_eq!(
         bundle.format_with_args("a", &[], None).expect("formats"),
         Some("A sees B! and T sees from-arg".to_string())
+    );
+}
+
+#[test]
+fn the_linear_cold_scan_and_the_indexed_path_agree() {
+    let mut bundle = Bundle::new();
+    bundle
+        .add_resource("a = A { b } { $x }\nb = B!\n")
+        .expect("adds");
+    // First format: the linear scan over the spans (no index built).
+    let first = bundle.format_with_args("a", &[("x", "1")], None).expect("formats");
+    assert_eq!(first, Some("A B! 1".to_string()));
+    // Second format: the store folded to the id index.
+    let second = bundle.format_with_args("a", &[("x", "1")], None).expect("formats");
+    assert_eq!(second, first);
+    // An indexed bundle gains a resource referencing an existing message.
+    bundle.add_resource("c = C { a }\n").expect("adds");
+    assert_eq!(
+        bundle.format_with_args("c", &[("x", "2")], None).expect("formats"),
+        Some("C A B! 2".to_string())
     );
 }
 

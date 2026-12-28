@@ -22,7 +22,6 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use serde_json::{json, Value as Json};
-use unicode_normalization::UnicodeNormalization;
 
 use crate::cldr;
 use crate::FluentError;
@@ -390,14 +389,11 @@ pub struct Mf2Message {
     pub body: Mf2Body,
 }
 
-/// Canonical equivalence key (UAX #15): NFC — equal canonical forms
-/// compare equal.
+/// Canonical equivalence key (UAX #15): the NFD form from the baked
+/// decomposition tables (crate::nfd) — equal canonical forms compare
+/// equal, without the general normalization tables (rhoella-ts#97).
 fn canonical_key(text: &str) -> String {
-    if text.is_ascii() {
-        text.to_string()
-    } else {
-        text.nfc().collect()
-    }
+    crate::nfd::canonical_key(text)
 }
 
 fn fallback_source(expr: &Mf2Expr) -> String {
@@ -3888,7 +3884,7 @@ impl<'a> Evaluator<'a> {
         if let Some(cur_opt) = options.get("currency") {
             let raw = cur_opt.value.as_text();
             if raw.len() == 3 && raw.chars().all(|c| c.is_ascii_alphabetic()) {
-                currency = Some(raw.to_uppercase());
+                currency = Some(raw.to_ascii_uppercase());
             } else {
                 self.emit("bad-option", format!("invalid currency {raw:?}"));
                 return RVal::fallback(source);

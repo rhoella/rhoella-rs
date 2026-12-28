@@ -57,6 +57,9 @@ fn mixed_units_match_the_ruby_reference() {
 
 #[test]
 fn the_laws() {
+    // The binary's tests run in parallel: this one loads the fixture
+    // itself instead of depending on the oracle test's ordering.
+    cldr_data::load_cldr_data(Path::new("tests/cldr-data")).expect("fixtures verify");
     assert_eq!(
         cldr_data::unit_sequence(&["1 h", "2 min", "3 s"], "de", "long").unwrap(),
         "1 h, 2 min und 3 s"

@@ -43,9 +43,9 @@ jobs:
           # the bench targets named: plain `cargo bench` also runs the
           # lib's test harness, which rejects criterion's options
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            cargo bench --bench fluent --bench cldr --bench head2head -- --save-baseline pull-request
+            cargo bench --bench fluent --bench cldr --bench head2head --bench cold -- --save-baseline pull-request
           else
-            cargo bench --bench fluent --bench cldr --bench head2head -- --save-baseline main
+            cargo bench --bench fluent --bench cldr --bench head2head --bench cold -- --save-baseline main
           fi
       - name: Compare against the main baseline
         if: github.event_name == 'pull_request'

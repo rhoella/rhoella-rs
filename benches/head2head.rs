@@ -73,6 +73,11 @@ fn rhoella_vars() -> HashMap<String, String> {
     vars
 }
 
+/// The same arguments through the borrowing entry point
+/// (`Bundle::format_with_args`, rhoella-rs#103): no map, no owned
+/// strings, a linear scan — rhoella's counterpart of `FluentArgs`.
+const RHOELLA_ARGS: &[(&str, &str)] = &[("who", "rhoella"), ("version", "1.5"), ("count", "7")];
+
 fn fluent_args() -> FluentArgs<'static> {
     let mut args = FluentArgs::new();
     args.set("who", FluentValue::from("rhoella"));
@@ -89,6 +94,11 @@ fn engines_agree_on_the_corpus() {
     let args = fluent_args();
     for id in MESSAGES {
         let left = ours.format(id, &vars, None).expect("formats").expect("value");
+        let borrowed = ours
+            .format_with_args(id, RHOELLA_ARGS, None)
+            .expect("formats")
+            .expect("value");
+        assert_eq!(left, borrowed, "the map and borrowing entry points disagree on {id}");
         let pattern = theirs.get_message(id).expect("message").value().expect("value");
         let mut errors = Vec::new();
         let right = theirs.format_pattern(&pattern, Some(&args), &mut errors).into_owned();
@@ -122,7 +132,6 @@ fn bench_parse(c: &mut Criterion) {
 fn bench_format(c: &mut Criterion) {
     let ours = rhoella_bundle(SMALL_SOURCE);
     let theirs = fluent_bundle(SMALL_SOURCE);
-    let vars = rhoella_vars();
     let args = fluent_args();
 
     let mut group = c.benchmark_group("head2head/format");
@@ -133,7 +142,11 @@ fn bench_format(c: &mut Criterion) {
         ("term-param", "uses-term-param"),
     ] {
         group.bench_function(format!("rhoella/{label}"), |b| {
-            b.iter(|| ours.format(black_box(id), &vars, None).expect("formats").expect("value"))
+            b.iter(|| {
+                ours.format_with_args(black_box(id), black_box(RHOELLA_ARGS), None)
+                    .expect("formats")
+                    .expect("value")
+            })
         });
         let pattern = theirs.get_message(id).expect("message").value().expect("value").clone();
         group.bench_function(format!("fluent-rs/{label}"), |b| {
@@ -153,7 +166,10 @@ fn bench_cold(c: &mut Criterion) {
     group.bench_function("rhoella", |b| {
         b.iter(|| {
             let bundle = rhoella_bundle(SMALL_SOURCE);
-            bundle.format("greeting", &rhoella_vars(), None).expect("formats").expect("value")
+            bundle
+                .format_with_args("greeting", &[("who", "rhoella")], None)
+                .expect("formats")
+                .expect("value")
         })
     });
     group.bench_function("fluent-rs", |b| {

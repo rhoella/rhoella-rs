@@ -300,7 +300,7 @@ struct Indexed {
     /// ordinal → (resource index, message index).
     ordinals: Vec<(u32, u32)>,
     /// ordinal → its materialized patterns, built on first use.
-    materialized: std::cell::RefCell<Vec<Option<Box<MatMessage>>>>,
+    materialized: std::cell::RefCell<Vec<Option<MatMessage>>>,
 }
 
 impl Indexed {
@@ -348,7 +348,7 @@ impl Indexed {
                 })
                 .collect();
             self.materialized.borrow_mut()[current as usize] =
-                Some(Box::new(MatMessage { pattern, attributes }));
+                Some(MatMessage { pattern, attributes });
             for id in referenced {
                 if let Some(ordinal) = self.index.get(&id) {
                     stack.push(*ordinal);
@@ -368,11 +368,11 @@ enum MessagesView<'a> {
     Owned(&'a HashMap<String, Message>),
     Indexed {
         index: &'a Indexed,
-        cache: &'a [Option<Box<MatMessage>>],
+        cache: &'a [Option<MatMessage>],
     },
     Linear {
         resources: &'a [Resource],
-        cache: &'a [(u32, u32, Box<MatMessage>)],
+        cache: &'a [(u32, u32, MatMessage)],
     },
 }
 
@@ -397,7 +397,7 @@ fn linear_materialize(
     resources: &[Resource],
     resource: u32,
     message: u32,
-    cache: &mut Vec<(u32, u32, Box<MatMessage>)>,
+    cache: &mut Vec<(u32, u32, MatMessage)>,
 ) {
     let mut stack: Vec<(u32, u32)> = Vec::new();
     let mut next = Some((resource, message));
@@ -433,7 +433,7 @@ fn linear_materialize(
         cache.push((
             resource_index,
             message_index,
-            Box::new(MatMessage { pattern, attributes }),
+            MatMessage { pattern, attributes },
         ));
         for id in referenced {
             if let Some(position) = linear_find(resources, &id) {
@@ -447,7 +447,7 @@ impl<'a> MessagesView<'a> {
     fn by_ordinal(&self, ordinal: u32) -> Option<&'a MatMessage> {
         match self {
             MessagesView::Indexed { cache, .. } => {
-                cache.get(ordinal as usize).and_then(|slot| slot.as_deref())
+                cache.get(ordinal as usize).and_then(|slot| slot.as_ref())
             }
             MessagesView::Owned(_) | MessagesView::Linear { .. } => None,
         }
@@ -459,7 +459,7 @@ impl<'a> MessagesView<'a> {
             MessagesView::Indexed { index, cache } => {
                 let ordinal = *index.index.get(id)?;
                 cache[ordinal as usize]
-                    .as_deref()
+                    .as_ref()
                     .and_then(|m| m.pattern.as_deref())
             }
             MessagesView::Linear { resources, cache } => {
@@ -481,7 +481,7 @@ impl<'a> MessagesView<'a> {
             MessagesView::Indexed { index, cache } => {
                 let ordinal = *index.index.get(id)?;
                 cache[ordinal as usize]
-                    .as_deref()
+                    .as_ref()
                     .and_then(|m| m.attributes.get(attr))
                     .map(Vec::as_slice)
             }
@@ -3282,7 +3282,7 @@ impl Bundle {
                         }
                     }
                 }
-                let cache: Vec<Option<Box<MatMessage>>> =
+                let cache: Vec<Option<MatMessage>> =
                     std::iter::repeat_with(|| None).take(ordinals.len()).collect();
                 *store = Store::Indexed(Box::new(Indexed {
                     resources: std::mem::take(resources),
@@ -3381,12 +3381,12 @@ impl Bundle {
                         "unknown message {id:?}"
                     )));
                 };
-                let mut cache: Vec<(u32, u32, Box<MatMessage>)> = Vec::new();
+                let mut cache: Vec<(u32, u32, MatMessage)> = Vec::new();
                 linear_materialize(resources, resource, message_index, &mut cache);
                 let found = cache
                     .iter()
                     .find(|(r, m, _)| *r == resource && *m == message_index)
-                    .map(|(_, _, mat)| &**mat)
+                    .map(|(_, _, mat)| mat)
                     .expect("materialized above");
                 let messages = MessagesView::Linear {
                     resources,

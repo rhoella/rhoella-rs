@@ -24,11 +24,63 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 
 #[derive(Clone, Copy, Deserialize)]
+#[repr(C)]
 pub struct Element {
     pub p: u32,
     pub s: u32,
     pub t: u32,
     pub v: u32,
+}
+
+/// The root weight tables: the JSON source read into owned maps, or the
+/// baked binary (collation/root.bin, rhoella#398) served by reference
+/// from its mmap.
+enum RootWeights {
+    Owned {
+        weights: HashMap<String, Vec<Element>>,
+        single: HashMap<u32, Vec<Element>>,
+    },
+    #[cfg(not(target_arch = "wasm32"))]
+    Baked(crate::baked::BakedRoot),
+}
+
+impl RootWeights {
+    fn single(&self, cp: u32) -> Option<&[Element]> {
+        match self {
+            RootWeights::Owned { single, .. } => single.get(&cp).map(Vec::as_slice),
+            #[cfg(not(target_arch = "wasm32"))]
+            RootWeights::Baked(baked) => baked.single(cp),
+        }
+    }
+
+    /// The weights for a hex key spelling ("6c b7" / "41"): the map
+    /// lookup on the JSON path, the sorted tables on the baked path.
+    fn weight_key(&self, key: &str) -> Option<&[Element]> {
+        match self {
+            RootWeights::Owned { weights, .. } => weights.get(key).map(Vec::as_slice),
+            #[cfg(not(target_arch = "wasm32"))]
+            RootWeights::Baked(baked) => {
+                let cps: Vec<u32> = key
+                    .split(' ')
+                    .map(|h| u32::from_str_radix(h, 16).ok())
+                    .collect::<Option<Vec<u32>>>()?;
+                if cps.len() == 1 {
+                    baked.single(cps[0])
+                } else {
+                    baked.multi(&cps)
+                }
+            }
+        }
+    }
+}
+
+/// The hex key spelling of a code point sequence ("6c b7") — the keys
+/// of the JSON weights map.
+fn hex_key(cps: &[u32]) -> String {
+    cps.iter()
+        .map(|cp| format!("{cp:x}"))
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 #[derive(Deserialize)]
@@ -147,8 +199,7 @@ struct Tailoring {
 
 pub struct Collation {
     uca_version: String,
-    weights: HashMap<String, Vec<Element>>,
-    single: HashMap<u32, Vec<Element>>,
+    root: RootWeights,
     sequences: HashMap<u32, Vec<(Vec<u32>, String)>>,
     ccc_table: HashMap<u32, u8>,
     assigned_ranges: Vec<(u32, u32)>,
@@ -164,14 +215,22 @@ impl Collation {
         Collation::with_tailoring(root, None)
     }
 
+    /// Whether the root table is the baked mmap'd form
+    /// (collation/root.bin, rhoella#398) rather than the JSON-parsed maps.
+    pub fn is_baked(&self) -> bool {
+        match &self.root {
+            RootWeights::Owned { .. } => false,
+            #[cfg(not(target_arch = "wasm32"))]
+            RootWeights::Baked(_) => true,
+        }
+    }
+
     /// The comparator for a locale: the root table plus the locale's
     /// baked tailoring (rhoella#38). `None` tailoring = the root
     /// comparator (byte-identical keys with the pre-tailoring engine).
     pub fn with_tailoring(root: RootData, tailoring: Option<TailoringData>) -> Self {
-        let tailoring = tailoring.map(|t| build_tailoring(&root.weights, &t));
-        let suppress = tailoring.as_ref().map(|t| t.suppress.clone());
         let mut single: HashMap<u32, Vec<Element>> = HashMap::new();
-        let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
+        let mut candidates: Vec<(Vec<u32>, String)> = Vec::new();
         for (key, els) in &root.weights {
             let seq: Vec<u32> = key
                 .split(' ')
@@ -180,31 +239,79 @@ impl Collation {
             if seq.len() == 1 {
                 single.insert(seq[0], els.clone());
             } else {
-                if let Some(s) = &suppress {
-                    if seq.iter().any(|cp| s.contains(cp)) {
-                        continue;
-                    }
-                }
-                let bucket = sequences.entry(seq[0]).or_default();
-                bucket.push((seq, key.clone()));
+                candidates.push((seq, key.clone()));
             }
-        }
-        for bucket in sequences.values_mut() {
-            // longest first: the greedy match scans only its bucket
-            bucket.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
         }
         let ccc_table = root
             .combining_classes
             .iter()
             .filter_map(|(k, &v)| u32::from_str_radix(k, 16).ok().map(|cp| (cp, v)))
             .collect();
-        Collation {
-            uca_version: root.uca_version,
+        let weights = RootWeights::Owned {
             weights: root.weights,
             single,
+        };
+        Collation::assemble(
+            weights,
+            root.uca_version,
+            candidates,
+            ccc_table,
+            root.assigned_ranges,
+            tailoring,
+        )
+    }
+
+    /// The comparator over the baked root (collation/root.bin): every
+    /// weight lookup reads the mmap'd tables by reference.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn with_baked(baked: crate::baked::BakedRoot, tailoring: Option<TailoringData>) -> Self {
+        let mut candidates: Vec<(Vec<u32>, String)> = Vec::with_capacity(baked.multi_count());
+        for index in 0..baked.multi_count() {
+            let seq = baked.multi_sequence(index);
+            candidates.push((seq.to_vec(), hex_key(seq)));
+        }
+        let ccc_table: HashMap<u32, u8> = baked.ccc_entries().collect();
+        let assigned_ranges: Vec<(u32, u32)> = baked.assigned_ranges().collect();
+        let uca_version = baked.uca_version().to_string();
+        Collation::assemble(
+            RootWeights::Baked(baked),
+            uca_version,
+            candidates,
+            ccc_table,
+            assigned_ranges,
+            tailoring,
+        )
+    }
+
+    fn assemble(
+        root: RootWeights,
+        uca_version: String,
+        candidates: Vec<(Vec<u32>, String)>,
+        ccc_table: HashMap<u32, u8>,
+        assigned_ranges: Vec<(u32, u32)>,
+        tailoring: Option<TailoringData>,
+    ) -> Self {
+        let tailoring = tailoring.map(|t| build_tailoring(&root, &t));
+        let suppress = tailoring.as_ref().map(|t| t.suppress.clone());
+        let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
+        for (seq, key) in candidates {
+            if let Some(s) = &suppress {
+                if seq.iter().any(|cp| s.contains(cp)) {
+                    continue;
+                }
+            }
+            sequences.entry(seq[0]).or_default().push((seq, key));
+        }
+        for bucket in sequences.values_mut() {
+            // longest first: the greedy match scans only its bucket
+            bucket.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+        }
+        Collation {
+            uca_version,
+            root,
             sequences,
             ccc_table,
-            assigned_ranges: root.assigned_ranges,
+            assigned_ranges,
             tailoring,
         }
     }
@@ -230,7 +337,7 @@ impl Collation {
     }
 
     fn emit_own(&self, els: &mut Vec<Element>, cp: u32) {
-        match self.single.get(&cp) {
+        match self.root.single(cp) {
             Some(entry) => els.extend(entry.iter().copied()),
             None => {
                 let assigned = self.assigned(cp);
@@ -260,7 +367,7 @@ impl Collation {
     }
 
     fn emit_matched(&self, els: &mut Vec<Element>, matched: &Match) {
-        if let Some(entry) = self.weights.get(&matched.key) {
+        if let Some(entry) = self.root.weight_key(&matched.key) {
             els.extend(entry.iter().copied());
         }
         for c in &matched.skipped {
@@ -501,18 +608,33 @@ fn hex_seq(key: &str) -> Vec<u32> {
         .collect()
 }
 
-fn build_tailoring(
-    root_weights: &HashMap<String, Vec<Element>>,
-    data: &TailoringData,
-) -> Tailoring {
+fn build_tailoring(root_weights: &RootWeights, data: &TailoringData) -> Tailoring {
     let mut weights: HashMap<String, Vec<Seven>> = HashMap::new();
-    for (key, els) in root_weights {
-        weights.insert(
-            key.clone(),
-            els.iter()
-                .map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v]))
-                .collect(),
-        );
+    {
+        let mut insert = |key: String, els: &[Element]| {
+            weights.insert(
+                key,
+                els.iter()
+                    .map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v]))
+                    .collect(),
+            );
+        };
+        match root_weights {
+            RootWeights::Owned { weights: root, .. } => {
+                for (key, els) in root {
+                    insert(key.clone(), els);
+                }
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            RootWeights::Baked(baked) => {
+                for index in 0..baked.single_count() {
+                    insert(format!("{:x}", baked.single_key(index)), baked.single_elements(index));
+                }
+                for index in 0..baked.multi_count() {
+                    insert(hex_key(baked.multi_sequence(index)), baked.multi_elements(index));
+                }
+            }
+        }
     }
     for (key, els) in &data.weights {
         weights.insert(
@@ -919,7 +1041,7 @@ impl Collation {
         let mut out = [0u32; 10];
         for digit in 0..10u32 {
             let key = format!("{:x}", 0x30 + digit);
-            if let Some(els) = self.weights.get(&key) {
+            if let Some(els) = self.root.weight_key(&key) {
                 if let Some(el) = els.first() {
                     out[digit as usize] = el.p;
                 }
@@ -1139,5 +1261,119 @@ impl Collation {
             }
         }
         None
+    }
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod baked_tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    fn fixture(name: &str) -> PathBuf {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/cldr-data")
+            .join(name)
+    }
+
+    fn json_root() -> RootData {
+        let text = std::fs::read_to_string(fixture("collation/root.json")).expect("root.json");
+        serde_json::from_str(&text).expect("root.json parses")
+    }
+
+    fn baked_root() -> crate::baked::BakedRoot {
+        crate::baked::BakedRoot::from_file(&fixture("collation/root.bin")).expect("root.bin")
+    }
+
+    #[test]
+    fn the_baked_root_matches_the_json_on_every_key() {
+        let data = json_root();
+        let baked = baked_root();
+        assert_eq!(data.uca_version, baked.uca_version());
+        let mut singles = 0usize;
+        let mut multis = 0usize;
+        for (key, els) in &data.weights {
+            let cps: Vec<u32> = key
+                .split(' ')
+                .map(|h| u32::from_str_radix(h, 16).expect("hex key"))
+                .collect();
+            let got = if cps.len() == 1 {
+                singles += 1;
+                baked.single(cps[0]).expect("single key present")
+            } else {
+                multis += 1;
+                baked.multi(&cps).expect("multi key present")
+            };
+            let got: Vec<(u32, u32, u32, u32)> = got.iter().map(|e| (e.p, e.s, e.t, e.v)).collect();
+            let want: Vec<(u32, u32, u32, u32)> =
+                els.iter().map(|e| (e.p, e.s, e.t, e.v)).collect();
+            assert_eq!(got, want, "weight elements differ for key {key:?}");
+        }
+        assert_eq!(singles, baked.single_count(), "every single key is in the baked table");
+        assert_eq!(multis, baked.multi_count(), "every contraction is in the baked table");
+        let ccc: HashMap<u32, u8> = data
+            .combining_classes
+            .iter()
+            .map(|(k, &v)| (u32::from_str_radix(k, 16).expect("hex ccc key"), v))
+            .collect();
+        let baked_ccc: HashMap<u32, u8> = baked.ccc_entries().collect();
+        assert_eq!(ccc, baked_ccc, "combining classes differ");
+        let mut want_ranges = data.assigned_ranges.clone();
+        want_ranges.sort();
+        let got_ranges: Vec<(u32, u32)> = baked.assigned_ranges().collect();
+        assert_eq!(want_ranges, got_ranges, "assigned ranges differ");
+    }
+
+    #[test]
+    fn baked_and_json_collations_agree() {
+        let from_json = Collation::from_root(json_root());
+        let from_baked = Collation::with_baked(baked_root(), None);
+        assert!(!from_json.is_baked());
+        assert!(from_baked.is_baked());
+        let samples: &[&str] = &[
+            "", "a", "A", "ä", "a\u{308}", "ch", "l\u{b7}", "é", "e\u{301}", "\u{1F600}",
+            "中文", "한국어", "α", "ß", "40", "10", "a b", "queue", "fiancé", "Å", "z", "Z",
+        ];
+        let cps = |s: &str| s.chars().map(|c| c as u32).collect::<Vec<u32>>();
+        for a in samples {
+            assert_eq!(
+                from_json.sort_key(&cps(a)),
+                from_baked.sort_key(&cps(a)),
+                "sort key differs for {a:?}"
+            );
+            for b in samples {
+                assert_eq!(
+                    from_json.compare(&cps(a), &cps(b)),
+                    from_baked.compare(&cps(a), &cps(b)),
+                    "comparison differs for {a:?} vs {b:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn baked_and_json_tailored_collations_agree() {
+        let tailoring_text =
+            std::fs::read_to_string(fixture("collation/ja.json")).expect("ja tailoring");
+        let tailoring: TailoringData =
+            serde_json::from_str(&tailoring_text).expect("tailoring parses");
+        let from_json = Collation::with_tailoring(json_root(), Some(tailoring.clone()));
+        let from_baked = Collation::with_baked(baked_root(), Some(tailoring));
+        assert!(from_baked.is_baked());
+        let samples: &[&str] = &["あ", "ア", "ぁ", "a", "ä", "漢", "か", "が", "カ", "ガ"];
+        let cps = |s: &str| s.chars().map(|c| c as u32).collect::<Vec<u32>>();
+        for a in samples {
+            assert_eq!(
+                from_json.sort_key_tailored(&cps(a)),
+                from_baked.sort_key_tailored(&cps(a)),
+                "tailored sort key differs for {a:?}"
+            );
+            for b in samples {
+                assert_eq!(
+                    from_json.compare(&cps(a), &cps(b)),
+                    from_baked.compare(&cps(a), &cps(b)),
+                    "tailored comparison differs for {a:?} vs {b:?}"
+                );
+            }
+        }
     }
 }

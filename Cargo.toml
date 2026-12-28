@@ -22,6 +22,11 @@ path = "src/lib.rs"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 
+# The baked UCA root reader (collation/root.bin, rhoella#398) maps the
+# sealed artifact; the wasm leg has no filesystem and keeps the JSON path.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+memmap2 = "0.9"
+
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

@@ -262,5 +262,13 @@
       "sha256": "e7343b5beb9a2afc17558bc58f6ba2dd86394e29c03195c8315f7685f155aba5",
       "bytes": 366
     }
+  },
+  "baked": {
+    "root.bin": {
+      "sha256": "5e4b50c641650e4b594922e1eab21fc6325318f6d96e812fccdfc610f271c1a4",
+      "bytes": 1376648,
+      "source": "root.json",
+      "format": "uca-root-v1"
+    }
   }
 }

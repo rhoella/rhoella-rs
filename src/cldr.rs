@@ -37,11 +37,27 @@ struct Manifest {
     cldr_release: String,
     locales: Vec<String>,
     artifacts: HashMap<String, Seal>,
+    /// The baked binary forms sealed beside their JSON sources
+    /// (rhoella#398): path → { sha256, bytes, source, format }. Absent
+    /// in packages baked before the baked form existed.
+    #[serde(default)]
+    baked: HashMap<String, BakedSeal>,
 }
 
 #[derive(Clone, Deserialize)]
 struct Seal {
     sha256: String,
+}
+
+#[derive(Clone, Deserialize)]
+struct BakedSeal {
+    sha256: String,
+    #[serde(default)]
+    bytes: Option<u64>,
+    #[serde(default)]
+    source: String,
+    #[serde(default)]
+    format: String,
 }
 
 /// DATA — global read-only content (the Context architecture, owner
@@ -2461,12 +2477,68 @@ fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, Flue
             return Ok(cached.clone());
         }
     }
+    // The baked root (collation/root.bin, rhoella#398) when the package
+    // carries one; the JSON path otherwise (and on the wasm leg).
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(table) = baked_collation(None)? {
+        state().context.collation = Some(table.clone());
+        return Ok(table);
+    }
     let value = load_artifact("collation/root.json")?;
     let root: crate::collation::RootData = serde_json::from_value(value)
         .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
     let table = std::sync::Arc::new(crate::collation::Collation::from_root(root));
     state().context.collation = Some(table.clone());
     Ok(table)
+}
+
+/// The baked UCA root comparator, or None when the package has no baked
+/// file (the JSON path serves). A present baked file is seal-checked —
+/// a mismatch is the sealed package being corrupt: a loud CldrError.
+#[cfg(not(target_arch = "wasm32"))]
+fn baked_collation(
+    tailoring: Option<crate::collation::TailoringData>,
+) -> Result<Option<std::sync::Arc<crate::collation::Collation>>, FluentError> {
+    let found: Option<(std::path::PathBuf, String, BakedSeal)> = {
+        let mut state = state();
+        if state.data.data_dir.is_none() {
+            // In-memory packages (host strings) carry no files: JSON only.
+            return Ok(None);
+        }
+        let dir = resolve_dir(&state)?;
+        let manifest = manifest(&mut state)?;
+        manifest
+            .baked
+            .iter()
+            .find(|(_, entry)| entry.source == "collation/root.json")
+            .map(|(path, entry)| (dir.join(path), path.clone(), entry.clone()))
+    };
+    let Some((file, path, entry)) = found else {
+        return Ok(None);
+    };
+    if !file.exists() {
+        return Ok(None);
+    }
+    let baked = crate::baked::BakedRoot::from_file(&file)
+        .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
+    let actual = sha256_hex(baked.bytes());
+    if actual != entry.sha256 {
+        return Err(cldr_error(format!(
+            "checksum mismatch for baked artifact {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+            entry.sha256
+        )));
+    }
+    if let Some(bytes) = entry.bytes {
+        if bytes != baked.bytes().len() as u64 {
+            return Err(cldr_error(format!(
+                "byte size mismatch for baked artifact {path:?}: manifest {bytes}, disk {}",
+                baked.bytes().len()
+            )));
+        }
+    }
+    Ok(Some(std::sync::Arc::new(
+        crate::collation::Collation::with_baked(baked, tailoring),
+    )))
 }
 
 fn collation_cps(input: &str) -> Vec<u32> {
@@ -2577,14 +2649,32 @@ fn collation_for(
         let value = load_artifact(&format!("collation/{key}.json"))?;
         let tailoring: crate::collation::TailoringData = serde_json::from_value(value)
             .map_err(|error| cldr_error(format!("malformed collation/{key}.json: {error}")))?;
-        let root_data = serde_json::from_value::<crate::collation::RootData>(load_artifact(
-            "collation/root.json",
-        )?)
-        .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
-        std::sync::Arc::new(crate::collation::Collation::with_tailoring(
-            root_data,
-            Some(tailoring),
-        ))
+        #[cfg(not(target_arch = "wasm32"))]
+        let baked = baked_collation(Some(tailoring.clone()))?;
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(table) = baked {
+            table
+        } else {
+            let root_data = serde_json::from_value::<crate::collation::RootData>(load_artifact(
+                "collation/root.json",
+            )?)
+            .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
+            std::sync::Arc::new(crate::collation::Collation::with_tailoring(
+                root_data,
+                Some(tailoring),
+            ))
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            let root_data = serde_json::from_value::<crate::collation::RootData>(load_artifact(
+                "collation/root.json",
+            )?)
+            .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
+            std::sync::Arc::new(crate::collation::Collation::with_tailoring(
+                root_data,
+                Some(tailoring),
+            ))
+        }
     };
     state().context.tailored.insert(key, table.clone());
     Ok(table)
@@ -3378,11 +3468,81 @@ pub fn code_pattern(kind: &str, locale: &str) -> Result<Option<String>, FluentEr
 /// Verify every artifact in the seal (CI gate — no network, no
 /// re-bake; also exercised on every load).
 pub fn verify() -> Result<bool, FluentError> {
-    let paths: Vec<String> = {
+    let (paths, baked): (Vec<String>, Vec<(String, BakedSeal)>) = {
         let mut state = state();
-        manifest(&mut state)?.artifacts.keys().cloned().collect()
+        let manifest = manifest(&mut state)?;
+        (
+            manifest.artifacts.keys().cloned().collect(),
+            manifest
+                .baked
+                .iter()
+                .map(|(path, entry)| (path.clone(), entry.clone()))
+                .collect(),
+        )
     };
+    // The baked seals first: a tampered baked file is reported as
+    // itself, not behind a missing artifact of a partial tree.
+    #[cfg(target_arch = "wasm32")]
+    let _ = &baked;
+    #[cfg(not(target_arch = "wasm32"))]
+    for (path, entry) in &baked {
+        let dir = {
+            let state = state();
+            resolve_dir(&state)?
+        };
+        let baked_root = crate::baked::BakedRoot::from_file(&dir.join(path))
+            .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
+        let actual = sha256_hex(baked_root.bytes());
+        if actual != entry.sha256 {
+            return Err(cldr_error(format!(
+                "checksum mismatch for baked artifact {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+                entry.sha256
+            )));
+        }
+        if let Some(bytes) = entry.bytes {
+            if bytes != baked_root.bytes().len() as u64 {
+                return Err(cldr_error(format!(
+                    "byte size mismatch for baked artifact {path:?}: manifest {bytes}, disk {}",
+                    baked_root.bytes().len()
+                )));
+            }
+        }
+    }
     for path in paths {
+        // The JSON source of a baked artifact is verified by seal and
+        // well-formedness but kept out of the parsed cache: the baked
+        // form serves every read (its Value tree was the largest
+        // resident block of the package).
+        #[cfg(not(target_arch = "wasm32"))]
+        if baked.iter().any(|(_, entry)| entry.source == path) {
+            let (dir, seal) = {
+                let mut state = state();
+                let seal = manifest(&mut state)?
+                    .artifacts
+                    .get(&path)
+                    .cloned()
+                    .ok_or_else(|| {
+                        cldr_error(format!("artifact {path:?} is not in the package manifest"))
+                    })?;
+                (resolve_dir(&state)?, seal)
+            };
+            let bytes = std::fs::read(dir.join(&path)).map_err(|error| {
+                cldr_error(format!(
+                    "cannot read artifact {path:?} from {dir:?}: {error}"
+                ))
+            })?;
+            let actual = sha256_hex(&bytes);
+            if actual != seal.sha256 {
+                return Err(cldr_error(format!(
+                    "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+                    seal.sha256
+                )));
+            }
+            serde_json::from_slice::<Value>(&bytes).map_err(|error| {
+                cldr_error(format!("malformed artifact {path:?}: {error}"))
+            })?;
+            continue;
+        }
         load_artifact(&path)?;
     }
     Ok(true)
@@ -3553,5 +3713,70 @@ mod global_state_tests {
         assert!(state().context.groups.is_empty(), "replacing an artifact clears Context");
         assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
         set_data_dir(None);
+    }
+
+    // The baked UCA root (rhoella#398): the package's collation/root.bin
+    // is sealed in the manifest's `baked` map; the collation serves it
+    // through the mmap and falls back to JSON only where it is absent.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn the_collation_serves_the_baked_root_and_refuses_a_tampered_seal() {
+        let _serial = lock();
+        load_cldr_data(fixture_dir()).expect("fixture package loads");
+        assert!(
+            collation_for(None).expect("root collation").is_baked(),
+            "the fixture carries collation/root.bin — the baked root serves"
+        );
+        assert!(
+            collation_for(Some("ja")).expect("ja collation").is_baked(),
+            "a tailored comparator sits on the baked root"
+        );
+        set_data_dir(None);
+
+        // A minimal package (manifest + root.bin + root.json): the seal
+        // of a tampered baked file is loud, from verify() and the lazy read.
+        let tmp = std::env::temp_dir().join(format!("rhoella-baked-seal-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(tmp.join("collation")).expect("tmp dir");
+        std::fs::copy(fixture_dir().join("manifest.json"), tmp.join("manifest.json"))
+            .expect("manifest copy");
+        std::fs::copy(
+            fixture_dir().join("collation/root.bin"),
+            tmp.join("collation/root.bin"),
+        )
+        .expect("root.bin copy");
+        std::fs::copy(
+            fixture_dir().join("collation/root.json"),
+            tmp.join("collation/root.json"),
+        )
+        .expect("root.json copy");
+        set_data_dir(Some(tmp.clone()));
+        assert!(
+            collation_for(None).expect("clean bake").is_baked(),
+            "the clean baked root serves"
+        );
+        assert_eq!(
+            collation_compare("a", "b", None).expect("compare"),
+            std::cmp::Ordering::Less
+        );
+        set_data_dir(None);
+
+        let mut bytes = std::fs::read(tmp.join("collation/root.bin")).expect("read root.bin");
+        let last = bytes.len() - 1;
+        bytes[last] ^= 0xFF;
+        std::fs::write(tmp.join("collation/root.bin"), &bytes).expect("write root.bin");
+        set_data_dir(Some(tmp.clone()));
+
+        let error = verify().expect_err("verify refuses the tampered baked file");
+        let message = format!("{error:?}");
+        assert!(
+            message.contains("baked artifact") && message.contains("checksum mismatch"),
+            "verify error: {message}"
+        );
+        let error = collation_compare("a", "b", None).expect_err("the lazy read refuses it too");
+        let message = format!("{error:?}");
+        assert!(message.contains("checksum mismatch"), "read error: {message}");
+        set_data_dir(None);
+        let _ = std::fs::remove_dir_all(&tmp);
     }
 }

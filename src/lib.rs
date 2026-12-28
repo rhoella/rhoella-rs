@@ -4050,6 +4050,8 @@ mod cldr;
 mod collation;
 
 pub use collation::{Collation, CollationOptions, CollationStrength};
+#[cfg(not(target_arch = "wasm32"))]
+mod baked;
 mod nfd;
 mod plural_rules;
 mod rbnf;

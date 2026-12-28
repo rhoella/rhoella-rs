@@ -276,16 +276,194 @@ struct Resource {
     messages: Vec<SpanMessage>,
 }
 
-/// The bundle's storage. Resources arrive as parsed messages; the
-/// id-keyed lookup index builds on first use. Indexing during
-/// `add_resource` (SipHash per id plus growth rehashes plus the drop
-/// of every duplicate-id overwrite) cost a quarter of the parse
-/// profile, and fluent-rs also indexes nothing at parse time — the
-/// resource is stored, the bundle hashes on lookup.
+/// A message materialized out of its spans: the value pattern and the
+/// attribute patterns. The public owned `Message` (id + references) is
+/// what `parse` returns; the bundle's cache carries only what formatting
+/// needs.
+#[derive(Debug, Clone)]
+struct MatMessage {
+    pattern: Option<Vec<Element>>,
+    attributes: HashMap<String, Vec<Element>>,
+}
+
+/// The indexed bundle store: the resources (text + spans, kept — the
+/// spans slice into the text), the id → message-ordinal index, and the
+/// per-message materialization cache. The fold that builds the index
+/// does NOT materialize every message: a format call materializes the
+/// transitive reference closure of the message it formats, so a cold
+/// format pays only for what it touches (rhoella-rs#103).
+#[derive(Debug, Clone)]
+struct Indexed {
+    resources: Vec<Resource>,
+    /// id → ordinal into `ordinals` (the first definition wins).
+    index: HashMap<String, u32>,
+    /// ordinal → (resource index, message index).
+    ordinals: Vec<(u32, u32)>,
+    /// ordinal → its materialized patterns, built on first use.
+    materialized: std::cell::RefCell<Vec<Option<Box<MatMessage>>>>,
+}
+
+impl Indexed {
+    fn span(&self, ordinal: u32) -> (&Resource, &SpanMessage) {
+        let (resource, message) = self.ordinals[ordinal as usize];
+        let resource = &self.resources[resource as usize];
+        (resource, &resource.messages[message as usize])
+    }
+
+    /// Materializes the message at `ordinal` and its transitive
+    /// reference closure: every message, term and argument expression a
+    /// format of that message can reach is materialized before the
+    /// formatter takes its immutable borrow.
+    fn ensure_materialized(&self, ordinal: u32) {
+        if self.materialized.borrow()[ordinal as usize].is_some() {
+            return;
+        }
+        let mut pending = vec![ordinal];
+        while let Some(current) = pending.pop() {
+            if self.materialized.borrow()[current as usize].is_some() {
+                continue;
+            }
+            let (resource, message) = self.span(current);
+            let text = resource.text.as_str();
+            let mut referenced = Vec::new();
+            if let Some(pattern) = &message.value {
+                collect_span_references(text, pattern, &mut referenced);
+            }
+            for (_, pattern) in &message.attrs {
+                collect_span_references(text, pattern, &mut referenced);
+            }
+            let pattern = message
+                .value
+                .as_ref()
+                .map(|pattern| materialize_pattern(text, pattern));
+            let attributes = message
+                .attrs
+                .iter()
+                .map(|(name, pattern)| {
+                    let slice = &text[name.0 as usize..name.1 as usize];
+                    (slice.to_string(), materialize_pattern(text, pattern))
+                })
+                .collect();
+            self.materialized.borrow_mut()[current as usize] =
+                Some(Box::new(MatMessage { pattern, attributes }));
+            for id in referenced {
+                if let Some(ordinal) = self.index.get(&id) {
+                    pending.push(*ordinal);
+                }
+            }
+        }
+    }
+}
+
+/// What the formatter reads messages from: the host's owned map (the
+/// raw-pattern entry points) or the bundle's lazy index view.
+#[derive(Clone, Copy)]
+enum MessagesView<'a> {
+    Owned(&'a HashMap<String, Message>),
+    Indexed {
+        index: &'a Indexed,
+        cache: &'a [Option<Box<MatMessage>>],
+    },
+}
+
+impl<'a> MessagesView<'a> {
+    fn by_ordinal(&self, ordinal: u32) -> Option<&'a MatMessage> {
+        match self {
+            MessagesView::Indexed { cache, .. } => {
+                cache.get(ordinal as usize).and_then(|slot| slot.as_deref())
+            }
+            MessagesView::Owned(_) => None,
+        }
+    }
+
+    fn pattern(&self, id: &str) -> Option<&'a [Element]> {
+        match self {
+            MessagesView::Owned(map) => map.get(id).and_then(|m| m.pattern.as_deref()),
+            MessagesView::Indexed { index, cache } => {
+                let ordinal = *index.index.get(id)?;
+                cache[ordinal as usize]
+                    .as_deref()
+                    .and_then(|m| m.pattern.as_deref())
+            }
+        }
+    }
+
+    fn attribute(&self, id: &str, attr: &str) -> Option<&'a [Element]> {
+        match self {
+            MessagesView::Owned(map) => map
+                .get(id)
+                .and_then(|m| m.attributes.get(attr))
+                .map(Vec::as_slice),
+            MessagesView::Indexed { index, cache } => {
+                let ordinal = *index.index.get(id)?;
+                cache[ordinal as usize]
+                    .as_deref()
+                    .and_then(|m| m.attributes.get(attr))
+                    .map(Vec::as_slice)
+            }
+        }
+    }
+}
+
+/// The reference ids a span pattern names (rhoella-rs#103's closure
+/// walk): message and term references, attribute references and the
+/// expressions nested in call arguments and select arms.
+fn collect_span_references(text: &str, pattern: &SpanPattern, refs: &mut Vec<String>) {
+    for element in &pattern.elements {
+        collect_span_element_references(text, pattern.base, element, refs);
+    }
+}
+
+fn collect_span_element_references(text: &str, base: u32, element: &SpanElement, refs: &mut Vec<String>) {
+    let slice = |range: (u32, u32)| {
+        &text[base as usize + range.0 as usize..base as usize + range.1 as usize]
+    };
+    let walk_args = |args: &SpanCallArgs, refs: &mut Vec<String>| {
+        for (_, _, element) in &args.named {
+            collect_span_element_references(text, base, element, refs);
+        }
+        for element in &args.positional {
+            collect_span_element_references(text, base, element, refs);
+        }
+    };
+    match element {
+        SpanElement::MessageRef(a, b) | SpanElement::MessageAttr(a, b, _, _) => {
+            refs.push(slice((*a, *b)).to_string());
+        }
+        SpanElement::TermRef { id, args } => {
+            refs.push(slice(*id).to_string());
+            if let Some(args) = args {
+                walk_args(args, refs);
+            }
+        }
+        SpanElement::TermAttr { id, args, .. } => {
+            refs.push(slice(*id).to_string());
+            if let Some(args) = args {
+                walk_args(args, refs);
+            }
+        }
+        SpanElement::FuncRef { args, .. } => walk_args(args, refs),
+        SpanElement::Select {
+            selector, variants, ..
+        } => {
+            collect_span_element_references(text, base, selector, refs);
+            for (_, arm) in variants {
+                for element in arm {
+                    collect_span_element_references(text, base, element, refs);
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// The bundle's storage. Resources arrive as parsed messages and index
+/// nothing at parse time — the id-keyed index builds on first use, and
+/// message materialization is lazy per format call (rhoella-rs#103).
 #[derive(Debug, Clone)]
 enum Store {
     Linear(Vec<Resource>),
-    Indexed(HashMap<String, Message>),
+    Indexed(Box<Indexed>),
 }
 
 impl Default for Store {
@@ -438,13 +616,19 @@ impl Bundle {
         if id.starts_with('-') {
             return false;
         }
-        match self.indexed().get(id) {
-            None => false,
-            Some(message) => {
-                message.pattern.as_ref().is_some_and(|p| !p.is_empty())
-                    || message.attributes.values().any(|p| !p.is_empty())
-            }
-        }
+        let store = self.indexed();
+        let Some(ordinal) = store.index.get(id).copied() else {
+            return false;
+        };
+        let (_, message) = store.span(ordinal);
+        message
+            .value
+            .as_ref()
+            .is_some_and(|pattern| !pattern.elements.is_empty())
+            || message
+                .attrs
+                .iter()
+                .any(|(_, pattern)| !pattern.elements.is_empty())
     }
 
     /// Sets whether placeables carry the U+2068/U+2069 isolation marks
@@ -611,11 +795,12 @@ pub fn number_function(
         .unwrap_or(1)
         .max(0) as usize;
     int_str = format!("{int_str:0>width$}", width = min_int);
-    let grouping = named
+    // The reference compares with Ruby casecmp (ASCII): grouped unless
+    // useGrouping reads "false" in ASCII case.
+    let grouping_off = named
         .get("useGrouping")
-        .map(|value| value.to_lowercase())
-        .unwrap_or_default();
-    if grouping != "false" {
+        .is_some_and(|value| value.eq_ignore_ascii_case("false"));
+    if !grouping_off {
         int_str = group_digits(&int_str, width, &group, min_group_digits);
     }
     Ok(format!(
@@ -2928,10 +3113,15 @@ impl Bundle {
             let mut errors = self.errors.borrow_mut();
             parse_resource(source, &mut errors)
         };
-        if let Store::Indexed(index) = &mut *self.store.borrow_mut() {
-            for message in &resource.messages {
+        if let Store::Indexed(indexed) = &mut *self.store.borrow_mut() {
+            let resource_ordinal = indexed.resources.len() as u32;
+            let mut materialized = indexed.materialized.borrow_mut();
+            for (message_index, message) in resource.messages.iter().enumerate() {
                 let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
-                match index.entry(id.to_string()) {
+                let ordinal = indexed.ordinals.len() as u32;
+                indexed.ordinals.push((resource_ordinal, message_index as u32));
+                materialized.push(None);
+                match indexed.index.entry(id.to_string()) {
                     std::collections::hash_map::Entry::Occupied(_) => {
                         self.errors
                             .borrow_mut()
@@ -2940,31 +3130,32 @@ impl Bundle {
                             )));
                     }
                     std::collections::hash_map::Entry::Vacant(slot) => {
-                        slot.insert(materialize_message(&resource.text, message));
+                        slot.insert(ordinal);
                     }
                 }
             }
+            indexed.resources.push(resource);
         }
         Ok(self)
     }
 
-    /// The id-keyed index, built from the linear store on first use:
-    /// span messages materialize into the owned `Message` tree here.
-    /// The fold applies the Overriding ruling — the first definition
-    /// wins and a duplicate id records an error (resources fold in
-    /// insertion order, so the winner is the same one `add_resource`
-    /// would have kept).
-    fn indexed(&self) -> std::cell::Ref<'_, HashMap<String, Message>> {
+    /// The id-keyed index, built from the linear store on first use. The
+    /// fold indexes every message id (first definition wins; a duplicate
+    /// id records an error) and materializes nothing — a format call
+    /// materializes the reference closure it touches (rhoella-rs#103).
+    fn indexed(&self) -> std::cell::Ref<'_, Indexed> {
         {
             let mut store = self.store.borrow_mut();
             if let Store::Linear(resources) = &mut *store {
                 let count: usize = resources.iter().map(|r| r.messages.len()).sum();
                 let mut index = HashMap::with_capacity(count);
+                let mut ordinals: Vec<(u32, u32)> = Vec::with_capacity(count);
                 let mut errors = self.errors.borrow_mut();
-                for resource in resources.drain(..) {
-                    let Resource { text, messages } = resource;
-                    for message in &messages {
-                        let id = &text[message.id.0 as usize..message.id.1 as usize];
+                for (resource_index, resource) in resources.iter().enumerate() {
+                    for (message_index, message) in resource.messages.iter().enumerate() {
+                        let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
+                        let ordinal = ordinals.len() as u32;
+                        ordinals.push((resource_index as u32, message_index as u32));
                         match index.entry(id.to_string()) {
                             std::collections::hash_map::Entry::Occupied(_) => {
                                 errors.push(BundleError::overriding(format!(
@@ -2972,16 +3163,23 @@ impl Bundle {
                                 )));
                             }
                             std::collections::hash_map::Entry::Vacant(slot) => {
-                                slot.insert(materialize_message(&text, message));
+                                slot.insert(ordinal);
                             }
                         }
                     }
                 }
-                *store = Store::Indexed(index);
+                let cache: Vec<Option<Box<MatMessage>>> =
+                    std::iter::repeat_with(|| None).take(ordinals.len()).collect();
+                *store = Store::Indexed(Box::new(Indexed {
+                    resources: std::mem::take(resources),
+                    index,
+                    ordinals,
+                    materialized: std::cell::RefCell::new(cache),
+                }));
             }
         }
         std::cell::Ref::map(self.store.borrow(), |store| match store {
-            Store::Indexed(index) => index,
+            Store::Indexed(indexed) => &**indexed,
             Store::Linear(_) => unreachable!("indexed above"),
         })
     }
@@ -2992,10 +3190,33 @@ impl Bundle {
         vars: &HashMap<String, String>,
         attribute: Option<&str>,
     ) -> Result<Option<String>, FluentError> {
+        self.format_with_vars(id, VarSource::Map(vars), attribute)
+    }
+
+    /// Formats with borrowed string arguments — `args` is a list of
+    /// `(name, value)` pairs scanned linearly, so the common all-string
+    /// host case allocates nothing for its arguments (rhoella-rs#103;
+    /// the fluent-rs FluentArgs shape). The same semantics as
+    /// `format(id, &HashMap<String, String>, attribute)`.
+    pub fn format_with_args(
+        &self,
+        id: &str,
+        args: &[(&str, &str)],
+        attribute: Option<&str>,
+    ) -> Result<Option<String>, FluentError> {
+        self.format_with_vars(id, VarSource::Slice(args), attribute)
+    }
+
+    fn format_with_vars(
+        &self,
+        id: &str,
+        vars: VarSource<'_>,
+        attribute: Option<&str>,
+    ) -> Result<Option<String>, FluentError> {
         // Catalog patterns are short; 32 bytes absorbs most outputs
         // without the growth ladder (8 -> 16 -> 32 -> 64).
         let mut out = String::with_capacity(32);
-        match self.format_into(id, vars, attribute, &mut out)? {
+        match self.format_vars_into(id, vars, attribute, &mut out)? {
             Some(_) => Ok(Some(out)),
             None => Ok(None),
         }
@@ -3013,15 +3234,45 @@ impl Bundle {
         attribute: Option<&str>,
         out: &mut String,
     ) -> Result<Option<usize>, FluentError> {
+        self.format_vars_into(id, VarSource::Map(vars), attribute, out)
+    }
+
+    /// The `format_into` companion of `format_with_args` (rhoella-rs#103).
+    pub fn format_into_with_args(
+        &self,
+        id: &str,
+        args: &[(&str, &str)],
+        attribute: Option<&str>,
+        out: &mut String,
+    ) -> Result<Option<usize>, FluentError> {
+        self.format_vars_into(id, VarSource::Slice(args), attribute, out)
+    }
+
+    fn format_vars_into(
+        &self,
+        id: &str,
+        vars: VarSource<'_>,
+        attribute: Option<&str>,
+        out: &mut String,
+    ) -> Result<Option<usize>, FluentError> {
         let before = out.len();
-        let messages = self.indexed();
-        let message = messages
+        let store = self.indexed();
+        let ordinal = store
+            .index
             .get(id)
+            .copied()
             .ok_or_else(|| FluentError::Resolution(format!("unknown message {id:?}")))?;
+        store.ensure_materialized(ordinal);
+        let cache = store.materialized.borrow();
+        let messages = MessagesView::Indexed {
+            index: &store,
+            cache: &cache,
+        };
+        let message = messages.by_ordinal(ordinal).expect("materialized above");
         let pattern = match attribute {
-            None => message.pattern.as_ref(),
+            None => message.pattern.as_deref(),
             Some(attr) => match message.attributes.get(attr) {
-                Some(elements) => Some(elements),
+                Some(elements) => Some(elements.as_slice()),
                 None => {
                     return Err(FluentError::Resolution(format!(
                         "unknown attribute {attr:?} on {id:?}"
@@ -3052,7 +3303,7 @@ impl Bundle {
         };
         let budget = Budget::new();
         let formatter = Formatter {
-            messages: &messages,
+            messages,
             vars,
             local: Vec::new(),
             term_scope: false,
@@ -3103,8 +3354,8 @@ pub fn format_with_options(
         parse_pattern_public(bytes).map_err(|fail| FluentError::Parse(fail.render(bytes)))?;
     let budget = Budget::new();
     let formatter = Formatter {
-        messages,
-        vars,
+        messages: MessagesView::Owned(messages),
+        vars: VarSource::Map(vars),
         local: Vec::new(),
         term_scope: false,
         budget: &budget,
@@ -3193,10 +3444,33 @@ fn selector_plural_category(value: &str, locale: &str) -> Result<Option<String>,
     plural_rules::category(value, locale, "cardinal").map(Some)
 }
 
+/// The outer variable bag of a format call: the owned map (the original
+/// entry points) or a borrowed `(name, value)` slice scanned linearly —
+/// the fluent-rs FluentArgs discipline for the all-string case that
+/// hosts use most (rhoella-rs#103). A borrowed bag never allocates and
+/// its short names hash nothing.
+#[derive(Clone, Copy)]
+enum VarSource<'v> {
+    Map(&'v HashMap<String, String>),
+    Slice(&'v [(&'v str, &'v str)]),
+}
+
+impl<'v> VarSource<'v> {
+    fn get(&self, name: &str) -> Option<&'v str> {
+        match self {
+            VarSource::Map(map) => map.get(name).map(String::as_str),
+            VarSource::Slice(slice) => slice
+                .iter()
+                .find(|(key, _)| *key == name)
+                .map(|(_, value)| *value),
+        }
+    }
+}
+
 struct Formatter<'a, 'v> {
-    messages: &'a HashMap<String, Message>,
+    messages: MessagesView<'a>,
     /// The outer variable bag — ignored inside a term scope.
-    vars: &'v HashMap<String, String>,
+    vars: VarSource<'v>,
     /// Term parameter bindings in call order.
     local: Vec<(&'v str, String)>,
     /// A term scope resolves variables from `local` only: term
@@ -3230,7 +3504,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         if self.term_scope {
             return None;
         }
-        self.vars.get(name).map(String::as_str)
+        self.vars.get(name)
     }
 
     /// The source-form fallback for a reference: {id} / {id.attr}.
@@ -3346,7 +3620,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'v: 's,
     {
         self.budget.spend()?;
-        let Some(entry) = self.messages.get(id) else {
+        let Some(pattern) = self.messages.pattern(id) else {
             Self::push_missing(out, id, None);
             return Ok(());
         };
@@ -3354,10 +3628,6 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         }
-        let Some(pattern) = &entry.pattern else {
-            Self::push_missing(out, id, None);
-            return Ok(());
-        };
         scope.push((id, None));
         let resolved = self.format_pattern(pattern, scope, out);
         scope.pop();
@@ -3379,7 +3649,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'v: 's,
     {
         self.budget.spend()?;
-        let Some(entry) = self.messages.get(id) else {
+        let Some(elements) = self.messages.attribute(id, attr) else {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
@@ -3387,10 +3657,6 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
-        let Some(elements) = entry.attributes.get(attr) else {
-            Self::push_missing(out, id, Some(attr));
-            return Ok(());
-        };
         scope.push((id, Some(attr)));
         let resolved = self.format_pattern(elements, scope, out);
         scope.pop();
@@ -3413,7 +3679,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'v: 's,
     {
         self.budget.spend()?;
-        let Some(entry) = self.messages.get(id) else {
+        let Some(pattern) = self.messages.pattern(id) else {
             Self::push_missing(out, id, None);
             return Ok(());
         };
@@ -3421,10 +3687,6 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         }
-        let Some(pattern) = &entry.pattern else {
-            Self::push_missing(out, id, None);
-            return Ok(());
-        };
         let local = self.render_named_args(args, scope)?;
         scope.push((id, None));
         let transform = self.transform.clone();
@@ -3459,11 +3721,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'v: 's,
     {
         self.budget.spend()?;
-        let Some(entry) = self.messages.get(id) else {
-            Self::push_missing(out, id, Some(attr));
-            return Ok(());
-        };
-        let Some(elements) = entry.attributes.get(attr) else {
+        let Some(elements) = self.messages.attribute(id, attr) else {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         };
@@ -3613,24 +3871,16 @@ impl<'a, 'v> Formatter<'a, 'v> {
                 out.push_str(text);
                 Ok(())
             }
-            Element::MessageRef(id) => match self.messages.get(id) {
-                Some(entry) => match &entry.pattern {
-                    Some(pattern) => {
-                        scope.push((id, None));
-                        let resolved = self.format_pattern(pattern, scope, out);
-                        scope.pop();
-                        resolved
-                    }
-                    None => {
-                        Self::push_missing(out, id, None);
-                        Ok(())
-                    }
-                },
-                None => {
+            Element::MessageRef(id) => {
+                let Some(pattern) = self.messages.pattern(id) else {
                     Self::push_missing(out, id, None);
-                    Ok(())
-                }
-            },
+                    return Ok(());
+                };
+                scope.push((id, None));
+                let resolved = self.format_pattern(pattern, scope, out);
+                scope.pop();
+                resolved
+            }
             other => self.format_pattern(std::slice::from_ref(other), scope, out),
         }
     }
@@ -3648,6 +3898,7 @@ mod cldr;
 mod collation;
 
 pub use collation::{Collation, CollationOptions, CollationStrength};
+mod nfd;
 mod plural_rules;
 mod rbnf;
 mod sha256;

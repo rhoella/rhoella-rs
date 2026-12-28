@@ -22,7 +22,6 @@
 use serde::Deserialize;
 use std::cmp::Ordering;
 use std::collections::HashMap;
-use unicode_normalization::UnicodeNormalization;
 
 #[derive(Clone, Copy, Deserialize)]
 pub struct Element {
@@ -221,7 +220,11 @@ impl Collation {
     fn decompose(cp: u32) -> Vec<u32> {
         match char::from_u32(cp) {
             // surrogates have no decompositions and ccc 0
-            Some(c) => c.nfd().map(|d| d as u32).collect(),
+            Some(_) => {
+                let mut out = Vec::new();
+                crate::nfd::decompose_into(cp, &mut out);
+                out
+            }
             None => vec![cp],
         }
     }

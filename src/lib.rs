@@ -359,7 +359,10 @@ impl Indexed {
 }
 
 /// What the formatter reads messages from: the host's owned map (the
-/// raw-pattern entry points) or the bundle's lazy index view.
+/// raw-pattern entry points), the bundle's lazy index view, or the
+/// cold linear view (the first format on an unindexed bundle scans the
+/// spans — no index, no allocations for the lookup; the bundle folds
+/// to the index on the second format).
 #[derive(Clone, Copy)]
 enum MessagesView<'a> {
     Owned(&'a HashMap<String, Message>),
@@ -367,6 +370,77 @@ enum MessagesView<'a> {
         index: &'a Indexed,
         cache: &'a [Option<Box<MatMessage>>],
     },
+    Linear {
+        resources: &'a [Resource],
+        cache: &'a [(u32, u32, Box<MatMessage>)],
+    },
+}
+
+/// The first message with `id` in the linear store: (resource, message).
+/// The first definition wins, as in the index fold.
+fn linear_find(resources: &[Resource], id: &str) -> Option<(u32, u32)> {
+    for (resource_index, resource) in resources.iter().enumerate() {
+        for (message_index, message) in resource.messages.iter().enumerate() {
+            let start = message.id.0 as usize;
+            let end = message.id.1 as usize;
+            if &resource.text[start..end] == id {
+                return Some((resource_index as u32, message_index as u32));
+            }
+        }
+    }
+    None
+}
+
+/// Materializes the message at `(resource, message)` and its transitive
+/// reference closure into the call-local cache (the cold linear path).
+fn linear_materialize(
+    resources: &[Resource],
+    resource: u32,
+    message: u32,
+    cache: &mut Vec<(u32, u32, Box<MatMessage>)>,
+) {
+    let mut stack: Vec<(u32, u32)> = Vec::new();
+    let mut next = Some((resource, message));
+    while let Some((resource_index, message_index)) = next.take().or_else(|| stack.pop()) {
+        if cache
+            .iter()
+            .any(|(r, m, _)| *r == resource_index && *m == message_index)
+        {
+            continue;
+        }
+        let resource_ref = &resources[resource_index as usize];
+        let span = &resource_ref.messages[message_index as usize];
+        let text = resource_ref.text.as_str();
+        let mut referenced = Vec::new();
+        if let Some(pattern) = &span.value {
+            collect_span_references(text, pattern, &mut referenced);
+        }
+        for (_, pattern) in &span.attrs {
+            collect_span_references(text, pattern, &mut referenced);
+        }
+        let pattern = span
+            .value
+            .as_ref()
+            .map(|pattern| materialize_pattern(text, pattern));
+        let attributes = span
+            .attrs
+            .iter()
+            .map(|(name, pattern)| {
+                let slice = &text[name.0 as usize..name.1 as usize];
+                (slice.to_string(), materialize_pattern(text, pattern))
+            })
+            .collect();
+        cache.push((
+            resource_index,
+            message_index,
+            Box::new(MatMessage { pattern, attributes }),
+        ));
+        for id in referenced {
+            if let Some(position) = linear_find(resources, &id) {
+                stack.push(position);
+            }
+        }
+    }
 }
 
 impl<'a> MessagesView<'a> {
@@ -375,7 +449,7 @@ impl<'a> MessagesView<'a> {
             MessagesView::Indexed { cache, .. } => {
                 cache.get(ordinal as usize).and_then(|slot| slot.as_deref())
             }
-            MessagesView::Owned(_) => None,
+            MessagesView::Owned(_) | MessagesView::Linear { .. } => None,
         }
     }
 
@@ -387,6 +461,13 @@ impl<'a> MessagesView<'a> {
                 cache[ordinal as usize]
                     .as_deref()
                     .and_then(|m| m.pattern.as_deref())
+            }
+            MessagesView::Linear { resources, cache } => {
+                let (resource, message) = linear_find(resources, id)?;
+                cache
+                    .iter()
+                    .find(|(r, m, _)| *r == resource && *m == message)
+                    .and_then(|(_, _, mat)| mat.pattern.as_deref())
             }
         }
     }
@@ -402,6 +483,14 @@ impl<'a> MessagesView<'a> {
                 cache[ordinal as usize]
                     .as_deref()
                     .and_then(|m| m.attributes.get(attr))
+                    .map(Vec::as_slice)
+            }
+            MessagesView::Linear { resources, cache } => {
+                let (resource, message) = linear_find(resources, id)?;
+                cache
+                    .iter()
+                    .find(|(r, m, _)| *r == resource && *m == message)
+                    .and_then(|(_, _, mat)| mat.attributes.get(attr))
                     .map(Vec::as_slice)
             }
         }
@@ -505,6 +594,10 @@ impl BundleError {
 #[derive(Default, Clone)]
 pub struct Bundle {
     store: std::cell::RefCell<Store>,
+    /// Whether a format has run on the unindexed store yet: the first
+    /// format takes the linear cold path (span scan, no index), the
+    /// second folds the store to the id index (rhoella-rs#103).
+    formatted: std::cell::Cell<bool>,
     /// The bundle transform (rhoella#93): a callable applied to the
     /// pattern's TEXT at format time — never to string literals, number
     /// literals, variables, function results or variant keys.
@@ -619,19 +712,37 @@ impl Bundle {
         if id.starts_with('-') {
             return false;
         }
-        let store = self.indexed();
-        let Some(ordinal) = store.index.get(id).copied() else {
-            return false;
-        };
-        let (_, message) = store.span(ordinal);
-        message
-            .value
-            .as_ref()
-            .is_some_and(|pattern| !pattern.elements.is_empty())
-            || message
-                .attrs
-                .iter()
-                .any(|(_, pattern)| !pattern.elements.is_empty())
+        let store = self.store.borrow();
+        match &*store {
+            Store::Linear(resources) => {
+                let Some((resource, message)) = linear_find(resources, id) else {
+                    return false;
+                };
+                let message = &resources[resource as usize].messages[message as usize];
+                message
+                    .value
+                    .as_ref()
+                    .is_some_and(|pattern| !pattern.elements.is_empty())
+                    || message
+                        .attrs
+                        .iter()
+                        .any(|(_, pattern)| !pattern.elements.is_empty())
+            }
+            Store::Indexed(indexed) => {
+                let Some(ordinal) = indexed.index.get(id).copied() else {
+                    return false;
+                };
+                let (_, message) = indexed.span(ordinal);
+                message
+                    .value
+                    .as_ref()
+                    .is_some_and(|pattern| !pattern.elements.is_empty())
+                    || message
+                        .attrs
+                        .iter()
+                        .any(|(_, pattern)| !pattern.elements.is_empty())
+            }
+        }
     }
 
     /// Sets whether placeables carry the U+2068/U+2069 isolation marks
@@ -1999,7 +2110,7 @@ fn flush_run_span(
 fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<Vec<SpanElement>> {
     // Most patterns carry one or two elements; SpanElement is ~48
     // bytes, so capacity 2 halves the allocation class.
-    let mut elements: Vec<SpanElement> = Vec::with_capacity(2);
+    let mut elements: Vec<SpanElement> = Vec::new();
     let mut parts: Vec<SpanRunPart> = Vec::new();
     let mut pending: Option<SpanRunPart> = None;
     // A pending high surrogate: a literal's trailing high surrogate
@@ -3259,6 +3370,31 @@ impl Bundle {
         out: &mut String,
     ) -> Result<Option<usize>, FluentError> {
         let before = out.len();
+        if !self.formatted.replace(true) {
+            // The cold path (rhoella-rs#103): the first format on an
+            // unindexed bundle scans the spans directly — no id index,
+            // no id strings. The second format folds to the index.
+            let store = self.store.borrow();
+            if let Store::Linear(resources) = &*store {
+                let Some((resource, message_index)) = linear_find(resources, id) else {
+                    return Err(FluentError::Resolution(format!(
+                        "unknown message {id:?}"
+                    )));
+                };
+                let mut cache: Vec<(u32, u32, Box<MatMessage>)> = Vec::new();
+                linear_materialize(resources, resource, message_index, &mut cache);
+                let found = cache
+                    .iter()
+                    .find(|(r, m, _)| *r == resource && *m == message_index)
+                    .map(|(_, _, mat)| &**mat)
+                    .expect("materialized above");
+                let messages = MessagesView::Linear {
+                    resources,
+                    cache: &cache,
+                };
+                return self.format_found(id, vars, attribute, out, before, messages, found);
+            }
+        }
         let store = self.indexed();
         let ordinal = store
             .index
@@ -3272,6 +3408,19 @@ impl Bundle {
             cache: &cache,
         };
         let message = messages.by_ordinal(ordinal).expect("materialized above");
+        self.format_found(id, vars, attribute, out, before, messages, message)
+    }
+
+    fn format_found<'a>(
+        &self,
+        id: &str,
+        vars: VarSource<'_>,
+        attribute: Option<&str>,
+        out: &mut String,
+        before: usize,
+        messages: MessagesView<'a>,
+        message: &'a MatMessage,
+    ) -> Result<Option<usize>, FluentError> {
         let pattern = match attribute {
             None => message.pattern.as_deref(),
             Some(attr) => match message.attributes.get(attr) {

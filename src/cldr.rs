@@ -2566,9 +2566,37 @@ fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, Flue
     Ok(table)
 }
 
+/// Seal-check a baked artifact's raw bytes — the checksum and the
+/// declared byte size, the endian-neutral half of baked verification.
+/// A big-endian host uses this over the file bytes: the baked binary is
+/// little-endian, so it is never mapped there (the sealed JSON source
+/// serves instead), but a tampered file is still loud.
+#[cfg(not(target_arch = "wasm32"))]
+fn verify_baked_seal(bytes: &[u8], path: &str, entry: &BakedSeal) -> Result<(), FluentError> {
+    let actual = sha256_hex(bytes);
+    if actual != entry.sha256 {
+        return Err(cldr_error(format!(
+            "checksum mismatch for baked artifact {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+            entry.sha256
+        )));
+    }
+    if let Some(expected) = entry.bytes {
+        if expected != bytes.len() as u64 {
+            return Err(cldr_error(format!(
+                "byte size mismatch for baked artifact {path:?}: manifest {expected}, disk {}",
+                bytes.len()
+            )));
+        }
+    }
+    Ok(())
+}
+
 /// The baked UCA root comparator, or None when the package has no baked
 /// file (the JSON path serves). A present baked file is seal-checked —
 /// a mismatch is the sealed package being corrupt: a loud CldrError.
+/// The binary is little-endian: on a big-endian host the seal is
+/// checked over the raw bytes and None is returned, so the sealed JSON
+/// root serves (the same fallback as the wasm leg).
 #[cfg(not(target_arch = "wasm32"))]
 fn baked_collation() -> Result<Option<std::sync::Arc<crate::collation::Collation>>, FluentError> {
     let found: Option<(std::path::PathBuf, String, BakedSeal)> = {
@@ -2591,23 +2619,15 @@ fn baked_collation() -> Result<Option<std::sync::Arc<crate::collation::Collation
     if !file.exists() {
         return Ok(None);
     }
+    if !cfg!(target_endian = "little") {
+        let bytes = std::fs::read(&file)
+            .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
+        verify_baked_seal(&bytes, &path, &entry)?;
+        return Ok(None);
+    }
     let baked = crate::baked::BakedRoot::from_file(&file)
         .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
-    let actual = sha256_hex(baked.bytes());
-    if actual != entry.sha256 {
-        return Err(cldr_error(format!(
-            "checksum mismatch for baked artifact {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
-            entry.sha256
-        )));
-    }
-    if let Some(bytes) = entry.bytes {
-        if bytes != baked.bytes().len() as u64 {
-            return Err(cldr_error(format!(
-                "byte size mismatch for baked artifact {path:?}: manifest {bytes}, disk {}",
-                baked.bytes().len()
-            )));
-        }
-    }
+    verify_baked_seal(baked.bytes(), &path, &entry)?;
     Ok(Some(std::sync::Arc::new(
         crate::collation::Collation::with_baked(std::sync::Arc::new(baked), None),
     )))
@@ -3593,23 +3613,18 @@ pub fn verify() -> Result<bool, FluentError> {
             let state = state();
             resolve_dir(&state)?
         };
+        if !cfg!(target_endian = "little") {
+            // A big-endian host never maps the little-endian binary:
+            // the raw bytes are seal-checked and the JSON root serves
+            // (baked_collation returns None there).
+            let bytes = std::fs::read(dir.join(path))
+                .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
+            verify_baked_seal(&bytes, path, entry)?;
+            continue;
+        }
         let baked_root = crate::baked::BakedRoot::from_file(&dir.join(path))
             .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
-        let actual = sha256_hex(baked_root.bytes());
-        if actual != entry.sha256 {
-            return Err(cldr_error(format!(
-                "checksum mismatch for baked artifact {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
-                entry.sha256
-            )));
-        }
-        if let Some(bytes) = entry.bytes {
-            if bytes != baked_root.bytes().len() as u64 {
-                return Err(cldr_error(format!(
-                    "byte size mismatch for baked artifact {path:?}: manifest {bytes}, disk {}",
-                    baked_root.bytes().len()
-                )));
-            }
-        }
+        verify_baked_seal(baked_root.bytes(), path, entry)?;
     }
     for (path, seal) in artifacts {
         let content = {

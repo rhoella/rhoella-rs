@@ -17,7 +17,8 @@
 //! tables are binary-searched over the mapped bytes and element slices
 //! are read in place (no parse, no copy — the JSON path stays the
 //! fallback wherever the baked form is absent: in-memory text packages,
-//! the wasm leg, older packages).
+//! the wasm leg, big-endian hosts (the binary is little-endian — the
+//! seal is still checked over the raw bytes), older packages).
 use crate::collation::Element;
 use std::path::Path;
 

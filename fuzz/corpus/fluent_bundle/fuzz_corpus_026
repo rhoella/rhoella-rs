@@ -1,0 +1,6 @@
+## world 81
+broken-d = { lowercase() }
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }
+msg-a =
+    .note = only the attribute

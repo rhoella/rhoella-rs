@@ -1,0 +1,7 @@
+msg-a =
+    .hint = only the attribute
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }
+-title = 日本語 { $count }
+    .note = é
+gamma = ipsum naïve

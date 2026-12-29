@@ -1,0 +1,1 @@
+.input {$x :test:select} .match $x 1.0 {{1.0}} 1 {{1}} * {{other}}

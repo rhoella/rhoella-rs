@@ -1,0 +1,1 @@
+.local $bad = {exact} {{ {1 :number select=$bad} }}

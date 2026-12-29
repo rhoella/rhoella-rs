@@ -1,0 +1,8 @@
+msg-a = hello text { "\u2028 sep" }
+beta = fluent { 317 } world
+    .hint = text
+    .note = { $x }
+delta = iso ⁨mark⁩ text { $x }
+delta = see { alpha } and { beta.note }
+delta = 日本語 text { $count }
+delta = iso ⁨mark⁩ text { $x }

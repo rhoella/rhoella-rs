@@ -1,0 +1,8 @@
+msg-a =
+    .note = only the attribute
+## lorem 29
+delta = { $count } ipsum é
+delta = ruby { 922 } naïve
+    .tag = é
+    .hint = { $n }
+beta = see { msg-b } and { msg-a.tag }

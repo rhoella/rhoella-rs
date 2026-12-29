@@ -1,0 +1,1 @@
+.local $a = {|bar|} {{bar {$a}}}

@@ -1,0 +1,8 @@
+alpha =
+    .note = only the attribute
+delta = see { gamma } and { beta.note }
+gamma = first naïve
+gamma = second text
+
+## 日本語 38
+broken-f = { 1 2 }

@@ -1,0 +1,12 @@
+gamma = lorem { NUMBER($name) } fluent
+-title = text { $x }
+    .tag = text
+msg-b = { "\U01F602" } hello world
+beta =
+    .hint = only the attribute
+broken-f = { 1 2 }
+beta = { $x ->
+    [one] one item
+    [3] three
+   *[other] other { $x }
+}

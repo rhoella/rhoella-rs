@@ -1,0 +1,7 @@
+gamma =
+gamma = iso ⁨mark⁩ text { $count }
+gamma =
+    line one { $count }
+    line two ruby
+msg-b = world ipsum { delta.tag }
+msg-a = é 日本語

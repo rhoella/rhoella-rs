@@ -1,0 +1,1 @@
+.local $foo = {42} .input {$foo} {{_}}

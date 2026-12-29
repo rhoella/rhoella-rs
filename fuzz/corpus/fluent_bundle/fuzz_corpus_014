@@ -1,0 +1,8 @@
+alpha = see { delta } and { msg-a.tag }
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }
+broken-e = { $x.attr }
+## ruby 70
+beta =
+    .tag = only the attribute
+msg-b = see { alpha } and { msg-b.note }

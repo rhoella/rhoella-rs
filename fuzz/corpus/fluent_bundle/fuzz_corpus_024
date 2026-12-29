@@ -1,0 +1,8 @@
+gamma = first ipsum
+gamma = second é
+
+alpha = hello { -brand.hint } ipsum
+    .note = ruby
+    .tag = { $x }
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }

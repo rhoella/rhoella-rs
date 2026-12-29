@@ -1,0 +1,7 @@
+{ no id
+beta = ipsum world { UNKNOWN_FN($n) }
+-brand = text { $n }
+    .note = é
+msg-b =
+## fluent 36
+broken-d = { lowercase() }

@@ -1,0 +1,1 @@
+.local $n = {1 :number select=exact} .match $n one {{one}} 1 {{exact}} * {{other}}

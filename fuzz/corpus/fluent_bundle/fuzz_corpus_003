@@ -1,0 +1,6 @@
+## 日本語 33
+msg-a = world { -unit.note } world
+delta = see { gamma } and { gamma.tag }
+msg-a = 日本語 text { $n }
+    .hint = lorem
+    .tag = { $x }

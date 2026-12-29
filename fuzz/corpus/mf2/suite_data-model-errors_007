@@ -1,0 +1,1 @@
+.input {$bar} .local $foo = {$bar} .match $foo one {{one}} * {{other}}

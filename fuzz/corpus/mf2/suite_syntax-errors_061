@@ -1,0 +1,1 @@
+.input {$x :x} .local $y = {y :y} .match $x $y ** {{foo}}

@@ -1,0 +1,1 @@
+.local $n = {42 :currency currency=EUR} {{{$n :currency}}}

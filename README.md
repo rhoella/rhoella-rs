@@ -114,3 +114,22 @@ under a second — the one-time eager cost of `load_cldr_data`.
 The WebAssembly build (`rhoella-wasm`, wasm-bindgen) lives in the
 TypeScript runtime's repo, [rhoella-ts](https://github.com/rhoella/rhoella-ts)
 (`crates/wasm`).
+
+## Fuzzing
+
+The core's coverage-guided fuzz targets live in `fuzz/` (cargo-fuzz /
+libFuzzer): `fluent_bundle` (`Bundle::add_resource`, `format`,
+`format_with_args`, `parse`), `mf2` (`mf2_format*` / `mf2_format_parts*`
+under both bidi strategies), `cst` (`cst::parse` / `print` / the chunked
+`CstStream`) and the data-backed `collation` and `rbnf` targets. The
+seed corpora in `fuzz/corpus/<target>/` are committed and regenerated
+from the vendored fixtures with `ruby fuzz/tools/gen_seeds.rb`.
+
+```bash
+cargo +nightly fuzz run fluent_bundle          # the full local run
+cargo +nightly fuzz run mf2 -- -max_total_time=60
+```
+
+CI runs every target for a short budget over its seed corpus on each
+PR (the `fuzz` job in `ci.yml`). The `fuzz/` crate is `publish = false`
+and excluded from the published package.

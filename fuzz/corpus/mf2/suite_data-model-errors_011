@@ -1,0 +1,1 @@
+.local $foo = {:unknown} .local $foo = {42} {{_}}

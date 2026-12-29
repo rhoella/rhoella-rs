@@ -1,0 +1,1 @@
+.local $star = {star :string} .match $star |*| {{Literal star}} * {{The default}}

@@ -1,0 +1,1 @@
+.local $bar = {$none ~plural} .match {foo :string}  * {{{$bar}}}

@@ -1,0 +1,5 @@
+msg-b =
+    .tag = only the attribute
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }
+## ipsum 7

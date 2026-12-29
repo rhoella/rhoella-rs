@@ -1,0 +1,1 @@
+.local $n = {2 :number select=ordinal} .match $n one {{one}} two {{two}} few {{few}} * {{other}}

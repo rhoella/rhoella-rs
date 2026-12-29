@@ -1,0 +1,1 @@
+no-equal {|42| :number minimumFractionDigits 2}

@@ -1,8 +1,8 @@
 {
-  "cldr_release": "49.0.0",
+  "cldr_release": "49.1.0",
   "records": {
     "en-US": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "en-US",
       "default_numbering_system": "latn",
       "symbols": {
@@ -25,7 +25,7 @@
       }
     },
     "fr": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "fr",
       "default_numbering_system": "latn",
       "symbols": {
@@ -47,7 +47,7 @@
       }
     },
     "de": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "de",
       "default_numbering_system": "latn",
       "symbols": {
@@ -69,7 +69,7 @@
       }
     },
     "es": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "es",
       "default_numbering_system": "latn",
       "symbols": {
@@ -91,7 +91,7 @@
       }
     },
     "it": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "it",
       "default_numbering_system": "latn",
       "symbols": {
@@ -113,7 +113,7 @@
       }
     },
     "pt": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "pt",
       "default_numbering_system": "latn",
       "symbols": {
@@ -135,7 +135,7 @@
       }
     },
     "nl": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "nl",
       "default_numbering_system": "latn",
       "symbols": {
@@ -157,7 +157,7 @@
       }
     },
     "sv": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "sv",
       "default_numbering_system": "latn",
       "symbols": {
@@ -179,7 +179,7 @@
       }
     },
     "da": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "da",
       "default_numbering_system": "latn",
       "symbols": {
@@ -201,7 +201,7 @@
       }
     },
     "fi": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "fi",
       "default_numbering_system": "latn",
       "symbols": {
@@ -223,7 +223,7 @@
       }
     },
     "el": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "el",
       "default_numbering_system": "latn",
       "symbols": {
@@ -245,7 +245,7 @@
       }
     },
     "tr": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "tr",
       "default_numbering_system": "latn",
       "symbols": {
@@ -267,7 +267,7 @@
       }
     },
     "ja": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "ja",
       "default_numbering_system": "latn",
       "symbols": {
@@ -289,7 +289,7 @@
       }
     },
     "ko": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "ko",
       "default_numbering_system": "latn",
       "symbols": {
@@ -311,7 +311,7 @@
       }
     },
     "vi": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "vi",
       "default_numbering_system": "latn",
       "symbols": {
@@ -333,7 +333,7 @@
       }
     },
     "th": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "th",
       "default_numbering_system": "latn",
       "symbols": {
@@ -355,7 +355,7 @@
       }
     },
     "zh": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "zh",
       "default_numbering_system": "latn",
       "symbols": {
@@ -377,7 +377,7 @@
       }
     },
     "ru": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "ru",
       "default_numbering_system": "latn",
       "symbols": {
@@ -399,7 +399,7 @@
       }
     },
     "uk": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "uk",
       "default_numbering_system": "latn",
       "symbols": {
@@ -421,7 +421,7 @@
       }
     },
     "pl": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "pl",
       "default_numbering_system": "latn",
       "symbols": {
@@ -443,7 +443,7 @@
       }
     },
     "be": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "be",
       "default_numbering_system": "latn",
       "symbols": {
@@ -465,7 +465,7 @@
       }
     },
     "cs": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "cs",
       "default_numbering_system": "latn",
       "symbols": {
@@ -487,7 +487,7 @@
       }
     },
     "ar": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "ar",
       "default_numbering_system": "latn",
       "symbols": {
@@ -509,7 +509,7 @@
       }
     },
     "he": {
-      "cldr_release": "49.0.0",
+      "cldr_release": "49.1.0",
       "locale": "he",
       "default_numbering_system": "latn",
       "symbols": {

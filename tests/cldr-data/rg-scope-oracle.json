@@ -1,5 +1,5 @@
 {
-  "cldr_release": "49.0.0",
+  "cldr_release": "49.1.0",
   "rg_scope": [
     "//supplementalData/currencyData/fractions/info[@iso4217='#'][@digits='*'][@rounding='*'][@cashDigits='*'][@cashRounding='*']",
     "//supplementalData/currencyData/fractions/info[@iso4217='#'][@digits='*'][@rounding='*'][@cashRounding='*']",

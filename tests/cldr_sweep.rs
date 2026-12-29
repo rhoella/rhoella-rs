@@ -80,6 +80,9 @@ fn cldr_sweep_matches_the_ruby_reference() {
             "person_list_gender" => opt_str(cldr_data::person_list_gender(locale), surface),
             "grammatical_derivations" => cldr_data::grammatical_derivations(locale)
                 .unwrap_or_else(|e| panic!("{surface} {locale}: {e}")),
+            "number_patterns" => opt(cldr_data::number_patterns(locale), surface),
+            "subdivision_names" => opt(cldr_data::subdivision_names(locale), surface),
+            "locale_display_pattern" => opt(cldr_data::locale_display_pattern(locale), surface),
             other => panic!("unknown sweep surface {other}"),
         };
         assert_eq!(&got, want, "{surface}({locale})");

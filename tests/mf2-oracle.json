@@ -1,7 +1,7 @@
 {
   "generator": "tools/mf2_oracle.rb",
   "version": 2,
-  "cldr_release": "49.0.0",
+  "cldr_release": "49.1.0",
   "cases": [
     {
       "name": "empty",

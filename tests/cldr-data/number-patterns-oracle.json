@@ -1,0 +1,2011 @@
+{
+  "cldr_release": "49.1.0",
+  "cases": [
+    {
+      "kind": "number_patterns",
+      "locale": "en",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ja",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ja",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "約 {0}",
+          "atLeast": "{0} 以上",
+          "atMost": "{0} 以下",
+          "range": "{0}～{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "zh",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "zh",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "zh-Hant",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "zh-Hant",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fr",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fr",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "de",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "de",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "es",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ru",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ru",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ar",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ar",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{1} {0}⁠",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "+{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ko",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ko",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}~{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "it",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "it",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "pt",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "pt",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "+{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sr-Cyrl-ME",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sr-Cyrl-ME",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sr-Latn-ME",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sr-Latn-ME",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-001",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-001",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-150",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-150",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-AU",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-AU",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-CA",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-CA",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-GB",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-GB",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-IE",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-IE",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-IN",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-IN",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-NZ",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-NZ",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-SG",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-SG",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-US",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-US",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        },
+        "inherited_from": "en"
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "en-ZA",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-ZA",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "pt-PT",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "pt-PT",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "+{0}",
+          "atMost": "≤{0}",
+          "range": "{0} - {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "nl-BE",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "nl-BE",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "it-CH",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "it-CH",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fr-BE",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fr-BE",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fr-CA",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fr-CA",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fr-CH",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fr-CH",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "de-AT",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "de-AT",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "de-CH",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "de-CH",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "es-419",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es-419",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "es-AR",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es-AR",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "es-CO",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es-CO",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "es-MX",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es-MX",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "es-US",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es-US",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fil",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fil",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "af",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "af",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "az",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "az",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "be",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "be",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "bg",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "bg",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥ {0}",
+          "atMost": "≤ {0}",
+          "range": "{0} – {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "bn",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "bn",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "bo",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "bo",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "bs",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "bs",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0} – {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ca",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ca",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥ {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "cs",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "cs",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "cy",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "cy",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "da",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "da",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "el",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "el",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "eo",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "eo",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "et",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "et",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~ {0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤ {0}",
+          "range": "{0}‒{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "eu",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "eu",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fa",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fa",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "‎{0}+‎",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "fi",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fi",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "vähintään {0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ga",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ga",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "gl",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "gl",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0} {1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "gu",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "gu",
+        "scientific_pattern": "[#E0]",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "he",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "he",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "hi",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "hi",
+        "scientific_pattern": "[#E0]",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "hr",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "hr",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0} – {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "hu",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "hu",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "hy",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "hy",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "id",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "id",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "is",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "is",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ka",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ka",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "kk",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "kk",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "km",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "km",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "kn",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "kn",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "lo",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "lo",
+        "scientific_pattern": "#",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "lt",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "lt",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "lv",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "lv",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "mk",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "mk",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0} – {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "mr",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "mr",
+        "scientific_pattern": "[#E0]",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ms",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ms",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "mt",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "mt",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "my",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "my",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0} နှင့်အထက်",
+          "atMost": "≤{0}",
+          "range": "{0} - {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "nb",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "nb",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "ca. {0}",
+          "atLeast": "≥ {0}",
+          "atMost": "≤ {0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "nl",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "nl",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "pl",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "pl",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ro",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ro",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0} - {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sk",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sk",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0} – {1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sl",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sl",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~ {0}",
+          "atLeast": "≥ {0}",
+          "atMost": "≤ {0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sq",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sq",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sr",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sr",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sv",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sv",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "⩾{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "sw",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sw",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ta",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ta",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "th",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "th",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "tr",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "tr",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "uk",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "uk",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "ur",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ur",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "vi",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "vi",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "xh",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "xh",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "number_patterns",
+      "locale": "zu",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "zu",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "fr-FR",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "fr",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "es-ES",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "es",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "Más de {0}",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "de-DE",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "de",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "≈{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "pt-BR",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "pt",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "+{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "zh-Hant-TW",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "zh-Hant",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}-{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "en-GB-x",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "en-GB",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "ar-EG",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "ar",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{1} {0}⁠",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "+{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "sr-Latn-RS",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "sr",
+        "scientific_pattern": "#E0",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "≥{0}",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "hi-IN",
+      "want": {
+        "cldr_release": "49.1.0",
+        "locale": "hi",
+        "scientific_pattern": "[#E0]",
+        "rational_pattern": "{0}⁄{1}",
+        "rational_integer_pattern": "{0} {1}",
+        "rational_integer_pattern_alt": "{0}⁠{1}",
+        "rational_usage": "sometimes",
+        "misc_patterns": {
+          "approximately": "~{0}",
+          "atLeast": "{0}+",
+          "atMost": "≤{0}",
+          "range": "{0}–{1}"
+        }
+      }
+    },
+    {
+      "kind": "unknown",
+      "locale": "xx",
+      "want": null
+    },
+    {
+      "kind": "unknown",
+      "locale": "zz",
+      "want": null
+    }
+  ]
+}

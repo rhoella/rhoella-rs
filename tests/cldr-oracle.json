@@ -1,5 +1,5 @@
 {
-  "generator": "ruby reference rhoella (vendor/cldr CLDR 49.0.0); oracle for the ts/rs/py ports' CLDR surface tests; calendar section refreshed by tools/cldr_oracle_calendar_refresh.rb",
+  "generator": "ruby reference rhoella (vendor/cldr CLDR 49.1.0); oracle for the ts/rs/py ports' CLDR surface tests; calendar section refreshed by tools/cldr_oracle_calendar_refresh.rb",
   "spellout": {
     "en": {
       "ruleset": "spellout-cardinal",

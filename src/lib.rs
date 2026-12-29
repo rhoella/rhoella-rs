@@ -4178,20 +4178,21 @@ pub mod cldr_data {
         emoji_annotation, emoji_annotations, emoji_derived_annotation, emoji_derived_annotations,
         exemplar_characters, grammatical_data, grammatical_derivations, grammatical_features,
         interval_format_fallback, language_match_distance, language_matching, list, list_patterns,
-        load_cldr_data, load_cldr_data_text, locale_keywords, locale_layout, locales,
-        maximize_locale, measurement_data, metazone_name, minimize_locale, number_format,
-        number_symbols, number_symbols_for, numbering_system, numbering_systems, ordinal,
-        ordinal_decimal, other_numbering_systems, parent_locale, person_list_gender,
-        person_name_order, person_name_pattern, person_names, plural_range, plural_rules, rbnf,
-        rbnf_rulesets, relative_date, relative_time_pattern, release, rg_scope, segmentations,
-        sentence_suppressions, set_artifact_text, set_data_dir, spellout, spellout_decimal,
-        subdivision_alias, subdivision_container, subdivision_containment, subdivision_contains,
-        territory_containers, territory_containment, territory_contains, time_data,
-        time_zone_exemplar_city, time_zone_formats, time_zone_metazone, time_zone_name,
-        typographic_name, typographic_names, unit_compound_pattern, unit_gender,
-        unit_grammatical_pattern, unit_name, unit_pattern, unit_preference, unit_preferences,
-        unit_sequence, verify, week_data, windows_zone, windows_zone_name, windows_zones,
-        zone_alias, TIME_ZONE_KINDS, TIME_ZONE_WIDTHS, UNIT_PREFERENCE_CATEGORIES,
+        load_cldr_data, load_cldr_data_text, locale_display_pattern, locale_keywords, locale_layout,
+        locales, maximize_locale, measurement_data, metazone_name, minimize_locale,
+        number_format, number_patterns, number_symbols, number_symbols_for, numbering_system,
+        numbering_systems, ordinal, ordinal_decimal, other_numbering_systems, parent_locale,
+        person_list_gender, person_name_order, person_name_pattern, person_names, plural_range,
+        plural_rules, rbnf, rbnf_rulesets, relative_date, relative_time_pattern, release, rg_scope,
+        segmentations, sentence_suppressions, set_artifact_text, set_data_dir, spellout,
+        spellout_decimal, subdivision_alias, subdivision_container, subdivision_containment,
+        subdivision_contains, subdivision_name, subdivision_names, territory_containers,
+        territory_containment, territory_contains, time_data, time_zone_exemplar_city,
+        time_zone_formats, time_zone_metazone, time_zone_name, typographic_name,
+        typographic_names, unit_compound_pattern, unit_gender, unit_grammatical_pattern,
+        unit_name, unit_pattern, unit_preference, unit_preferences, unit_sequence, verify,
+        week_data, windows_zone, windows_zone_name, windows_zones, zone_alias, TIME_ZONE_KINDS,
+        TIME_ZONE_WIDTHS, UNIT_PREFERENCE_CATEGORIES,
     };
 }
 
@@ -4321,6 +4322,34 @@ pub fn number_symbols(locale: &str) -> Result<Option<serde_json::Value>, FluentE
 /// locales the package lacks; CldrError when no package is installed.
 pub fn number_format(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::number_format(locale)
+}
+
+/// The remaining number config for a locale (rhoella/rhoella#436): the
+/// scientific format pattern, the rational (fraction) patterns and the
+/// misc patterns (approximately / atLeast / atMost / range). `None` for
+/// locales the package lacks.
+pub fn number_patterns(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::number_patterns(locale)
+}
+
+/// The locale display pattern for a locale (rhoella/rhoella#437):
+/// locale_pattern, locale_separator and locale_key_type_pattern. `None`
+/// for locales the package lacks.
+pub fn locale_display_pattern(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::locale_display_pattern(locale)
+}
+
+/// The subdivision display-name record for a locale (rhoella/rhoella#435):
+/// names (code → display name), locale and inherited_from. `None` for a
+/// locale the package carries none for.
+pub fn subdivision_names(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::subdivision_names(locale)
+}
+
+/// One subdivision display name (rhoella/rhoella#435). `None` for an
+/// unknown code or locale.
+pub fn subdivision_name(code: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    cldr::subdivision_name(code, locale)
 }
 
 /// The CLDR plural category for a number in a locale (delegates to

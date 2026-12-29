@@ -1,11 +1,11 @@
 {
-  "cldr_release": "49.0.0",
+  "cldr_release": "49.1.0",
   "cases": [
     {
       "kind": "measurement_data",
       "locale": "en",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en",
         "region": "US",
         "measurement_system": "US",
@@ -17,7 +17,7 @@
       "kind": "measurement_data",
       "locale": "ja",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ja",
         "region": "JP",
         "measurement_system": "metric",
@@ -29,7 +29,7 @@
       "kind": "measurement_data",
       "locale": "zh",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "zh",
         "region": "CN",
         "measurement_system": "metric",
@@ -41,7 +41,7 @@
       "kind": "measurement_data",
       "locale": "zh-Hant",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "zh-Hant",
         "region": "TW",
         "measurement_system": "metric",
@@ -53,7 +53,7 @@
       "kind": "measurement_data",
       "locale": "fr",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fr",
         "region": "FR",
         "measurement_system": "metric",
@@ -65,7 +65,7 @@
       "kind": "measurement_data",
       "locale": "de",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "de",
         "region": "DE",
         "measurement_system": "metric",
@@ -77,7 +77,7 @@
       "kind": "measurement_data",
       "locale": "es",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es",
         "region": "ES",
         "measurement_system": "metric",
@@ -89,7 +89,7 @@
       "kind": "measurement_data",
       "locale": "ru",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ru",
         "region": "RU",
         "measurement_system": "metric",
@@ -101,7 +101,7 @@
       "kind": "measurement_data",
       "locale": "ar",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ar",
         "region": "EG",
         "measurement_system": "metric",
@@ -113,7 +113,7 @@
       "kind": "measurement_data",
       "locale": "ko",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ko",
         "region": "KR",
         "measurement_system": "metric",
@@ -125,7 +125,7 @@
       "kind": "measurement_data",
       "locale": "it",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "it",
         "region": "IT",
         "measurement_system": "metric",
@@ -137,7 +137,7 @@
       "kind": "measurement_data",
       "locale": "pt",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "pt",
         "region": "BR",
         "measurement_system": "metric",
@@ -149,7 +149,7 @@
       "kind": "measurement_data",
       "locale": "sr-Cyrl-ME",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sr-Cyrl-ME",
         "region": "ME",
         "measurement_system": "metric",
@@ -161,7 +161,7 @@
       "kind": "measurement_data",
       "locale": "sr-Latn-ME",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sr-Latn-ME",
         "region": "ME",
         "measurement_system": "metric",
@@ -173,7 +173,7 @@
       "kind": "measurement_data",
       "locale": "en-001",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-001",
         "region": "001",
         "measurement_system": "metric",
@@ -185,7 +185,7 @@
       "kind": "measurement_data",
       "locale": "en-150",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-150",
         "region": "150",
         "measurement_system": "metric",
@@ -197,7 +197,7 @@
       "kind": "measurement_data",
       "locale": "en-AU",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-AU",
         "region": "AU",
         "measurement_system": "metric",
@@ -209,7 +209,7 @@
       "kind": "measurement_data",
       "locale": "en-CA",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-CA",
         "region": "CA",
         "measurement_system": "metric",
@@ -221,7 +221,7 @@
       "kind": "measurement_data",
       "locale": "en-GB",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-GB",
         "region": "GB",
         "measurement_system": "UK",
@@ -233,7 +233,7 @@
       "kind": "measurement_data",
       "locale": "en-IE",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-IE",
         "region": "IE",
         "measurement_system": "metric",
@@ -245,7 +245,7 @@
       "kind": "measurement_data",
       "locale": "en-IN",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-IN",
         "region": "IN",
         "measurement_system": "metric",
@@ -257,7 +257,7 @@
       "kind": "measurement_data",
       "locale": "en-NZ",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-NZ",
         "region": "NZ",
         "measurement_system": "metric",
@@ -269,7 +269,7 @@
       "kind": "measurement_data",
       "locale": "en-SG",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-SG",
         "region": "SG",
         "measurement_system": "metric",
@@ -281,7 +281,7 @@
       "kind": "measurement_data",
       "locale": "en-US",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-US",
         "region": "US",
         "measurement_system": "US",
@@ -293,7 +293,7 @@
       "kind": "measurement_data",
       "locale": "en-ZA",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-ZA",
         "region": "ZA",
         "measurement_system": "metric",
@@ -305,7 +305,7 @@
       "kind": "measurement_data",
       "locale": "pt-PT",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "pt-PT",
         "region": "PT",
         "measurement_system": "metric",
@@ -317,7 +317,7 @@
       "kind": "measurement_data",
       "locale": "nl-BE",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "nl-BE",
         "region": "BE",
         "measurement_system": "metric",
@@ -329,7 +329,7 @@
       "kind": "measurement_data",
       "locale": "it-CH",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "it-CH",
         "region": "CH",
         "measurement_system": "metric",
@@ -341,7 +341,7 @@
       "kind": "measurement_data",
       "locale": "fr-BE",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fr-BE",
         "region": "BE",
         "measurement_system": "metric",
@@ -353,7 +353,7 @@
       "kind": "measurement_data",
       "locale": "fr-CA",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fr-CA",
         "region": "CA",
         "measurement_system": "metric",
@@ -365,7 +365,7 @@
       "kind": "measurement_data",
       "locale": "fr-CH",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fr-CH",
         "region": "CH",
         "measurement_system": "metric",
@@ -377,7 +377,7 @@
       "kind": "measurement_data",
       "locale": "de-AT",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "de-AT",
         "region": "AT",
         "measurement_system": "metric",
@@ -389,7 +389,7 @@
       "kind": "measurement_data",
       "locale": "de-CH",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "de-CH",
         "region": "CH",
         "measurement_system": "metric",
@@ -401,7 +401,7 @@
       "kind": "measurement_data",
       "locale": "es-419",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es-419",
         "region": "419",
         "measurement_system": "metric",
@@ -413,7 +413,7 @@
       "kind": "measurement_data",
       "locale": "es-AR",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es-AR",
         "region": "AR",
         "measurement_system": "metric",
@@ -425,7 +425,7 @@
       "kind": "measurement_data",
       "locale": "es-CO",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es-CO",
         "region": "CO",
         "measurement_system": "metric",
@@ -437,7 +437,7 @@
       "kind": "measurement_data",
       "locale": "es-MX",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es-MX",
         "region": "MX",
         "measurement_system": "metric",
@@ -449,7 +449,7 @@
       "kind": "measurement_data",
       "locale": "es-US",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es-US",
         "region": "US",
         "measurement_system": "US",
@@ -461,7 +461,7 @@
       "kind": "measurement_data",
       "locale": "fil",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fil",
         "region": "PH",
         "measurement_system": "metric",
@@ -473,7 +473,7 @@
       "kind": "measurement_data",
       "locale": "af",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "af",
         "region": "ZA",
         "measurement_system": "metric",
@@ -485,7 +485,7 @@
       "kind": "measurement_data",
       "locale": "az",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "az",
         "region": "AZ",
         "measurement_system": "metric",
@@ -497,7 +497,7 @@
       "kind": "measurement_data",
       "locale": "be",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "be",
         "region": "BY",
         "measurement_system": "metric",
@@ -509,7 +509,7 @@
       "kind": "measurement_data",
       "locale": "bg",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "bg",
         "region": "BG",
         "measurement_system": "metric",
@@ -521,7 +521,7 @@
       "kind": "measurement_data",
       "locale": "bn",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "bn",
         "region": "BD",
         "measurement_system": "metric",
@@ -533,7 +533,7 @@
       "kind": "measurement_data",
       "locale": "bo",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "bo",
         "region": "CN",
         "measurement_system": "metric",
@@ -545,7 +545,7 @@
       "kind": "measurement_data",
       "locale": "bs",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "bs",
         "region": "BA",
         "measurement_system": "metric",
@@ -557,7 +557,7 @@
       "kind": "measurement_data",
       "locale": "ca",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ca",
         "region": "ES",
         "measurement_system": "metric",
@@ -569,7 +569,7 @@
       "kind": "measurement_data",
       "locale": "cs",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "cs",
         "region": "CZ",
         "measurement_system": "metric",
@@ -581,7 +581,7 @@
       "kind": "measurement_data",
       "locale": "cy",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "cy",
         "region": "GB",
         "measurement_system": "UK",
@@ -593,7 +593,7 @@
       "kind": "measurement_data",
       "locale": "da",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "da",
         "region": "DK",
         "measurement_system": "metric",
@@ -605,7 +605,7 @@
       "kind": "measurement_data",
       "locale": "el",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "el",
         "region": "GR",
         "measurement_system": "metric",
@@ -617,7 +617,7 @@
       "kind": "measurement_data",
       "locale": "eo",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "eo",
         "region": "001",
         "measurement_system": "metric",
@@ -629,7 +629,7 @@
       "kind": "measurement_data",
       "locale": "et",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "et",
         "region": "EE",
         "measurement_system": "metric",
@@ -641,7 +641,7 @@
       "kind": "measurement_data",
       "locale": "eu",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "eu",
         "region": "ES",
         "measurement_system": "metric",
@@ -653,7 +653,7 @@
       "kind": "measurement_data",
       "locale": "fa",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fa",
         "region": "IR",
         "measurement_system": "metric",
@@ -665,7 +665,7 @@
       "kind": "measurement_data",
       "locale": "fi",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fi",
         "region": "FI",
         "measurement_system": "metric",
@@ -677,7 +677,7 @@
       "kind": "measurement_data",
       "locale": "ga",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ga",
         "region": "IE",
         "measurement_system": "metric",
@@ -689,7 +689,7 @@
       "kind": "measurement_data",
       "locale": "gl",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "gl",
         "region": "ES",
         "measurement_system": "metric",
@@ -701,7 +701,7 @@
       "kind": "measurement_data",
       "locale": "gu",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "gu",
         "region": "IN",
         "measurement_system": "metric",
@@ -713,7 +713,7 @@
       "kind": "measurement_data",
       "locale": "he",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "he",
         "region": "IL",
         "measurement_system": "metric",
@@ -725,7 +725,7 @@
       "kind": "measurement_data",
       "locale": "hi",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "hi",
         "region": "IN",
         "measurement_system": "metric",
@@ -737,7 +737,7 @@
       "kind": "measurement_data",
       "locale": "hr",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "hr",
         "region": "HR",
         "measurement_system": "metric",
@@ -749,7 +749,7 @@
       "kind": "measurement_data",
       "locale": "hu",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "hu",
         "region": "HU",
         "measurement_system": "metric",
@@ -761,7 +761,7 @@
       "kind": "measurement_data",
       "locale": "hy",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "hy",
         "region": "AM",
         "measurement_system": "metric",
@@ -773,7 +773,7 @@
       "kind": "measurement_data",
       "locale": "id",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "id",
         "region": "ID",
         "measurement_system": "metric",
@@ -785,7 +785,7 @@
       "kind": "measurement_data",
       "locale": "is",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "is",
         "region": "IS",
         "measurement_system": "metric",
@@ -797,7 +797,7 @@
       "kind": "measurement_data",
       "locale": "ka",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ka",
         "region": "GE",
         "measurement_system": "metric",
@@ -809,7 +809,7 @@
       "kind": "measurement_data",
       "locale": "kk",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "kk",
         "region": "KZ",
         "measurement_system": "metric",
@@ -821,7 +821,7 @@
       "kind": "measurement_data",
       "locale": "km",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "km",
         "region": "KH",
         "measurement_system": "metric",
@@ -833,7 +833,7 @@
       "kind": "measurement_data",
       "locale": "kn",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "kn",
         "region": "IN",
         "measurement_system": "metric",
@@ -845,7 +845,7 @@
       "kind": "measurement_data",
       "locale": "lo",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "lo",
         "region": "LA",
         "measurement_system": "metric",
@@ -857,7 +857,7 @@
       "kind": "measurement_data",
       "locale": "lt",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "lt",
         "region": "LT",
         "measurement_system": "metric",
@@ -869,7 +869,7 @@
       "kind": "measurement_data",
       "locale": "lv",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "lv",
         "region": "LV",
         "measurement_system": "metric",
@@ -881,7 +881,7 @@
       "kind": "measurement_data",
       "locale": "mk",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "mk",
         "region": "MK",
         "measurement_system": "metric",
@@ -893,7 +893,7 @@
       "kind": "measurement_data",
       "locale": "mr",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "mr",
         "region": "IN",
         "measurement_system": "metric",
@@ -905,7 +905,7 @@
       "kind": "measurement_data",
       "locale": "ms",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ms",
         "region": "MY",
         "measurement_system": "metric",
@@ -917,7 +917,7 @@
       "kind": "measurement_data",
       "locale": "mt",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "mt",
         "region": "MT",
         "measurement_system": "metric",
@@ -929,7 +929,7 @@
       "kind": "measurement_data",
       "locale": "my",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "my",
         "region": "MM",
         "measurement_system": "UK",
@@ -941,7 +941,7 @@
       "kind": "measurement_data",
       "locale": "nb",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "nb",
         "region": "NO",
         "measurement_system": "metric",
@@ -953,7 +953,7 @@
       "kind": "measurement_data",
       "locale": "nl",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "nl",
         "region": "NL",
         "measurement_system": "metric",
@@ -965,7 +965,7 @@
       "kind": "measurement_data",
       "locale": "pl",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "pl",
         "region": "PL",
         "measurement_system": "metric",
@@ -977,7 +977,7 @@
       "kind": "measurement_data",
       "locale": "ro",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ro",
         "region": "RO",
         "measurement_system": "metric",
@@ -989,7 +989,7 @@
       "kind": "measurement_data",
       "locale": "sk",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sk",
         "region": "SK",
         "measurement_system": "metric",
@@ -1001,7 +1001,7 @@
       "kind": "measurement_data",
       "locale": "sl",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sl",
         "region": "SI",
         "measurement_system": "metric",
@@ -1013,7 +1013,7 @@
       "kind": "measurement_data",
       "locale": "sq",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sq",
         "region": "AL",
         "measurement_system": "metric",
@@ -1025,7 +1025,7 @@
       "kind": "measurement_data",
       "locale": "sr",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sr",
         "region": "RS",
         "measurement_system": "metric",
@@ -1037,7 +1037,7 @@
       "kind": "measurement_data",
       "locale": "sv",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sv",
         "region": "SE",
         "measurement_system": "metric",
@@ -1049,7 +1049,7 @@
       "kind": "measurement_data",
       "locale": "sw",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sw",
         "region": "TZ",
         "measurement_system": "metric",
@@ -1061,7 +1061,7 @@
       "kind": "measurement_data",
       "locale": "ta",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ta",
         "region": "IN",
         "measurement_system": "metric",
@@ -1073,7 +1073,7 @@
       "kind": "measurement_data",
       "locale": "th",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "th",
         "region": "TH",
         "measurement_system": "metric",
@@ -1085,7 +1085,7 @@
       "kind": "measurement_data",
       "locale": "tr",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "tr",
         "region": "TR",
         "measurement_system": "metric",
@@ -1097,7 +1097,7 @@
       "kind": "measurement_data",
       "locale": "uk",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "uk",
         "region": "UA",
         "measurement_system": "metric",
@@ -1109,7 +1109,7 @@
       "kind": "measurement_data",
       "locale": "ur",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "ur",
         "region": "PK",
         "measurement_system": "metric",
@@ -1121,7 +1121,7 @@
       "kind": "measurement_data",
       "locale": "vi",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "vi",
         "region": "VN",
         "measurement_system": "metric",
@@ -1133,7 +1133,7 @@
       "kind": "measurement_data",
       "locale": "xh",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "xh",
         "region": "ZA",
         "measurement_system": "metric",
@@ -1145,7 +1145,7 @@
       "kind": "measurement_data",
       "locale": "zu",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "zu",
         "region": "ZA",
         "measurement_system": "metric",
@@ -1157,7 +1157,7 @@
       "kind": "ladder",
       "locale": "fr-FR",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "fr",
         "region": "FR",
         "measurement_system": "metric",
@@ -1169,7 +1169,7 @@
       "kind": "ladder",
       "locale": "es-ES",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "es",
         "region": "ES",
         "measurement_system": "metric",
@@ -1181,7 +1181,7 @@
       "kind": "ladder",
       "locale": "de-DE",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "de",
         "region": "DE",
         "measurement_system": "metric",
@@ -1193,7 +1193,7 @@
       "kind": "ladder",
       "locale": "pt-BR",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "pt",
         "region": "BR",
         "measurement_system": "metric",
@@ -1205,7 +1205,7 @@
       "kind": "ladder",
       "locale": "zh-Hant-TW",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "zh-Hant",
         "region": "TW",
         "measurement_system": "metric",
@@ -1217,7 +1217,7 @@
       "kind": "ladder",
       "locale": "en-GB-x",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "en-GB",
         "region": "GB",
         "measurement_system": "UK",
@@ -1229,7 +1229,7 @@
       "kind": "ladder",
       "locale": "sr-Latn-RS",
       "want": {
-        "cldr_release": "49.0.0",
+        "cldr_release": "49.1.0",
         "locale": "sr",
         "region": "RS",
         "measurement_system": "metric",

@@ -121,3 +121,29 @@ fn a_clean_resource_records_nothing() {
     bundle.add_resource("foo = Foo").expect("parses");
     assert!(bundle.errors().is_empty());
 }
+
+#[test]
+fn the_catalog_listing_is_first_seen_first_definition_wins() {
+    let mut bundle = Bundle::new();
+    bundle
+        .add_resource("foo = Foo\n    .zeta = Z\n    .alpha = A\n-term = Term\n")
+        .expect("parses");
+    bundle
+        .add_resource("bar = Bar\nfoo = Again\n")
+        .expect("parses");
+    let expected_ids = vec!["foo".to_string(), "-term".to_string(), "bar".to_string()];
+    let expected_attrs = vec!["alpha".to_string(), "zeta".to_string()];
+    assert_eq!(bundle.message_ids(), expected_ids);
+    assert_eq!(bundle.message_attributes("foo"), expected_attrs);
+    assert!(bundle.message_attributes("-term").is_empty());
+    assert!(bundle.message_attributes("missing").is_empty());
+
+    // The lazy fold to the id index (first format) lists the same.
+    let _ = bundle
+        .format("foo", &HashMap::new(), None)
+        .expect("formats");
+    assert_eq!(bundle.message_ids(), expected_ids);
+    assert_eq!(bundle.message_attributes("foo"), expected_attrs);
+    assert!(bundle.message_attributes("-term").is_empty());
+    assert!(bundle.message_attributes("missing").is_empty());
+}

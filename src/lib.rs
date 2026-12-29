@@ -1811,33 +1811,34 @@ fn scan_number_open(raw: &[u8], start: usize) -> Option<(String, usize)> {
     scan_number_body(raw, start)
 }
 
+/// The number literal is scanned before its text is built: a `-` that
+/// starts a term reference is not a number and must not allocate
+/// (rhoella-rs#113).
 fn scan_number_body(raw: &[u8], start: usize) -> Option<(String, usize)> {
     let mut i = start;
-    let mut text = String::new();
     if i < raw.len() && raw[i] == b'-' {
-        text.push('-');
         i += 1;
     }
     let digits_start = i;
     while i < raw.len() && raw[i].is_ascii_digit() {
-        text.push(raw[i] as char);
         i += 1;
     }
     if i == digits_start {
         return None;
     }
+    let mut end = i;
     if i < raw.len() && raw[i] == b'.' {
         let mut j = i + 1;
         while j < raw.len() && raw[j].is_ascii_digit() {
             j += 1;
         }
         if j > i + 1 {
-            text.push('.');
-            text.push_str(&String::from_utf8_lossy(&raw[i + 1..j]));
-            i = j;
+            end = j;
         }
     }
-    Some((text, i - start))
+    let mut text = String::with_capacity(end - start);
+    text.push_str(std::str::from_utf8(&raw[start..end]).expect("number literals are ASCII"));
+    Some((text, end - start))
 }
 
 /// String literals decode as UTF-16 code units — Fluent semantics: a
@@ -2082,7 +2083,9 @@ fn push_decoded_str(
 
 /// Ends the run: settle the carry, commit the trailing part, and
 /// emit one element — a bare span, a decoded String, or the mixed
-/// parts in order.
+/// parts in order. A run of one part — the common case — emits straight
+/// from `pending` without touching the `parts` buffer (the allocation
+/// diet, rhoella-rs#113).
 fn flush_run_span(
     pending: &mut Option<SpanRunPart>,
     parts: &mut Vec<SpanRunPart>,
@@ -2090,11 +2093,19 @@ fn flush_run_span(
     elements: &mut Vec<SpanElement>,
 ) {
     settle_carry(pending, parts, carry);
+    if parts.is_empty() {
+        match pending.take() {
+            None => {}
+            Some(SpanRunPart::Span(a, b)) => elements.push(SpanElement::Text(a, b)),
+            Some(SpanRunPart::Decoded(text)) => elements.push(SpanElement::TextDecoded(text)),
+            Some(SpanRunPart::Literal(text)) => elements.push(SpanElement::TextLiteral(text)),
+        }
+        return;
+    }
     if let Some(done) = pending.take() {
         parts.push(done);
     }
     match parts.len() {
-        0 => {}
         1 => match parts.pop().expect("one part checked above") {
             SpanRunPart::Span(a, b) => elements.push(SpanElement::Text(a, b)),
             SpanRunPart::Decoded(text) => elements.push(SpanElement::TextDecoded(text)),

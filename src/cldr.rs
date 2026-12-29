@@ -223,6 +223,52 @@ fn load_artifact(path: &str) -> Result<Value, FluentError> {
     Ok(ensure_artifact(&mut state, path)?.clone())
 }
 
+/// Reads one artifact's text from the active source (the in-memory
+/// text, or the directory) and checks it against the manifest seal.
+fn read_artifact_text(state: &mut State, path: &str, seal: &Seal) -> Result<String, FluentError> {
+    let content = if let Some(text) = state.data.artifact_texts.get(path) {
+        text.clone()
+    } else if state.data.manifest_text.is_some() {
+        return Err(cldr_error(format!(
+            "artifact {path:?} was not supplied — register its text with set_artifact_text (the in-memory package has no directory)"
+        )));
+    } else {
+        let dir = resolve_dir(state)?;
+        std::fs::read_to_string(dir.join(path)).map_err(|error| {
+            cldr_error(format!(
+                "cannot read artifact {path:?} from {dir:?}: {error}"
+            ))
+        })?
+    };
+    let actual = sha256_hex(content.as_bytes());
+    if actual != seal.sha256 {
+        return Err(cldr_error(format!(
+            "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
+            seal.sha256
+        )));
+    }
+    Ok(content)
+}
+
+/// Reads and seal-verifies one artifact's text without caching its
+/// parsed Value: for callers that deserialize straight into their own
+/// type (the collation tailorings — their Value tree was the largest
+/// resident block after the root; rhoella-rs#111).
+fn load_artifact_text(path: &str) -> Result<String, FluentError> {
+    let mut state = state();
+    let seal: Seal = {
+        let manifest = manifest(&mut state)?;
+        manifest
+            .artifacts
+            .get(path)
+            .ok_or_else(|| {
+                cldr_error(format!("artifact {path:?} is not in the package manifest"))
+            })?
+            .clone()
+    };
+    read_artifact_text(&mut state, path, &seal)
+}
+
 /// Ensure an artifact is loaded (cached, seal-verified) and return a
 /// borrow of the cached value under the caller's state lock — for
 /// callers that extract one record out of a large artifact without
@@ -239,27 +285,7 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
                 })?
                 .clone()
         };
-        let content = if let Some(text) = state.data.artifact_texts.get(path) {
-            text.clone()
-        } else if state.data.manifest_text.is_some() {
-            return Err(cldr_error(format!(
-                "artifact {path:?} was not supplied — register its text with set_artifact_text (the in-memory package has no directory)"
-            )));
-        } else {
-            let dir = resolve_dir(state)?;
-            std::fs::read_to_string(dir.join(path)).map_err(|error| {
-                cldr_error(format!(
-                    "cannot read artifact {path:?} from {dir:?}: {error}"
-                ))
-            })?
-        };
-        let actual = sha256_hex(content.as_bytes());
-        if actual != entry.sha256 {
-            return Err(cldr_error(format!(
-                "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
-                entry.sha256
-            )));
-        }
+        let content = read_artifact_text(state, path, &entry)?;
         let parsed: Value = serde_json::from_str(&content)
             .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
         state.data.artifacts.insert(path.to_string(), parsed);
@@ -2480,7 +2506,7 @@ fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, Flue
     // The baked root (collation/root.bin, rhoella#398) when the package
     // carries one; the JSON path otherwise (and on the wasm leg).
     #[cfg(not(target_arch = "wasm32"))]
-    if let Some(table) = baked_collation(None)? {
+    if let Some(table) = baked_collation()? {
         state().context.collation = Some(table.clone());
         return Ok(table);
     }
@@ -2496,9 +2522,7 @@ fn collation_table() -> Result<std::sync::Arc<crate::collation::Collation>, Flue
 /// file (the JSON path serves). A present baked file is seal-checked —
 /// a mismatch is the sealed package being corrupt: a loud CldrError.
 #[cfg(not(target_arch = "wasm32"))]
-fn baked_collation(
-    tailoring: Option<crate::collation::TailoringData>,
-) -> Result<Option<std::sync::Arc<crate::collation::Collation>>, FluentError> {
+fn baked_collation() -> Result<Option<std::sync::Arc<crate::collation::Collation>>, FluentError> {
     let found: Option<(std::path::PathBuf, String, BakedSeal)> = {
         let mut state = state();
         if state.data.data_dir.is_none() {
@@ -2537,7 +2561,7 @@ fn baked_collation(
         }
     }
     Ok(Some(std::sync::Arc::new(
-        crate::collation::Collation::with_baked(baked, tailoring),
+        crate::collation::Collation::with_baked(std::sync::Arc::new(baked), None),
     )))
 }
 
@@ -2625,7 +2649,7 @@ pub fn collation_compare_cps(
 /// The comparator for a locale (rhoella#38): the root table plus the
 /// locale's baked tailoring, resolved through the subtag ladder
 /// (fallback = root). Loud only when a baked tailoring is corrupt (the
-/// seal check in `load_artifact`).
+/// seal check on the artifact text).
 fn collation_for(
     locale: Option<&str>,
 ) -> Result<std::sync::Arc<crate::collation::Collation>, FluentError> {
@@ -2646,14 +2670,22 @@ fn collation_for(
     let table = if key == "root" {
         root
     } else {
-        let value = load_artifact(&format!("collation/{key}.json"))?;
-        let tailoring: crate::collation::TailoringData = serde_json::from_value(value)
-            .map_err(|error| cldr_error(format!("malformed collation/{key}.json: {error}")))?;
+        let artifact = format!("collation/{key}.json");
+        // The tailoring artifact is deserialized straight from its
+        // sealed text (no Value cache) and a baked comparator shares
+        // the root's mmap: the built comparator keeps only the delta
+        // tables (rhoella-rs#111).
+        let text = load_artifact_text(&artifact)?;
+        let parse_tailoring = |text: &str| -> Result<crate::collation::TailoringData, FluentError> {
+            serde_json::from_str(text)
+                .map_err(|error| cldr_error(format!("malformed {artifact}: {error}")))
+        };
         #[cfg(not(target_arch = "wasm32"))]
-        let baked = baked_collation(Some(tailoring.clone()))?;
-        #[cfg(not(target_arch = "wasm32"))]
-        if let Some(table) = baked {
-            table
+        if let Some(baked_root) = root.baked_root() {
+            std::sync::Arc::new(crate::collation::Collation::with_baked(
+                baked_root,
+                Some(parse_tailoring(&text)?),
+            ))
         } else {
             let root_data = serde_json::from_value::<crate::collation::RootData>(load_artifact(
                 "collation/root.json",
@@ -2661,7 +2693,7 @@ fn collation_for(
             .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
             std::sync::Arc::new(crate::collation::Collation::with_tailoring(
                 root_data,
-                Some(tailoring),
+                Some(parse_tailoring(&text)?),
             ))
         }
         #[cfg(target_arch = "wasm32")]
@@ -2672,7 +2704,7 @@ fn collation_for(
             .map_err(|error| cldr_error(format!("malformed collation/root.json: {error}")))?;
             std::sync::Arc::new(crate::collation::Collation::with_tailoring(
                 root_data,
-                Some(tailoring),
+                Some(parse_tailoring(&text)?),
             ))
         }
     };
@@ -3466,13 +3498,22 @@ pub fn code_pattern(kind: &str, locale: &str) -> Result<Option<String>, FluentEr
 }
 
 /// Verify every artifact in the seal (CI gate — no network, no
-/// re-bake; also exercised on every load).
+/// re-bake; also exercised on every load). Each artifact is read from
+/// the source (the in-memory text, or the directory), seal-checked and
+/// parsed into a temporary value that is dropped: verification never
+/// fills the parsed cache, so a host that only verifies at start-up
+/// keeps its resident set to the artifacts it actually reads
+/// (rhoella-rs#112).
 pub fn verify() -> Result<bool, FluentError> {
-    let (paths, baked): (Vec<String>, Vec<(String, BakedSeal)>) = {
+    let (artifacts, baked): (Vec<(String, Seal)>, Vec<(String, BakedSeal)>) = {
         let mut state = state();
         let manifest = manifest(&mut state)?;
         (
-            manifest.artifacts.keys().cloned().collect(),
+            manifest
+                .artifacts
+                .iter()
+                .map(|(path, seal)| (path.clone(), seal.clone()))
+                .collect(),
             manifest
                 .baked
                 .iter()
@@ -3508,42 +3549,15 @@ pub fn verify() -> Result<bool, FluentError> {
             }
         }
     }
-    for path in paths {
-        // The JSON source of a baked artifact is verified by seal and
-        // well-formedness but kept out of the parsed cache: the baked
-        // form serves every read (its Value tree was the largest
-        // resident block of the package).
-        #[cfg(not(target_arch = "wasm32"))]
-        if baked.iter().any(|(_, entry)| entry.source == path) {
-            let (dir, seal) = {
-                let mut state = state();
-                let seal = manifest(&mut state)?
-                    .artifacts
-                    .get(&path)
-                    .cloned()
-                    .ok_or_else(|| {
-                        cldr_error(format!("artifact {path:?} is not in the package manifest"))
-                    })?;
-                (resolve_dir(&state)?, seal)
-            };
-            let bytes = std::fs::read(dir.join(&path)).map_err(|error| {
-                cldr_error(format!(
-                    "cannot read artifact {path:?} from {dir:?}: {error}"
-                ))
-            })?;
-            let actual = sha256_hex(&bytes);
-            if actual != seal.sha256 {
-                return Err(cldr_error(format!(
-                    "checksum mismatch for {path:?}: expected {}, got {actual} — the sealed package was modified; restore it from the rhoella-cldr release",
-                    seal.sha256
-                )));
-            }
-            serde_json::from_slice::<Value>(&bytes).map_err(|error| {
-                cldr_error(format!("malformed artifact {path:?}: {error}"))
-            })?;
-            continue;
-        }
-        load_artifact(&path)?;
+    for (path, seal) in artifacts {
+        let content = {
+            let mut state = state();
+            read_artifact_text(&mut state, &path, &seal)?
+        };
+        // The parse is the check (a malformed artifact must fail); the
+        // parsed tree is dropped instead of entering the cache.
+        serde_json::from_str::<Value>(&content)
+            .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
     }
     Ok(true)
 }
@@ -3691,6 +3705,27 @@ mod global_state_tests {
         // Re-attaching rebuilds both layers from scratch.
         load_cldr_data(fixture_dir()).expect("fixture package reloads");
         assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
+        set_data_dir(None);
+    }
+
+    #[test]
+    fn verify_never_fills_the_parsed_cache() {
+        let _serial = lock();
+        load_cldr_data(fixture_dir()).expect("fixture package loads");
+        assert!(
+            state().data.artifacts.is_empty(),
+            "verify() parses-and-drops: nothing enters the artifact cache"
+        );
+        // The first read loads and caches only the artifact it needs.
+        assert_eq!(
+            crate::plural_rules::category("1", "en", "cardinal").expect("plural"),
+            "one"
+        );
+        {
+            let guard = state();
+            assert_eq!(guard.data.artifacts.len(), 1, "only the plural table is cached");
+            assert!(guard.data.artifacts.contains_key("plural-rules.json"));
+        }
         set_data_dir(None);
     }
 

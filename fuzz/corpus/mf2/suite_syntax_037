@@ -1,0 +1,1 @@
+.local $a={a :f}.local $b={b :f}.match $a $b a b {{}}* *{{}}

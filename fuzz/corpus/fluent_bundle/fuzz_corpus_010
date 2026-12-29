@@ -1,0 +1,6 @@
+msg-b = first hello
+msg-b = second ipsum
+
+delta =
+    line one { $name }
+    line two ruby

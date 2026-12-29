@@ -1,0 +1,1 @@
+.local $n = {1 :number} .match $n 1 {{num}} one {{word}} * {{other}}

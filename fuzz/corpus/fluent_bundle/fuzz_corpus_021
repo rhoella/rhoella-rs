@@ -1,0 +1,9 @@
+alpha = hello 😀 { $count }
+gamma = see { msg-b } and { msg-b.note }
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }
+beta = { $count ->
+    [one] one item
+    [3] three
+   *[other] other { $count }
+}

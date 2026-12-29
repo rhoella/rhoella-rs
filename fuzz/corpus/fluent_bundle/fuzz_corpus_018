@@ -1,0 +1,12 @@
+gamma =
+delta =
+    line one { $n }
+    line two ruby
+beta =
+## world 7
+delta = combining é text { $x }
+msg-b = { $name ->
+    [one] one item
+    [3] three
+   *[other] other { $name }
+}

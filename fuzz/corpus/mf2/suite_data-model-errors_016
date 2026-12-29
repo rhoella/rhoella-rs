@@ -1,0 +1,1 @@
+.local $foo = {42 :func opt=$foo} {{_}}

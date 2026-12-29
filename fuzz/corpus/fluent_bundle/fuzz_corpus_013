@@ -1,0 +1,9 @@
+msg-b = see { msg-b } and { msg-b.hint }
+msg-a = é ruby
+    .tag = lorem
+    .hint = { $n }
+msg-a = first é
+msg-a = second world
+
+## lorem 70
+msg-a = hello 😀 { $name }

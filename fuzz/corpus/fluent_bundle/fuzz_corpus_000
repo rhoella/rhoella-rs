@@ -1,0 +1,5 @@
+-unit = world { $name }
+    .tag = text
+beta = hello text { UNKNOWN_FN($name) }
+    .tag = é
+    .tag = { $n }

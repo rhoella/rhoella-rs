@@ -1,0 +1,1 @@
+.input {$n :percent} .match $n one {{one}} * {{other}}

@@ -1,0 +1,1 @@
+.local $d = {|2006-01-02| :date length=long} {{{$d :datetime dateLength=short timePrecision=hour}}}

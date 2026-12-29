@@ -1,0 +1,6 @@
+gamma = { -brand } naïve naïve
+    .hint = fluent
+    .hint = { $x }
+msg-b =
+    .hint = only the attribute
+alpha = iso ⁨mark⁩ text { $n }

@@ -1,0 +1,8 @@
+broken-d = { lowercase() }
+] stray
+alpha = first fluent
+alpha = second world
+
+msg-a = iso ⁨mark⁩ text { $n }
+-brand = lorem { $name }
+    .note = hello

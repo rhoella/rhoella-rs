@@ -1,0 +1,18 @@
+beta = { $count ->
+    [one] one item
+    [3] three
+   *[other] other { $count }
+}
+gamma = { $name ->
+    [one] one item
+    [3] three
+   *[other] other { $name }
+}
+msg-a =
+    line one { $name }
+
+    line two 日本語
+alpha =
+    line one { $name }
+
+    line two text

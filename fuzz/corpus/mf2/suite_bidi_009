@@ -1,0 +1,4 @@
+.local $x = {1 :number}
+.match $x
+1 {{one}}
+؜ * {{other}}

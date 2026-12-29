@@ -1,0 +1,1 @@
+.input {$n :integer} .match $n 1 {{exact}} one {{one}} * {{other}}

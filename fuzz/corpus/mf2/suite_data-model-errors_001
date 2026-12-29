@@ -1,0 +1,1 @@
+.input {$foo :x} .input {$bar :x} .match $foo $bar * {{foo}}

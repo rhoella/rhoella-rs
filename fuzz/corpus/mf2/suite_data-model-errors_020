@@ -1,0 +1,1 @@
+.input {$var :string} .match $var * {{The first default}} * {{The second default}}

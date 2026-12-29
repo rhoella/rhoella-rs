@@ -1,0 +1,11 @@
+msg-a =
+alpha = { 782 } hello 日本語
+    .tag = hello
+    .tag = { $x }
+msg-a =
+    line one { $count }
+
+    line two é
+broken-c = { "bad \q escape" }
+msg-b = { 929 } text 日本語
+## ipsum 46

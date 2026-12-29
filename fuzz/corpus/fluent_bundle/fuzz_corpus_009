@@ -1,0 +1,5 @@
+cyc-a = point to { cyc-b }
+cyc-b = back to { cyc-a }
+beta = first world
+beta = second naïve
+

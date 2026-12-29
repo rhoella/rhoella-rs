@@ -1,0 +1,951 @@
+{
+  "cldr_release": "49.1.0",
+  "cases": [
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ja",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}、{1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "zh",
+      "want": {
+        "locale_pattern": "{0}（{1}）",
+        "locale_separator": "{0}，{1}",
+        "locale_key_type_pattern": "{0}：{1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "zh-Hant",
+      "want": {
+        "locale_pattern": "{0}（{1}）",
+        "locale_separator": "{0}，{1}",
+        "locale_key_type_pattern": "{0}：{1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fr",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0} : {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "de",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "es",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ru",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ar",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}، {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ko",
+      "want": {
+        "locale_pattern": "{0}({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "it",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "pt",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sr-Cyrl-ME",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sr-Latn-ME",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-001",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-150",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-AU",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-CA",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-GB",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-IE",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-IN",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-NZ",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-SG",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-US",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "en-ZA",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "pt-PT",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "nl-BE",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "it-CH",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fr-BE",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0} : {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fr-CA",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0} : {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fr-CH",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0} : {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "de-AT",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "de-CH",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "es-419",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "es-AR",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "es-CO",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "es-MX",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "es-US",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fil",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "af",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "az",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "be",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "bg",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "bn",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "bo",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "bs",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ca",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "cs",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "cy",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "da",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "el",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "eo",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "et",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "eu",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fa",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}، {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "fi",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ga",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "gl",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "gu",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "he",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}:‏ {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "hi",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "hr",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "hu",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "hy",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}՝ {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "id",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "is",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ka",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "kk",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "km",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}៖ {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "kn",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "lo",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "lt",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "lv",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "mk",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "mr",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ms",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "mt",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "my",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}/ {1}",
+        "locale_key_type_pattern": "{0}- {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "nb",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "nl",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "pl",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ro",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sk",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sl",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sq",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sr",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sv",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "sw",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ta",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "th",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "tr",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "uk",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "ur",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}،{1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "vi",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "xh",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "locale_display_pattern",
+      "locale": "zu",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "fr-FR",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0} : {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "es-ES",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "de-DE",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "pt-BR",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "zh-Hant-TW",
+      "want": {
+        "locale_pattern": "{0}（{1}）",
+        "locale_separator": "{0}，{1}",
+        "locale_key_type_pattern": "{0}：{1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "en-GB-x",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "ar-EG",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}، {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "ladder",
+      "locale": "sr-Latn-RS",
+      "want": {
+        "locale_pattern": "{0} ({1})",
+        "locale_separator": "{0}, {1}",
+        "locale_key_type_pattern": "{0}: {1}"
+      }
+    },
+    {
+      "kind": "unknown",
+      "locale": "xx",
+      "want": null
+    },
+    {
+      "kind": "unknown",
+      "locale": "zz",
+      "want": null
+    }
+  ]
+}

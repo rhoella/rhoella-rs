@@ -1091,6 +1091,37 @@ pub fn subdivision_containment() -> Result<Value, FluentError> {
         .unwrap_or_else(|| Value::Object(serde_json::Map::new())))
 }
 
+/// The subdivision display-name record for a locale (rhoella/rhoella#435):
+/// the CLDR cldr-subdivisions-full table through the subtag ladder — the
+/// record carries names (code → display name: "gbeng" → "England"), locale
+/// and inherited_from. English carries the full table; the other locales
+/// the localized entries they define. None for a locale the package
+/// carries none for.
+pub fn subdivision_names(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("subdivision-names.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("subdivision-names.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
+}
+
+/// One subdivision display name (rhoella/rhoella#435): "gbeng" → "England"
+/// in a locale. None for an unknown code or locale.
+pub fn subdivision_name(code: &str, locale: &str) -> Result<Option<String>, FluentError> {
+    let Some(record) = subdivision_names(locale)? else {
+        return Ok(None);
+    };
+    Ok(record
+        .get("names")
+        .and_then(|names| names.get(code))
+        .and_then(Value::as_str)
+        .map(str::to_string))
+}
+
 /// The character fallback record for a code point (rhoella/rhoella#230):
 /// the ordered substitute strings for a U+XXXX code point — U+00AD ->
 /// ["-"]; U+2015 -> ["—", "-"]; U+00A9 -> ["(C)"]. None for an unknown
@@ -2269,6 +2300,23 @@ fn grouping_sizes(pattern: &str) -> Value {
         _ => None,
     };
     serde_json::json!({ "primary": runs.last().copied(), "secondary": secondary })
+}
+
+/// The remaining number config for a locale (rhoella/rhoella#436): the
+/// scientific format pattern, the rational (fraction) patterns and the
+/// misc patterns (approximately / atLeast / atMost / range) — beside the
+/// decimal/percent/currency patterns of `number_symbols`. None for
+/// locales the package lacks.
+pub fn number_patterns(locale: &str) -> Result<Option<Value>, FluentError> {
+    let artifact = load_artifact("number-patterns.json")?;
+    let table = artifact
+        .get("locales")
+        .and_then(Value::as_object)
+        .expect("number-patterns.json carries locales");
+    let keys: Vec<String> = table.keys().cloned().collect();
+    Ok(resolve(locale, &keys)
+        .and_then(|key| table.get(&key))
+        .cloned())
 }
 
 fn list_locale_keys() -> Result<Vec<String>, FluentError> {
@@ -3495,6 +3543,20 @@ pub fn code_pattern(kind: &str, locale: &str) -> Result<Option<String>, FluentEr
         .and_then(|patterns| patterns.get(kind))
         .and_then(|pattern| pattern.as_str())
         .map(str::to_string))
+}
+
+/// The locale display pattern for a locale (rhoella/rhoella#437): the
+/// three CLDR patterns a host composes localized names with —
+/// locale_pattern ("{0} ({1})"), locale_separator ("{0}, {1}") and
+/// locale_key_type_pattern ("{0}: {1}"). None for locales the package
+/// lacks.
+pub fn locale_display_pattern(locale: &str) -> Result<Option<Value>, FluentError> {
+    let keys = artifact_locale_keys("display-names")?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let artifact = load_artifact(&format!("display-names/{key}.json"))?;
+    Ok(artifact.get("locale_display_pattern").cloned())
 }
 
 /// Verify every artifact in the seal (CI gate — no network, no

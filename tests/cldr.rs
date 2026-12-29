@@ -65,7 +65,7 @@ fn present_state() {
     rhoella::load_cldr_data(Path::new(&format!("{ROOT}/{FIXTURES}")))
         .expect("the sealed fixtures verify");
 
-    assert_eq!(rhoella::cldr_data::release().expect("release"), "49.0.0");
+    assert_eq!(rhoella::cldr_data::release().expect("release"), "49.1.0");
     let locales = rhoella::cldr_data::locales().expect("locales");
     assert_eq!(locales.len(), 96);
     assert!(locales.contains(&"en".to_string()));
@@ -119,7 +119,7 @@ fn present_state() {
     assert_eq!(
         en_format,
         serde_json::json!({
-            "cldr_release": "49.0.0",
+            "cldr_release": "49.1.0",
             "locale": "en",
             "default_numbering_system": "latn",
             "symbols": {

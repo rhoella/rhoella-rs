@@ -1,5 +1,5 @@
 {
-  "cldr_release": "49.0.0",
+  "cldr_release": "49.1.0",
   "artifacts": {
     "en.json": {
       "sha256": "6dda76c29f8bcd282a6eeec9d960bb8edde7f8a67a32f8766754b7b973e17d18",
@@ -22,7 +22,7 @@
       "bytes": 1725
     },
     "de.json": {
-      "sha256": "5868a73c3347664d4a571025843afc8b03dfba93ae1ef51fb298c761bec02a31",
+      "sha256": "83b780e2e5dd9de60669399fe5e959c928e8efd0242a3fa89ae266b0c56aa9de",
       "bytes": 1568
     },
     "es.json": {
@@ -46,7 +46,7 @@
       "bytes": 1441
     },
     "pt.json": {
-      "sha256": "be4186cb29df3f804012cd0d355829bb6afc80e22cf05cd7480c807d383c89de",
+      "sha256": "e380714c81204e830399e52e2527e8d76d557cca49de5a614358ee887fb668c2",
       "bytes": 1654
     },
     "sr-Cyrl-ME.json": {
@@ -126,11 +126,11 @@
       "bytes": 1756
     },
     "de-AT.json": {
-      "sha256": "7223c729887e4f248570bd21967c781c544aaae802c5bbb646bf35f743f8c81f",
+      "sha256": "0165f7dcb815d2ea167f45fc080a7e7f65b5a6eb8363f28a8ee17766df3c061e",
       "bytes": 1574
     },
     "de-CH.json": {
-      "sha256": "9c6ee848b85829160aefc3e0bb880bf3a62e86f4c9a11445777ffbf9ebb9c37f",
+      "sha256": "f34277e7820f403d41493f5d3005d8ebf9110a13e11ed2c75758112d2007ac06",
       "bytes": 1577
     },
     "es-419.json": {

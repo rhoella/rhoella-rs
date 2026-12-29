@@ -1,9 +1,9 @@
 {
-  "cldr_release": "49.0.0",
+  "cldr_release": "49.1.0",
   "uca_version": "16.0.0",
   "artifacts": {
     "root.json": {
-      "sha256": "064acfad0bd3da49a9c2fbfd2def65bd4223b08e0835b01356aff7fcb476d951",
+      "sha256": "0f0d45bed4715563331801d27cf9f4dbafc53d9a7874857fdbee0e42e844bddd",
       "bytes": 2331620
     },
     "ja.json": {

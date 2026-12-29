@@ -18,7 +18,11 @@ fn bench_verify(c: &mut Criterion) {
     setup();
     let mut group = c.benchmark_group("cldr/verify");
     group.sample_size(10);
-    group.bench_function("seal-all-artifacts", |b| {
+    // verify() parses-and-drops (rhoella-rs#112): every call reads and
+    // re-parses every artifact, so this is the full sealing pass — the
+    // old id measured the cached fast path and has no comparable
+    // baseline.
+    group.bench_function("seal-all-artifacts-fresh", |b| {
         b.iter(|| cldr_data::verify().expect("verifies"))
     });
     group.finish();

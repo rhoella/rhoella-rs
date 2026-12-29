@@ -72,6 +72,16 @@ verification over the fixture tree and the per-surface lookups). The
 main and fails a benchmark that regresses past +25% against it
 (`critcmp`).
 
+The head-to-head comparison against fluent-rs 0.17 (`benches/head2head.rs`,
+`benches/cold.rs`) is the source of the numbers published on the site's
+benchmarks page (rhoella.github.io): the bench gate records them on its
+runner (absolute times swing ±30–50%, the ratios hold), and a local host
+refreshes them through `tools/bench_refresh.rb` — it refuses unless the
+1-minute load average is under half the core count, runs
+`cargo bench --bench head2head --bench cold`, and prints the finished
+`BENCHMARKS` block for `rhoella.github.io/src/lib/benchmarks.ts`
+(rhoella-rs#114).
+
 The cross-engine comparison (same 16.4 KB junk corpus, same catalog,
 best of 3) lives in the rhoella gem's `bench/README.md`: rhoella-rs
 parses in ~98 µs — about 1.5× fluent-rs 0.16's 64 µs. The residual is

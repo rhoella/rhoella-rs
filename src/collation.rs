@@ -41,7 +41,7 @@ enum RootWeights {
         single: HashMap<u32, Vec<Element>>,
     },
     #[cfg(not(target_arch = "wasm32"))]
-    Baked(crate::baked::BakedRoot),
+    Baked(std::sync::Arc<crate::baked::BakedRoot>),
 }
 
 impl RootWeights {
@@ -187,7 +187,12 @@ pub struct TailoringData {
 struct Seven(pub [u32; 7]);
 
 struct Tailoring {
-    weights: HashMap<String, Vec<Seven>>,
+    /// The tailoring's own single-code-point weight deltas (keyed by cp);
+    /// every other cp resolves through the root at emit time.
+    singles: HashMap<u32, Vec<Seven>>,
+    /// The tailoring's own contraction weight deltas (keyed by hex
+    /// spelling); every other key resolves through the root.
+    multi: HashMap<String, Vec<Seven>>,
     prefixes: HashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>>,
     reorder_map: Vec<(u32, u32, i64)>,
     backwards_secondary: bool,
@@ -222,6 +227,17 @@ impl Collation {
             RootWeights::Owned { .. } => false,
             #[cfg(not(target_arch = "wasm32"))]
             RootWeights::Baked(_) => true,
+        }
+    }
+
+    /// The shared baked root table, when this comparator serves one: a
+    /// tailored comparator builds on the root comparator's mmap instead
+    /// of mapping and hashing the file again (rhoella-rs#111).
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn baked_root(&self) -> Option<std::sync::Arc<crate::baked::BakedRoot>> {
+        match &self.root {
+            RootWeights::Baked(baked) => Some(baked.clone()),
+            RootWeights::Owned { .. } => None,
         }
     }
 
@@ -262,9 +278,14 @@ impl Collation {
     }
 
     /// The comparator over the baked root (collation/root.bin): every
-    /// weight lookup reads the mmap'd tables by reference.
+    /// weight lookup reads the mmap'd tables by reference. The root
+    /// comparator's mapping is shared (an `Arc`), so a tailored
+    /// comparator built on it maps and hashes nothing again.
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn with_baked(baked: crate::baked::BakedRoot, tailoring: Option<TailoringData>) -> Self {
+    pub fn with_baked(
+        baked: std::sync::Arc<crate::baked::BakedRoot>,
+        tailoring: Option<TailoringData>,
+    ) -> Self {
         let mut candidates: Vec<(Vec<u32>, String)> = Vec::with_capacity(baked.multi_count());
         for index in 0..baked.multi_count() {
             let seq = baked.multi_sequence(index);
@@ -291,7 +312,7 @@ impl Collation {
         assigned_ranges: Vec<(u32, u32)>,
         tailoring: Option<TailoringData>,
     ) -> Self {
-        let tailoring = tailoring.map(|t| build_tailoring(&root, &t));
+        let tailoring = tailoring.map(|t| build_tailoring(&t, &candidates));
         let suppress = tailoring.as_ref().map(|t| t.suppress.clone());
         let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
         for (seq, key) in candidates {
@@ -608,41 +629,24 @@ fn hex_seq(key: &str) -> Vec<u32> {
         .collect()
 }
 
-fn build_tailoring(root_weights: &RootWeights, data: &TailoringData) -> Tailoring {
-    let mut weights: HashMap<String, Vec<Seven>> = HashMap::new();
-    {
-        let mut insert = |key: String, els: &[Element]| {
-            weights.insert(
-                key,
-                els.iter()
-                    .map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v]))
-                    .collect(),
-            );
-        };
-        match root_weights {
-            RootWeights::Owned { weights: root, .. } => {
-                for (key, els) in root {
-                    insert(key.clone(), els);
-                }
-            }
-            #[cfg(not(target_arch = "wasm32"))]
-            RootWeights::Baked(baked) => {
-                for index in 0..baked.single_count() {
-                    insert(format!("{:x}", baked.single_key(index)), baked.single_elements(index));
-                }
-                for index in 0..baked.multi_count() {
-                    insert(hex_key(baked.multi_sequence(index)), baked.multi_elements(index));
-                }
-            }
-        }
-    }
+/// Builds the tailoring's delta tables. The root weights stay where they
+/// are (the owned maps or the baked mmap) — only the tailoring's own
+/// overrides are kept here, and every other key resolves through the
+/// root at emit time (rhoella-rs#111: copying the root into a seven-field
+/// map cost ~24 MB per tailored comparator).
+fn build_tailoring(data: &TailoringData, root_candidates: &[(Vec<u32>, String)]) -> Tailoring {
+    let mut singles: HashMap<u32, Vec<Seven>> = HashMap::new();
+    let mut multi: HashMap<String, Vec<Seven>> = HashMap::new();
     for (key, els) in &data.weights {
-        weights.insert(
-            key.clone(),
-            els.iter()
-                .map(|el| Seven([el[0], el[1], el[2], el[3], el[4], el[5], el[6]]))
-                .collect(),
-        );
+        let seven: Vec<Seven> = els
+            .iter()
+            .map(|el| Seven([el[0], el[1], el[2], el[3], el[4], el[5], el[6]]))
+            .collect();
+        if key.contains(' ') {
+            multi.insert(key.clone(), seven);
+        } else if let Ok(cp) = u32::from_str_radix(key, 16) {
+            singles.insert(cp, seven);
+        }
     }
 
     let suppress: std::collections::HashSet<u32> = data
@@ -651,17 +655,27 @@ fn build_tailoring(root_weights: &RootWeights, data: &TailoringData) -> Tailorin
         .filter_map(|h| u32::from_str_radix(h, 16).ok())
         .collect();
 
+    // Contraction candidates: the root's multi keys (the candidates the
+    // Collation already carries) plus the tailoring's own multi deltas,
+    // deduplicated by key (a tailoring override of a root contraction).
     let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
-    for (key, _) in &weights {
-        if !key.contains(' ') {
+    for (seq, key) in root_candidates {
+        if seq.iter().any(|cp| suppress.contains(cp)) {
             continue;
         }
-        let seq = hex_seq(key);
+        sequences
+            .entry(seq[0])
+            .or_default()
+            .push((seq.clone(), key.clone()));
+    }
+    for (key, seq) in multi.keys().map(|key| (key, hex_seq(key))) {
         if seq.iter().any(|cp| suppress.contains(cp)) {
             continue;
         }
         let bucket = sequences.entry(seq[0]).or_default();
-        bucket.push((seq, key.clone()));
+        if !bucket.iter().any(|(_, existing)| existing == key) {
+            bucket.push((seq, key.clone()));
+        }
     }
     for bucket in sequences.values_mut() {
         bucket.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
@@ -685,7 +699,8 @@ fn build_tailoring(root_weights: &RootWeights, data: &TailoringData) -> Tailorin
     }
 
     Tailoring {
-        weights,
+        singles,
+        multi,
         prefixes,
         reorder_map: data
             .reorder_map
@@ -818,15 +833,28 @@ impl Collation {
     }
 
     fn emit_own_seven(&self, els: &mut Vec<Seven>, tailoring: &Tailoring, cp: u32) {
-        match tailoring.weights.get(&format!("{cp:x}")) {
-            Some(entry) => els.extend(entry.iter().copied()),
-            None => els.extend(self.implicit_seven(cp)),
+        if let Some(entry) = tailoring.singles.get(&cp) {
+            els.extend(entry.iter().copied());
+        } else if let Some(entry) = self.root.single(cp) {
+            els.extend(
+                entry
+                    .iter()
+                    .map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v])),
+            );
+        } else {
+            els.extend(self.implicit_seven(cp));
         }
     }
 
     fn emit_matched_seven(&self, els: &mut Vec<Seven>, tailoring: &Tailoring, matched: &Match) {
-        if let Some(entry) = tailoring.weights.get(&matched.key) {
+        if let Some(entry) = tailoring.multi.get(&matched.key) {
             els.extend(entry.iter().copied());
+        } else if let Some(entry) = self.root.weight_key(&matched.key) {
+            els.extend(
+                entry
+                    .iter()
+                    .map(|el| Seven([el.p, 0, el.s, 0, el.t, 0, el.v])),
+            );
         }
         for c in &matched.skipped {
             self.emit_own_seven(els, tailoring, *c);
@@ -1326,7 +1354,7 @@ mod baked_tests {
     #[test]
     fn baked_and_json_collations_agree() {
         let from_json = Collation::from_root(json_root());
-        let from_baked = Collation::with_baked(baked_root(), None);
+        let from_baked = Collation::with_baked(std::sync::Arc::new(baked_root()), None);
         assert!(!from_json.is_baked());
         assert!(from_baked.is_baked());
         let samples: &[&str] = &[
@@ -1351,13 +1379,31 @@ mod baked_tests {
     }
 
     #[test]
+    fn a_tailored_comparator_shares_the_root_mapping() {
+        let baked = std::sync::Arc::new(baked_root());
+        let root = Collation::with_baked(baked.clone(), None);
+        let tailoring_text =
+            std::fs::read_to_string(fixture("collation/ja.json")).expect("ja tailoring");
+        let tailoring: TailoringData =
+            serde_json::from_str(&tailoring_text).expect("tailoring parses");
+        let tailored = Collation::with_baked(
+            root.baked_root().expect("the root above is baked"),
+            Some(tailoring),
+        );
+        assert!(
+            std::sync::Arc::ptr_eq(&baked, &tailored.baked_root().expect("shared root")),
+            "a tailored comparator serves the root comparator's mapping, not a new one"
+        );
+    }
+
+    #[test]
     fn baked_and_json_tailored_collations_agree() {
         let tailoring_text =
             std::fs::read_to_string(fixture("collation/ja.json")).expect("ja tailoring");
         let tailoring: TailoringData =
             serde_json::from_str(&tailoring_text).expect("tailoring parses");
         let from_json = Collation::with_tailoring(json_root(), Some(tailoring.clone()));
-        let from_baked = Collation::with_baked(baked_root(), Some(tailoring));
+        let from_baked = Collation::with_baked(std::sync::Arc::new(baked_root()), Some(tailoring));
         assert!(from_baked.is_baked());
         let samples: &[&str] = &["あ", "ア", "ぁ", "a", "ä", "漢", "か", "が", "カ", "ガ"];
         let cps = |s: &str| s.chars().map(|c| c as u32).collect::<Vec<u32>>();

@@ -271,19 +271,7 @@ impl BakedRoot {
         })
     }
 
-    /// The `index`-th single code point key.
-    pub(crate) fn single_key(&self, index: usize) -> u32 {
-        self.header_u32(self.single_keys + index * 4)
-    }
-
     pub(crate) fn single_count(&self) -> usize {
         self.single_count
-    }
-
-    /// The weight elements of the `index`-th single code point.
-    pub(crate) fn single_elements(&self, index: usize) -> &[Element] {
-        let start = self.header_u32(self.single_starts + index * 4) as usize;
-        let end = self.header_u32(self.single_starts + (index + 1) * 4) as usize;
-        self.element_slice(start, end - start)
     }
 }

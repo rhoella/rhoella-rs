@@ -745,6 +745,78 @@ impl Bundle {
         }
     }
 
+    /// Every accepted entry's id — messages and terms (terms keep their
+    /// leading `-`) — in first-seen order; a duplicate id is listed once
+    /// (the first definition wins, as in `has_message`). The reference
+    /// `Bundle#messages` listing in a read-only shape (rhoella-rs#117).
+    /// Reads the linear store's spans directly; the indexed store's
+    /// ordinals are in first-seen order too, filtered to the ordinals
+    /// the index points at.
+    pub fn message_ids(&self) -> Vec<String> {
+        let store = self.store.borrow();
+        let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+        let mut ids: Vec<String> = Vec::new();
+        match &*store {
+            Store::Linear(resources) => {
+                for resource in resources {
+                    for message in &resource.messages {
+                        let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
+                        if seen.insert(id.to_string()) {
+                            ids.push(id.to_string());
+                        }
+                    }
+                }
+            }
+            Store::Indexed(indexed) => {
+                for (ordinal, &(resource_index, message_index)) in
+                    indexed.ordinals.iter().enumerate()
+                {
+                    let resource = &indexed.resources[resource_index as usize];
+                    let message = &resource.messages[message_index as usize];
+                    let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
+                    if indexed.index.get(id).copied() == Some(ordinal as u32)
+                        && seen.insert(id.to_string())
+                    {
+                        ids.push(id.to_string());
+                    }
+                }
+            }
+        }
+        ids
+    }
+
+    /// The sorted attribute names of the entry `id` (its first
+    /// definition); an empty vector for an unknown id (rhoella-rs#117).
+    pub fn message_attributes(&self, id: &str) -> Vec<String> {
+        let store = self.store.borrow();
+        let (text, message) = match &*store {
+            Store::Linear(resources) => {
+                let Some((resource, message)) = linear_find(resources, id) else {
+                    return Vec::new();
+                };
+                let resource = &resources[resource as usize];
+                (
+                    resource.text.as_str(),
+                    &resource.messages[message as usize],
+                )
+            }
+            Store::Indexed(indexed) => {
+                let Some(ordinal) = indexed.index.get(id).copied() else {
+                    return Vec::new();
+                };
+                let (resource, message) = indexed.span(ordinal);
+                (resource.text.as_str(), message)
+            }
+        };
+        let mut attributes: Vec<String> = message
+            .attrs
+            .iter()
+            .map(|((start, end), _)| text[*start as usize..*end as usize].to_string())
+            .collect();
+        attributes.sort();
+        attributes
+    }
+
     /// Sets whether placeables carry the U+2068/U+2069 isolation marks
     /// (the reference's `use_isolating` option; default FALSE).
     pub fn set_isolating(&mut self, use_isolating: bool) -> &mut Self {

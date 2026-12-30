@@ -75,6 +75,10 @@ struct Data {
     artifact_texts: HashMap<String, String>,
     manifest: Option<Manifest>,
     artifacts: HashMap<String, Value>,
+    /// Baked annotation maps (rhoella/rhoella#440) read by reference via
+    /// mmap, keyed by "<family>/<locale>" (non-wasm file packages only).
+    #[cfg(not(target_arch = "wasm32"))]
+    baked_annotations: HashMap<String, std::sync::Arc<crate::annotation_map::AnnotationMap>>,
 }
 
 /// CONTEXT — state compiled FROM the data: the RBNF rule groups and
@@ -139,6 +143,8 @@ pub fn set_data_dir(dir: Option<PathBuf>) {
     state.data.artifact_texts.clear();
     state.data.manifest = None;
     state.data.artifacts.clear();
+    #[cfg(not(target_arch = "wasm32"))]
+    state.data.baked_annotations.clear();
     state.context.clear();
 }
 
@@ -165,6 +171,8 @@ pub fn load_cldr_data_text(manifest: &str) -> Result<(), FluentError> {
     state.data.manifest_text = Some(manifest.to_string());
     state.data.manifest = Some(parsed);
     state.data.artifacts.clear();
+    #[cfg(not(target_arch = "wasm32"))]
+    state.data.baked_annotations.clear();
     state.context.clear();
     Ok(())
 }
@@ -1393,6 +1401,14 @@ pub fn emoji_annotation(emoji: &str, locale: &str) -> Result<Option<Value>, Flue
     while !parts.is_empty() {
         let candidate = parts.join("-");
         if keys.iter().any(|key| key == &candidate) {
+            #[cfg(not(target_arch = "wasm32"))]
+            if let Some(map) = baked_annotation_map(&mut guard, "annotations", &candidate)? {
+                if let Some(record) = map.get(emoji) {
+                    return Ok(Some(record));
+                }
+                parts.pop();
+                continue;
+            }
             let path = format!("annotations/{candidate}.json");
             let artifact = ensure_artifact(&mut guard, &path)?;
             let map = artifact
@@ -1418,6 +1434,10 @@ pub fn emoji_annotations(locale: &str) -> Result<Option<Value>, FluentError> {
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(map) = baked_annotation_map(&mut guard, "annotations", &key)? {
+        return Ok(Some(map.to_value()));
+    }
     let artifact = ensure_artifact(&mut guard, &format!("annotations/{key}.json"))?;
     Ok(artifact.get("annotations").cloned())
 }
@@ -1730,6 +1750,14 @@ pub fn emoji_derived_annotation(emoji: &str, locale: &str) -> Result<Option<Valu
     while !parts.is_empty() {
         let candidate = parts.join("-");
         if keys.iter().any(|key| key == &candidate) {
+            #[cfg(not(target_arch = "wasm32"))]
+            if let Some(map) = baked_annotation_map(&mut guard, "annotations-derived", &candidate)? {
+                if let Some(record) = map.get(emoji) {
+                    return Ok(Some(record));
+                }
+                parts.pop();
+                continue;
+            }
             let path = format!("annotations-derived/{candidate}.json");
             let artifact = ensure_artifact(&mut guard, &path)?;
             let map = artifact
@@ -1754,6 +1782,10 @@ pub fn emoji_derived_annotations(locale: &str) -> Result<Option<Value>, FluentEr
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(map) = baked_annotation_map(&mut guard, "annotations-derived", &key)? {
+        return Ok(Some(map.to_value()));
+    }
     let artifact = ensure_artifact(&mut guard, &format!("annotations-derived/{key}.json"))?;
     Ok(artifact.get("annotations").cloned())
 }
@@ -2631,6 +2663,59 @@ fn baked_collation() -> Result<Option<std::sync::Arc<crate::collation::Collation
     Ok(Some(std::sync::Arc::new(
         crate::collation::Collation::with_baked(std::sync::Arc::new(baked), None),
     )))
+}
+
+/// The baked annotation map for one locale of a family
+/// (rhoella/rhoella#440), or None when the package carries no baked
+/// binary (the JSON artifact serves). The binary is little-endian: on a
+/// big-endian host its raw bytes are still seal-checked and None is
+/// returned — the JSON source serves.
+#[cfg(not(target_arch = "wasm32"))]
+fn baked_annotation_map(
+    state: &mut State,
+    kind: &str,
+    key: &str,
+) -> Result<Option<std::sync::Arc<crate::annotation_map::AnnotationMap>>, FluentError> {
+    if state.data.data_dir.is_none() {
+        return Ok(None);
+    }
+    let cache_key = format!("{kind}/{key}");
+    if let Some(map) = state.data.baked_annotations.get(&cache_key) {
+        return Ok(Some(map.clone()));
+    }
+    let source = format!("{kind}/{key}.json");
+    let found: Option<(String, BakedSeal)> = {
+        let manifest = manifest(state)?;
+        manifest
+            .baked
+            .iter()
+            .find(|(_, entry)| {
+                entry.source == source && entry.format == crate::annotation_map::FORMAT
+            })
+            .map(|(path, entry)| (path.clone(), entry.clone()))
+    };
+    let Some((path, entry)) = found else {
+        return Ok(None);
+    };
+    let file = {
+        let dir = resolve_dir(state)?;
+        dir.join(&path)
+    };
+    if !file.exists() {
+        return Ok(None);
+    }
+    if !cfg!(target_endian = "little") {
+        let bytes = std::fs::read(&file)
+            .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
+        verify_baked_seal(&bytes, &path, &entry)?;
+        return Ok(None);
+    }
+    let map = crate::annotation_map::AnnotationMap::from_file(&file)
+        .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
+    verify_baked_seal(map.bytes(), &path, &entry)?;
+    let map = std::sync::Arc::new(map);
+    state.data.baked_annotations.insert(cache_key, map.clone());
+    Ok(Some(map))
 }
 
 fn collation_cps(input: &str) -> Vec<u32> {
@@ -3622,15 +3707,47 @@ pub fn verify() -> Result<bool, FluentError> {
             verify_baked_seal(&bytes, path, entry)?;
             continue;
         }
-        let baked_root = crate::baked::BakedRoot::from_file(&dir.join(path))
-            .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
-        verify_baked_seal(baked_root.bytes(), path, entry)?;
+        match entry.format.as_str() {
+            crate::annotation_map::FORMAT => {
+                let map = crate::annotation_map::AnnotationMap::from_file(&dir.join(path))
+                    .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
+                verify_baked_seal(map.bytes(), path, entry)?;
+            }
+            _ => {
+                // uca-root-v1 (and pre-format entries, all the UCA root):
+                // the structural BakedRoot read.
+                let baked_root = crate::baked::BakedRoot::from_file(&dir.join(path))
+                    .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
+                verify_baked_seal(baked_root.bytes(), path, entry)?;
+            }
+        }
     }
+    // The JSON source of a baked artifact whose binary was structurally
+    // validated above is still read and seal-checked; its parse is
+    // skipped (the binary read is the check). The wasm leg and
+    // big-endian hosts parse every artifact.
+    let baked_sources: std::collections::HashSet<String> = {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            if cfg!(target_endian = "little") {
+                baked.iter().map(|(_, entry)| entry.source.clone()).collect()
+            } else {
+                std::collections::HashSet::new()
+            }
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            std::collections::HashSet::new()
+        }
+    };
     for (path, seal) in artifacts {
         let content = {
             let mut state = state();
             read_artifact_text(&mut state, &path, &seal)?
         };
+        if baked_sources.contains(&path) {
+            continue;
+        }
         // The parse is the check (a malformed artifact must fail); the
         // parsed tree is dropped instead of entering the cache.
         serde_json::from_str::<Value>(&content)
@@ -3850,8 +3967,21 @@ mod global_state_tests {
         let tmp = std::env::temp_dir().join(format!("rhoella-baked-seal-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp);
         std::fs::create_dir_all(tmp.join("collation")).expect("tmp dir");
-        std::fs::copy(fixture_dir().join("manifest.json"), tmp.join("manifest.json"))
-            .expect("manifest copy");
+        // A minimal manifest: the fixture manifest with only the
+        // collation artifact and the baked root sealed (the fixture's
+        // annotation binaries are not copied into the temp package).
+        let manifest: serde_json::Value = serde_json::from_str(
+            &std::fs::read_to_string(fixture_dir().join("manifest.json")).expect("manifest"),
+        )
+        .expect("manifest parses");
+        let mut minimal = manifest.clone();
+        minimal["artifacts"] = serde_json::json!({
+            "collation/root.json": manifest["artifacts"]["collation/root.json"].clone()
+        });
+        minimal["baked"] = serde_json::json!({
+            "collation/root.bin": manifest["baked"]["collation/root.bin"].clone()
+        });
+        std::fs::write(tmp.join("manifest.json"), minimal.to_string()).expect("manifest write");
         std::fs::copy(
             fixture_dir().join("collation/root.bin"),
             tmp.join("collation/root.bin"),

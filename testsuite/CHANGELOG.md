@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.19](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.19) — 2026-12-30
+
+The behavior layer records its upstream pin and skip rulings in `upstream/behavior/manifest.json` (rhoella/rhoella#444): the fluent-rs commit `0f87afbbc3fe7d20c61a3fc75cb5d0e123aefdda` (checked against upstream HEAD on 2026-12-30 — still current, the 17 fixture files are unchanged), each fixture's sha256, the gated assert counts (175 pass, 4 skipped: whole-suite `bomb` 1, upstream 3) and the five overridden upstream flags. Message references now isolate in the canonical expectation (`bar = { foo } Bar` → `\u2068Foo\u2069 Bar`, nested references compose), closing three upstream skips (`isolating.yaml`'s message-reference, date-typed variable and complex interpolation cases); the three remaining upstream skips carry documented rulings (`allowOverrides`, the `{???}` null-value fallback, the attribute-only null-value assert — the null-value ruling returns nil) plus the `bomb` suite's ruling. `RUNTIME-CONTRACT.md`'s "Documented skip classes and rulings" is rewritten to match, and every port runner gates on the pinned counts (a new skip fails the run).
+
 ## [v0.1.18](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.18) — 2026-12-27
 
 The official Unicode MessageFormat 2 conformance suite is vendored under `mf2/` (rhoella/rhoella#411): the 16 `unicode-org/message-format-wg` `test/tests/*.json` files at `f7de92a0593b` (462 cases), byte for byte, with `mf2/manifest.json` recording the commit and each file's sha256. The four legs read this snapshot's copy (seal-verified) and run it against their MF2 engines.

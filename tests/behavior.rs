@@ -6,7 +6,9 @@
 //! semantics (the ruled `bomb` divergence plus the upstream fixture
 //! skip flags), the same harness function registry and the same
 //! construction-error check, so the pass/skip counts track the
-//! reference exactly (172 pass, 7 skipped at the v0.1.9 snapshot).
+//! reference exactly (175 pass, 4 skipped at the v0.1.19 snapshot: the
+//! ruled `bomb` divergence plus three documented upstream skips —
+//! RUNTIME-CONTRACT.md, "Behavior-suite skips").
 
 use rhoella::{Bundle, FluentError};
 use serde::Deserialize;
@@ -21,6 +23,22 @@ const BEHAVIOR_DIR: &str = "testsuite/upstream/behavior";
 // render + TooManyPlaceables error shape (rhoella bounds placeables
 // by raising; the ruling is recorded in RUNTIME-CONTRACT.md).
 const SKIPPED_SUITES: &[&str] = &["bomb"];
+
+// Upstream `skip: true` flags rhoella overrides (rhoella/rhoella#444):
+// the fixture marks a case where fluent-rs diverges from the canonical
+// expectation; the rhoella engine implements the canonical expectation,
+// so the case runs and must pass. The two suite-level skip flags in
+// patterns.yaml are overridden the same way — the walker reads tests.
+const SKIP_OVERRIDES: &[&str] = &[
+    "isolating/Isolating interpolations/isolates interpolated message references",
+    "isolating/Isolating interpolations/isolates interpolated date-typed variables",
+    "isolating/Isolating interpolations/isolates complex interpolations",
+];
+
+// The skip gate (rhoella/rhoella#444): the pinned counts from
+// testsuite/upstream/behavior/manifest.json.
+const EXPECTED_SKIPPED: usize = 4;
+const EXPECTED_PASSED: usize = 175;
 
 // fluent-rs's test harness maps a bundle config's named transform to a
 // probe: the suite's "example" transform replaces every lowercase 'a'
@@ -208,6 +226,9 @@ fn skip_assert(path: &str, test_skip: &Option<Value>, assert: &Assert) -> bool {
     if SKIPPED_SUITES.iter().any(|suite| path.contains(suite)) {
         return true;
     }
+    if SKIP_OVERRIDES.contains(&path) {
+        return false;
+    }
     is_truthy(test_skip) || is_truthy(&assert.skip)
 }
 
@@ -286,7 +307,7 @@ fn upstream_behavior() {
                     // whole test (the Ruby runner's upstream class).
                     for test in &leaf.tests {
                         let test_path = format!("{path}/{}", test.name);
-                        if is_truthy(&test.skip) {
+                        if is_truthy(&test.skip) && !SKIP_OVERRIDES.contains(&test_path.as_str()) {
                             skipped += test.asserts.len();
                             continue;
                         }
@@ -460,6 +481,16 @@ fn upstream_behavior() {
         passed,
         skipped,
         failures.join("\n")
+    );
+    assert_eq!(
+        skipped, EXPECTED_SKIPPED,
+        "behavior skip gate: {skipped} skipped, expected {EXPECTED_SKIPPED} — a new skip \
+         needs a ruling in RUNTIME-CONTRACT.md (pin in testsuite/upstream/behavior/manifest.json)"
+    );
+    assert_eq!(
+        passed, EXPECTED_PASSED,
+        "behavior gate: {passed} asserts pass, expected {EXPECTED_PASSED} (update the pin \
+         with the testsuite manifest when the fixtures change)"
     );
     println!("rust upstream behavior: {passed} asserts pass, {skipped} skipped (out of subset)");
 }

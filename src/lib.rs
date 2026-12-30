@@ -3771,7 +3771,6 @@ impl<'a, 'v> Formatter<'a, 'v> {
                     Element::Text(_)
                         | Element::TextTagged { .. }
                         | Element::Str(_)
-                        | Element::MessageRef(_)
                         | Element::TermRef { .. }
                 );
             let start = out.len();

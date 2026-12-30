@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "from": "v0.2.47",
-  "to": "0.2.48",
+  "from": "v0.2.48",
+  "to": "0.2.49",
   "locales": {
     "added": [],
     "removed": []
@@ -10,8 +10,10 @@
     "added": [],
     "removed": [],
     "changed": [
-      "annotations-derived/manifest.json",
-      "annotations/manifest.json"
+      "currencies/manifest.json",
+      "display-names/manifest.json",
+      "time-zones/manifest.json",
+      "units/manifest.json"
     ]
   }
 }

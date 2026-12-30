@@ -1660,8 +1660,8 @@
       "bytes": 29607
     },
     "currencies/manifest.json": {
-      "sha256": "d7822be748824e6300b12b0b66aa51ea0b13c3c3771e8f64c01cbdef5c260783",
-      "bytes": 12531
+      "sha256": "e676dd3bc75c5c0dc7d5885ae93253928b35969709c6fa9e772eb4683a893ab4",
+      "bytes": 30694
     },
     "currencies/mk.json": {
       "sha256": "422e792a748f34dccb1a22fbbf7a5beaeba39cb675c53ce9a059115b21836b37",
@@ -3352,8 +3352,8 @@
       "bytes": 165
     },
     "delta.json": {
-      "sha256": "fcaa6a1abac585ae0f69aa0e24dfbc353618442bde6c1c2fd7f2d142ee576859",
-      "bytes": 270
+      "sha256": "668a4a22a6fadc29a5df5b0c21268c6b46ffbae71ed03451dad7531b02536a62",
+      "bytes": 326
     },
     "display-names/af.json": {
       "sha256": "efcfedf2e3d141639adbae084ee52d62ad09240f7496e75521a077f14bed2960",
@@ -3616,8 +3616,8 @@
       "bytes": 24261
     },
     "display-names/manifest.json": {
-      "sha256": "c6b69bdab68674b55210a331092039d1f7f4e7ab8279c18018849c4b7ea85bef",
-      "bytes": 12532
+      "sha256": "003c6cc7ff2b9264237dae5519df70b805addb2cb50f20e2022803299faff6e6",
+      "bytes": 30694
     },
     "display-names/mk.json": {
       "sha256": "5eb53c0543796d194b07fb49220fef04aca1d06dc48f126bcaebaeabc2051bf8",
@@ -4840,8 +4840,8 @@
       "bytes": 33451
     },
     "time-zones/manifest.json": {
-      "sha256": "d4388d561342d32397eb9a40e5d893bfaa9bf3967ce6e1701652392b08f0120a",
-      "bytes": 12531
+      "sha256": "cd4e7606e746a06f8732b71142fc2cf921c5eaad2588d4c95d6476a296240710",
+      "bytes": 30692
     },
     "time-zones/mk.json": {
       "sha256": "1bb0e4587432a7c4cd6a0c557222bc3b53fb4cdc87846292bb82565a653f8eb4",
@@ -5236,8 +5236,8 @@
       "bytes": 121017
     },
     "units/manifest.json": {
-      "sha256": "745c3225a9ad33d93673ea562a7e1512f9df43471fd1ca4398f8dd5f279986d5",
-      "bytes": 12555
+      "sha256": "4aa00e3a2048052bf9eb620dcf4d01a06662c01ecc3f40fb334dfbaaf9ffb58c",
+      "bytes": 30751
     },
     "units/mk.json": {
       "sha256": "70e9bd852062a3c8987a4f73b5308b8fc81ad6f4ef04c126e8eacca8339dd2fa",
@@ -6308,6 +6308,3432 @@
       "bytes": 303632,
       "source": "annotations-derived/zu.json",
       "format": "annotation-map-v1"
+    },
+    "units/af.bin": {
+      "sha256": "40a700882e3bd8418caac456f4e8f79c7e63f80472feaaa3d888ebf12f531eb6",
+      "bytes": 88360,
+      "source": "units/af.json",
+      "format": "json-tree-v1"
+    },
+    "units/ar.bin": {
+      "sha256": "442b3e3dddb16d9ed922ed0e9e4c8266f7f6f677871b0c9a776ef09a52c522ec",
+      "bytes": 144554,
+      "source": "units/ar.json",
+      "format": "json-tree-v1"
+    },
+    "units/az.bin": {
+      "sha256": "6038dbc22086db2c583daadec5270cc4c5dad339b4a858cde87ceccfb71ae5b1",
+      "bytes": 82247,
+      "source": "units/az.json",
+      "format": "json-tree-v1"
+    },
+    "units/be.bin": {
+      "sha256": "2b6ca13fe6fe5d146db4c302f03dc8540130bd3c00a5e9fbd5256d7bcbaa9064",
+      "bytes": 134118,
+      "source": "units/be.json",
+      "format": "json-tree-v1"
+    },
+    "units/bg.bin": {
+      "sha256": "4fb8b67e9710a102ecd096cf8eaf41288aed0e227ddaffb50e940e2fe24b2e12",
+      "bytes": 93122,
+      "source": "units/bg.json",
+      "format": "json-tree-v1"
+    },
+    "units/bn.bin": {
+      "sha256": "075f260c33cfe0f5827b06a0760da297af04ece908716e6770d8d4923d92ea5e",
+      "bytes": 91670,
+      "source": "units/bn.json",
+      "format": "json-tree-v1"
+    },
+    "units/bo.bin": {
+      "sha256": "b4ea9e1f7cc7f3f36124b500dd7081882c9b0902f313f1edd62d4f47fc4b1891",
+      "bytes": 67940,
+      "source": "units/bo.json",
+      "format": "json-tree-v1"
+    },
+    "units/bs.bin": {
+      "sha256": "213417954a9f99b99fe454c7977ad6bc64ba96421c649b891579bdae40a156ed",
+      "bytes": 94984,
+      "source": "units/bs.json",
+      "format": "json-tree-v1"
+    },
+    "units/ca.bin": {
+      "sha256": "3823d02b3d6cad853c1430a0d8c5d108c84de7693624f67ec2732d05205175b9",
+      "bytes": 89952,
+      "source": "units/ca.json",
+      "format": "json-tree-v1"
+    },
+    "units/cs.bin": {
+      "sha256": "20b9bda7e7184e58a84ddef33d553c416c9b5e6a192c8be6b106376642b0f82c",
+      "bytes": 179804,
+      "source": "units/cs.json",
+      "format": "json-tree-v1"
+    },
+    "units/cy.bin": {
+      "sha256": "1d4624d9e03030e6c9da86145728167e4ca7635151bf5fc675c3efc03c03c657",
+      "bytes": 121471,
+      "source": "units/cy.json",
+      "format": "json-tree-v1"
+    },
+    "units/da.bin": {
+      "sha256": "212334605246105a4482251820604dfbd25a07a1f3bac8cecfe8e2ea20005b65",
+      "bytes": 100134,
+      "source": "units/da.json",
+      "format": "json-tree-v1"
+    },
+    "units/de-AT.bin": {
+      "sha256": "ce8df0498fe0acade93099ae0c7fa561f2ddc7b6461a38af1dd618380182ba89",
+      "bytes": 124072,
+      "source": "units/de-AT.json",
+      "format": "json-tree-v1"
+    },
+    "units/de-CH.bin": {
+      "sha256": "d8fe213691914e06106b02203ee241f5e68a321df80d5c3624876933b4fada9a",
+      "bytes": 124320,
+      "source": "units/de-CH.json",
+      "format": "json-tree-v1"
+    },
+    "units/de.bin": {
+      "sha256": "4adf31fdb5e3834fba445649a6f14896af76379bc834795f4296ff1fb1dd2224",
+      "bytes": 124069,
+      "source": "units/de.json",
+      "format": "json-tree-v1"
+    },
+    "units/el.bin": {
+      "sha256": "8456c1e1ef1cddbd35779077ea5e6243cfab64f374ec4d1e1e6e299eb2c176a2",
+      "bytes": 121686,
+      "source": "units/el.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-001.bin": {
+      "sha256": "2fb2d6cbe3f38c9def43e20a8f6752f290643de48ad05629c1566a4d844c5c21",
+      "bytes": 97276,
+      "source": "units/en-001.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-150.bin": {
+      "sha256": "d53a4d542bd6bede65ac104fc8f3ec87ca0106692757ba486d3be6cfcdb38d5f",
+      "bytes": 97276,
+      "source": "units/en-150.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-AU.bin": {
+      "sha256": "0ee272f27a6cb91a130ea987bfa2ffc0adf385a15f7ead07930d3efc19c8fafb",
+      "bytes": 97197,
+      "source": "units/en-AU.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-CA.bin": {
+      "sha256": "08e13c046243de4cd8cbf4dde7c60b78b1b16bc017a6d6c98458e69fee885b01",
+      "bytes": 97581,
+      "source": "units/en-CA.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-GB.bin": {
+      "sha256": "e408c17a86bb42204368a6f0236321d5b15b2fda37ee0fda81d5dd3021e89841",
+      "bytes": 97165,
+      "source": "units/en-GB.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-IE.bin": {
+      "sha256": "36449ad0edb0347e0bbeb51e18a605c8fe8d97c88a90b928f6e83ce71aa1c148",
+      "bytes": 97275,
+      "source": "units/en-IE.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-IN.bin": {
+      "sha256": "65a8e11aa9f3c8928d9f484fee8eec78a9ac3c4bbe48d9ee9a844666b7aee34d",
+      "bytes": 97208,
+      "source": "units/en-IN.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-NZ.bin": {
+      "sha256": "d08a4d05a6a3a3cefc8aee27398ddf91e50956f788565bbdad958086e7dbe25a",
+      "bytes": 97275,
+      "source": "units/en-NZ.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-SG.bin": {
+      "sha256": "1ba6fe07cc163f8ee45d8dc1f0976e06f810291c57cada940dc83079fd465be9",
+      "bytes": 97275,
+      "source": "units/en-SG.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-US.bin": {
+      "sha256": "70599b829a36c9149a4687ae3664d570998666dd31e6fb5c64a827b9f00d91e5",
+      "bytes": 97387,
+      "source": "units/en-US.json",
+      "format": "json-tree-v1"
+    },
+    "units/en-ZA.bin": {
+      "sha256": "0e0ad7ee57c132e505bd4ed1d76f024658489b75fbfdc448e06ad299c1c666db",
+      "bytes": 97275,
+      "source": "units/en-ZA.json",
+      "format": "json-tree-v1"
+    },
+    "units/en.bin": {
+      "sha256": "80bc3682f09e8dfb38c3ec405ca140ab7e6ca56014c8cce6e84b7f90377c2684",
+      "bytes": 97378,
+      "source": "units/en.json",
+      "format": "json-tree-v1"
+    },
+    "units/eo.bin": {
+      "sha256": "06048a627d69e81ff4330b07f82a2beba403f51861ad4036f0c3467b0a818a87",
+      "bytes": 86374,
+      "source": "units/eo.json",
+      "format": "json-tree-v1"
+    },
+    "units/es-419.bin": {
+      "sha256": "f7194886b61b78c6d5259c7fef9129b7a2d5775e3b0b92cbfa047d8193afa2c9",
+      "bytes": 95829,
+      "source": "units/es-419.json",
+      "format": "json-tree-v1"
+    },
+    "units/es-AR.bin": {
+      "sha256": "0dc73a98afab5d189ecdcda61daf8fd10bb20118c56797940244d14cdcae33fb",
+      "bytes": 95821,
+      "source": "units/es-AR.json",
+      "format": "json-tree-v1"
+    },
+    "units/es-CO.bin": {
+      "sha256": "2321bc85931f86535021dcdfc548cb1682af7a5af3c62207c164f43c435feebc",
+      "bytes": 95632,
+      "source": "units/es-CO.json",
+      "format": "json-tree-v1"
+    },
+    "units/es-MX.bin": {
+      "sha256": "5ea9de16fc92dea95e32451951469ba00289d912d06f55f116b34cc69beb033c",
+      "bytes": 95701,
+      "source": "units/es-MX.json",
+      "format": "json-tree-v1"
+    },
+    "units/es-US.bin": {
+      "sha256": "f910b7a2f6d566d06a41fb3cd1af5b535ead612d3be20c5083c4151d60b1a952",
+      "bytes": 95863,
+      "source": "units/es-US.json",
+      "format": "json-tree-v1"
+    },
+    "units/es.bin": {
+      "sha256": "e84441c18e5cf4fa13d3e5f4eb70ae50fc96141f9c55c4eb0c947752f56638bf",
+      "bytes": 95213,
+      "source": "units/es.json",
+      "format": "json-tree-v1"
+    },
+    "units/et.bin": {
+      "sha256": "104908a6459dad78544cf9faa99d107a44ff9e7d566bc93d435e1f5729d4781a",
+      "bytes": 87135,
+      "source": "units/et.json",
+      "format": "json-tree-v1"
+    },
+    "units/eu.bin": {
+      "sha256": "c2ecc97a7d70939349888b8bc931c13ecf9ef735dc0927bec79410d02f5c7083",
+      "bytes": 83874,
+      "source": "units/eu.json",
+      "format": "json-tree-v1"
+    },
+    "units/fa.bin": {
+      "sha256": "dc8414a7d7778b49dd2b1ec0fa75ced3a378223467bdecd4a50f795007defea0",
+      "bytes": 90168,
+      "source": "units/fa.json",
+      "format": "json-tree-v1"
+    },
+    "units/fi.bin": {
+      "sha256": "1e4f1608d9befa06f7fea2e918a0c719d4f8c8de2a789f53c51b7dadb4a2ea5f",
+      "bytes": 128029,
+      "source": "units/fi.json",
+      "format": "json-tree-v1"
+    },
+    "units/fil.bin": {
+      "sha256": "d43d5f3219bf992e25165918622709132480a2b5801d6b6abd3986a5f7ca1ed9",
+      "bytes": 87496,
+      "source": "units/fil.json",
+      "format": "json-tree-v1"
+    },
+    "units/fr-BE.bin": {
+      "sha256": "dfefb691d866b1e09f78e8929453ea1cce8a56751ebb7846629438c6a2a24964",
+      "bytes": 97350,
+      "source": "units/fr-BE.json",
+      "format": "json-tree-v1"
+    },
+    "units/fr-CA.bin": {
+      "sha256": "e2c56fc551b5f224b245abaa89bddd4cc2c562781c966ab05eacbc713fbbcf47",
+      "bytes": 98349,
+      "source": "units/fr-CA.json",
+      "format": "json-tree-v1"
+    },
+    "units/fr-CH.bin": {
+      "sha256": "2be7360e80f79a1983b640bf3c2924a074cbfe9eb98cf4c4c1e7582578508905",
+      "bytes": 97350,
+      "source": "units/fr-CH.json",
+      "format": "json-tree-v1"
+    },
+    "units/fr.bin": {
+      "sha256": "af64e95f363fb85b122cb6dc495122cf57e1015735d75a0f982f85beba018f74",
+      "bytes": 97347,
+      "source": "units/fr.json",
+      "format": "json-tree-v1"
+    },
+    "units/ga.bin": {
+      "sha256": "8495e2f9037a88753b9c7a01b1f99039ef856a64378b830b77eada7496d568c6",
+      "bytes": 115700,
+      "source": "units/ga.json",
+      "format": "json-tree-v1"
+    },
+    "units/gl.bin": {
+      "sha256": "949db1f4c609a9cf5edc0ba1a74c4f8cdef7299ee67e0d9ca0a2477e007a6f78",
+      "bytes": 88199,
+      "source": "units/gl.json",
+      "format": "json-tree-v1"
+    },
+    "units/gu.bin": {
+      "sha256": "ca23bac46e33d26b091715c94880cd05053ff61c3ad173f76cd57636df38eb2b",
+      "bytes": 92421,
+      "source": "units/gu.json",
+      "format": "json-tree-v1"
+    },
+    "units/he.bin": {
+      "sha256": "76ebce5831b0d56d87a878de455ae50ae2c3bbae5b6488a8c15d0d65656acf43",
+      "bytes": 101907,
+      "source": "units/he.json",
+      "format": "json-tree-v1"
+    },
+    "units/hi.bin": {
+      "sha256": "a6325cbc14d37cb72519f5398b21498163c973829e0f03eea9390a02f7d1fa3c",
+      "bytes": 110253,
+      "source": "units/hi.json",
+      "format": "json-tree-v1"
+    },
+    "units/hr.bin": {
+      "sha256": "442f2975ef5e256622f0f187a4f1da52411db2f7046ed16ccb78681e9e50cd62",
+      "bytes": 131901,
+      "source": "units/hr.json",
+      "format": "json-tree-v1"
+    },
+    "units/hu.bin": {
+      "sha256": "8c9ae62112e5ed3e8900eb62b83713d83aa8cbe6da234631d3a0cc8feac3bcdc",
+      "bytes": 121800,
+      "source": "units/hu.json",
+      "format": "json-tree-v1"
+    },
+    "units/hy.bin": {
+      "sha256": "a7320301d0b158913648673c1065af22344a5b4f823c851f15033140d84af0e0",
+      "bytes": 138594,
+      "source": "units/hy.json",
+      "format": "json-tree-v1"
+    },
+    "units/id.bin": {
+      "sha256": "4e992cf9543aafdf7d1b6186e145ca94c6aad877f4b07e1a01314b04dd55288e",
+      "bytes": 76117,
+      "source": "units/id.json",
+      "format": "json-tree-v1"
+    },
+    "units/is.bin": {
+      "sha256": "fddc199e14f1905e1c57c8b3fa79842e433a10615a6ecdb5535401d8e4dc5aa6",
+      "bytes": 120128,
+      "source": "units/is.json",
+      "format": "json-tree-v1"
+    },
+    "units/it-CH.bin": {
+      "sha256": "65d5658af73426ff6f9c9189d173cebb3568f8d8ac0e0e0973d77304321e8baf",
+      "bytes": 93488,
+      "source": "units/it-CH.json",
+      "format": "json-tree-v1"
+    },
+    "units/it.bin": {
+      "sha256": "7e770131e3987ce4f3d0f8798cb83ff2466f33b48121cb102467c0afc4702f4c",
+      "bytes": 93485,
+      "source": "units/it.json",
+      "format": "json-tree-v1"
+    },
+    "units/ja.bin": {
+      "sha256": "ba82ee0462a153ef6041eb6bbf8cca41110c9758edd3b893a094a7bec6bb1e3a",
+      "bytes": 78799,
+      "source": "units/ja.json",
+      "format": "json-tree-v1"
+    },
+    "units/ka.bin": {
+      "sha256": "9807f7254bfd4506845c6c845df60fdde705c79a62e646d2286caee80b4a8e4e",
+      "bytes": 98779,
+      "source": "units/ka.json",
+      "format": "json-tree-v1"
+    },
+    "units/kk.bin": {
+      "sha256": "e3799ed7435423cd87c45826bd7a109cf26ec8841540450b92eb3140e58ddc16",
+      "bytes": 91393,
+      "source": "units/kk.json",
+      "format": "json-tree-v1"
+    },
+    "units/km.bin": {
+      "sha256": "f2cbfeda94809bcec79894b8398d77dec17106bee305e4b4b15251db9da9790d",
+      "bytes": 82644,
+      "source": "units/km.json",
+      "format": "json-tree-v1"
+    },
+    "units/kn.bin": {
+      "sha256": "7a0854cc844baec30a775d99ff8876f7ddfbf814b81348af2bcd3deb87d273ff",
+      "bytes": 195149,
+      "source": "units/kn.json",
+      "format": "json-tree-v1"
+    },
+    "units/ko.bin": {
+      "sha256": "6898a523eafda4f7d7786f937430390cd8f83dc84fa68f0d7c307e3dec7e688a",
+      "bytes": 75547,
+      "source": "units/ko.json",
+      "format": "json-tree-v1"
+    },
+    "units/lo.bin": {
+      "sha256": "0c1b3a088622e3cef5dd5fea8f12dab78b63f47d1f12609c8da9f63b789bd3d9",
+      "bytes": 79798,
+      "source": "units/lo.json",
+      "format": "json-tree-v1"
+    },
+    "units/lt.bin": {
+      "sha256": "75c25a4c89d5c14ce3d444bf3ee7242fe66ad20045691fa0faca27bc381c50cc",
+      "bytes": 188458,
+      "source": "units/lt.json",
+      "format": "json-tree-v1"
+    },
+    "units/lv.bin": {
+      "sha256": "c1cfe2c933fc1ea521b3e4d038f78a7be46fda01d9fd7da0f16f24485710a54e",
+      "bytes": 153900,
+      "source": "units/lv.json",
+      "format": "json-tree-v1"
+    },
+    "units/mk.bin": {
+      "sha256": "196e05e5c52f2e4c36310b6979891c7e8acf855236cc812f863eba852177fec7",
+      "bytes": 92198,
+      "source": "units/mk.json",
+      "format": "json-tree-v1"
+    },
+    "units/mr.bin": {
+      "sha256": "bec13df703b3ab6b2736693d0c21edd9935e3025b4b2e36edaff5ab502a18a98",
+      "bytes": 192748,
+      "source": "units/mr.json",
+      "format": "json-tree-v1"
+    },
+    "units/ms.bin": {
+      "sha256": "33721c33c45dd2ad4f4bbec27472cb11b80af2a8aa09c3fd78169bacc4906919",
+      "bytes": 76003,
+      "source": "units/ms.json",
+      "format": "json-tree-v1"
+    },
+    "units/mt.bin": {
+      "sha256": "2f6acc3e9f81fd1749002b50e409360c9381cf8519f03b952916e988f706c4ba",
+      "bytes": 68800,
+      "source": "units/mt.json",
+      "format": "json-tree-v1"
+    },
+    "units/my.bin": {
+      "sha256": "82c3268d16e84cf0a216337db750ee9a575d4b611f3089fc0829a3955c2aea96",
+      "bytes": 83778,
+      "source": "units/my.json",
+      "format": "json-tree-v1"
+    },
+    "units/nb.bin": {
+      "sha256": "cfc6f7a519b6bb2f9fb56d30302bf5c79cdc731e53abcd8094e89b38f8bf570b",
+      "bytes": 101512,
+      "source": "units/nb.json",
+      "format": "json-tree-v1"
+    },
+    "units/nl-BE.bin": {
+      "sha256": "12251d258d60486d5c23dd9ca01c6d6d521c1593d681f95a932f4af175b5ebe0",
+      "bytes": 86586,
+      "source": "units/nl-BE.json",
+      "format": "json-tree-v1"
+    },
+    "units/nl.bin": {
+      "sha256": "864fb14f14c6d7074c9b34dc3b8d371af1d0d5f97ffa984d4a5b71dbdbea422d",
+      "bytes": 86583,
+      "source": "units/nl.json",
+      "format": "json-tree-v1"
+    },
+    "units/pl.bin": {
+      "sha256": "2f95b9d922a91be6dc016e6d7be553281ee566caffac6240bcc55c940e5b9b33",
+      "bytes": 180074,
+      "source": "units/pl.json",
+      "format": "json-tree-v1"
+    },
+    "units/pt-PT.bin": {
+      "sha256": "efec73f808a17f5fa6ad209cb1a08a6cfaf21ec2b585058c20e78ab42127da0d",
+      "bytes": 90832,
+      "source": "units/pt-PT.json",
+      "format": "json-tree-v1"
+    },
+    "units/pt.bin": {
+      "sha256": "88aec402ce87561ec6f658c97d619ec82fd2c98934523580b423bf32b5eb3091",
+      "bytes": 90813,
+      "source": "units/pt.json",
+      "format": "json-tree-v1"
+    },
+    "units/ro.bin": {
+      "sha256": "fc7fd80b9cad07d9da8ccbb208e4035f8dd04a094e820065a775570002673202",
+      "bytes": 113696,
+      "source": "units/ro.json",
+      "format": "json-tree-v1"
+    },
+    "units/ru.bin": {
+      "sha256": "218125c51edb04e90d8a8df2694fb26ddde7c31a1f3bdf62aba7ddbd91af8e03",
+      "bytes": 246814,
+      "source": "units/ru.json",
+      "format": "json-tree-v1"
+    },
+    "units/sk.bin": {
+      "sha256": "f976b89c7b5c01dc161cc8f68b45d203af72e643d6162e9b47eba6be35e1a205",
+      "bytes": 180817,
+      "source": "units/sk.json",
+      "format": "json-tree-v1"
+    },
+    "units/sl.bin": {
+      "sha256": "c537c2354acd016a3922409027afa2e9647acd36658ac1300fa3364f67028df1",
+      "bytes": 182927,
+      "source": "units/sl.json",
+      "format": "json-tree-v1"
+    },
+    "units/sq.bin": {
+      "sha256": "3c558278268bdc3c56a90e0efe07ce821ca85b56a0c9b057fcf5c552a734cff8",
+      "bytes": 83314,
+      "source": "units/sq.json",
+      "format": "json-tree-v1"
+    },
+    "units/sr-Cyrl-ME.bin": {
+      "sha256": "d2d1ebe9812854d9dbc79061c69d961c4d49252e8de7a7dd73a9755fd6b32e2c",
+      "bytes": 136467,
+      "source": "units/sr-Cyrl-ME.json",
+      "format": "json-tree-v1"
+    },
+    "units/sr-Latn-ME.bin": {
+      "sha256": "ca96a98d71a3cc083ca4f79ad9235dfbbef14034c7f31579fb01de05599de1ae",
+      "bytes": 120194,
+      "source": "units/sr-Latn-ME.json",
+      "format": "json-tree-v1"
+    },
+    "units/sr.bin": {
+      "sha256": "e3e5184fe2f9bddd44e4c4c23675f6df81fe8f0b3b89916d49c0e31afee4b44a",
+      "bytes": 136453,
+      "source": "units/sr.json",
+      "format": "json-tree-v1"
+    },
+    "units/sv.bin": {
+      "sha256": "ee7cb1ea873d8f293296195d1a362e1e0f141707d15318ff2d7f97eede6d7f9e",
+      "bytes": 103435,
+      "source": "units/sv.json",
+      "format": "json-tree-v1"
+    },
+    "units/sw.bin": {
+      "sha256": "5001ee2acca866b977d6012ca3f947579febbcae898e742700f591776dea75ea",
+      "bytes": 87630,
+      "source": "units/sw.json",
+      "format": "json-tree-v1"
+    },
+    "units/ta.bin": {
+      "sha256": "20057f367e9904804caed96f3aff51c92855d15c66348ac6a2c8f81381114bc7",
+      "bytes": 161494,
+      "source": "units/ta.json",
+      "format": "json-tree-v1"
+    },
+    "units/th.bin": {
+      "sha256": "7cc98109e87729036282521aaa62bd0de5cd85ce8c89af5197edae9fdd66a01a",
+      "bytes": 86645,
+      "source": "units/th.json",
+      "format": "json-tree-v1"
+    },
+    "units/tr.bin": {
+      "sha256": "51162e596af44b56ae72a7347d9943f03fc022047397978a82bb2567a2a172fa",
+      "bytes": 81992,
+      "source": "units/tr.json",
+      "format": "json-tree-v1"
+    },
+    "units/uk.bin": {
+      "sha256": "1ef84f6f66bc4e90990fdc145cfe67d86c69bdfdc86de031e93fd05193c9d649",
+      "bytes": 224046,
+      "source": "units/uk.json",
+      "format": "json-tree-v1"
+    },
+    "units/ur.bin": {
+      "sha256": "1948716865d26baefac552d526b53444613fa54f9e1b562269ccf5f65004abfc",
+      "bytes": 90451,
+      "source": "units/ur.json",
+      "format": "json-tree-v1"
+    },
+    "units/vi.bin": {
+      "sha256": "dd5142c9a729b5ca1e9d431f265687ffdbf466933e1a4387c3369d049eb3be94",
+      "bytes": 74430,
+      "source": "units/vi.json",
+      "format": "json-tree-v1"
+    },
+    "units/xh.bin": {
+      "sha256": "1d9ab50ec29ca8ce707cda083bb7f92931ebdb6f7dc0daca915bacc095e191f2",
+      "bytes": 68112,
+      "source": "units/xh.json",
+      "format": "json-tree-v1"
+    },
+    "units/zh-Hant.bin": {
+      "sha256": "b4f37cf1b2cae79cf3ec0ffaed169c7608f4f44c5f0b9998343dae9ed043a89c",
+      "bytes": 74916,
+      "source": "units/zh-Hant.json",
+      "format": "json-tree-v1"
+    },
+    "units/zh.bin": {
+      "sha256": "6f13627d47b999dbf17012fdb96f70574b40b645c5e41a0fe1f478a07e83ac82",
+      "bytes": 74881,
+      "source": "units/zh.json",
+      "format": "json-tree-v1"
+    },
+    "units/zu.bin": {
+      "sha256": "1c86b6bb180a7375c15e416f705af7a54fc962fa5e6c89a0189b0ec8af02a8cd",
+      "bytes": 75375,
+      "source": "units/zu.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/af.bin": {
+      "sha256": "f6704d2b2731004e6b183f03524bba1fa120daf695dac1fb9d8cf138796f1e8a",
+      "bytes": 41636,
+      "source": "display-names/af.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ar.bin": {
+      "sha256": "3cb0d1df511fffd4465462c7353233f9110247848f9ea36b3e43bb4a7d71d3bd",
+      "bytes": 61597,
+      "source": "display-names/ar.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/az.bin": {
+      "sha256": "11ce8e93dba1faf0e04c89617274beaec0b0e2e36a365294a922943c935ff3cc",
+      "bytes": 47977,
+      "source": "display-names/az.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/be.bin": {
+      "sha256": "973e671fd800049a3e9b87ef97476ae8cefbc1d998939739bc6e685cde069118",
+      "bytes": 52868,
+      "source": "display-names/be.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/bg.bin": {
+      "sha256": "106cb61cd627336be60f31592cb4990eef95221d33c01c17ae7e3e0b778d1e1a",
+      "bytes": 61236,
+      "source": "display-names/bg.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/bn.bin": {
+      "sha256": "7b939ea7bf4aaffa6962a0494f8472d6872f9b879bb5353a5055e63735dc4ec5",
+      "bytes": 77110,
+      "source": "display-names/bn.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/bo.bin": {
+      "sha256": "e69f19fa1ac18669f700853179e136edaab1fe0288341deabdfe3773489858f0",
+      "bytes": 2560,
+      "source": "display-names/bo.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/bs.bin": {
+      "sha256": "1b4510c04c93147fe106264ef01395c09f29468fc472b58e9390dd12a8838c15",
+      "bytes": 56491,
+      "source": "display-names/bs.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ca.bin": {
+      "sha256": "3fddfe1d9fbbf88bb190a05f595a5478436875b7279655da0382e35609438e46",
+      "bytes": 54453,
+      "source": "display-names/ca.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/cs.bin": {
+      "sha256": "bf7ccee480c724ad3aad0a3079f9f2c1289623bf835d0288bc21ba591d01b53e",
+      "bytes": 59307,
+      "source": "display-names/cs.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/cy.bin": {
+      "sha256": "e168c096c68016e2e4bc17bfc6e96eb60ce6f68a6c976c1dbcc964720379beea",
+      "bytes": 46407,
+      "source": "display-names/cy.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/da.bin": {
+      "sha256": "4bf9c1472919fbf187fd0992b9fee3734630f8af298fce79066d27910210be52",
+      "bytes": 51990,
+      "source": "display-names/da.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/de-AT.bin": {
+      "sha256": "f829d51ab39b633dbc377ace499e03ceb4a276618ea4fef3c5e35495516735c3",
+      "bytes": 55608,
+      "source": "display-names/de-AT.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/de-CH.bin": {
+      "sha256": "374dd1d6938fab60bdaf8f4962982662602e53c1e054b72a21e95ba77d72c7bd",
+      "bytes": 55671,
+      "source": "display-names/de-CH.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/de.bin": {
+      "sha256": "b679117e63497b36fea9dba9325938b9c220b973ca1a9e7ac0bb194521c2ff68",
+      "bytes": 55571,
+      "source": "display-names/de.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/el.bin": {
+      "sha256": "5075507ecfea2cb0a3a790e0b704db2f75404d694c8ade8894fde750e8b4b0b3",
+      "bytes": 64437,
+      "source": "display-names/el.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-001.bin": {
+      "sha256": "d213a5b10fb520199ad9f1514635c594161ee889fbe40290ab1ddbdaed5b9826",
+      "bytes": 68814,
+      "source": "display-names/en-001.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-150.bin": {
+      "sha256": "fbc27b8fd443c1feec58edebff985fe9a387945ce7acf4008d32c2bcbdbd494d",
+      "bytes": 68814,
+      "source": "display-names/en-150.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-AU.bin": {
+      "sha256": "d6f25135ef62bd4195b5cce9d25ef79428b805c28dabe51d686024afb322d694",
+      "bytes": 68845,
+      "source": "display-names/en-AU.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-CA.bin": {
+      "sha256": "4b193170b01fd54a8349b89096fce1d97cf1eb37b34c7cfdfc1f726ddf1709b7",
+      "bytes": 68870,
+      "source": "display-names/en-CA.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-GB.bin": {
+      "sha256": "f266f2ad8bc672f24d1c1896508d2a7c1762c829f59d44ad2bd66ac6afdf6042",
+      "bytes": 68805,
+      "source": "display-names/en-GB.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-IE.bin": {
+      "sha256": "8f7e4eda51983149ee85cfba8a957a8d9bdda5ecccc0e2cf06201b66941daa26",
+      "bytes": 68813,
+      "source": "display-names/en-IE.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-IN.bin": {
+      "sha256": "bcb0c6b8bee6a690f6ac96372433bb44b9f8ea16cbacbbeb62055312078a91ca",
+      "bytes": 68816,
+      "source": "display-names/en-IN.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-NZ.bin": {
+      "sha256": "919841a53d423cca7a30e09d7d3fac9c451c4e07a4f2808c7e9fb26f0dfa29a2",
+      "bytes": 68813,
+      "source": "display-names/en-NZ.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-SG.bin": {
+      "sha256": "75854e196e7f10b76751676dcca2222fdef894ddf03a3be4e5c2a718e31e605d",
+      "bytes": 68813,
+      "source": "display-names/en-SG.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-US.bin": {
+      "sha256": "4559d9f3850318ba6458762908dcfc126eb1d3eca570f0e0010139280db8f906",
+      "bytes": 68810,
+      "source": "display-names/en-US.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en-ZA.bin": {
+      "sha256": "a9f38ab7dfab490c63b23671c07de458a344c9684472653bb776ee2c9881321d",
+      "bytes": 68813,
+      "source": "display-names/en-ZA.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/en.bin": {
+      "sha256": "92c236c9f209cbbeb20697317530b43c42632db031e19ebdda892afc8821b182",
+      "bytes": 68810,
+      "source": "display-names/en.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/eo.bin": {
+      "sha256": "5184db5b064c85e9ba047cc319bf4555a9f8a3e65d9cd309cb2bf2fd559eb3ed",
+      "bytes": 39074,
+      "source": "display-names/eo.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/es-419.bin": {
+      "sha256": "ef716e62f7d1bf0de783dcc80248f1cdf8fc82b9ad938de7790fcc1df58cf55f",
+      "bytes": 51067,
+      "source": "display-names/es-419.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/es-AR.bin": {
+      "sha256": "0df1625c621a2b88dbeac0de587374367d7632ae4be4a26d1ccd03e52717ee1a",
+      "bytes": 51093,
+      "source": "display-names/es-AR.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/es-CO.bin": {
+      "sha256": "e756f6d0de14a0bcbe5f5794610eae5ba917e4bf2e352268d016d1cda23a40b7",
+      "bytes": 51093,
+      "source": "display-names/es-CO.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/es-MX.bin": {
+      "sha256": "e45cf4bca1ffb224f1749e85097c282b18fddefc0b951c0ad70133c676df6ec6",
+      "bytes": 51198,
+      "source": "display-names/es-MX.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/es-US.bin": {
+      "sha256": "5291d989339901586871fa4dedf9bf106982f08c9c13b88190f62d6bf8dd5470",
+      "bytes": 51118,
+      "source": "display-names/es-US.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/es.bin": {
+      "sha256": "1fc40ad8a2bf449cc2566ec92c3cf363de8a67b5343adf7e22a40c247d73068b",
+      "bytes": 50865,
+      "source": "display-names/es.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/et.bin": {
+      "sha256": "01fefbc2bfa8c2724bd92b1a9b1812285237a968520ac2d2d2d5b699b95e70e9",
+      "bytes": 58993,
+      "source": "display-names/et.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/eu.bin": {
+      "sha256": "40283093d8b968dc0012a06061cd955db19ee4f27b722355b226831499dbf2f4",
+      "bytes": 51731,
+      "source": "display-names/eu.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fa.bin": {
+      "sha256": "c029b19387a9e3c5aa75bfecaeaf03d651de2c807fb98f3c5552996c5ba618f0",
+      "bytes": 59676,
+      "source": "display-names/fa.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fi.bin": {
+      "sha256": "1e06a86e31118cd9d32167ebbcdf69749e954f2be000a2bc11e884a7a3f1e106",
+      "bytes": 61337,
+      "source": "display-names/fi.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fil.bin": {
+      "sha256": "d16ef7077a9663f5c89e182c9f3579e0e6054c349bae18c07244280f15cf6c22",
+      "bytes": 44942,
+      "source": "display-names/fil.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fr-BE.bin": {
+      "sha256": "49859ab899225c34b824763760d1eb13784831a9a5a6c41e0795eb5c5acdf0a2",
+      "bytes": 55284,
+      "source": "display-names/fr-BE.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fr-CA.bin": {
+      "sha256": "85cbce56774858557847b796b0bd50e91344ce1774380294c9cc033c0d587ce3",
+      "bytes": 55485,
+      "source": "display-names/fr-CA.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fr-CH.bin": {
+      "sha256": "ca3aecefa810dbe63b68521dfec6cd4f9c3d3de4eaf9ef1e1472ff4c61be140a",
+      "bytes": 55293,
+      "source": "display-names/fr-CH.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/fr.bin": {
+      "sha256": "8e01834f6e87273b94167d56b3bbd1470fb4504b387c720141f0afe7803141cd",
+      "bytes": 55280,
+      "source": "display-names/fr.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ga.bin": {
+      "sha256": "e434b5adbac943fef0dda4f02b1f92f391e3ee2cd5050482bd42599d718bd3c2",
+      "bytes": 51655,
+      "source": "display-names/ga.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/gl.bin": {
+      "sha256": "af6ba7e4cebe7f3ee1644a3e44ce90ff8c3ac1f272f90b93cc198e0ea593b94d",
+      "bytes": 43554,
+      "source": "display-names/gl.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/gu.bin": {
+      "sha256": "f40168cdd43508ec24b6c685d99da9a3beb4f49a31e1d0799facaa44ba5425d4",
+      "bytes": 71852,
+      "source": "display-names/gu.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/he.bin": {
+      "sha256": "01f7b6c032132e9dd046bc1e5c4659890c85d71f4bee5e092e5ee760ab335a79",
+      "bytes": 62634,
+      "source": "display-names/he.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/hi.bin": {
+      "sha256": "36e1f8d3abd833ee3747da45ddc9348bc081c1168c991bd467404492a8c08a1a",
+      "bytes": 71629,
+      "source": "display-names/hi.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/hr.bin": {
+      "sha256": "e4f0dacfd039f8fdf915e47fbadee52c6d666841f59fdb742041fdc22618221c",
+      "bytes": 54024,
+      "source": "display-names/hr.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/hu.bin": {
+      "sha256": "696baed671af9e250acc066e971e507caf2b02263f3ed6ec0519989c6e2c8a66",
+      "bytes": 51921,
+      "source": "display-names/hu.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/hy.bin": {
+      "sha256": "83cce08ccf23d3fbb35476f9ad2ba2303c30159be3b90c7058361b6b3ba9bfaa",
+      "bytes": 55456,
+      "source": "display-names/hy.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/id.bin": {
+      "sha256": "e091e7e74b521562aaf4a8e3c69bf2252a8f091d17dd13fdb3f3e9d13ff5ab98",
+      "bytes": 54163,
+      "source": "display-names/id.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/is.bin": {
+      "sha256": "9c032719a516dc9339c64c0a57a81b0d75561e185ba9dd4de08c458e3c6943af",
+      "bytes": 47819,
+      "source": "display-names/is.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/it-CH.bin": {
+      "sha256": "51ff286a26e9db196066bf6ffa5c056938a4c46f60827a6f4195f52d600386ef",
+      "bytes": 55702,
+      "source": "display-names/it-CH.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/it.bin": {
+      "sha256": "e10062291a8323441f51dd9e2bf4a1a2b9df10510915f26d2230039cfe24d167",
+      "bytes": 55693,
+      "source": "display-names/it.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ja.bin": {
+      "sha256": "50da1dd5741bfe0a2acee2f374e20de177d7944f719414703e45eed91aba4f7e",
+      "bytes": 65628,
+      "source": "display-names/ja.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ka.bin": {
+      "sha256": "19a1904d30c1347d9bf728d6792847f94be658cc0d07f45a51fe71735cb89b9c",
+      "bytes": 71474,
+      "source": "display-names/ka.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/kk.bin": {
+      "sha256": "ae79b3599b69fa828a3392c970c3b337fcdc6ff870328b7fd3fc7e8c39843164",
+      "bytes": 65875,
+      "source": "display-names/kk.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/km.bin": {
+      "sha256": "6875049ce780c496d01a3014df1ebed9ed7a36bbcde30ec553221cb32b5ce6d7",
+      "bytes": 58857,
+      "source": "display-names/km.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/kn.bin": {
+      "sha256": "f2f8f9e1707f8db31b0f2212edd503df6dae11098cc4389c77981d7a13852744",
+      "bytes": 74855,
+      "source": "display-names/kn.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ko.bin": {
+      "sha256": "621b60750f3acf98279257dd6350bedd700a0927539757941b4997dd4be9d7fc",
+      "bytes": 57689,
+      "source": "display-names/ko.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/lo.bin": {
+      "sha256": "7e42eaf6dcfa9d69c468b321a62573da08eeee0efd90a5c0337e3ebe357b6a97",
+      "bytes": 70381,
+      "source": "display-names/lo.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/lt.bin": {
+      "sha256": "7ca7d97a350bcf648dcbe90d533cd2883ededf77124e589c88800ba7dd21e2f1",
+      "bytes": 57476,
+      "source": "display-names/lt.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/lv.bin": {
+      "sha256": "796a4c63d40f5c2766d67559a1f4db744b8238d076478939f8e952b389e652b3",
+      "bytes": 48809,
+      "source": "display-names/lv.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/mk.bin": {
+      "sha256": "5342bf7f87c22e52de7b658cc1863a97ba7f25c537c38e95fbcf519394fe1d1d",
+      "bytes": 68364,
+      "source": "display-names/mk.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/mr.bin": {
+      "sha256": "1995b922f90a8ef0cec0be6abb93d2c114c00e03bee09cd3309c4b5ae347b374",
+      "bytes": 70808,
+      "source": "display-names/mr.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ms.bin": {
+      "sha256": "444a1719c8388c6e4516645154e52683bb76374afa00c1f80a004d3081e5b7ba",
+      "bytes": 49296,
+      "source": "display-names/ms.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/mt.bin": {
+      "sha256": "8d2e9213d896e5912d27e69aaf79f5208f7e0c8e4885aa1012838a571d8de31f",
+      "bytes": 34712,
+      "source": "display-names/mt.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/my.bin": {
+      "sha256": "7951cfb6003b294632b0c347509f0be382bea0880bb6c3e8cd9ab11d1994fb46",
+      "bytes": 60897,
+      "source": "display-names/my.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/nb.bin": {
+      "sha256": "4f19218254ebca5df7615ae10d9c2e2f7f56ec57e422380e54164ad43395e2d3",
+      "bytes": 55223,
+      "source": "display-names/nb.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/nl-BE.bin": {
+      "sha256": "feb9263195c5ee6b4454b0b8aff103ca82058a6537ff3dff367152a66ed14fc0",
+      "bytes": 58325,
+      "source": "display-names/nl-BE.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/nl.bin": {
+      "sha256": "e7bf371034e286cd45f2f254b0f6c083b48b556736444ce30b1b1e181ad83c98",
+      "bytes": 58325,
+      "source": "display-names/nl.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/pl.bin": {
+      "sha256": "a53f13094a30681dac1b85b1c0e1804b7acaa3411ca0195134f51ec4360d96d0",
+      "bytes": 55642,
+      "source": "display-names/pl.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/pt-PT.bin": {
+      "sha256": "8b721cfa360cc0a534de82bb81f49f0caa927921c4a4e4435735c1e71be39823",
+      "bytes": 51590,
+      "source": "display-names/pt-PT.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/pt.bin": {
+      "sha256": "5deb9348ba4ddc2471de5f09f82ccb9aee971560c21fb9a93b47b28e835c74ab",
+      "bytes": 50868,
+      "source": "display-names/pt.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ro.bin": {
+      "sha256": "6d07ff3557d09710b805cb3cbe2577affa7758e9fba3e39b75c4cb9f1876d0a4",
+      "bytes": 55289,
+      "source": "display-names/ro.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ru.bin": {
+      "sha256": "a232e51c48f1e87dd99136bba033c534801f6f1e1c996c4a159f1fad028fc90f",
+      "bytes": 67349,
+      "source": "display-names/ru.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sk.bin": {
+      "sha256": "0dbe0bf46e3ff7eab5f00a8025df05e094105a8d9e83d648e9f021e035cbe6ae",
+      "bytes": 50045,
+      "source": "display-names/sk.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sl.bin": {
+      "sha256": "620bcf1f5653ff6957851f3001ca1bd84bdfd99ae7343bff73cca486c5954038",
+      "bytes": 55471,
+      "source": "display-names/sl.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sq.bin": {
+      "sha256": "c9e59b240cd8420e696030150756b68835c9bc9191ad592008d5afefcb08f19a",
+      "bytes": 50749,
+      "source": "display-names/sq.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sr-Cyrl-ME.bin": {
+      "sha256": "7f3b20bb05f744ffdb7a231f583ffd09d44123db5bbcec581d55cc2fa3661554",
+      "bytes": 63630,
+      "source": "display-names/sr-Cyrl-ME.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sr-Latn-ME.bin": {
+      "sha256": "bb18bb99b37a16d9f695d5bdc1fada9c70feb90b63133c5b3b75421f95e76c55",
+      "bytes": 51367,
+      "source": "display-names/sr-Latn-ME.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sr.bin": {
+      "sha256": "1be0e75ee6a79da7f4acb2ade5edf5c0e165b891acdef94bc4811b45b100b384",
+      "bytes": 63573,
+      "source": "display-names/sr.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sv.bin": {
+      "sha256": "55bac6781b69b31ecd6fdc1f068e1b26678c7e48ba4d62151974eece751850c3",
+      "bytes": 58245,
+      "source": "display-names/sv.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/sw.bin": {
+      "sha256": "60e2d818c1ce31977f4fc43ba21c6daae9b8a134c7989227e8e5a22dc27158cb",
+      "bytes": 44482,
+      "source": "display-names/sw.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ta.bin": {
+      "sha256": "7024d7b4b933fc690b9cf8a64ec5dddf23997ca9628dbc339153084df15ded90",
+      "bytes": 76229,
+      "source": "display-names/ta.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/th.bin": {
+      "sha256": "badd2901ad34a884d51b7291f103c42487ff700507814efb7e0091f860a59978",
+      "bytes": 79111,
+      "source": "display-names/th.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/tr.bin": {
+      "sha256": "d5484df9e755ae90c4801751f64b4b19fb9dcfc55e98358b5a71ab8e240c988c",
+      "bytes": 58600,
+      "source": "display-names/tr.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/uk.bin": {
+      "sha256": "dde2e5ad86818103d97a67f9836bb1af5f65d292e94118aa890cfbd32a23d0d4",
+      "bytes": 65706,
+      "source": "display-names/uk.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/ur.bin": {
+      "sha256": "a17de50f1b0eb47381fe3954dbe797319c92c626a4ac0dd69b7501f758d62fa3",
+      "bytes": 49632,
+      "source": "display-names/ur.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/vi.bin": {
+      "sha256": "04c38b1e7f475a6c3253ca8e8b9cff9444a07dcd111a59aa2c03cfaea7b02ec8",
+      "bytes": 61663,
+      "source": "display-names/vi.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/xh.bin": {
+      "sha256": "dc3d03096db8eae769312ca346b976be0ecac691b8968aab11711985a01644c6",
+      "bytes": 25939,
+      "source": "display-names/xh.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/zh-Hant.bin": {
+      "sha256": "03f765e0babab72e28c958a7f286cdd80523c386179d8320e3efa6f81b9be2a1",
+      "bytes": 59259,
+      "source": "display-names/zh-Hant.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/zh.bin": {
+      "sha256": "f9c61cedc67b0ca88dc2544fd349be2955ab00eeeb61d2766e846f057902170e",
+      "bytes": 58685,
+      "source": "display-names/zh.json",
+      "format": "json-tree-v1"
+    },
+    "display-names/zu.bin": {
+      "sha256": "417c83baa206aeea4a4d11b65cc773a0656ad0d79bd0bf53a6c7e226a9c4134b",
+      "bytes": 52585,
+      "source": "display-names/zu.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/af.bin": {
+      "sha256": "4a8a6fa4b4d3ac8f0fcc526109dca89b1cf2141c12191ae2bc8862503838e0b0",
+      "bytes": 26788,
+      "source": "currencies/af.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ar.bin": {
+      "sha256": "ca0fa21e864b8dadb9bcde692fe3a7d540ed2867321045830ed1884ef5e5e11b",
+      "bytes": 47068,
+      "source": "currencies/ar.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/az.bin": {
+      "sha256": "8937a4e36813912fd980136a872fc416cab59a7f215a9998e7bc53d2419c9a2c",
+      "bytes": 45768,
+      "source": "currencies/az.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/be.bin": {
+      "sha256": "5968ca2a409fff57190ac38d2aec4ff0ce38b91a06b682dce1f6f4a8ee3c530f",
+      "bytes": 61283,
+      "source": "currencies/be.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/bg.bin": {
+      "sha256": "056b3c1d3d96293a5f0db7fc0230a9ed052f9818e81fe975cf86ea7b8edeb8dc",
+      "bytes": 62644,
+      "source": "currencies/bg.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/bn.bin": {
+      "sha256": "12384498dab2448ab1da300cbc282816b311845f38c06ec88522af7e3107d72b",
+      "bytes": 60531,
+      "source": "currencies/bn.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/bo.bin": {
+      "sha256": "41f81b33c3f89b66104b6d71f58e4829f6719aa80818f929aca6d36ef2c0c3a9",
+      "bytes": 11130,
+      "source": "currencies/bo.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/bs.bin": {
+      "sha256": "0e5b9ff0c003bb4bd9080d725bc5844083253986d9336fce2fad9c89996cfeb6",
+      "bytes": 72542,
+      "source": "currencies/bs.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ca.bin": {
+      "sha256": "cc083cf3c5e1560d353cce4b424bf6b9d3f6e1980420001174f39f656ba3800c",
+      "bytes": 57948,
+      "source": "currencies/ca.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/cs.bin": {
+      "sha256": "f8b069a6887b3268b364b6e4ed2c9235282f2e144446934d3de9e953d212c2aa",
+      "bytes": 89276,
+      "source": "currencies/cs.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/cy.bin": {
+      "sha256": "d9b5a2b470eed633e4442dbe8bf72b679b5b975fea33cb091bedd018d798e7ec",
+      "bytes": 65175,
+      "source": "currencies/cy.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/da.bin": {
+      "sha256": "78b4678f53e90fb753d12f4f842845f34ac6ee9f038d60cf7ab3ab64f24181f3",
+      "bytes": 52231,
+      "source": "currencies/da.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/de-AT.bin": {
+      "sha256": "b175c0ea3de3655640414c61b5c3642f653ef1319ad00cb80ab7940fa062a1a6",
+      "bytes": 56113,
+      "source": "currencies/de-AT.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/de-CH.bin": {
+      "sha256": "20192fe092bc6777812a7a235f2e2370abbaa854f8010a6e1e19a17136403bd7",
+      "bytes": 56065,
+      "source": "currencies/de-CH.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/de.bin": {
+      "sha256": "59bd4eb178fb1825127941742fd00b44151688aaf9cea23f5cff74b322c1b6b2",
+      "bytes": 56110,
+      "source": "currencies/de.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/el.bin": {
+      "sha256": "1a47347f6704555cbb003648d7bebc64d23d73061681f94c2dfa27e3ace34503",
+      "bytes": 60996,
+      "source": "currencies/el.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-001.bin": {
+      "sha256": "ed6be68d29386a237a84feb8ecc607c5adc275f16c41e9d7d0957db37d9c9ff8",
+      "bytes": 61872,
+      "source": "currencies/en-001.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-150.bin": {
+      "sha256": "170ead831e3e5fb9e26a9fa4c2085f5c5eb9ab327071df6c85e08eba48476aa6",
+      "bytes": 61872,
+      "source": "currencies/en-150.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-AU.bin": {
+      "sha256": "90822e5d6e7753941e0846141fe0e26ff8eb40775f2488f66d9f10dc6286c50f",
+      "bytes": 61810,
+      "source": "currencies/en-AU.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-CA.bin": {
+      "sha256": "1e503171be280b04a1977b72e2c28afc7021d98eeba2cd328c5838e67053cd36",
+      "bytes": 62017,
+      "source": "currencies/en-CA.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-GB.bin": {
+      "sha256": "d71706d23be0edbfb8eb6852deaff65961a9360ea4b92efe92d94b8a338c22bb",
+      "bytes": 61871,
+      "source": "currencies/en-GB.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-IE.bin": {
+      "sha256": "bdf607c5c749c4d1cffdd835aab1b7129dd15fc795eb2321adfacce1d30b5cd8",
+      "bytes": 61871,
+      "source": "currencies/en-IE.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-IN.bin": {
+      "sha256": "d49529371177ba5e8402ad2e1253dc5520de5a5128f12af622fe30e9fa165d3d",
+      "bytes": 61848,
+      "source": "currencies/en-IN.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-NZ.bin": {
+      "sha256": "70facd3252dd957ee3fbc44e724095dea98eb96bc1c4d338de28788450a05424",
+      "bytes": 61864,
+      "source": "currencies/en-NZ.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-SG.bin": {
+      "sha256": "7c2bc2277e0a4c3d881993d9da7998c944e32835306288b6c782aa3c4b9f1397",
+      "bytes": 61871,
+      "source": "currencies/en-SG.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-US.bin": {
+      "sha256": "2d13c902a68e10a57fe0915fccb3886408b8be057ed8db1ea4eb35e4819f58a3",
+      "bytes": 61968,
+      "source": "currencies/en-US.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en-ZA.bin": {
+      "sha256": "188ec793015c4f44ee4a7c1a8210234cb86d65bdd55339b2efa1568d40578e3b",
+      "bytes": 61871,
+      "source": "currencies/en-ZA.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/en.bin": {
+      "sha256": "1d6e561fec86c1629c881da3ae40060364397e5548b1212b3cec1c9a03f06218",
+      "bytes": 61959,
+      "source": "currencies/en.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/eo.bin": {
+      "sha256": "e5f6d7db31a3a7cfbf8050bc177417554f46f85f7337539a9bd83978b8e79fd5",
+      "bytes": 30804,
+      "source": "currencies/eo.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/es-419.bin": {
+      "sha256": "1ad819fea6294d0c0489815195de341fb8243014ed5c7c7eb531c75cb9c6cb45",
+      "bytes": 53433,
+      "source": "currencies/es-419.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/es-AR.bin": {
+      "sha256": "f3056157802405daa401e813a3db503f4ea5baa16e36294ac8f6a969aaf69b0c",
+      "bytes": 53459,
+      "source": "currencies/es-AR.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/es-CO.bin": {
+      "sha256": "3a91e1d8c7a1c5564745513793999371e72058151869e475647b4528d5f57042",
+      "bytes": 53459,
+      "source": "currencies/es-CO.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/es-MX.bin": {
+      "sha256": "f918c68d8433573a4d7dcabdc7bc2b25e064f09b1e756f30ea293048a9f376b8",
+      "bytes": 53426,
+      "source": "currencies/es-MX.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/es-US.bin": {
+      "sha256": "944b4301a4b87fd10dea52e7803f24c51fc4381c912a60c41e374f66409b101f",
+      "bytes": 53353,
+      "source": "currencies/es-US.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/es.bin": {
+      "sha256": "d6fc663efdafee6a43af0e34bb5b8441f2b89d0183997e8ab46f69cef5f928a8",
+      "bytes": 53355,
+      "source": "currencies/es.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/et.bin": {
+      "sha256": "232b0c8be8f88e618afd3ad47bc0684bfba069a47bbd723412afb6b092965496",
+      "bytes": 53387,
+      "source": "currencies/et.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/eu.bin": {
+      "sha256": "fa596b8f9cf94b9cea1d7414742dcf482124dc029f633ff379dde02fb98b0662",
+      "bytes": 52176,
+      "source": "currencies/eu.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fa.bin": {
+      "sha256": "3a851e8605f6cae943e35b322b68fe24438c5da6c5d7d5acf26229a8201b03d5",
+      "bytes": 40161,
+      "source": "currencies/fa.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fi.bin": {
+      "sha256": "46e3df387717fe983d0f65691098b4b0e7ba7f2671549e88738e35636e487655",
+      "bytes": 60351,
+      "source": "currencies/fi.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fil.bin": {
+      "sha256": "4fba3ebaa867bb94adcbb34d3bc04437e4c5253afda331ad11254de2b671f2df",
+      "bytes": 33284,
+      "source": "currencies/fil.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fr-BE.bin": {
+      "sha256": "49531c5bf8e3d051839fa35de534ec0ecfadaa22d061d969b896b0928c307032",
+      "bytes": 56876,
+      "source": "currencies/fr-BE.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fr-CA.bin": {
+      "sha256": "78d63b0d7c1f64ea3c0fa068869d7c6e57f846b9520300f2fe29c05321d5ab5f",
+      "bytes": 56661,
+      "source": "currencies/fr-CA.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fr-CH.bin": {
+      "sha256": "80652e3d69c86173b3494f3b61ea75bdc64e0425535f9b2a52776933e2b0b63f",
+      "bytes": 56876,
+      "source": "currencies/fr-CH.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/fr.bin": {
+      "sha256": "f1291f0ec82ee7d779c1e4cf658d8c705975b1946ec0e9509a2bc785ff98e732",
+      "bytes": 56873,
+      "source": "currencies/fr.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ga.bin": {
+      "sha256": "ee4160ae74f331b36a9bee25a302cb51794a9e604f143cb38602555236185105",
+      "bytes": 70130,
+      "source": "currencies/ga.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/gl.bin": {
+      "sha256": "a2ed8bc1910713541db0a2ccac5aa5ed696fd04bdc115a8d96e082dfd1d1aecf",
+      "bytes": 40425,
+      "source": "currencies/gl.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/gu.bin": {
+      "sha256": "97f0db540a630d84ca985082b96dfbf74e81960834e7bd586663c1a766b7f7ca",
+      "bytes": 34820,
+      "source": "currencies/gu.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/he.bin": {
+      "sha256": "8e05eb685bfb6244067d04696824c17ed1fcd9fc427f0da16ca06a9b811d18b4",
+      "bytes": 38880,
+      "source": "currencies/he.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/hi.bin": {
+      "sha256": "46c563f18aad3258130404a0dce946422c06e3e24c7c6eb24bcc453daaec0544",
+      "bytes": 39529,
+      "source": "currencies/hi.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/hr.bin": {
+      "sha256": "70ce2440da8077aba540303312cf1b52984e50f05e15f2b2df24c3cb4b0e8f03",
+      "bytes": 73861,
+      "source": "currencies/hr.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/hu.bin": {
+      "sha256": "7e6889e6ca4f822f72c8673a9be572ecd53bdf183a0bae8d6616f30421427096",
+      "bytes": 43679,
+      "source": "currencies/hu.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/hy.bin": {
+      "sha256": "5a3ce624699cb385ed52b8de355595c845e564fdb0ac5ba2d458562edb0f7c62",
+      "bytes": 30900,
+      "source": "currencies/hy.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/id.bin": {
+      "sha256": "e2118dc734e22ed867cf0b82c01fa5378557e15d055ef3b74d771fd66b9fbaa5",
+      "bytes": 43822,
+      "source": "currencies/id.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/is.bin": {
+      "sha256": "9722a0d9168f7b146137f27a999d9c91ac7cd3bb4f33d80195428d117c67f4f3",
+      "bytes": 41998,
+      "source": "currencies/is.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/it-CH.bin": {
+      "sha256": "0269e3d51a6529a28dacb53fb89798515b31286591e79e287a104ab0bf3bac83",
+      "bytes": 48512,
+      "source": "currencies/it-CH.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/it.bin": {
+      "sha256": "b3d0117180423c5403b22da7cc4e5d32e2edfce14e8a49ba58d8d164ba52c9de",
+      "bytes": 48509,
+      "source": "currencies/it.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ja.bin": {
+      "sha256": "44c2f280b2736bd988796fe458b61804e7e5133c66ad9d78116a263e4b671b78",
+      "bytes": 50539,
+      "source": "currencies/ja.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ka.bin": {
+      "sha256": "0a0b08955f1d53d67aa7db78259a50d9f6e1db2400804e8c902dd4cf93567115",
+      "bytes": 53576,
+      "source": "currencies/ka.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/kk.bin": {
+      "sha256": "21f313ca07d437775da08f5f773f924aedff9a2d811e57eddedce7427fbae2db",
+      "bytes": 30061,
+      "source": "currencies/kk.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/km.bin": {
+      "sha256": "d6a992ca9423aec56a19cdb9ceb0a2caa72950ece87175c9f6e6a501d118ec9c",
+      "bytes": 35241,
+      "source": "currencies/km.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/kn.bin": {
+      "sha256": "ed8ab6a89f4d80c52fb3467bcd4a44866d6861bc9907d8fc3019619e18aa2ada",
+      "bytes": 48207,
+      "source": "currencies/kn.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ko.bin": {
+      "sha256": "7e6d4ce7c88d5a75c5a7cd7e394d91868b1553bb34920ca10b6069266e42fde5",
+      "bytes": 45684,
+      "source": "currencies/ko.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/lo.bin": {
+      "sha256": "c580ce4e36661e038b78fc320d53f98a2c3904ecd5134980ba3217214327fa2f",
+      "bytes": 61919,
+      "source": "currencies/lo.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/lt.bin": {
+      "sha256": "864cb75c68fff7557735c1660bc5dec8d477531a2edb5bfe9ce752189c0106af",
+      "bytes": 85673,
+      "source": "currencies/lt.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/lv.bin": {
+      "sha256": "977caf83dfe074dcf4d44325a2511d3fa7e1b8d30e9096dd52181d290501a1a4",
+      "bytes": 42449,
+      "source": "currencies/lv.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/mk.bin": {
+      "sha256": "5ceb59c31041a7bffbb2fd23202b075ba133eb7e611911537a9eb7e5e5de5f02",
+      "bytes": 50688,
+      "source": "currencies/mk.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/mr.bin": {
+      "sha256": "8d44a1a1fe9ab57ba7b1919a4682e7448a2520c66336f1ea700cec59766542b1",
+      "bytes": 42787,
+      "source": "currencies/mr.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ms.bin": {
+      "sha256": "be9650a099823a3d859533d41d40d728b90928b8b048bcce1f8fd97678c41662",
+      "bytes": 25937,
+      "source": "currencies/ms.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/mt.bin": {
+      "sha256": "da76ab36e3e28e58dac8628ce84a69dedae0d31c1929167d79f1aafe1576cd4f",
+      "bytes": 11179,
+      "source": "currencies/mt.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/my.bin": {
+      "sha256": "267812a0b06914ee9f925a95e70cfe0ff7390f10202be4660901aeefb094107e",
+      "bytes": 40579,
+      "source": "currencies/my.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/nb.bin": {
+      "sha256": "ea315f6a2753a6e67a9ac418c796925da3e0966553b40f2849fd5c50ad5192c5",
+      "bytes": 59488,
+      "source": "currencies/nb.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/nl-BE.bin": {
+      "sha256": "2336f819fc5037476fd14f6b3c085f3cc493ac1165742e4e81956f7fe74e17d6",
+      "bytes": 46519,
+      "source": "currencies/nl-BE.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/nl.bin": {
+      "sha256": "a52455ff4b6426e6e35b230b707bd888220b391b5704fb22daf4b2564ecf13a8",
+      "bytes": 46516,
+      "source": "currencies/nl.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/pl.bin": {
+      "sha256": "5a9564eed739bb6f8942da7e67b5c378a5d8fe89e84a638cccdec105079a1098",
+      "bytes": 67426,
+      "source": "currencies/pl.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/pt-PT.bin": {
+      "sha256": "77be89bf92a37288cae5b9e0c8fa0fe5c674f0823ac68870ba000800e4f0bb20",
+      "bytes": 59252,
+      "source": "currencies/pt-PT.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/pt.bin": {
+      "sha256": "0250eabbe2f361bdf4764d11008c4fce8f383d6223d122ba43c29de67c443dde",
+      "bytes": 59402,
+      "source": "currencies/pt.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ro.bin": {
+      "sha256": "cd5bc4026fb919fd9b9e6afe7e5966269557f717aeecac7c3945735385442f92",
+      "bytes": 51520,
+      "source": "currencies/ro.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ru.bin": {
+      "sha256": "3e537441ffd36833322afe397ff1afd77d2be676b26159cec02a38fc82c6f8ad",
+      "bytes": 81706,
+      "source": "currencies/ru.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sk.bin": {
+      "sha256": "76ba571667b88b80ba3f7291f27e1696545912a6711da1ce5fb3f6877c513398",
+      "bytes": 92622,
+      "source": "currencies/sk.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sl.bin": {
+      "sha256": "b76a34b1fd82bc1e251a5d6ca777dcdfff58704f8a6633084a918cd4993b7b54",
+      "bytes": 63893,
+      "source": "currencies/sl.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sq.bin": {
+      "sha256": "e946e75916ddb63f8015ba98091556d9559d8452a2fd1583806efca17ed64dff",
+      "bytes": 32553,
+      "source": "currencies/sq.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sr-Cyrl-ME.bin": {
+      "sha256": "558336f4b588fe6198bfb181a4f8b514a31f84d4a810559845c3a027639160b1",
+      "bytes": 87416,
+      "source": "currencies/sr-Cyrl-ME.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sr-Latn-ME.bin": {
+      "sha256": "ad6e54dffac5b52de5d3a4e4d53a9699456ebcab7700f1e7d5d7245057fe2092",
+      "bytes": 69372,
+      "source": "currencies/sr-Latn-ME.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sr.bin": {
+      "sha256": "22ba885e1630f757db91711a68a2f5c8b2c228ffe0b7d9b7855336b8f4c949bc",
+      "bytes": 87408,
+      "source": "currencies/sr.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sv.bin": {
+      "sha256": "d20b2524f1481d226356c2360248cfc59e23a2fb9de4b966a10eb26f1e684826",
+      "bytes": 59449,
+      "source": "currencies/sv.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/sw.bin": {
+      "sha256": "828ae3f41bf05f9d1bf1bf60aff453e9c7b6f2d652bc0043fed065df01970f0a",
+      "bytes": 34178,
+      "source": "currencies/sw.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ta.bin": {
+      "sha256": "5763f4bbcfba62d90221f4505b7c0020b6b0eaccca1858325149c5c70da9fe91",
+      "bytes": 49483,
+      "source": "currencies/ta.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/th.bin": {
+      "sha256": "6e8a01f937fbc4d7e7a5a446a1fc61ba8372537ceb54369d672940606be189d5",
+      "bytes": 60944,
+      "source": "currencies/th.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/tr.bin": {
+      "sha256": "aece9883447719dcb806b88d231b7fca8268cd17919299f73d1a5328089c9863",
+      "bytes": 45569,
+      "source": "currencies/tr.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/uk.bin": {
+      "sha256": "d81cfc40b67827f6ee5bbb2e25ec2a7e42efdc10a63aafe408b677c4e52e7912",
+      "bytes": 88407,
+      "source": "currencies/uk.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/ur.bin": {
+      "sha256": "14ef5653bda3156cdc1852436c4c41eb6cfcead49bcf00fe1180e8252e023331",
+      "bytes": 30499,
+      "source": "currencies/ur.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/vi.bin": {
+      "sha256": "82f4d9f4994c32f59badec2d9a2731f552cdcf75852e8a1cfa96be10188fec4b",
+      "bytes": 46264,
+      "source": "currencies/vi.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/xh.bin": {
+      "sha256": "359d6b3c3933d1128a48a37437df68689324ad0cc180a7f4f99462505d45cf47",
+      "bytes": 32867,
+      "source": "currencies/xh.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/zh-Hant.bin": {
+      "sha256": "1f59eda92a74d0bae5434eaca94d522074580311594b63b100519981dfe9b759",
+      "bytes": 44995,
+      "source": "currencies/zh-Hant.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/zh.bin": {
+      "sha256": "0e963be07c33c09810d65be1ceb803f1e6afc4c48ce4e3b3f48c822cd546c930",
+      "bytes": 45486,
+      "source": "currencies/zh.json",
+      "format": "json-tree-v1"
+    },
+    "currencies/zu.bin": {
+      "sha256": "0188e659520bde2cce901c66069f9ef50deb6b08c3ec0261a16f8119cb416fb4",
+      "bytes": 26403,
+      "source": "currencies/zu.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/af.bin": {
+      "sha256": "c41439a98c868c3fea90e2f35e27cae19ee74e37e00cedaaeebf393b0b185a44",
+      "bytes": 33615,
+      "source": "time-zones/af.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ar.bin": {
+      "sha256": "776dde58a8c4fd61e491f84f6b2b6e16715b3e2fe1a127079afee7fb14abee64",
+      "bytes": 60647,
+      "source": "time-zones/ar.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/az.bin": {
+      "sha256": "7b7fb15faac888955ff53fd7d01074780ee3e3625b95e8eff8af629cedf4d153",
+      "bytes": 46194,
+      "source": "time-zones/az.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/be.bin": {
+      "sha256": "cd856e79f0006d64fc9db920a4b4e88f47bac3cf00945e16b36d4dd3fee28af9",
+      "bytes": 62159,
+      "source": "time-zones/be.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/bg.bin": {
+      "sha256": "4a4d9532c85f64a091d055d87bbbc03aff8c7daf5c7b465b77c8b577d7a8c8c1",
+      "bytes": 63420,
+      "source": "time-zones/bg.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/bn.bin": {
+      "sha256": "6914ed3b5d746025df14cf111f128425c8af64974480833828140b7aad4d8efd",
+      "bytes": 71941,
+      "source": "time-zones/bn.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/bo.bin": {
+      "sha256": "5d6b7870881be09a3e7419fe59d1ddd711f8c6828e426bec84fda2e38b4e10c4",
+      "bytes": 6300,
+      "source": "time-zones/bo.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/bs.bin": {
+      "sha256": "db17e5951f8dd6ba7520462e736a698d0ab11618256bb8dc87b232c9343f2af2",
+      "bytes": 38256,
+      "source": "time-zones/bs.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ca.bin": {
+      "sha256": "efe695b5ed0e487efb9949517f92b3fecd19b1b0fd9b11f0dd7795bf36e46281",
+      "bytes": 36465,
+      "source": "time-zones/ca.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/cs.bin": {
+      "sha256": "7f2963285bbd401389f121c69169cd947816d053e115225b5dce732e6cb5c7de",
+      "bytes": 37828,
+      "source": "time-zones/cs.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/cy.bin": {
+      "sha256": "87738469a599f1b47ba17733a7d2f4a1d39f0fd1b1c6b1ad9bf14b2825fd1819",
+      "bytes": 30541,
+      "source": "time-zones/cy.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/da.bin": {
+      "sha256": "4aa84dc3938c5b85db894ad7ebfba8aaa1f0776666bf703ce9db28f4de73e0f0",
+      "bytes": 30906,
+      "source": "time-zones/da.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/de-AT.bin": {
+      "sha256": "119ad78f144e98636133dad8dea57dff5d50abce3c2c9c9bfe88204e9394abfd",
+      "bytes": 34100,
+      "source": "time-zones/de-AT.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/de-CH.bin": {
+      "sha256": "750bc02c6db50ae51b6d8774db8871d2e943d35abba3447f58c7a900d6bfb45e",
+      "bytes": 34053,
+      "source": "time-zones/de-CH.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/de.bin": {
+      "sha256": "1317de012e3bcba44b2353eee4252f7c20bbe01513902bd5847b15633caf863f",
+      "bytes": 34097,
+      "source": "time-zones/de.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/el.bin": {
+      "sha256": "7c34e85face213ce3697f78d957d5b1357a41ac3ac941094c6167d942e1d23bf",
+      "bytes": 62661,
+      "source": "time-zones/el.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-001.bin": {
+      "sha256": "f442dd5bdd3e5da9fe1156f860c888483f0c458bf1d37ea1de49c211cfb57584",
+      "bytes": 30291,
+      "source": "time-zones/en-001.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-150.bin": {
+      "sha256": "d2183a956d150a4946e05f0803c7deb794ee07ee469f531d72623b55e337754c",
+      "bytes": 30576,
+      "source": "time-zones/en-150.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-AU.bin": {
+      "sha256": "5470978f126c443843f8c81587a7efa142ac0f6245b82f6eddcd09baf84b4184",
+      "bytes": 30907,
+      "source": "time-zones/en-AU.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-CA.bin": {
+      "sha256": "cd6be40c2b6e4aff14bf8adc65d0b78b1415dfe01a6abbaf12cdaf8320320e2f",
+      "bytes": 31283,
+      "source": "time-zones/en-CA.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-GB.bin": {
+      "sha256": "186c04f4a7baa98b30d0c73774aa1d8026e8c87b9b54d7558f7e0ba2352c63dc",
+      "bytes": 30689,
+      "source": "time-zones/en-GB.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-IE.bin": {
+      "sha256": "29a2c60b898e337109ac5793ebc057c22c74c845f23d53bc63f4c14a26808239",
+      "bytes": 30357,
+      "source": "time-zones/en-IE.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-IN.bin": {
+      "sha256": "54bca03a9cf59686cf4263a887282fc436c6083cfb6dcdd8c6c11ea08930226b",
+      "bytes": 30384,
+      "source": "time-zones/en-IN.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-NZ.bin": {
+      "sha256": "854e793c91b9cec39b0a25d3752f877858f3190352065e3d4b01d7fc9309ae70",
+      "bytes": 31017,
+      "source": "time-zones/en-NZ.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-SG.bin": {
+      "sha256": "c619e60bb8274cd7a66b4a067fd260656251bbbf842d2bc85a6a9b7888e03ae9",
+      "bytes": 30384,
+      "source": "time-zones/en-SG.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-US.bin": {
+      "sha256": "2bbbfe5f05342686e582962cd4f7ea40e41be2c80182dd051dc4eaa573559935",
+      "bytes": 31097,
+      "source": "time-zones/en-US.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en-ZA.bin": {
+      "sha256": "281cf8444b03c6e0c9a0098bdba682bfe1af21ed8331ba8df44bb2f49335020b",
+      "bytes": 30527,
+      "source": "time-zones/en-ZA.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/en.bin": {
+      "sha256": "be8edeacf869e2f9942bbddf3be3e0980630845c139d9cbe5f85a9cfd8fb62dd",
+      "bytes": 31050,
+      "source": "time-zones/en.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/eo.bin": {
+      "sha256": "615f334f3438dacb626afeae90a14d7d33682f42656ef528bd74c1d76454f424",
+      "bytes": 46047,
+      "source": "time-zones/eo.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/es-419.bin": {
+      "sha256": "d90a6c335b90aa1bbcb610ed9c6f632af0ac285f2b4f6b1b14e1dc3f1ebd9169",
+      "bytes": 39500,
+      "source": "time-zones/es-419.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/es-AR.bin": {
+      "sha256": "629d8886d6f6ee1ff33853278dd6116f418a68baeab9913afd3b26a241120e9a",
+      "bytes": 39691,
+      "source": "time-zones/es-AR.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/es-CO.bin": {
+      "sha256": "28c376763a7cd18d3ffeb487be1e1507601508b8251c9386586cb01acf1f59e7",
+      "bytes": 39594,
+      "source": "time-zones/es-CO.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/es-MX.bin": {
+      "sha256": "98c61a18f0f5e06a499bf21ac73e7083747486df723382d0e059d62e9ea57f1d",
+      "bytes": 39693,
+      "source": "time-zones/es-MX.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/es-US.bin": {
+      "sha256": "0cc923235a025c26bfa16e6e438244f900f909c86b341217e1c373af0f574cb0",
+      "bytes": 40355,
+      "source": "time-zones/es-US.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/es.bin": {
+      "sha256": "f668a8c113fc7944e57da9c24d06dd3694c8648cd22a7c09a519d6fc1a69f7ff",
+      "bytes": 39465,
+      "source": "time-zones/es.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/et.bin": {
+      "sha256": "38559e48af3fabed634dd679b6ba7aee81840ea2d2d40c527749ba8f89338107",
+      "bytes": 33177,
+      "source": "time-zones/et.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/eu.bin": {
+      "sha256": "31fd562c06550bc5868cf780e9cb55734135c044bb18efaa77343e3d50559b18",
+      "bytes": 36043,
+      "source": "time-zones/eu.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fa.bin": {
+      "sha256": "e8c53d8b1aea36a6596e9e3675d217888f508c8eb337fa5cfe887ff7ebdf999d",
+      "bytes": 58845,
+      "source": "time-zones/fa.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fi.bin": {
+      "sha256": "418e1bd884a9c0bb1b1a3990751e0cc7cdaa0843d667ce9981492f1466b4564a",
+      "bytes": 34138,
+      "source": "time-zones/fi.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fil.bin": {
+      "sha256": "5a7b4ee78172bb71e6478b53ac8ea1c721b848b4d5a787d0a7b531f8564588d0",
+      "bytes": 30411,
+      "source": "time-zones/fil.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fr-BE.bin": {
+      "sha256": "5eb6f4fe7967f29b3abf05b38364c4163681f756f2a479a90b1327435f2a1a3a",
+      "bytes": 36882,
+      "source": "time-zones/fr-BE.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fr-CA.bin": {
+      "sha256": "1d0e1be1ebd39a8d405427fe8acd28c2c2fff220ae5803976b5cd086b60aab84",
+      "bytes": 37478,
+      "source": "time-zones/fr-CA.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fr-CH.bin": {
+      "sha256": "7a55ee461f667906640e3673ecec97013f02f13a7e34d7d09a0fa3d6a6c5dc25",
+      "bytes": 36882,
+      "source": "time-zones/fr-CH.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/fr.bin": {
+      "sha256": "c4d4a36586346650ed91c312de1bb4eab003bdfb16adf5cff8258d81de74e503",
+      "bytes": 36879,
+      "source": "time-zones/fr.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ga.bin": {
+      "sha256": "81049cc7f5e87dc69d4dc9245fea5af8efa6e302c1cd3da37b3a930bea48449e",
+      "bytes": 39579,
+      "source": "time-zones/ga.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/gl.bin": {
+      "sha256": "734092e75a27f991847b91b1e6be2b144a8039af79db4a79ab94fce092d54c7b",
+      "bytes": 37891,
+      "source": "time-zones/gl.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/gu.bin": {
+      "sha256": "86b2a569fd0d50156d56473cbc08b7261a1d6ffbf1f4dc54f9eac4051117cc74",
+      "bytes": 68925,
+      "source": "time-zones/gu.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/he.bin": {
+      "sha256": "c952eef7530596e3795ecb1324875ad400ee94545f24f0f97aa60e6bb9a57b77",
+      "bytes": 59077,
+      "source": "time-zones/he.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/hi.bin": {
+      "sha256": "907ed80cdb5d00c44cfbc807c24266079b65f96c17ae9ef01fab9ee80e353e08",
+      "bytes": 69697,
+      "source": "time-zones/hi.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/hr.bin": {
+      "sha256": "34806d8dd8dc55dd55a834a76e15e73d0b26f5f4c03ae789cbe86e4f89e3b252",
+      "bytes": 36278,
+      "source": "time-zones/hr.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/hu.bin": {
+      "sha256": "4c1f917cb76e1a15d9206244e066c7a8f2810c219e38b222540fd5717de21be2",
+      "bytes": 38190,
+      "source": "time-zones/hu.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/hy.bin": {
+      "sha256": "d339ac16a80e7ad5bf62cc1eaeb85e92dec9875ff4f45d1a043854add8d6d29c",
+      "bytes": 65004,
+      "source": "time-zones/hy.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/id.bin": {
+      "sha256": "6794ab53c02299e94f57b9973d93bb137f7a90479da2de4c53cc71e9b51a86a1",
+      "bytes": 31415,
+      "source": "time-zones/id.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/is.bin": {
+      "sha256": "cffcd6bda758b0a5c4accf4cd9c5ebdc0700ac63d17015c0050e5cfa2a4258eb",
+      "bytes": 35937,
+      "source": "time-zones/is.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/it-CH.bin": {
+      "sha256": "6f87f8181f993fa17537cc3ebc87024b1d7b539a4404044537393818df949066",
+      "bytes": 34808,
+      "source": "time-zones/it-CH.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/it.bin": {
+      "sha256": "2e1501d09347edcf0fd460ad9df02f401bdb8540914a68eca2a6193c606aa248",
+      "bytes": 34805,
+      "source": "time-zones/it.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ja.bin": {
+      "sha256": "ca7fd10b2cf288caf7d3ca4e131c294a406e714e24e17c2a94cebcdd60b78429",
+      "bytes": 57637,
+      "source": "time-zones/ja.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ka.bin": {
+      "sha256": "3aa27e8a8564298c9e484944178b77d4071db464ac3fce30d7ce87a88efc8f55",
+      "bytes": 72907,
+      "source": "time-zones/ka.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/kk.bin": {
+      "sha256": "6697b12ce88a215875534d05293e40cdee35928b662859adf2c53eb40a88d05c",
+      "bytes": 63075,
+      "source": "time-zones/kk.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/km.bin": {
+      "sha256": "adc5f94b5589c8b0333bfb81f7fe708c728947ecedb83fc0331a019fc2d512e8",
+      "bytes": 76746,
+      "source": "time-zones/km.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/kn.bin": {
+      "sha256": "fabf29979fa817450c6adc11dc71277373a111e9197cce9498b0368cc4dbfeb8",
+      "bytes": 71270,
+      "source": "time-zones/kn.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ko.bin": {
+      "sha256": "b2ae7c1dbb75d1cd6a80b2489d9ec581f969a9a98552eae8964f2e3de0fd9e00",
+      "bytes": 55551,
+      "source": "time-zones/ko.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/lo.bin": {
+      "sha256": "7b3ab1f59956f2a355b7a3071e8c8ea80a07f69b1e37ad013d943c23e60c7326",
+      "bytes": 71638,
+      "source": "time-zones/lo.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/lt.bin": {
+      "sha256": "f17e5b9481f49b691c3766d013b0832db77e22284f01beeb180b1649c05bd658",
+      "bytes": 52609,
+      "source": "time-zones/lt.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/lv.bin": {
+      "sha256": "ca57dc6de8e9350d79e46e24046503461a06203d0925d1365f3ad89894eb81ae",
+      "bytes": 50787,
+      "source": "time-zones/lv.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/mk.bin": {
+      "sha256": "e6df0c2d63893025f4d31020a7dbfa4fba2531637b4d1c0ce72c6f95636ddf05",
+      "bytes": 65323,
+      "source": "time-zones/mk.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/mr.bin": {
+      "sha256": "a57cc5df22f05d10b13ffe8226010c2002ebf9a298ed9591e39f81bcc9251169",
+      "bytes": 69138,
+      "source": "time-zones/mr.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ms.bin": {
+      "sha256": "01b03038d534a816e9af459eab5bab32f48cef6b09c26d95fa298bf002217b7b",
+      "bytes": 29371,
+      "source": "time-zones/ms.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/mt.bin": {
+      "sha256": "631fa5621a753fcd2b12e2e163d52e4dec7e2ff6d9ae0f4a98453c50eed74d84",
+      "bytes": 9181,
+      "source": "time-zones/mt.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/my.bin": {
+      "sha256": "15c2b78749672b2abbb0c2172c025ba894075b7238a5842ffe14d6649789afa2",
+      "bytes": 74295,
+      "source": "time-zones/my.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/nb.bin": {
+      "sha256": "db33b60bf6a8b16887eeedcd4adc0999f116e173798ec2eacbf9af9559b67e1a",
+      "bytes": 34120,
+      "source": "time-zones/nb.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/nl-BE.bin": {
+      "sha256": "a3729b14f02a8de4163ad7226bad798299a72fdf9021cb3eea24d18aa5fb3f7c",
+      "bytes": 33102,
+      "source": "time-zones/nl-BE.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/nl.bin": {
+      "sha256": "e8ce972db29b3fa5b86431c2157ce2a7f8e3730ada1b5e9d432d2628700a306e",
+      "bytes": 33099,
+      "source": "time-zones/nl.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/pl.bin": {
+      "sha256": "bda5996ef3035e280c3343ebc92f458dc44f2e759565601fd1c40919cdd4a63a",
+      "bytes": 39450,
+      "source": "time-zones/pl.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/pt-PT.bin": {
+      "sha256": "7fedb1cbaf31e9154dd0546d4f8f73a413ef7c88a42b9db708a3335193d90620",
+      "bytes": 40138,
+      "source": "time-zones/pt-PT.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/pt.bin": {
+      "sha256": "77091782c34dbde5febb1c996d3b90ed73d418233383d49e1da4f7172afb9b82",
+      "bytes": 38121,
+      "source": "time-zones/pt.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ro.bin": {
+      "sha256": "de9af7b87d66b27c095edd66a4e0610d61c2752f5b25469e9a4c29d5d7297f5b",
+      "bytes": 34542,
+      "source": "time-zones/ro.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ru.bin": {
+      "sha256": "f62c5031380aa6b238ce2f15fcb97b35e671109b5086979fd2d04990922ce6cd",
+      "bytes": 60688,
+      "source": "time-zones/ru.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sk.bin": {
+      "sha256": "9d377143a3d79568e406f81d213dc5d2b51a588420e79f0a5d674358c8b57779",
+      "bytes": 37374,
+      "source": "time-zones/sk.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sl.bin": {
+      "sha256": "bb855d31fdd0f8f38c0cc08647baded66f9b05fb0f432720d7bcddd912fb8a67",
+      "bytes": 36324,
+      "source": "time-zones/sl.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sq.bin": {
+      "sha256": "fc4cedfa2bda4e2351f3055393f400e951ac6d03ef3b68118bf85d3528e98ec7",
+      "bytes": 46357,
+      "source": "time-zones/sq.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sr-Cyrl-ME.bin": {
+      "sha256": "7789ce61550842095c331b81f56dc429aba057a30de8d850701d6bffa858fcdb",
+      "bytes": 62943,
+      "source": "time-zones/sr-Cyrl-ME.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sr-Latn-ME.bin": {
+      "sha256": "b32a2ab9072cef233d1ed9d0f618f05478d866fce542ee3a822c213f49a154e3",
+      "bytes": 53747,
+      "source": "time-zones/sr-Latn-ME.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sr.bin": {
+      "sha256": "4da53b8e137472197a2764f5099b2783811bfbf0e394b2636d25153603f86132",
+      "bytes": 62935,
+      "source": "time-zones/sr.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sv.bin": {
+      "sha256": "bb48e718cc77eabe1d2369a9948e01aafe97676ee50bafa75c6744002e765e49",
+      "bytes": 32353,
+      "source": "time-zones/sv.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/sw.bin": {
+      "sha256": "cb9427f5b6e90429294fa86e89e3fe52ce959f3366012d2be1f4e316374c8fa2",
+      "bytes": 30190,
+      "source": "time-zones/sw.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ta.bin": {
+      "sha256": "a8952daad50b2dc22b667184ef282c1438f88a1c93a1c3bbeffdc294c94b2dea",
+      "bytes": 72909,
+      "source": "time-zones/ta.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/th.bin": {
+      "sha256": "40ceaeab8bbad96718fbc9ae5baab18b76e362c97a0fdd165426d50099fdb136",
+      "bytes": 70849,
+      "source": "time-zones/th.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/tr.bin": {
+      "sha256": "64a8f5b461ff2700badbbe2f2d7d76a998cb5bf22d3d7c950c54f20b94c2f2f0",
+      "bytes": 35425,
+      "source": "time-zones/tr.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/uk.bin": {
+      "sha256": "e6d5d27b5dcec7b771580a0051c537108194f3f7242364758bdce3876b9eb0ba",
+      "bytes": 67057,
+      "source": "time-zones/uk.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/ur.bin": {
+      "sha256": "7c494553fd5bd63a4be7345bdeed0b3b37c90f664e51e396cdac2e9e5e093fb1",
+      "bytes": 60092,
+      "source": "time-zones/ur.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/vi.bin": {
+      "sha256": "788b00a9bfe475c378ed4958f0780e082a11f71b432c8d7b135341168abd81f4",
+      "bytes": 30184,
+      "source": "time-zones/vi.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/xh.bin": {
+      "sha256": "87230a1ba721e003b296fa00ec844c25b7769656958267939a596ff3a336998b",
+      "bytes": 28222,
+      "source": "time-zones/xh.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/zh-Hant.bin": {
+      "sha256": "5d30e4e3941697f7ed95b557fe6b58baea5f61cdbd2f2e3b35e744ad94583349",
+      "bytes": 54231,
+      "source": "time-zones/zh-Hant.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/zh.bin": {
+      "sha256": "20370bdaff72ea81969a13db55a576d046310de305df692c718aa95c22782490",
+      "bytes": 54604,
+      "source": "time-zones/zh.json",
+      "format": "json-tree-v1"
+    },
+    "time-zones/zu.bin": {
+      "sha256": "2df9d2eed3053f679749bf115cbb30e7e76e79b75ddbc86ae0069c475fe9af8d",
+      "bytes": 56847,
+      "source": "time-zones/zu.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/af.bin": {
+      "sha256": "8a19168ab9707edba5ebacb9b456c568613d31efe31f4fc0fa3e6e92ff3491a7",
+      "bytes": 28739,
+      "source": "calendars/af.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ar.bin": {
+      "sha256": "db8a4305e0c43d0ec28c5ef00b5513c50c163fea6152d737004f67ff26b818f4",
+      "bytes": 29676,
+      "source": "calendars/ar.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/az.bin": {
+      "sha256": "c74244de783313f2bba1a1dadacfca3447cd01d8cc702c13e817ae02e4c42ed8",
+      "bytes": 29870,
+      "source": "calendars/az.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/be.bin": {
+      "sha256": "45a0df51df746a65154393f761c9b04d205dd6986a3e7e5e4f8e343d98de6e59",
+      "bytes": 27222,
+      "source": "calendars/be.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/bg.bin": {
+      "sha256": "ef24fc16b0926d2211eeaddf8d6a25dba8597248a91ce1add8f3d2e6f2530b3f",
+      "bytes": 29544,
+      "source": "calendars/bg.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/bn.bin": {
+      "sha256": "0b8054f390b5570c75e6760f025aae603c830a6751ec95e558268eb952832e8b",
+      "bytes": 30564,
+      "source": "calendars/bn.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/bo.bin": {
+      "sha256": "d1d9eb69dc7c7d9289f6f6abf118a1b33228ac9fae2449044d65ba8fc87ede74",
+      "bytes": 27803,
+      "source": "calendars/bo.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/bs.bin": {
+      "sha256": "6a71a926c5670c0f10779f0297fab1fa1170894e6f5c3f26dab21296898dfe5d",
+      "bytes": 29389,
+      "source": "calendars/bs.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ca.bin": {
+      "sha256": "0aa5986f3ec2e11dd6cd9972546e3a98b6eb15ca998d6b7059f94410fabb67ad",
+      "bytes": 29435,
+      "source": "calendars/ca.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/cs.bin": {
+      "sha256": "fef339eeb906644f5b687d7fd2736ea7fd8633a99e944c5c651ebac4b84c7fd1",
+      "bytes": 29820,
+      "source": "calendars/cs.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/cy.bin": {
+      "sha256": "95516e86c3ff84f03d8e1085250fda6d09385f8fe68f8d26f60c754af29abea1",
+      "bytes": 28727,
+      "source": "calendars/cy.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/da.bin": {
+      "sha256": "3605eccad2fa39632e956a44368cc6206624c90b00b39bc6af841633625e93ef",
+      "bytes": 29150,
+      "source": "calendars/da.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/de-AT.bin": {
+      "sha256": "e55ba25f5d8e6fea828df67a27d25c26e59a26846f64895948f52e282d3b36d2",
+      "bytes": 29508,
+      "source": "calendars/de-AT.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/de-CH.bin": {
+      "sha256": "fc3226c5029ba4dac6447429ead9dcb35c4fae828eb55c561d89e718b4e87c54",
+      "bytes": 29507,
+      "source": "calendars/de-CH.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/de.bin": {
+      "sha256": "1f61e416aafec838a0aba4b49693af5a256e6cbf647de0c4b2c118b8b7b37d59",
+      "bytes": 29504,
+      "source": "calendars/de.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/el.bin": {
+      "sha256": "a0d492a6daf29df3aca3c9befa29a3930e5c89f41f2e1bf51f17e233557fc689",
+      "bytes": 28892,
+      "source": "calendars/el.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-001.bin": {
+      "sha256": "27cdfbe7553ecd0b7c0b831a5cfc85118d946730e616cb8fe66ba21c2539b45c",
+      "bytes": 30030,
+      "source": "calendars/en-001.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-150.bin": {
+      "sha256": "06015c288302ba1f987c071be993df1e8ba1d8a74b3774065a384bd79bfe5fe0",
+      "bytes": 30030,
+      "source": "calendars/en-150.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-AU.bin": {
+      "sha256": "9a8c69eefcab3dd4d81c4b1c85c233e5767500405e77befac951e8d1d97eb29e",
+      "bytes": 30039,
+      "source": "calendars/en-AU.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-CA.bin": {
+      "sha256": "bb46e7640ec43ca7f11b3acf87492d28b469abde5e23b52268076fd9bbe8146e",
+      "bytes": 30044,
+      "source": "calendars/en-CA.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-GB.bin": {
+      "sha256": "3e4832bb2664887f0139ad1de688cf6165a9ac32836b30f6383b86885cd71959",
+      "bytes": 30029,
+      "source": "calendars/en-GB.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-IE.bin": {
+      "sha256": "98e7aa7eb0388488993787961e440060d7b2e0ec108f8087e082ea1427d17789",
+      "bytes": 30045,
+      "source": "calendars/en-IE.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-IN.bin": {
+      "sha256": "37b73ec22a588bc7cda8b6606979f20b01a82cbf9619a88d0d81b75523fa0a08",
+      "bytes": 30034,
+      "source": "calendars/en-IN.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-NZ.bin": {
+      "sha256": "7751d137a17b1e2cb8c45d069724ec34dee60ce417702b8ecc33235dd529ad29",
+      "bytes": 30029,
+      "source": "calendars/en-NZ.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-SG.bin": {
+      "sha256": "6b2a04a92e09b806fb6c12254d6abf825ed0aedca84b5a04c249b930c91f22a1",
+      "bytes": 30029,
+      "source": "calendars/en-SG.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-US.bin": {
+      "sha256": "7724c4ee30acbc60fd4d6aabda1c9cb87e09fefd2b4d95abafc1d24f0265e9cc",
+      "bytes": 30078,
+      "source": "calendars/en-US.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en-ZA.bin": {
+      "sha256": "7e5f2b73a653d6400a138498db7589a6042a81462ca319cf2c7f2ce04780c566",
+      "bytes": 30029,
+      "source": "calendars/en-ZA.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/en.bin": {
+      "sha256": "6d2c7bb64a8755238ff10c37c3ce2e04a5d93393708c4c12ebd17cfd7cbebabd",
+      "bytes": 30031,
+      "source": "calendars/en.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/eo.bin": {
+      "sha256": "ac6754614fea45d21a6f69eea950207527f1dc174735cbd6d379b00f896584e2",
+      "bytes": 27059,
+      "source": "calendars/eo.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/es-419.bin": {
+      "sha256": "78357b404695d553d18b957d80f89117e69fea037a960d93e0c557489eb26b1f",
+      "bytes": 28771,
+      "source": "calendars/es-419.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/es-AR.bin": {
+      "sha256": "b204a7187e6836a9cba364ddceccd01af2f700ea18c66bc9a3e634b6c78af970",
+      "bytes": 28746,
+      "source": "calendars/es-AR.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/es-CO.bin": {
+      "sha256": "3390a8e7ef10912a47bad209246ba1ea5b257d83f24439b3f4fbc8dd13229224",
+      "bytes": 28763,
+      "source": "calendars/es-CO.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/es-MX.bin": {
+      "sha256": "0f030eecec91991f3ccd771ceacc78e3825c1837caebcb931dc6b7e266aa3cdb",
+      "bytes": 28770,
+      "source": "calendars/es-MX.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/es-US.bin": {
+      "sha256": "94296ef75003659eb68e30e4207fe98200930839412682f791feecdee6be8ac4",
+      "bytes": 28768,
+      "source": "calendars/es-US.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/es.bin": {
+      "sha256": "070a9d3f9af7fe90d19d3bebd81d846f21244b8a89b7b138546556db5f46a1b5",
+      "bytes": 28772,
+      "source": "calendars/es.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/et.bin": {
+      "sha256": "e7147be191e7f6364f5747e322a6044fd92d4a438486c468f7c7d8676c7f114f",
+      "bytes": 29157,
+      "source": "calendars/et.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/eu.bin": {
+      "sha256": "b5cb01c5cf107480061e1c110ec508b42a2e6474eec4ab60e1a47c89e97ef059",
+      "bytes": 29517,
+      "source": "calendars/eu.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fa.bin": {
+      "sha256": "bd7ea3267d8637ca693a943b44759cec683b320beca24dfed87a8ce1248518a5",
+      "bytes": 29528,
+      "source": "calendars/fa.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fi.bin": {
+      "sha256": "283bf2bf6229c6996b472ae476da99b98a6a48df3ce54c63e37ce8daf218124e",
+      "bytes": 30310,
+      "source": "calendars/fi.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fil.bin": {
+      "sha256": "d4b81f1b71940c827e810e02eb2b6dd205a35aef90d6314926d126c78d2322f4",
+      "bytes": 29451,
+      "source": "calendars/fil.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fr-BE.bin": {
+      "sha256": "26e658ff6794d2e8cb696dbf097be867caf6fa6f66026eda554336a248e5868b",
+      "bytes": 29972,
+      "source": "calendars/fr-BE.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fr-CA.bin": {
+      "sha256": "52ea10fd3293a713bda49cf4e2eca3bf5fe2568f2aa77fc14993496ff98bf97c",
+      "bytes": 29951,
+      "source": "calendars/fr-CA.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fr-CH.bin": {
+      "sha256": "fe0858358f214c737970e6d625facf8fb4421a660696c2b30b8540cdafecd561",
+      "bytes": 29972,
+      "source": "calendars/fr-CH.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/fr.bin": {
+      "sha256": "3af8a59cbd4c89c672fc8a1aa2fbabcf501611b39d746db226e57aeaf797760e",
+      "bytes": 29969,
+      "source": "calendars/fr.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ga.bin": {
+      "sha256": "ef26955eda13e59502e2e5b4a2f38d352efe6137869097cac09d09aa37259a89",
+      "bytes": 26965,
+      "source": "calendars/ga.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/gl.bin": {
+      "sha256": "44ebf270d7771ca1cee47ea0fa5b0d0561f4b83cdedf283d12779030f3c94b62",
+      "bytes": 29086,
+      "source": "calendars/gl.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/gu.bin": {
+      "sha256": "7700232b514c187ffa3db33c8fa91cb445c9a46a6f63c8e48d4cd834ebd4aeb8",
+      "bytes": 30166,
+      "source": "calendars/gu.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/he.bin": {
+      "sha256": "af7a7435c57da1248a57fbee72f6cf6b71a33b793d83c96f82e874c3d5799f6c",
+      "bytes": 30267,
+      "source": "calendars/he.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/hi.bin": {
+      "sha256": "a2c7b2eacbddfa3352d25debe5fe08c5ed7ec2f63b9f3d8f1b00402d00e05234",
+      "bytes": 30040,
+      "source": "calendars/hi.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/hr.bin": {
+      "sha256": "47cf36a1bb886f0b463ae797c719f11b7c99394eb6316d9868d2e88e59d9625d",
+      "bytes": 29118,
+      "source": "calendars/hr.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/hu.bin": {
+      "sha256": "e604800984b9be511419aaed03d2494046e39628c39f030ab3e9c6db3c1356b2",
+      "bytes": 29966,
+      "source": "calendars/hu.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/hy.bin": {
+      "sha256": "50f0c214ef2ef9d7f270f72951976775803372240f939efdbf0c93286dd73531",
+      "bytes": 29490,
+      "source": "calendars/hy.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/id.bin": {
+      "sha256": "66ba5a0b4b2974a3aa42da37dde7426d6ecd052216f60d8b900ef1a7cded0650",
+      "bytes": 28978,
+      "source": "calendars/id.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/is.bin": {
+      "sha256": "727463b20fa9d12917ef603059b2719c8868ea68777fb88af1164abab85d58e8",
+      "bytes": 29285,
+      "source": "calendars/is.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/it-CH.bin": {
+      "sha256": "636cd6d24f87326b99788e87c2c51e2b30f16545b2cb67c6ca40e677efdfa47d",
+      "bytes": 29125,
+      "source": "calendars/it-CH.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/it.bin": {
+      "sha256": "e9b1dfe8426699926ccf8618a45a7870f85fdd9046c8c792d8a1c80dbabd29c4",
+      "bytes": 29122,
+      "source": "calendars/it.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ja.bin": {
+      "sha256": "7dbfe38271e698b2cbbd975f5ce54b7912cb80bd83cb1f7378eb76cac5c48c0e",
+      "bytes": 29848,
+      "source": "calendars/ja.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ka.bin": {
+      "sha256": "88b8b19c50c3b3be4a2e45a356db5a313b1d436943c4b5a4b9ca85149826af45",
+      "bytes": 29762,
+      "source": "calendars/ka.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/kk.bin": {
+      "sha256": "d612d64e83273658eaadd67e8e06f43977b5e88400d73be574ab58cb1d10e435",
+      "bytes": 30148,
+      "source": "calendars/kk.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/km.bin": {
+      "sha256": "89d92739d726834f83b33d9776338b87a45706f424f4a5900d22f314f66e970c",
+      "bytes": 29391,
+      "source": "calendars/km.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/kn.bin": {
+      "sha256": "6760827481333c3ccebec11eaba545445e8b6be010f698f75cda81aff1d6189a",
+      "bytes": 30409,
+      "source": "calendars/kn.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ko.bin": {
+      "sha256": "d7646c521368dd0e17162f90a7ba15aa74f7504fa54fb8ec5c18b689f8c790d9",
+      "bytes": 29552,
+      "source": "calendars/ko.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/lo.bin": {
+      "sha256": "da22462acc17b87f910ade53c3ac2dc54d927ec0d9f32c84fe15a7cf16a56ce2",
+      "bytes": 30686,
+      "source": "calendars/lo.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/lt.bin": {
+      "sha256": "2d6c733116467705ab7a223349d86fa05d0347eefdc11917e39bd60f433e0500",
+      "bytes": 29104,
+      "source": "calendars/lt.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/lv.bin": {
+      "sha256": "64635438de6e0d80b5c4f05fee7529683072c0497b603e79792c7ca320148f67",
+      "bytes": 29480,
+      "source": "calendars/lv.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/mk.bin": {
+      "sha256": "3aae404c8848becd2db0b948d16285c90a56eaef151695ac5300ca50d023f972",
+      "bytes": 30314,
+      "source": "calendars/mk.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/mr.bin": {
+      "sha256": "3b89169d79a1b16943476ca03aed98d3b014c185ebf5086944812480e0eb8ae0",
+      "bytes": 31029,
+      "source": "calendars/mr.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ms.bin": {
+      "sha256": "19366195a446e70ad3e8e8de3633113f0ffdf568fea5b3f60b9cc3b62f59b37b",
+      "bytes": 28560,
+      "source": "calendars/ms.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/mt.bin": {
+      "sha256": "1664b7c11de8cd22c178d7d6b939a3f7cf83d8db0891ed74ca6eb63addda1076",
+      "bytes": 26898,
+      "source": "calendars/mt.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/my.bin": {
+      "sha256": "5f0f199325b9082e82ab53503ea7ad7b3402326c4f61049939fa8a4816e653cf",
+      "bytes": 29519,
+      "source": "calendars/my.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/nb.bin": {
+      "sha256": "f85d710b3969e5cd74bc8d6ca7e6e4bea890f7efbf5a0de00bc944ea2e5dfee3",
+      "bytes": 29110,
+      "source": "calendars/nb.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/nl-BE.bin": {
+      "sha256": "c219bde05cd23a650e028391a3e3c2d5d7c398b66bdfabbe7d51df542efff3f0",
+      "bytes": 29010,
+      "source": "calendars/nl-BE.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/nl.bin": {
+      "sha256": "4ca01505b7eb74a8d9481aaf3865f5bc45539827796bcb4467f237448861eb05",
+      "bytes": 29007,
+      "source": "calendars/nl.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/pl.bin": {
+      "sha256": "f18b2d1e98905e3192e49d726ca3a1ceedecba26e381f72fe3dd6574ebb1461d",
+      "bytes": 29548,
+      "source": "calendars/pl.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/pt-PT.bin": {
+      "sha256": "01827f46af5116b28444e98edfed303e64b82cd156c7b045d56fa48d38f3219b",
+      "bytes": 29260,
+      "source": "calendars/pt-PT.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/pt.bin": {
+      "sha256": "9835ce906411f6350e5631f03e95cb38d1f3164c3b38b196b34fd2806e4c792b",
+      "bytes": 29197,
+      "source": "calendars/pt.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ro.bin": {
+      "sha256": "59ed270fb8587e0bc2b72c4372f1aee64a95a241a57fcde0f3f03751dbac90c8",
+      "bytes": 29316,
+      "source": "calendars/ro.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ru.bin": {
+      "sha256": "d57d278358b8681e9e00ca5f9f197139913787b9b8eb14af7ff287a3349379f6",
+      "bytes": 30281,
+      "source": "calendars/ru.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sk.bin": {
+      "sha256": "3846044ae6ea483f1863a92079c5dcc10f8139d5673c0ef7414dda98a0cf4141",
+      "bytes": 29533,
+      "source": "calendars/sk.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sl.bin": {
+      "sha256": "a166cef7964aa4430ca6ed64bc416ffa2b97ed41fb1fb04113231c768e91a976",
+      "bytes": 29541,
+      "source": "calendars/sl.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sq.bin": {
+      "sha256": "5b0ba7a8599bdbfdd153613d9b1c7ff4a18eef21483c0421bcd9e889767dc3e4",
+      "bytes": 29502,
+      "source": "calendars/sq.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sr-Cyrl-ME.bin": {
+      "sha256": "6f91ef207457e5838c58663c7e1ca09fce50ae456600ddd1fd9e6e0716d6068f",
+      "bytes": 29837,
+      "source": "calendars/sr-Cyrl-ME.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sr-Latn-ME.bin": {
+      "sha256": "8be763b8dcbc54720c17fd4517cf8179ad62d01730b6f55b228c1cc6769c1f86",
+      "bytes": 29081,
+      "source": "calendars/sr-Latn-ME.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sr.bin": {
+      "sha256": "eae99a7d624f7743d861091e696eb99c11f5909aa5d60355ec10ed03f75a4703",
+      "bytes": 29796,
+      "source": "calendars/sr.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sv.bin": {
+      "sha256": "aac81c5eafdab337d5fa9c5835298cb2ebf0fb48afab3f90abe4da7e61e5890e",
+      "bytes": 29608,
+      "source": "calendars/sv.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/sw.bin": {
+      "sha256": "28687f867511d93fff75d2306f84046dd2000c12c7dd271537c4ee604c14230a",
+      "bytes": 29359,
+      "source": "calendars/sw.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ta.bin": {
+      "sha256": "668d3f6e6343b4355ea0b3af2ebb52738dd23762cdc1c6befa80bdd75cd657f7",
+      "bytes": 32888,
+      "source": "calendars/ta.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/th.bin": {
+      "sha256": "52a994ee3a91ffd6a26dc4b309ace145fb95bc5f8c940f6abf8c0f9de8007e07",
+      "bytes": 31665,
+      "source": "calendars/th.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/tr.bin": {
+      "sha256": "f0c4cb6878f0cf65daf503f1b036aa9110ac7916082274bb4e57a8bcae51642f",
+      "bytes": 29783,
+      "source": "calendars/tr.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/uk.bin": {
+      "sha256": "e1a0dc80944f9167c05f57b4ffe2289eb01aab01ea5a013edffd275ef6db40d4",
+      "bytes": 30278,
+      "source": "calendars/uk.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/ur.bin": {
+      "sha256": "fc5d1f71232063309d6554b2d9b26197a36f28e0b3776ae9d2f0fad4c300bf19",
+      "bytes": 29353,
+      "source": "calendars/ur.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/vi.bin": {
+      "sha256": "efa4bd7440142321ff247a1b76a2293ee4cc83e9546cb61a62218bc785cb95c6",
+      "bytes": 29083,
+      "source": "calendars/vi.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/xh.bin": {
+      "sha256": "f6e8cebd73023cd74ef1191046161a8385fcb498442011545ed6d3fd65fe4b67",
+      "bytes": 26921,
+      "source": "calendars/xh.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/zh-Hant.bin": {
+      "sha256": "a62020ce53f874977d76a432543fa8882c00ecb79b5ef3beb13c81664ec807da",
+      "bytes": 29103,
+      "source": "calendars/zh-Hant.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/zh.bin": {
+      "sha256": "dae0768e9ade11cc95c081c9c0a361955849969f708a8f0255a970fbad52cabd",
+      "bytes": 28623,
+      "source": "calendars/zh.json",
+      "format": "json-tree-v1"
+    },
+    "calendars/zu.bin": {
+      "sha256": "33792f8fb739b918808db1867515ad1a08a20b70a861ce60cb3545a14389cd8c",
+      "bytes": 28698,
+      "source": "calendars/zu.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/af.bin": {
+      "sha256": "b48d7ca2e2cbd643e4ef9d998445b167266112be53886fb18feaaa0074e04939",
+      "bytes": 3526,
+      "source": "rbnf/af.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ar.bin": {
+      "sha256": "bf704b9a1836fbdf5aa3453bc07629d0ebf935f059adcba2031e1c7fff04a7c5",
+      "bytes": 11944,
+      "source": "rbnf/ar.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/az.bin": {
+      "sha256": "6591372ad464383420578ebe0ebf3b25443326172a368d04f57f14032e533ee5",
+      "bytes": 3439,
+      "source": "rbnf/az.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/be.bin": {
+      "sha256": "5b38304894c0e8d4c99690b71321fc9ddaad2e1300956dfc1ae535bc36043eda",
+      "bytes": 15348,
+      "source": "rbnf/be.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/bg.bin": {
+      "sha256": "a97d9a1d27cb015c8a8c1622d275e8319ac3e173a358711f8aca542b764d88b3",
+      "bytes": 28047,
+      "source": "rbnf/bg.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/bn.bin": {
+      "sha256": "2905c0f0e4851de4a84c8fbf5e3fc516be77056aa5ffc9f0a984ddaa4e22a447",
+      "bytes": 6914,
+      "source": "rbnf/bn.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/bs.bin": {
+      "sha256": "32abac4dcfd7a5d39deeabef2394e3237b435222e30a9221e8bf18cb63362ebc",
+      "bytes": 3899,
+      "source": "rbnf/bs.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ca.bin": {
+      "sha256": "2a01d9991b038a0d5b9ad4863e88f559be07b3fb917d55e8cb9bab98d5cd44e7",
+      "bytes": 12606,
+      "source": "rbnf/ca.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/cs.bin": {
+      "sha256": "1d9d038321b26ae71ea9820f1b911dc292993302cb0e290ce6ba36536035d83b",
+      "bytes": 43730,
+      "source": "rbnf/cs.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/cy.bin": {
+      "sha256": "c65901691c5448c90a7c904772b0298094bc28754e2e1fa65ac09c103643ca6f",
+      "bytes": 3377,
+      "source": "rbnf/cy.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/da.bin": {
+      "sha256": "2a90ad78f21e9876d78f3dd610be9b1f4d517769876d720fa7793ca68f1b8b6d",
+      "bytes": 7113,
+      "source": "rbnf/da.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/de-AT.bin": {
+      "sha256": "86290da183e245c291e3f0b851d92c52ebb272aa6e99feb90513e55af6235538",
+      "bytes": 9538,
+      "source": "rbnf/de-AT.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/de-CH.bin": {
+      "sha256": "355dcfa50b8bb98930fa3e70ae959bc590152cd109a3bccb3a2c186691bba6b2",
+      "bytes": 9494,
+      "source": "rbnf/de-CH.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/de.bin": {
+      "sha256": "d7b7bff80cbdacea5731a710f56cad45dfdfe05dd1fef1fe7d84235a13337068",
+      "bytes": 9491,
+      "source": "rbnf/de.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/el.bin": {
+      "sha256": "f7d3b032799821021e5bf27d551cb6fac36cc1041a397a600cba79419e448470",
+      "bytes": 21142,
+      "source": "rbnf/el.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-001.bin": {
+      "sha256": "6ed61da428ae3e00601602ad7733ab56bbab9be2f850291f05d0df3090417b3a",
+      "bytes": 6873,
+      "source": "rbnf/en-001.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-150.bin": {
+      "sha256": "6020c39acbdf397a8983f889c09e94aa124e2f00ee138488aee950ffd4fdeaf9",
+      "bytes": 6873,
+      "source": "rbnf/en-150.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-AU.bin": {
+      "sha256": "b27819be2d9381b36dcad121073b7cf07affe0fd3b6c90c01b5036b25d459128",
+      "bytes": 6872,
+      "source": "rbnf/en-AU.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-CA.bin": {
+      "sha256": "02b4076fce8628ba91f8057388195f3ecc17208473ef018d2362f49703cd07af",
+      "bytes": 6872,
+      "source": "rbnf/en-CA.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-GB.bin": {
+      "sha256": "563b6796cd3644d993de8e26353a263b29f631199bcfdbe7618609bd20fee7ca",
+      "bytes": 6872,
+      "source": "rbnf/en-GB.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-IE.bin": {
+      "sha256": "a53a682126580179e5c593c1a6d5d92b5cc4c6649136d5a2a8ae8facae42ea64",
+      "bytes": 6872,
+      "source": "rbnf/en-IE.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-IN.bin": {
+      "sha256": "d7343fd541d461c69b2da1de41d3768c7ce9475ecbce15eda0671f8f89d0cdbb",
+      "bytes": 6705,
+      "source": "rbnf/en-IN.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-NZ.bin": {
+      "sha256": "2b929e74ca4a6db581e76e48fff2403c6425ea203d9c71d0b6e377dacd60013d",
+      "bytes": 6872,
+      "source": "rbnf/en-NZ.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-SG.bin": {
+      "sha256": "abd04d3e38ddaf98f7f6d1d5c557618325806462f311faeda308f3b253f8e6dc",
+      "bytes": 6872,
+      "source": "rbnf/en-SG.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-US.bin": {
+      "sha256": "c7d6ed776d7c06b04095a359f24a00040a18481e6b5736fee2793c4e57554042",
+      "bytes": 6872,
+      "source": "rbnf/en-US.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en-ZA.bin": {
+      "sha256": "e84cff37e2fd17bb043fe411263f154433c88fae27837b2cf99623513e3cfc35",
+      "bytes": 6872,
+      "source": "rbnf/en-ZA.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/en.bin": {
+      "sha256": "795990f63ed200f0fd437504e6d53fe77da86c695e898d25f0a1820fba78d09b",
+      "bytes": 6825,
+      "source": "rbnf/en.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/eo.bin": {
+      "sha256": "599addb3bf9f8b9e0104da56e86fcb71002b7966f5fd4391b1cdbfc9c658ad56",
+      "bytes": 1841,
+      "source": "rbnf/eo.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/es-419.bin": {
+      "sha256": "6fd42fc449499eceef8e0a6534b30f90e9b0c20ec666455b1fe93091c45ed5e9",
+      "bytes": 9099,
+      "source": "rbnf/es-419.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/es-AR.bin": {
+      "sha256": "db23c87b2a8f243c72fe50ac791793f130bc45762c5a138ecd34be48aa72c420",
+      "bytes": 9769,
+      "source": "rbnf/es-AR.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/es-CO.bin": {
+      "sha256": "a58c02d2c48eae5cadfd939b0cf5d4401523e0e995bb061197e5c01db6f3941c",
+      "bytes": 9769,
+      "source": "rbnf/es-CO.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/es-MX.bin": {
+      "sha256": "f88b53ded2f25934e351f18f0f802474b14154b40a346c2d9f9c2bb49ef5d5ae",
+      "bytes": 9769,
+      "source": "rbnf/es-MX.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/es-US.bin": {
+      "sha256": "c5e468234ab5306bddfe317140e15af68a1b37d78af603d8f57c0cd6668891e6",
+      "bytes": 9769,
+      "source": "rbnf/es-US.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/es.bin": {
+      "sha256": "987d72dc984b7b36b1c370c0ea2eaec3e15b0782f1d1e5d14e67863fdac2525d",
+      "bytes": 9722,
+      "source": "rbnf/es.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/et.bin": {
+      "sha256": "7b34ac7c9df80745533004da82bf433a2ce3a2b7a75ca9a000099c1e4b3c38a9",
+      "bytes": 1805,
+      "source": "rbnf/et.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fa.bin": {
+      "sha256": "fcb94e515c7056ac28074a5085087a778da111b1cba67fd495ed21d27b570318",
+      "bytes": 2513,
+      "source": "rbnf/fa.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fi.bin": {
+      "sha256": "d45f331416753f058cf67841c84cd9473a1a4ef079d6ebf954a45a589a3cfa30",
+      "bytes": 52739,
+      "source": "rbnf/fi.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fil.bin": {
+      "sha256": "2d5a5190ad7fa1c9459f6e2090503f31cda39de481718d87da29c081b137381e",
+      "bytes": 2310,
+      "source": "rbnf/fil.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fr-BE.bin": {
+      "sha256": "b5495917276a89e3084a70c98901c2dde7d05eee0a4deb19e49a30377a830391",
+      "bytes": 6784,
+      "source": "rbnf/fr-BE.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fr-CA.bin": {
+      "sha256": "cdac2db7677bc82c79f96337f079e37e2836579ff7b9937b67a372ff585ed8ef",
+      "bytes": 7203,
+      "source": "rbnf/fr-CA.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fr-CH.bin": {
+      "sha256": "04d8f82e929e803bde917c578ee26931818b2487cef4a5280876cf1124d002dc",
+      "bytes": 6817,
+      "source": "rbnf/fr-CH.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/fr.bin": {
+      "sha256": "40f21f61e585aba1c0d39fc85a9474defbb7aa4e05160606402fd868c639d00e",
+      "bytes": 7156,
+      "source": "rbnf/fr.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ga.bin": {
+      "sha256": "e1d69f263d680209eb7c9914f69990665f99d336c41a64e1800f4d3e8b1bec2f",
+      "bytes": 5480,
+      "source": "rbnf/ga.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/gu.bin": {
+      "sha256": "02391fa95b9a0b2da8d1e69e020ee08ab6cfe48f41e3b74dbea84b7b59ed6023",
+      "bytes": 8581,
+      "source": "rbnf/gu.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/he.bin": {
+      "sha256": "21087523daf936869e46c5633274a2a4e6c15cb6d2edb1d7fd25245af8a87495",
+      "bytes": 11973,
+      "source": "rbnf/he.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/hi.bin": {
+      "sha256": "95362d39c3bc7d2458e7a9c2110792db39d5b551f4372d1e60987249a25b3b48",
+      "bytes": 7716,
+      "source": "rbnf/hi.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/hr.bin": {
+      "sha256": "3a19c720e316c01769252d5e37121148713271333479f3814c4007892f13983c",
+      "bytes": 19104,
+      "source": "rbnf/hr.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/hu.bin": {
+      "sha256": "cc3a71232d89ae0f7c556ef7409b6c3a775f2b73fb3af288ed9b2d766f931c87",
+      "bytes": 5108,
+      "source": "rbnf/hu.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/hy.bin": {
+      "sha256": "76ac4aeb1dccff604c1ed6da4383d78d4ebeaedfc942e9174318759c208dab04",
+      "bytes": 1889,
+      "source": "rbnf/hy.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/id.bin": {
+      "sha256": "1ea37cb5ecec3ec6c7bd495e6e337f957ca85ae6343d48522f2f89fe5532f8bf",
+      "bytes": 1975,
+      "source": "rbnf/id.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/is.bin": {
+      "sha256": "278eb2ee9087579f36e4b33ae972f14122b834e66e995864b58275b5599c40e7",
+      "bytes": 3951,
+      "source": "rbnf/is.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/it-CH.bin": {
+      "sha256": "00ed0fb72b8a61e4fcb646e446f1f836e7e8cb49c332827710efad0731cb6195",
+      "bytes": 20616,
+      "source": "rbnf/it-CH.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/it.bin": {
+      "sha256": "86788b63a5276648b92b2deb4deffd9721efcb319473f049776177ce52609dc5",
+      "bytes": 20569,
+      "source": "rbnf/it.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ja.bin": {
+      "sha256": "c1f79941c8a59c8cb218e465277cc237260a076ff686da2703e769f808cf6e01",
+      "bytes": 2746,
+      "source": "rbnf/ja.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ka.bin": {
+      "sha256": "ce85adae736371bff43ba04ea8261e314c3a4163e6fc7affbe5d126c6117becb",
+      "bytes": 3183,
+      "source": "rbnf/ka.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/kk.bin": {
+      "sha256": "f58b2353cd3bc2670ddab30b0ba5f107acafad41705b4f65b61a4aee2fdcf9b3",
+      "bytes": 5320,
+      "source": "rbnf/kk.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/km.bin": {
+      "sha256": "307fa2791c4489d7b24aeac5b27f1189b734f01104a65dedd296d7144b110760",
+      "bytes": 2179,
+      "source": "rbnf/km.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/kn.bin": {
+      "sha256": "6e44ace9ff760381a932a3e948c41e45b95426709f15bab82618e39612008de9",
+      "bytes": 7124,
+      "source": "rbnf/kn.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ko.bin": {
+      "sha256": "d1845050eaf3b32580ba7b65371fd4b3944eb676e6f02da85397d971f3991d0f",
+      "bytes": 8418,
+      "source": "rbnf/ko.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/lo.bin": {
+      "sha256": "33949b0999241a2162aedf7e3d87823fb138018746d7a5b4b0776b541a9cf447",
+      "bytes": 1969,
+      "source": "rbnf/lo.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/lt.bin": {
+      "sha256": "cad706034cd9ed59be2564481ffd7bb26b8dd12fc4ad50993fa4005b4e9aea27",
+      "bytes": 20011,
+      "source": "rbnf/lt.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/lv.bin": {
+      "sha256": "92e8fad4d64b544af70617936e6d17c345a2b40df2bbcae7050035b1f5895e70",
+      "bytes": 3162,
+      "source": "rbnf/lv.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/mk.bin": {
+      "sha256": "22cce60911920cdd5773e20a44f5d6a1b3ad883c8c7876acc95d8a83f6f6f947",
+      "bytes": 3543,
+      "source": "rbnf/mk.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/mr.bin": {
+      "sha256": "70ca5bc9df1a9356f246842b4b8f9b0733eb12435aae91bfe1b16f04444e11ae",
+      "bytes": 9837,
+      "source": "rbnf/mr.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ms.bin": {
+      "sha256": "eb5cb529722b65e9c346f41e048f8abbff84418e4f20c7dc4198d9e5b28706d0",
+      "bytes": 2058,
+      "source": "rbnf/ms.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/mt.bin": {
+      "sha256": "4ee6e5192a61693713215c8d87a759f2b95a5446a5617add6171c26a53af5083",
+      "bytes": 6551,
+      "source": "rbnf/mt.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/my.bin": {
+      "sha256": "a28263a1ee326ad5a3dc3f1e0fb43d3591ac3ba617db27a2cc29dbde632cea9e",
+      "bytes": 2264,
+      "source": "rbnf/my.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/nl-BE.bin": {
+      "sha256": "6458c5fb3c239bb3446352dd435346cf0883cdb906663e177aa7f2da78a72e22",
+      "bytes": 4396,
+      "source": "rbnf/nl-BE.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/nl.bin": {
+      "sha256": "0ea5f8725603ba058b24059189d138626278e3d25f055e9fb69c7bc4786f16e4",
+      "bytes": 4349,
+      "source": "rbnf/nl.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/pl.bin": {
+      "sha256": "75da33a40062ee88a9eed9ce1cbb4a1858d17cde3e2ac4bb504ad1b4e60341ad",
+      "bytes": 41977,
+      "source": "rbnf/pl.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/pt-PT.bin": {
+      "sha256": "297fcffd266ec0177920f2e7d9e5b05c2e88e72ef46ead69a33982dcb38dc878",
+      "bytes": 7843,
+      "source": "rbnf/pt-PT.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/pt.bin": {
+      "sha256": "49d9000dd724071a061301e19afbebbe609fe3428a982ad12e52f6d13de0a7cf",
+      "bytes": 8242,
+      "source": "rbnf/pt.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ro.bin": {
+      "sha256": "57763f67879d0a26ddd683b4839b55c5847ac9e685401138cf21d8430285e936",
+      "bytes": 7858,
+      "source": "rbnf/ro.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ru.bin": {
+      "sha256": "edc35cfe8846a75e6d83e399d9c9758bd464b61b0e9c6c8530e103688cce184d",
+      "bytes": 72726,
+      "source": "rbnf/ru.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sk.bin": {
+      "sha256": "5020c06e2f7435e41c8f0ea7b4f958f9f71a451df72ca7cb81f0afc00302426d",
+      "bytes": 32373,
+      "source": "rbnf/sk.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sl.bin": {
+      "sha256": "31384d8d46331c72bcb61d2aef4693f5f555998005b1de716c9622d6f9fbf42f",
+      "bytes": 55006,
+      "source": "rbnf/sl.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sq.bin": {
+      "sha256": "76a758be1b95a179568f45456fc58cb6b2739c2db31685a301d7493916a9d9ad",
+      "bytes": 2624,
+      "source": "rbnf/sq.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sr-Cyrl-ME.bin": {
+      "sha256": "b7c0374eacade4aff59e0e45ec8709fc0bc5e9880435928c49257905b26b17ea",
+      "bytes": 42012,
+      "source": "rbnf/sr-Cyrl-ME.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sr-Latn-ME.bin": {
+      "sha256": "957df8f8b559fd2f7087808f04c0dda2b0d5f0a7f3b921c47d20cae99a43676a",
+      "bytes": 36379,
+      "source": "rbnf/sr-Latn-ME.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sr.bin": {
+      "sha256": "7389e69b1623274ba64d4c6f6deb95e95d81932daefa4a0395a9738c1a0f4d57",
+      "bytes": 41960,
+      "source": "rbnf/sr.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sv.bin": {
+      "sha256": "fbcfa84ea481727891c889cc4a636c177848813b0230f30875efd4ed05d8e4ff",
+      "bytes": 8304,
+      "source": "rbnf/sv.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/sw.bin": {
+      "sha256": "79626c89304cd0c67a359a392a6fa8d064fe3dbf6bff9e5f856f32710d061029",
+      "bytes": 2146,
+      "source": "rbnf/sw.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ta.bin": {
+      "sha256": "65c4deb2b4b3ed3049a953639c3f0f0f22656e3accebc39a060ae974d555dd5a",
+      "bytes": 12508,
+      "source": "rbnf/ta.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/th.bin": {
+      "sha256": "701aa0c0bd9a68d312bcf9e8c227d75c015fa3ccb9180281ba71c0e2e1ee9a74",
+      "bytes": 1979,
+      "source": "rbnf/th.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/tr.bin": {
+      "sha256": "90b16b21a38525f2cbed15a069a4e0eddefd17f63597dfc3205cc20ec5c77e9a",
+      "bytes": 3488,
+      "source": "rbnf/tr.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/uk.bin": {
+      "sha256": "9d9ebf0b4c4c28ea736491892d783ea8d0123a4cbe380e650645aad8d228fe57",
+      "bytes": 74769,
+      "source": "rbnf/uk.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/ur.bin": {
+      "sha256": "c7a4180c292bc77112e9e2d5f5cc3beb6939623c1c230a91e0ca8a6cba89a420",
+      "bytes": 7087,
+      "source": "rbnf/ur.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/vi.bin": {
+      "sha256": "39a05b847ead4b4671bc44a37d36f85feed3fbf18e69a9eb39968dd13b1ff9f0",
+      "bytes": 2326,
+      "source": "rbnf/vi.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/zh-Hant.bin": {
+      "sha256": "befce4916e87b977fa39cc79afdadb840542416ff07fb91f2f3d5633a4460d72",
+      "bytes": 7032,
+      "source": "rbnf/zh-Hant.json",
+      "format": "json-tree-v1"
+    },
+    "rbnf/zh.bin": {
+      "sha256": "ed62b855947f980f9d5c7cbca6a356bdaf78ca4a578f84cd78709d8a957d3df2",
+      "bytes": 7595,
+      "source": "rbnf/zh.json",
+      "format": "json-tree-v1"
+    },
+    "subdivision-names.bin": {
+      "sha256": "5995cd13fd96a3f8f218c20ce7d7a338d748c7bc8c1c12161042fd74f688685a",
+      "bytes": 1434701,
+      "source": "subdivision-names.json",
+      "format": "json-tree-v1"
     }
   }
 }

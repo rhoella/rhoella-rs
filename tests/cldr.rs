@@ -274,6 +274,24 @@ fn present_state() {
     assert!(error
         .to_string()
         .contains(r#"checksum mismatch for "calendars/en.json""#));
+    // rhoella/rhoella#440: the baked JSON trees are sealed the same way
+    // — restore the JSON artifact, tamper units/en.bin: the binary is
+    // named and the attach fails loudly.
+    std::fs::copy(
+        Path::new(&format!("{ROOT}/{FIXTURES}/calendars/en.json")),
+        &victim,
+    )
+    .expect("victim restores");
+    let tree_victim = corrupt_dir.join("units/en.bin");
+    let mut bytes = std::fs::read(&tree_victim).expect("tree victim reads");
+    let last = bytes.len() - 1;
+    bytes[last] ^= 0xff;
+    std::fs::write(&tree_victim, &bytes).expect("tree victim writes");
+    let error = rhoella::load_cldr_data(&corrupt_dir).expect_err("mismatch");
+    assert_eq!(error.kind(), "CldrError");
+    assert!(error
+        .to_string()
+        .contains(r#"checksum mismatch for baked artifact "units/en.bin""#));
     let _ = std::fs::remove_dir_all(&corrupt_dir);
     // Reattach the clean fixture copy (the loader reset its caches).
     rhoella::load_cldr_data(Path::new(&format!("{ROOT}/{FIXTURES}")))

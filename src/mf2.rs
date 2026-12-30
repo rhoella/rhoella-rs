@@ -4197,22 +4197,29 @@ fn parse_iso_date(text: &str) -> Option<Components> {
     if bytes.len() < 10 {
         return None;
     }
-    let digits = |s: &str| -> Option<u32> {
-        if s.chars().all(|c| c.is_ascii_digit()) {
-            s.parse().ok()
-        } else {
-            None
+    // Every field is read from bytes, never sliced from the &str before
+    // its ASCII-ness is known: a multibyte character inside a date-shaped
+    // literal must yield None, not a non-char-boundary panic (found by the
+    // mf2 fuzz target: "{|2006-01-{\u{353D4}}03T15:04206| :time ...}").
+    let digits = |range: std::ops::Range<usize>| -> Option<u32> {
+        let mut value = 0u32;
+        for &b in &bytes[range] {
+            if !b.is_ascii_digit() {
+                return None;
+            }
+            value = value * 10 + u32::from(b - b'0');
         }
+        Some(value)
     };
     if bytes[4] != b'-' || bytes[7] != b'-' {
         return None;
     }
-    let y = digits(&text[0..4])? as i32;
+    let y = digits(0..4)? as i32;
     if y == 0 {
         return None;
     }
-    let mo = digits(&text[5..7])?;
-    let d = digits(&text[8..10])?;
+    let mo = digits(5..7)?;
+    let d = digits(8..10)?;
     if !(1..=12).contains(&mo) || !(1..=31).contains(&d) {
         return None;
     }
@@ -4224,30 +4231,39 @@ fn parse_iso_date(text: &str) -> Option<Components> {
         if bytes[13] != b':' || bytes[16] != b':' {
             return None;
         }
-        h = digits(&text[11..13])?;
-        mi = digits(&text[14..16])?;
-        s = digits(&text[17..19])?;
+        h = digits(11..13)?;
+        mi = digits(14..16)?;
+        s = digits(17..19)?;
         if h > 23 || mi > 59 || s > 59 {
             return None;
         }
-        let mut rest = &text[19..];
-        if rest.starts_with('.') {
-            let frac_len = rest[1..].chars().take_while(|c| c.is_ascii_digit()).count();
+        let mut pos = 19;
+        if bytes.get(pos) == Some(&b'.') {
+            let mut frac_len = 0;
+            while frac_len < 4
+                && bytes
+                    .get(pos + 1 + frac_len)
+                    .is_some_and(|b| b.is_ascii_digit())
+            {
+                frac_len += 1;
+            }
             if !(1..=3).contains(&frac_len) {
                 return None;
             }
-            rest = &rest[1 + frac_len..];
+            pos += 1 + frac_len;
         }
-        if !rest.is_empty() && rest != "Z" {
-            // a numeric offset [+-]hh:mm (14:00 max)
-            let b = rest.as_bytes();
-            if b.len() != 6 || (b[0] != b'+' && b[0] != b'-') || b[3] != b':' {
-                return None;
-            }
-            let oh = digits(&rest[1..3])?;
-            let _om = digits(&rest[4..6])?;
-            if oh > 14 {
-                return None;
+        if pos < bytes.len() {
+            let rest = &bytes[pos..];
+            if rest != b"Z" {
+                // a numeric offset [+-]hh:mm (14:00 max)
+                if rest.len() != 6 || (rest[0] != b'+' && rest[0] != b'-') || rest[3] != b':' {
+                    return None;
+                }
+                let oh = digits(pos + 1..pos + 3)?;
+                let _om = digits(pos + 4..pos + 6)?;
+                if oh > 14 {
+                    return None;
+                }
             }
         }
     }

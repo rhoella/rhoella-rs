@@ -108,3 +108,33 @@ fn mf2_oracle_matches_the_ruby_reference() {
     assert_eq!(checked, oracle["cases"].as_array().expect("cases").len());
     println!("rust mf2 oracle: {checked} cases match the ruby reference");
 }
+
+// The mf2 fuzz target's first find (rhoella/rhoella-rs#128): a multibyte
+// character inside a date-shaped literal operand panicked the ISO date
+// parser on a non-char-boundary slice. The string is never a valid date
+// source, so every date/time function must report a bad operand and
+// keep the source as the fallback — never panic.
+#[test]
+fn date_shaped_operands_with_multibyte_characters_are_bad_operands() {
+    attach_cldr_data();
+    let params: HashMap<String, Mf2Value> = HashMap::new();
+    let sources = [
+        "{|\u{353D4}006-01-02| :date}",
+        "{|2006-01-{\u{353D4}}| :date}",
+        "{|2006-01-{\u{353D4}}03T15:04206| :time precision=second}",
+        "{|2006-01-02T1{\u{353D4}}}3:04| :time}",
+        "{|2006-01-02T03:{\u{353D4}}}4:05| :time}",
+        "{|2006-01-02T03:04:{\u{353D4}}}| :time}",
+        "{|2006-01-02T03:04:05.{\u{353D4}}}| :time}",
+        "{|2006-01-02T03:04:05+{\u{353D4}}}:00| :time}",
+        "{|2006-01-02T03:04:05{\u{353D4}}| :time}",
+    ];
+    for source in sources {
+        let result = mf2_format_with(source, &params, "en", Mf2BidiIsolation::None)
+            .unwrap_or_else(|e| panic!("{source}: {e}"));
+        assert!(!result.errors.is_empty(), "{source}: {result:?}");
+        let parts = mf2_format_parts(source, &params, "en", Mf2BidiIsolation::None)
+            .unwrap_or_else(|e| panic!("{source}: {e}"));
+        assert!(!parts.errors.is_empty(), "{source}: {parts:?}");
+    }
+}

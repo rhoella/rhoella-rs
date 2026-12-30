@@ -4136,6 +4136,8 @@ pub use collation::{Collation, CollationOptions, CollationStrength};
 mod baked;
 #[cfg(not(target_arch = "wasm32"))]
 mod annotation_map;
+#[cfg(not(target_arch = "wasm32"))]
+mod json_tree;
 mod nfd;
 mod plural_rules;
 mod rbnf;

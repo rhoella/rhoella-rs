@@ -79,6 +79,11 @@ struct Data {
     /// mmap, keyed by "<family>/<locale>" (non-wasm file packages only).
     #[cfg(not(target_arch = "wasm32"))]
     baked_annotations: HashMap<String, std::sync::Arc<crate::annotation_map::AnnotationMap>>,
+    /// Baked JSON trees (rhoella/rhoella#440) read by reference via
+    /// mmap, keyed by the artifact path ("units/en.json", …) (non-wasm
+    /// file packages only).
+    #[cfg(not(target_arch = "wasm32"))]
+    baked_trees: HashMap<String, std::sync::Arc<crate::json_tree::JsonTree>>,
 }
 
 /// CONTEXT — state compiled FROM the data: the RBNF rule groups and
@@ -145,6 +150,8 @@ pub fn set_data_dir(dir: Option<PathBuf>) {
     state.data.artifacts.clear();
     #[cfg(not(target_arch = "wasm32"))]
     state.data.baked_annotations.clear();
+    #[cfg(not(target_arch = "wasm32"))]
+    state.data.baked_trees.clear();
     state.context.clear();
 }
 
@@ -173,6 +180,8 @@ pub fn load_cldr_data_text(manifest: &str) -> Result<(), FluentError> {
     state.data.artifacts.clear();
     #[cfg(not(target_arch = "wasm32"))]
     state.data.baked_annotations.clear();
+    #[cfg(not(target_arch = "wasm32"))]
+    state.data.baked_trees.clear();
     state.context.clear();
     Ok(())
 }
@@ -282,6 +291,18 @@ fn load_artifact_text(path: &str) -> Result<String, FluentError> {
 /// callers that extract one record out of a large artifact without
 /// cloning the whole value.
 fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, FluentError> {
+    if !state.data.artifacts.contains_key(path) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(tree) = baked_json_tree(state, path)? {
+            // The baked JSON tree serves the parse (the binary is sealed
+            // and structurally validated at load) — the JSON text stays
+            // the source and the fallback.
+            let parsed = tree.to_value().map_err(|error| {
+                cldr_error(format!("malformed baked artifact {path:?}: {error}"))
+            })?;
+            state.data.artifacts.insert(path.to_string(), parsed);
+        }
+    }
     if !state.data.artifacts.contains_key(path) {
         let entry: Seal = {
             let manifest = manifest(state)?;
@@ -1106,28 +1127,28 @@ pub fn subdivision_containment() -> Result<Value, FluentError> {
 /// the localized entries they define. None for a locale the package
 /// carries none for.
 pub fn subdivision_names(locale: &str) -> Result<Option<Value>, FluentError> {
-    let artifact = load_artifact("subdivision-names.json")?;
-    let table = artifact
-        .get("locales")
-        .and_then(Value::as_object)
-        .expect("subdivision-names.json carries locales");
-    let keys: Vec<String> = table.keys().cloned().collect();
-    Ok(resolve(locale, &keys)
-        .and_then(|key| table.get(&key))
-        .cloned())
+    let Some(keys) = artifact_keys("subdivision-names.json", &["locales"])? else {
+        return Ok(None);
+    };
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    artifact_subtree("subdivision-names.json", &["locales", &key])
 }
 
 /// One subdivision display name (rhoella/rhoella#435): "gbeng" → "England"
 /// in a locale. None for an unknown code or locale.
 pub fn subdivision_name(code: &str, locale: &str) -> Result<Option<String>, FluentError> {
-    let Some(record) = subdivision_names(locale)? else {
+    let Some(keys) = artifact_keys("subdivision-names.json", &["locales"])? else {
         return Ok(None);
     };
-    Ok(record
-        .get("names")
-        .and_then(|names| names.get(code))
-        .and_then(Value::as_str)
-        .map(str::to_string))
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    Ok(
+        artifact_subtree("subdivision-names.json", &["locales", &key, "names", code])?
+            .and_then(|name| name.as_str().map(str::to_string)),
+    )
 }
 
 /// The character fallback record for a code point (rhoella/rhoella#230):
@@ -2231,8 +2252,7 @@ pub fn calendar_symbols_in(locale: &str, calendar: &str) -> Result<Option<Value>
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("calendars/{key}.json"))?;
-    Ok(artifact.get(calendar).cloned())
+    artifact_subtree(&format!("calendars/{key}.json"), &[calendar])
 }
 
 /// The per-locale CLDR delimiters (rhoella-cldr >= 0.2.7, rhoella#93):
@@ -2718,6 +2738,100 @@ fn baked_annotation_map(
     Ok(Some(map))
 }
 
+/// The baked JSON tree for one artifact (rhoella/rhoella#440), or None
+/// when the package carries no baked binary (the JSON artifact serves).
+/// The binary is little-endian: on a big-endian host its raw bytes are
+/// still seal-checked and None is returned — the JSON source serves.
+#[cfg(not(target_arch = "wasm32"))]
+fn baked_json_tree(
+    state: &mut State,
+    artifact_path: &str,
+) -> Result<Option<std::sync::Arc<crate::json_tree::JsonTree>>, FluentError> {
+    if state.data.data_dir.is_none() {
+        return Ok(None);
+    }
+    if let Some(tree) = state.data.baked_trees.get(artifact_path) {
+        return Ok(Some(tree.clone()));
+    }
+    let found: Option<(String, BakedSeal)> = {
+        let manifest = manifest(state)?;
+        manifest
+            .baked
+            .iter()
+            .find(|(_, entry)| {
+                entry.source == artifact_path && entry.format == crate::json_tree::FORMAT
+            })
+            .map(|(path, entry)| (path.clone(), entry.clone()))
+    };
+    let Some((path, entry)) = found else {
+        return Ok(None);
+    };
+    let file = {
+        let dir = resolve_dir(state)?;
+        dir.join(&path)
+    };
+    if !file.exists() {
+        return Ok(None);
+    }
+    if !cfg!(target_endian = "little") {
+        let bytes = std::fs::read(&file)
+            .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
+        verify_baked_seal(&bytes, &path, &entry)?;
+        return Ok(None);
+    }
+    let tree = crate::json_tree::JsonTree::from_file(&file)
+        .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")))?;
+    verify_baked_seal(tree.bytes(), &path, &entry)?;
+    let tree = std::sync::Arc::new(tree);
+    state
+        .data
+        .baked_trees
+        .insert(artifact_path.to_string(), tree.clone());
+    Ok(Some(tree))
+}
+
+/// One subtree of an artifact by object-key path: served from the baked
+/// JSON tree when present (zero-copy — only the subtree is materialized,
+/// no text parse and no whole-artifact clone), else from the parsed JSON
+/// artifact. None when a step is missing or not an object.
+fn artifact_keys(path: &str, keys: &[&str]) -> Result<Option<Vec<String>>, FluentError> {
+    let mut state = state();
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(tree) = baked_json_tree(&mut state, path)? {
+        return tree
+            .keys_at(keys)
+            .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")));
+    }
+    let mut current = ensure_artifact(&mut state, path)?;
+    for key in keys {
+        match current.get(*key) {
+            Some(next) => current = next,
+            None => return Ok(None),
+        }
+    }
+    Ok(current
+        .as_object()
+        .map(|map| map.keys().cloned().collect::<Vec<String>>()))
+}
+
+fn artifact_subtree(path: &str, keys: &[&str]) -> Result<Option<Value>, FluentError> {
+    let mut state = state();
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(tree) = baked_json_tree(&mut state, path)? {
+        return tree
+            .get_path(keys)
+            .map_err(|error| cldr_error(format!("malformed baked artifact {path:?}: {error}")));
+    }
+    let mut current = ensure_artifact(&mut state, path)?;
+    for key in keys {
+        match current.get(*key) {
+            Some(next) => current = next,
+            None => return Ok(None),
+        }
+    }
+    Ok(Some(current.clone()))
+}
+
 fn collation_cps(input: &str) -> Vec<u32> {
     input.chars().map(|c| c as u32).collect()
 }
@@ -2903,18 +3017,12 @@ fn unit_locales() -> Result<Vec<String>, FluentError> {
 /// locale the package lacks, a CldrError for a unit it does not carry.
 fn unit_entry(unit: &str, locale: &str, form: &str) -> Result<Option<Value>, FluentError> {
     let form = unit_form(form)?;
-    let mut state = state();
-    let keys = artifact_locale_keys_in(&mut state, "units")?;
+    let keys = unit_locales()?;
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = ensure_artifact(&mut state, &format!("units/{key}.json"))?;
-    match artifact
-        .get("forms")
-        .and_then(|forms| forms.get(form))
-        .and_then(|units| units.get(unit))
-    {
-        Some(entry) => Ok(Some(entry.clone())),
+    match artifact_subtree(&format!("units/{key}.json"), &["forms", form, unit])? {
+        Some(entry) => Ok(Some(entry)),
         None => Err(cldr_error(format!(
             "no unit {unit:?} in the package (form {form:?}, locale {key:?})"
         ))),
@@ -3004,10 +3112,7 @@ pub fn unit_compound_pattern(
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("units/{key}.json"))?;
-    let table = artifact
-        .get("compound")
-        .and_then(|compound| compound.get(form))
+    let table = artifact_subtree(&format!("units/{key}.json"), &["compound", form])?
         .ok_or_else(|| {
             cldr_error(format!(
                 "no unit compound {compound:?} in the package (form {form:?}, locale {key:?})"
@@ -3145,16 +3250,13 @@ fn currency_entry(code: &str, locale: &str) -> Result<Option<Value>, FluentError
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("currencies/{key}.json"))?;
-    let entry = artifact
-        .get("currencies")
-        .and_then(|currencies| currencies.get(code))
+    let entry = artifact_subtree(&format!("currencies/{key}.json"), &["currencies", code])?
         .ok_or_else(|| {
             cldr_error(format!(
                 "no currency {code:?} in the package (locale {key:?})"
             ))
         })?;
-    Ok(Some(entry.clone()))
+    Ok(Some(entry))
 }
 
 /// The currency's display name ("US Dollar" / "dollar des États-Unis")
@@ -3512,26 +3614,15 @@ pub fn time_zone_name(
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
-    if let Some(name) = artifact
-        .get("zones")
-        .and_then(|zones| zones.get(zone))
-        .and_then(|entry| entry.get(width))
-        .and_then(|table| table.get(kind))
-        .and_then(|name| name.as_str())
-    {
-        return Ok(Some(name.to_string()));
+    let path = format!("time-zones/{key}.json");
+    if let Some(Value::String(name)) = artifact_subtree(&path, &["zones", zone, width, kind])? {
+        return Ok(Some(name));
     }
     let Some(metazone) = time_zone_metazone(zone)? else {
         return Ok(None);
     };
-    Ok(artifact
-        .get("metazones")
-        .and_then(|table| table.get(metazone.as_str()))
-        .and_then(|entry| entry.get(width))
-        .and_then(|table| table.get(kind))
-        .and_then(|name| name.as_str())
-        .map(str::to_string))
+    Ok(artifact_subtree(&path, &["metazones", &metazone, width, kind])?
+        .and_then(|name| name.as_str().map(str::to_string)))
 }
 
 /// The locale's exemplar city for a time zone (rhoella/rhoella#184):
@@ -3542,13 +3633,10 @@ pub fn time_zone_exemplar_city(zone: &str, locale: &str) -> Result<Option<String
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
-    Ok(artifact
-        .get("zones")
-        .and_then(|zones| zones.get(zone))
-        .and_then(|entry| entry.get("exemplar_city"))
-        .and_then(|name| name.as_str())
-        .map(str::to_string))
+    Ok(
+        artifact_subtree(&format!("time-zones/{key}.json"), &["zones", zone, "exemplar_city"])?
+            .and_then(|name| name.as_str().map(str::to_string)),
+    )
 }
 
 /// The localized name of a CLDR metazone (rhoella/rhoella#184):
@@ -3565,14 +3653,10 @@ pub fn metazone_name(
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
-    Ok(artifact
-        .get("metazones")
-        .and_then(|table| table.get(metazone))
-        .and_then(|entry| entry.get(width))
-        .and_then(|table| table.get(kind))
-        .and_then(|name| name.as_str())
-        .map(str::to_string))
+    Ok(
+        artifact_subtree(&format!("time-zones/{key}.json"), &["metazones", metazone, width, kind])?
+            .and_then(|name| name.as_str().map(str::to_string)),
+    )
 }
 
 /// The locale's time zone format templates (rhoella/rhoella#184):
@@ -3584,8 +3668,7 @@ pub fn time_zone_formats(locale: &str) -> Result<Option<Value>, FluentError> {
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = load_artifact(&format!("time-zones/{key}.json"))?;
-    Ok(artifact.get("formats").cloned())
+    artifact_subtree(&format!("time-zones/{key}.json"), &["formats"])
 }
 
 pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<String>, FluentError> {
@@ -3602,30 +3685,21 @@ pub fn display_name(code: &str, locale: &str, kind: &str) -> Result<Option<Strin
             )))
         }
     };
-    let mut state = state();
-    let keys = artifact_locale_keys_in(&mut state, "display-names")?;
+    let keys = artifact_locale_keys("display-names")?;
     let Some(key) = resolve(locale, &keys) else {
         return Ok(None);
     };
-    let artifact = ensure_artifact(&mut state, &format!("display-names/{key}.json"))?;
+    let path = format!("display-names/{key}.json");
     if table == "types" {
         // A setting VALUE is addressed by its compound "key@value"
         // code ("calendar@buddhist") — the types map is nested.
         let Some((type_key, type_value)) = code.split_once('@') else {
             return Ok(None);
         };
-        return Ok(artifact
-            .get("types")
-            .and_then(|types| types.get(type_key))
-            .and_then(|values| values.get(type_value))
-            .and_then(|name| name.as_str())
-            .map(str::to_string));
+        return Ok(artifact_subtree(&path, &["types", type_key, type_value])?
+            .and_then(|name| name.as_str().map(str::to_string)));
     }
-    Ok(artifact
-        .get(table)
-        .and_then(|entries| entries.get(code))
-        .and_then(|name| name.as_str())
-        .map(str::to_string))
+    Ok(artifact_subtree(&path, &[table, code])?.and_then(|name| name.as_str().map(str::to_string)))
 }
 
 /// The code pattern for a display-name kind ("Language: {0}" /
@@ -3712,6 +3786,11 @@ pub fn verify() -> Result<bool, FluentError> {
                 let map = crate::annotation_map::AnnotationMap::from_file(&dir.join(path))
                     .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
                 verify_baked_seal(map.bytes(), path, entry)?;
+            }
+            crate::json_tree::FORMAT => {
+                let tree = crate::json_tree::JsonTree::from_file(&dir.join(path))
+                    .map_err(|error| cldr_error(format!("cannot verify baked artifact {path:?}: {error}")))?;
+                verify_baked_seal(tree.bytes(), path, entry)?;
             }
             _ => {
                 // uca-root-v1 (and pre-format entries, all the UCA root):
@@ -3881,9 +3960,15 @@ mod global_state_tests {
         load_cldr_data(fixture_dir()).expect("fixture package loads");
         assert_eq!(spellout(3, "ja", "spellout-cardinal").expect("spellout"), "三");
         assert_eq!(crate::plural_rules::category("1", "en", "cardinal").expect("plural"), "one");
+        assert_eq!(
+            unit_name("length-kilometer", "en", "long").expect("unit name").as_deref(),
+            Some("kilometers")
+        );
         {
             let guard = state();
             assert!(!guard.data.artifacts.is_empty(), "loaded artifacts are Data");
+            #[cfg(not(target_arch = "wasm32"))]
+            assert!(!guard.data.baked_trees.is_empty(), "baked JSON trees are Data");
             assert!(!guard.context.groups.is_empty(), "compiled groups are Context");
             assert!(!guard.context.plural_rules.is_empty(), "compiled plural rules are Context");
         }
@@ -3891,6 +3976,8 @@ mod global_state_tests {
         let guard = state();
         assert!(guard.data.manifest.is_none(), "the manifest is dropped");
         assert!(guard.data.artifacts.is_empty(), "the artifacts are dropped");
+        #[cfg(not(target_arch = "wasm32"))]
+        assert!(guard.data.baked_trees.is_empty(), "the baked JSON trees are dropped");
         assert!(guard.context.groups.is_empty(), "the compiled groups are dropped");
         assert!(guard.context.collation.is_none());
         assert!(guard.context.tailored.is_empty());
@@ -4016,6 +4103,125 @@ mod global_state_tests {
             "verify error: {message}"
         );
         let error = collation_compare("a", "b", None).expect_err("the lazy read refuses it too");
+        let message = format!("{error:?}");
+        assert!(message.contains("checksum mismatch"), "read error: {message}");
+        set_data_dir(None);
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    // The baked JSON trees (rhoella/rhoella#440): the nested families
+    // (units, display-names, currencies, time-zones, calendars, rbnf,
+    // subdivision-names) read subtrees from the sealed binaries without
+    // a text parse or a whole-artifact Value tree; a package without the
+    // binaries serves the JSON source; a tampered binary is loud.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn the_json_trees_serve_the_nested_families_and_refuse_a_tampered_seal() {
+        let _serial = lock();
+        let manifest: serde_json::Value = serde_json::from_str(
+            &std::fs::read_to_string(fixture_dir().join("manifest.json")).expect("manifest"),
+        )
+        .expect("manifest parses");
+        let tmp = std::env::temp_dir().join(format!("rhoella-json-tree-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(tmp.join("units")).expect("tmp dir");
+        let artifacts = serde_json::json!({
+            "units/en.json": manifest["artifacts"]["units/en.json"].clone(),
+            "subdivision-names.json": manifest["artifacts"]["subdivision-names.json"].clone(),
+        });
+        let baked = serde_json::json!({
+            "units/en.bin": manifest["baked"]["units/en.bin"].clone(),
+            "subdivision-names.bin": manifest["baked"]["subdivision-names.bin"].clone(),
+        });
+        let write_pkg = |baked: &serde_json::Value| {
+            let minimal = serde_json::json!({
+                "cldr_release": manifest["cldr_release"].clone(),
+                "locales": ["en"],
+                "artifacts": artifacts.clone(),
+                "baked": baked.clone(),
+            });
+            std::fs::write(tmp.join("manifest.json"), minimal.to_string()).expect("manifest write");
+        };
+        write_pkg(&baked);
+        std::fs::copy(fixture_dir().join("units/en.json"), tmp.join("units/en.json"))
+            .expect("units copy");
+        std::fs::copy(
+            fixture_dir().join("subdivision-names.json"),
+            tmp.join("subdivision-names.json"),
+        )
+        .expect("subdivision-names copy");
+        std::fs::copy(fixture_dir().join("units/en.bin"), tmp.join("units/en.bin"))
+            .expect("units/en.bin copy");
+        std::fs::copy(
+            fixture_dir().join("subdivision-names.bin"),
+            tmp.join("subdivision-names.bin"),
+        )
+        .expect("subdivision-names.bin copy");
+
+        // With the binaries: the trees serve — and the JSON artifacts
+        // never enter the parsed cache.
+        set_data_dir(Some(tmp.clone()));
+        assert_eq!(
+            unit_name("length-kilometer", "en", "long").expect("unit name").as_deref(),
+            Some("kilometers")
+        );
+        assert_eq!(
+            subdivision_name("gbeng", "en").expect("subdivision name").as_deref(),
+            Some("England")
+        );
+        {
+            let guard = state();
+            assert!(guard.data.baked_trees.contains_key("units/en.json"));
+            assert!(guard.data.baked_trees.contains_key("subdivision-names.json"));
+            assert!(
+                guard.data.artifacts.is_empty(),
+                "the baked tree serves the subtree — no whole-artifact Value tree is cached"
+            );
+        }
+        set_data_dir(None);
+
+        // Without the binaries: the JSON source serves the same answers.
+        write_pkg(&serde_json::json!({}));
+        set_data_dir(Some(tmp.clone()));
+        assert_eq!(
+            unit_name("length-kilometer", "en", "long").expect("unit name").as_deref(),
+            Some("kilometers")
+        );
+        assert_eq!(
+            subdivision_name("gbeng", "en").expect("subdivision name").as_deref(),
+            Some("England")
+        );
+        assert!(state().data.baked_trees.is_empty());
+        set_data_dir(None);
+
+        // A tampered binary: verify() refuses it, and so does the lazy read.
+        write_pkg(&baked);
+        std::fs::copy(fixture_dir().join("units/en.bin"), tmp.join("units/en.bin"))
+            .expect("units/en.bin copy");
+        std::fs::copy(
+            fixture_dir().join("subdivision-names.bin"),
+            tmp.join("subdivision-names.bin"),
+        )
+        .expect("subdivision-names.bin copy");
+        set_data_dir(Some(tmp.clone()));
+        assert_eq!(
+            unit_name("length-kilometer", "en", "long").expect("unit name").as_deref(),
+            Some("kilometers")
+        );
+        set_data_dir(None);
+        let mut bytes = std::fs::read(tmp.join("units/en.bin")).expect("read units/en.bin");
+        let last = bytes.len() - 1;
+        bytes[last] ^= 0xFF;
+        std::fs::write(tmp.join("units/en.bin"), &bytes).expect("write units/en.bin");
+        set_data_dir(Some(tmp.clone()));
+        let error = verify().expect_err("verify refuses the tampered tree");
+        let message = format!("{error:?}");
+        assert!(
+            message.contains("baked artifact") && message.contains("checksum mismatch"),
+            "verify error: {message}"
+        );
+        let error =
+            unit_name("length-kilometer", "en", "long").expect_err("the lazy read refuses it too");
         let message = format!("{error:?}");
         assert!(message.contains("checksum mismatch"), "read error: {message}");
         set_data_dir(None);

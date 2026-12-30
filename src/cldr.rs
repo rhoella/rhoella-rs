@@ -3967,8 +3967,21 @@ mod global_state_tests {
         let tmp = std::env::temp_dir().join(format!("rhoella-baked-seal-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp);
         std::fs::create_dir_all(tmp.join("collation")).expect("tmp dir");
-        std::fs::copy(fixture_dir().join("manifest.json"), tmp.join("manifest.json"))
-            .expect("manifest copy");
+        // A minimal manifest: the fixture manifest with only the
+        // collation artifact and the baked root sealed (the fixture's
+        // annotation binaries are not copied into the temp package).
+        let manifest: serde_json::Value = serde_json::from_str(
+            &std::fs::read_to_string(fixture_dir().join("manifest.json")).expect("manifest"),
+        )
+        .expect("manifest parses");
+        let mut minimal = manifest.clone();
+        minimal["artifacts"] = serde_json::json!({
+            "collation/root.json": manifest["artifacts"]["collation/root.json"].clone()
+        });
+        minimal["baked"] = serde_json::json!({
+            "collation/root.bin": manifest["baked"]["collation/root.bin"].clone()
+        });
+        std::fs::write(tmp.join("manifest.json"), minimal.to_string()).expect("manifest write");
         std::fs::copy(
             fixture_dir().join("collation/root.bin"),
             tmp.join("collation/root.bin"),

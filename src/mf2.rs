@@ -1223,6 +1223,12 @@ struct Dec {
     exp: i32,
 }
 
+/// The number functions' supported range (rhoella/rhoella#444): the
+/// plain expansion is bounded — at most 1,000 integer digits and a
+/// scale of 1,000 (see `Dec::parse`).
+const MAX_PLAIN_DIGITS: i64 = 1000;
+const MAX_SCALE: i64 = 1000;
+
 fn digits_to_string(digits: &[u8]) -> String {
     digits.iter().map(|d| (b'0' + d) as char).collect()
 }
@@ -1412,7 +1418,7 @@ impl Dec {
             return None;
         }
         let mut digits: Vec<u8> = int.bytes().chain(frac.bytes()).map(|b| b - b'0').collect();
-        let mut e = exp - frac.len() as i32;
+        let mut e: i64 = exp as i64 - frac.len() as i64;
         let lead = digits.iter().take_while(|&&d| d == 0).count();
         digits.drain(..lead);
         if digits.is_empty() {
@@ -1422,10 +1428,19 @@ impl Dec {
             digits.pop();
             e += 1;
         }
+        // The number functions' supported range (rhoella/rhoella#444):
+        // the plain expansion is bounded — at most 1,000 integer digits
+        // and a scale of 1,000. Beyond it the operand is not a numeric
+        // value (the bad-operand fallback path) instead of an unbounded
+        // expansion: a literal like 22200846463E11031248 would otherwise
+        // materialise 11 million digits and hang the formatter.
+        if e < -MAX_SCALE || digits.len() as i64 + e > MAX_PLAIN_DIGITS {
+            return None;
+        }
         Some(Dec {
             neg,
             digits,
-            exp: e,
+            exp: e as i32,
         })
     }
 

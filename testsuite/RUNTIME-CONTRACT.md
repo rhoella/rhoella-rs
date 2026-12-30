@@ -15,6 +15,7 @@ How a runtime consumes this suite, and what every file in it means.
       fixtures/*.ftl + *.json         # projectfluent/fluent parse fixtures + AST dumps
       behavior/*.yaml                 # fluent-rs resolution ("behavior") suite
       behavior/defaults.yaml          # behavior suite defaults
+      behavior/manifest.json          # pinned commit, fixture sha256s, assert counts (175 pass, 4 skipped), overrides, ruling notes
       behavior/legacy-2019/           # frozen 2019 .ftl + .json behavior pairs (historical)
       IMPORT.md, LICENSE, NOTICE      # upstream parse-layer provenance + licensing
       behavior/IMPORT.md              # upstream behavior-layer provenance + licensing
@@ -82,41 +83,38 @@ suites:            # named, recursively nested test groups
 `defaults.yaml` holds the suite defaults (`useIsolating: false`,
 `locales: [en-US]`).
 
-### Documented skip classes
+### Documented skip classes and rulings
 
-The minimal engine subset covers the suite minus builtins, plural
-categories, isolation and transform. Suites and asserts outside the
-subset are skipped EXPLICITLY — a runner may not skip silently. The
-reference runner (`tools/run_behavior.rb` in rhoella/rhoella) defines
-the classes:
+Every runner skips EXPLICITLY — a runner may not skip silently — and the
+counts are gated against `upstream/behavior/manifest.json`. The reference
+runner (`tools/run_behavior.rb` in rhoella/rhoella) defines the classes:
 
-1. **Registered builtins** — suites or asserts needing a function
-   registry (`functions_runtime`; IDENTITY/NUMBER/CONCAT call cases:
-   "can be a positional argument", "accepts strings", "the arity",
-   and so on). Only the unregistered-fallback asserts run.
-2. **Plural categories** — number selectors matching CLDR plural
-   categories (`isolating`-adjacent cases in `select_expression`,
-   `literals`, `primitives`; recognized by the markers "matches plural
-   categories", "the plural category forms" and the path rule
-   "plural categor"). Exact-match selector cases still run.
-3. **Isolation / transform** — the `isolating` suite (U+2068/U+2069
-   placeable isolation) and the `transform` suite (case transform).
-4. **Null-value divergence** — direct format of a no-value message
-   ("returns the null value" asserts): the minimal engine raises,
-   fluent.js returns null, fluent-rs renders "Foo".
-5. Whole suites `bomb` and `values_format` exercise error shape
-   outside the minimal subset (`bomb`: partial render + the
-   TooManyPlaceables error shape — rhoella bounds placeables by
-   raising). The `context` suite (bundle API surface: hasMessage,
-   `missing:` asserts, Overriding construction errors) is CLOSED —
-   `Bundle#has_message?`, the construction-error list, and the
-   first-definition-wins rulings below.
+1. **whole-suite — `bomb`**: the billion-laughs fixture expects fluent-rs's
+   partial render plus a `TooManyPlaceables` error (different from
+   fluent.js). rhoella bounds the expansion by raising (the resource-bomb
+   protection policy) and does not emit a partial render.
+2. **upstream — fixture `skip: true` flags** not overridden:
 
-At the `v0.1.9` snapshot and later the reference runner counts 172
-asserts passing, 7 skipped (builtins, plural, isolation, null-value
-and transform resolved to zero; whole-suite bomb plus the upstream
-fixture skip flags carry the remainder). Every port runner must
-report the same counts against the same pinned snapshot.
+   - `context/Bundle/allowOverrides/addResource allowOverrides is true` —
+     `add_resource` refuses duplicate ids (`Overriding`, first definition
+     wins), like fluent-rs's `add_resource`; the overrides capability is a
+     separate API the fixture's bundle config cannot express.
+   - `values_format/Formatting values/returns {???} when trying to format
+     a null value` and `patterns/Complex string referencing a message with
+     null value/returns the null value` — the null-value ruling: a direct
+     format of a valueless message returns `nil` / `None` / `null`.
+
+**Overridden upstream flags** (rhoella/rhoella#444): where the engine meets
+the canonical expectation the case runs and must pass —
+`isolating.yaml`'s message-reference, date-typed variable and complex
+interpolation cases (message references isolate; nested references
+compose), and the two `patterns.yaml` cyclic-selector suites (suite-level
+flags the walker does not read; both pass).
+
+At the `v0.1.19` snapshot the reference runner counts 175 asserts passing,
+4 skipped (whole-suite `bomb`: 1; upstream: 3). Every port runner reports
+and gates on the same counts against the same pinned snapshot; a new skip
+needs a ruling here first.
 
 ## Parity vectors (`semantics/expected/`)
 

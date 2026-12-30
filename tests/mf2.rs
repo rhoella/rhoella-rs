@@ -138,3 +138,50 @@ fn date_shaped_operands_with_multibyte_characters_are_bad_operands() {
         assert!(!parts.errors.is_empty(), "{source}: {parts:?}");
     }
 }
+
+// The mf2 fuzz target's second find (rhoella/rhoella-rs#129): a number
+// literal with a huge exponent (`22200846463E11031248`) expanded into an
+// 11-million-digit plain decimal and hung the formatter. The number
+// functions bound the plain expansion (1,000 integer digits, scale
+// 1,000): out-of-range operands are a bad operand and fall back to the
+// literal source instead of expanding.
+#[test]
+fn huge_number_literals_are_bad_operands_not_hangs() {
+    attach_cldr_data();
+    let params: HashMap<String, Mf2Value> = HashMap::new();
+    let errors_of = |source: &str| {
+        let result = mf2_format_with(source, &params, "en", Mf2BidiIsolation::None)
+            .unwrap_or_else(|e| panic!("{source}: {e}"));
+        (
+            result.text,
+            result.errors.iter().map(|e| e.kind.clone()).collect::<Vec<_>>(),
+        )
+    };
+    for (source, fallback) in [
+        ("{|22200846463E11031248| :number}", "{|22200846463E11031248|}"),
+        ("{22200846463E11031248 :number}", "{|22200846463E11031248|}"),
+        ("{|1E-1001| :number}", "{|1E-1001|}"),
+        ("{|1E1000| :number}", "{|1E1000|}"),
+        ("{|22200846463E11031248| :integer}", "{|22200846463E11031248|}"),
+    ] {
+        let (text, errors) = errors_of(source);
+        assert_eq!(text, fallback, "{source}");
+        assert_eq!(errors, vec!["bad-operand".to_string()], "{source}");
+    }
+    // Inside the bound the exact decimal still formats (1,000 digits with
+    // grouping, the scale floor at 1e-1000 rounds to 0), and the derived
+    // functions stay bounded too.
+    let (text, errors) = errors_of("{|1E999| :number}");
+    assert_eq!(text.len(), 1333, "1000 digits + 333 group separators");
+    assert!(text.starts_with("1,000,000,"), "{text}");
+    assert!(errors.is_empty());
+    let (text, errors) = errors_of("{|1E-1000| :number}");
+    assert_eq!(text, "0");
+    assert!(errors.is_empty());
+    let (text, errors) = errors_of("{|1E998| :percent}");
+    assert!(text.ends_with('%'), "{text}");
+    assert!(errors.is_empty());
+    let (text, errors) = errors_of("{|1E999| :integer}");
+    assert_eq!(text.len(), 1333);
+    assert!(errors.is_empty());
+}

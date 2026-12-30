@@ -462,6 +462,39 @@
       ]
     },
     {
+      "name": "number-huge-exponent-fallback",
+      "source": "{|22200846463E11031248| :number}",
+      "params": {},
+      "locale": "en-US",
+      "bidi_isolation": "none",
+      "want": "{|22200846463E11031248|}",
+      "errors": [
+        "bad-operand"
+      ]
+    },
+    {
+      "name": "number-huge-unquoted-fallback",
+      "source": "{22200846463E11031248 :number}",
+      "params": {},
+      "locale": "en-US",
+      "bidi_isolation": "none",
+      "want": "{|22200846463E11031248|}",
+      "errors": [
+        "bad-operand"
+      ]
+    },
+    {
+      "name": "number-scale-bound-fallback",
+      "source": "{|1E-1001| :number}",
+      "params": {},
+      "locale": "en-US",
+      "bidi_isolation": "none",
+      "want": "{|1E-1001|}",
+      "errors": [
+        "bad-operand"
+      ]
+    },
+    {
       "name": "number-integer-from-number",
       "source": ".local $x = {1.25 :number maximumFractionDigits=0} {{{$x :number}}}",
       "params": {},

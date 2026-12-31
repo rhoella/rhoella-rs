@@ -134,3 +134,44 @@ jobs:
           path: |
             fourway-board.json
             fourway-board.md
+
+  # The ICU4X differential harness (rhoella-rs#126): rhoella against
+  # ICU4X 2.4 on plural categories, collation order, date skeleton
+  # output shape and display names over fixed corpora. Every difference
+  # must match a documented cause in the harness taxonomy — an
+  # undocumented difference fails `--check` (a new CLDR drift or a
+  # regression cannot slip by); the JSON report is uploaded as an
+  # artifact.
+  icu4x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+        with:
+          workspaces: benches/icu4x -> target
+      - name: Run the ICU4X differential harness
+        run: cargo run --release --manifest-path benches/icu4x/Cargo.toml -- --check --json icu4x-differential.json
+      - name: Summarize the report
+        if: always()
+        run: |
+          if [ -f icu4x-differential.json ]; then
+            python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY_EOF'
+          import json
+          r = json.load(open("icu4x-differential.json"))
+          print("## ICU4X differential harness (rhoella-rs#126)\n")
+          print(f"- rhoella CLDR release: {r['cldr_release']}")
+          print(f"- ICU4X: {r['icu4x']['version']} — data CLDR {r['icu4x']['data_cldr']}, Unicode {r['icu4x']['data_unicode']}")
+          print(f"- locales: {len(r['locales'])}\n")
+          print("| suite | cases | agree | differ | ruled | undocumented |")
+          print("|---|---:|---:|---:|---:|---:|")
+          for s in r["suites"]:
+              print(f"| {s['name']} | {s['cases']} | {s['agreed']} | {s['diffs']} | {s['diffs'] - s['undocumented']} | {s['undocumented']} |")
+          PY_EOF
+          fi
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: icu4x-differential
+          path: icu4x-differential.json

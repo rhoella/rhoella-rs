@@ -185,10 +185,26 @@ refreshes them through `tools/bench_refresh.rb` — it refuses unless the
 (rhoella-rs#114). The bench gate also enforces the cross-engine bar
 (rhoella-rs#124) with a paired measurement (`examples/paired.rs`): the
 same rows measured interleaved in one process on thread CPU time, the
-fastest of nine batches per engine; the run fails when rhoella is
+fastest of fifteen batches per engine (a row beyond the tie band is
+re-measured with three times the batches before it can fail); the run
+fails when rhoella is
 slower than fluent-rs beyond the 1.02× tie band. The main-push run
 uploads the refreshed `BENCHMARKS` block as the `bench-refresh-push`
 artifact.
+
+The ICU4X comparison harness (`benches/icu4x/`, `--check` in the
+`icu4x` job of `bench.yml`, rhoella-rs#126) compares rhoella against
+ICU4X 2.4 (`icu` crate, compiled data) on the four overlapping CLDR
+surfaces over fixed corpora: plural categories (304 numbers × 96
+locales × cardinal/ordinal), collation order (root + 63 tailorings),
+date skeleton output shape (nine expressible skeletons × 96 locales,
+field order and field styles), and display names (language, script and
+territory codes × 96 locales; ICU4X carries no currency display names).
+Every difference must match a documented cause in the harness taxonomy —
+an undocumented difference fails the job; the JSON report is uploaded as
+the `icu4x-differential` artifact. Results, expected-difference taxonomy
+and the observed differences are in
+[`docs/icu4x-differential.md`](docs/icu4x-differential.md).
 
 The four-way board (`benches/fourway/`, `benches/fourway/js/`,
 `tools/fourway.rb`; the `fourway` job in `bench.yml`) measures rhoella,
@@ -242,6 +258,7 @@ rhoella/rhoella-rs#127):
 | mutation testing | `mutants` | a missed mutant in `src/nfd.rs` — the pinned module set (`.cargo/mutants.toml`), mutated and run against the module's unit tests; `tools/mutation_gate.py` reads the cargo-mutants report and fails on missed mutants or failed builds (a timeout counts as caught: the mutation hangs the tests) |
 | supply chain | `deny` | a RUSTSEC advisory (the dev-only `unsafe-libyaml` advisory is the one recorded exception), a license outside `deny.toml`'s allowlist, a wildcard dependency, or an unknown registry/source |
 | surface parity | `test` + leg suites | a public surface missing from `testsuite/surfaces.json`'s column for a leg, or a surface the matrix claims the leg no longer exports |
+| ICU4X differential (`bench.yml`) | `icu4x` | an undocumented difference from ICU4X 2.4 on plural categories, collation order, date skeleton shape or display names (`--check`; every difference must match a documented cause in `docs/icu4x-differential.md`) |
 
 The surface-parity matrix (`testsuite/surfaces.json`, shipped in the
 rhoella-testsuite snapshot) records every public surface per leg

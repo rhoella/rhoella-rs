@@ -19,6 +19,14 @@
 //! for every corpus message (the same precheck as
 //! benches/head2head.rs).
 //!
+//! Steadiness: every row runs `--rounds` (default 15) interleaved
+//! batches per engine. A row that lands beyond the tie band is
+//! measured AGAIN with three times the batches before it can fail —
+//! one noisy batch sequence cannot fail the gate, a real regression
+//! still does (the post-merge main run 52923317820 failed cold start
+//! at 1.04x after reading 0.86x on the PR run, same code). The
+//! printed numbers for a re-measured row are the re-measured ones.
+//!
 //!   cargo run --profile bench --example paired -- --check
 //!
 //! The site's published numbers still come from the criterion benches
@@ -185,6 +193,16 @@ struct Row {
     label: &'static str,
     rhoella: f64,
     fluent: f64,
+    batches: u32,
+}
+
+/// One row's measurement closures, kept so a borderline row can be
+/// re-measured with more batches before it fails the gate.
+struct RowSpec<'a> {
+    label: &'static str,
+    iters: u64,
+    a: Box<dyn FnMut() + 'a>,
+    b: Box<dyn FnMut() + 'a>,
 }
 
 fn fmt_ns(ns: f64) -> String {
@@ -205,7 +223,7 @@ fn fmt_ns(ns: f64) -> String {
 fn main() {
     let mut check = false;
     let mut tolerance = 1.02_f64;
-    let mut rounds = 9_u32;
+    let mut rounds = 15_u32;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -239,42 +257,31 @@ fn main() {
     let theirs = fluent_bundle(SMALL_SOURCE);
     engines_agree_on_the_corpus(&ours, &theirs);
 
-    let mut rows: Vec<Row> = Vec::new();
+    let mut specs: Vec<RowSpec> = Vec::new();
 
     // parse → bundle
-    let (a, b) = duel(
-        20_000,
-        rounds,
-        || {
-            black_box(rhoella_bundle(black_box(SMALL_SOURCE)));
-        },
-        || {
-            black_box(fluent_bundle(black_box(SMALL_SOURCE)));
-        },
-    );
-    rows.push(Row {
+    specs.push(RowSpec {
         label: "parse → bundle — 8 messages (282 B)",
-        rhoella: a,
-        fluent: b,
+        iters: 40_000,
+        a: Box::new(|| {
+            black_box(rhoella_bundle(black_box(SMALL_SOURCE)));
+        }),
+        b: Box::new(|| {
+            black_box(fluent_bundle(black_box(SMALL_SOURCE)));
+        }),
     });
-    let (a, b) = duel(
-        300,
-        rounds,
-        || {
-            black_box(rhoella_bundle(black_box(&large)));
-        },
-        || {
-            black_box(fluent_bundle(black_box(&large)));
-        },
-    );
-    rows.push(Row {
+    specs.push(RowSpec {
         label: "parse → bundle — 200 messages (15.9 KB)",
-        rhoella: a,
-        fluent: b,
+        iters: 300,
+        a: Box::new(|| {
+            black_box(rhoella_bundle(black_box(&large)));
+        }),
+        b: Box::new(|| {
+            black_box(fluent_bundle(black_box(&large)));
+        }),
     });
 
     // format rows
-    let fluent_args = fluent_args();
     for (label, id, iters) in [
         ("format — variables: Hello, { $who }!", "greeting", 200_000_u64),
         ("format — plural select", "pick", 50_000),
@@ -291,37 +298,34 @@ fn main() {
             .value()
             .expect("value")
             .clone();
-        let (a, b) = duel(
+        let args = fluent_args();
+        let theirs_ref = &theirs;
+        specs.push(RowSpec {
+            label,
             iters,
-            rounds,
-            || {
+            a: Box::new(|| {
                 black_box(
                     ours.format_with_args(black_box(id), black_box(RHOELLA_ARGS), None)
                         .expect("formats")
                         .expect("value"),
                 );
-            },
-            || {
+            }),
+            b: Box::new(move || {
                 let mut errors = Vec::new();
                 black_box(
-                    theirs
-                        .format_pattern(black_box(&pattern), Some(&fluent_args), &mut errors)
+                    theirs_ref
+                        .format_pattern(black_box(&pattern), Some(&args), &mut errors)
                         .into_owned(),
                 );
-            },
-        );
-        rows.push(Row {
-            label,
-            rhoella: a,
-            fluent: b,
+            }),
         });
     }
 
     // cold start: build the bundle and format one message
-    let (a, b) = duel(
-        10_000,
-        rounds,
-        || {
+    specs.push(RowSpec {
+        label: "cold start — parse the file + format one message",
+        iters: 20_000,
+        a: Box::new(|| {
             let bundle = rhoella_bundle(SMALL_SOURCE);
             black_box(
                 bundle
@@ -329,8 +333,8 @@ fn main() {
                     .expect("formats")
                     .expect("value"),
             );
-        },
-        || {
+        }),
+        b: Box::new(|| {
             let bundle = fluent_bundle(SMALL_SOURCE);
             let pattern = bundle
                 .get_message("greeting")
@@ -346,24 +350,48 @@ fn main() {
                     .format_pattern(&pattern, Some(&args), &mut errors)
                     .into_owned(),
             );
-        },
-    );
-    rows.push(Row {
-        label: "cold start — parse the file + format one message",
-        rhoella: a,
-        fluent: b,
+        }),
     });
 
+    let mut rows: Vec<Row> = Vec::new();
+    for spec in specs.iter_mut() {
+        let (a, b) = duel(spec.iters, rounds, &mut *spec.a, &mut *spec.b);
+        rows.push(Row {
+            label: spec.label,
+            rhoella: a,
+            fluent: b,
+            batches: rounds,
+        });
+    }
+
+    // A row beyond the tie band is measured again with three times the
+    // batches before it can fail: runner noise on one batch sequence
+    // does not fail the gate, a real regression survives the retry.
+    let retry_rounds = rounds.saturating_mul(3).max(rounds + 1);
+    for (spec, row) in specs.iter_mut().zip(rows.iter_mut()) {
+        if row.rhoella / row.fluent > tolerance {
+            let (a, b) = duel(spec.iters, retry_rounds, &mut *spec.a, &mut *spec.b);
+            row.rhoella = a;
+            row.fluent = b;
+            row.batches = retry_rounds;
+        }
+    }
+
     println!(
-        "paired cross-engine gate — min thread-CPU time of {} interleaved batches per engine; ratio = rhoella / fluent-rs",
-        rounds
+        "paired cross-engine gate — min thread-CPU time of {} interleaved batches per engine (a borderline row is re-measured with {}); ratio = rhoella / fluent-rs",
+        rounds, retry_rounds
     );
     let mut failed = Vec::new();
     for row in &rows {
         let ratio = row.rhoella / row.fluent;
         let state = if ratio <= tolerance { "ok  " } else { "FAIL" };
+        let retried = if row.batches == rounds {
+            String::new()
+        } else {
+            format!("  (re-measured: {} batches)", row.batches)
+        };
         println!(
-            "{state} {:<52} rhoella {:>10}  fluent-rs {:>10}  ratio {:.2}x",
+            "{state} {:<52} rhoella {:>10}  fluent-rs {:>10}  ratio {:.2}x{retried}",
             row.label,
             fmt_ns(row.rhoella),
             fmt_ns(row.fluent),

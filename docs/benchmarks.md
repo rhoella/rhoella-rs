@@ -12,7 +12,7 @@ they are never hand-typed.
 |---|---|---|---|
 | `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
 | `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0 | the four-way board: the same rows across the Rust and JS ecosystems, plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) | `ruby tools/fourway.rb` in the `fourway` job of `.github/workflows/bench.yml` |
-| `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process** (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
+| `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process**; a borderline row is re-measured with more batches before it can fail (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
 | `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
 | `benches/fluent.rs`, `benches/cldr.rs` (criterion) | rhoella only | the internal hot paths (parse, format, seal verification, per-surface lookups) | the `bench` job |
 
@@ -105,11 +105,19 @@ comparison honestly:
   (alternating which engine goes first; the fastest batch per engine
   is its estimate). The clock is **thread CPU time**
   (`clock_gettime(CLOCK_THREAD_CPUTIME_ID)`), so a preempted runner
-  adds no wait time to a batch and drift hits both engines alike. The
-  gate fails when `rhoella / fluent-rs` exceeds the tie band,
-  `--tolerance` (default **1.02** = 2%, the noise band on the 30–70 ns
-  rows); the exact ratio of every row is printed. The same
-  identical-output precheck runs first.
+  adds no wait time to a batch and drift hits both engines alike. Every
+  row runs 15 interleaved batches per engine (`--rounds`, default 15);
+  a row whose ratio lands beyond the tie band is measured again with
+  three times the batches (45) **before it can fail** — one noisy batch
+  sequence cannot fail the gate, a real regression survives the retry
+  (the post-merge main run 52923317820 failed cold start at 1.04× after
+  reading 0.86× on the PR run, same code; the retry is the fix). The
+  printed numbers for a re-measured row are the re-measured ones and
+  the row is marked `(re-measured: N batches)`. The gate fails when
+  `rhoella / fluent-rs` exceeds the tie band, `--tolerance` (default
+  **1.02** = 2%, the noise band on the 30–70 ns rows); the exact ratio
+  of every row is printed. The same identical-output precheck runs
+  first.
 - **Allocation profile** (`tests/alloc_profile.rs`): a counting global
   allocator around the bundle build and the cold start, averaged over
   200 iterations; the test asserts rhoella's allocation count is ≤
@@ -153,9 +161,10 @@ the workflow:
    --check`): rhoella must be ≤ fluent-rs on every head-to-head row —
    parse → bundle (8 and 200 messages), format variables / plural
    select / term / term with an argument, cold start — measured paired
-   and interleaved in one process (thread CPU time, fastest of nine
-   batches per engine). A row slower than fluent-rs beyond the 1.02×
-   tie band fails the run with the row, both times and the ratio
+   and interleaved in one process (thread CPU time, fastest of fifteen
+   batches per engine; a row beyond the tie band is re-measured with 45
+   batches before it can fail). A row slower than fluent-rs beyond the
+   1.02× tie band fails the run with the row, both times and the ratio
    printed; the identical-output precheck runs before any number.
 3. **BENCHMARKS refresh**: the job writes `bench-refresh.ts` (the block
    the site publishes, host "GitHub Actions ubuntu-latest runner

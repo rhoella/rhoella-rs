@@ -105,6 +105,59 @@ fn at_range(text: &str, needle: &str, nth: usize) -> Value {
     range(pos(line, start), pos(line, end))
 }
 
+/// The LSP position `extra` UTF-16 units after the end of the `nth`
+/// occurrence of `needle` in `text`.
+fn pos_after(text: &str, needle: &str, nth: usize, extra: u32) -> Value {
+    let found = occurrences(text, needle);
+    let (line, _, end) = *found
+        .get(nth)
+        .unwrap_or_else(|| panic!("{needle:?} occurrence {nth} not in {text:?}"));
+    pos(line, end + extra)
+}
+
+/// The UTF-16 width of each line, with the same line model as the server
+/// (`\n`, `\r\n` or a lone `\r` ends a line).
+fn line_widths(text: &str) -> Vec<u32> {
+    let mut widths = vec![0u32];
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '\n' => widths.push(0),
+            '\r' => {
+                if chars.peek() == Some(&'\n') {
+                    chars.next();
+                }
+                widths.push(0);
+            }
+            other => {
+                let last = widths.len() - 1;
+                widths[last] += other.len_utf16() as u32;
+            }
+        }
+    }
+    widths
+}
+
+/// Decode a `semanticTokens/full` `data` array into
+/// `(line, start, length, tokenType)` tuples.
+fn decode_semantic_tokens(data: &[Value]) -> Vec<(u32, u32, u32, u32)> {
+    assert_eq!(data.len() % 5, 0, "data is 5-tuples: {data:?}");
+    let mut out = Vec::new();
+    let mut line = 0u32;
+    let mut start = 0u32;
+    for chunk in data.chunks(5) {
+        let delta_line = chunk[0].as_u64().expect("deltaLine") as u32;
+        let delta_start = chunk[1].as_u64().expect("deltaStart") as u32;
+        let length = chunk[2].as_u64().expect("length") as u32;
+        let token_type = chunk[3].as_u64().expect("tokenType") as u32;
+        assert_eq!(chunk[4].as_u64().expect("modifiers"), 0);
+        line += delta_line;
+        start = if delta_line == 0 { start + delta_start } else { delta_start };
+        out.push((line, start, length, token_type));
+    }
+    out
+}
+
 struct TempDir {
     path: PathBuf,
 }
@@ -258,6 +311,21 @@ fn the_binary_speaks_lsp_over_stdio() {
         json!(["quickfix"])
     );
     assert_eq!(capabilities["documentFormattingProvider"], true);
+    assert_eq!(
+        capabilities["completionProvider"]["triggerCharacters"],
+        json!([".", "$", "-", "(", ",", ":"])
+    );
+    assert_eq!(capabilities["completionProvider"]["resolveProvider"], false);
+    assert_eq!(
+        capabilities["signatureHelpProvider"]["triggerCharacters"],
+        json!(["(", ",", ":"])
+    );
+    assert_eq!(capabilities["workspaceSymbolProvider"], true);
+    assert_eq!(capabilities["semanticTokensProvider"]["full"], true);
+    assert_eq!(
+        capabilities["semanticTokensProvider"]["legend"]["tokenTypes"],
+        json!(["function", "enumMember", "property", "variable", "keyword", "comment", "string", "number"])
+    );
     client.notify("initialized", json!({}));
 
     // didOpen with a broken block and a junk line → publishDiagnostics
@@ -492,6 +560,68 @@ fn the_binary_speaks_lsp_over_stdio() {
     assert_eq!(diagnostics.len(), 1, "{diagnostics:?}");
     assert_eq!(diagnostics[0]["message"], "broken value on broken");
     assert_eq!(diagnostics[0]["range"], range(pos(1, 0), pos(1, 6)));
+
+    // completion, signature help, semantic tokens and workspace symbols
+    let complete_source = "# Greets someone\ngreeting = Hello, { $name }!\n    .label = Label\n-brand = Acme\nuse = { greeting } { -brand } { NUMBER($name, locale: \"en\") }\n";
+    let complete_uri = "file:///lsp-test/complete.ftl";
+    client.notify(
+        "textDocument/didOpen",
+        json!({"textDocument": {"uri": complete_uri, "languageId": "fluent", "version": 1, "text": complete_source}}),
+    );
+    let completion = client.request(
+        100,
+        "textDocument/completion",
+        json!({"textDocument": {"uri": complete_uri}, "position": at(complete_source, "greeting", 1)}),
+    );
+    let items = completion["result"]["items"].as_array().unwrap();
+    let labels: Vec<&str> = items.iter().filter_map(|item| item["label"].as_str()).collect();
+    assert!(
+        labels.contains(&"greeting")
+            && labels.contains(&"-brand")
+            && labels.contains(&"NUMBER")
+            && labels.contains(&"$name"),
+        "{labels:?}"
+    );
+    let completion = client.request(
+        101,
+        "textDocument/completion",
+        json!({"textDocument": {"uri": complete_uri}, "position": at(complete_source, "locale", 0)}),
+    );
+    let items = completion["result"]["items"].as_array().unwrap();
+    assert!(
+        items
+            .iter()
+            .any(|item| item["label"] == "locale" && item["textEdit"]["newText"] == "locale: "),
+        "{items:?}"
+    );
+    let help = client.request(
+        102,
+        "textDocument/signatureHelp",
+        json!({"textDocument": {"uri": complete_uri}, "position": pos_after(complete_source, "NUMBER($name, ", 0, 0)}),
+    );
+    assert!(help["result"]["signatures"][0]["label"]
+        .as_str()
+        .unwrap()
+        .starts_with("NUMBER(value, locale:"));
+    assert_eq!(help["result"]["activeParameter"], 1);
+    let tokens = client.request(
+        103,
+        "textDocument/semanticTokens/full",
+        json!({"textDocument": {"uri": complete_uri}}),
+    );
+    let decoded = decode_semantic_tokens(tokens["result"]["data"].as_array().unwrap());
+    assert!(decoded.iter().any(|token| token.0 == 0 && token.3 == 5), "{decoded:?}");
+    let symbols = client.request(104, "workspace/symbol", json!({"query": "greet"}));
+    let names: Vec<&str> = symbols["result"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|symbol| symbol["name"].as_str())
+        .collect();
+    assert!(names.contains(&"greeting"), "{names:?}");
+    client.notify("textDocument/didClose", json!({"textDocument": {"uri": complete_uri}}));
+    let cleared = client.notification("textDocument/publishDiagnostics");
+    assert_eq!(cleared["params"]["uri"], complete_uri);
 
     // didClose clears the diagnostics
     client.notify("textDocument/didClose", json!({"textDocument": {"uri": uri}}));
@@ -1232,6 +1362,36 @@ fn the_server_agrees_with_the_cst_and_the_formatter_over_the_corpus() {
             Err(_) => assert!(formatting["result"].is_null(), "{}", file.display()),
         }
 
+        // Semantic tokens: 5-tuples, sorted, non-overlapping, on one line.
+        let tokens = request(
+            &mut server,
+            5,
+            "textDocument/semanticTokens/full",
+            json!({"textDocument": {"uri": uri}}),
+        );
+        let data = tokens["result"]["data"].as_array().unwrap();
+        let decoded = decode_semantic_tokens(data);
+        let line_lengths = line_widths(&source);
+        for (line, start, length, token_type) in &decoded {
+            assert!(*token_type < 8, "{}", file.display());
+            assert!(*length > 0, "{}", file.display());
+            let width = line_lengths.get(*line as usize).copied().unwrap_or(0);
+            assert!(
+                start + length <= width,
+                "{}: token {line}:{start}+{length} past the line ({width})",
+                file.display()
+            );
+        }
+        for pair in decoded.windows(2) {
+            let (line0, start0, length0, _) = pair[0];
+            let (line1, start1, _, _) = pair[1];
+            assert!(
+                line1 > line0 || start1 >= start0 + length0,
+                "{}: tokens overlap or are out of order: {pair:?}",
+                file.display()
+            );
+        }
+
         // Hover on every definition id returns its signature.
         for entry in &messages {
             let position = pos(entry.line - 1, 0);
@@ -1252,4 +1412,396 @@ fn the_server_agrees_with_the_cst_and_the_formatter_over_the_corpus() {
     assert_eq!(parser_diagnostics, 448, "the corpus parser diagnostics");
     assert_eq!(formatted_files, 77, "the corpus files the formatter accepts");
     assert!(hovered_entries > 100);
+}
+
+// --- completion, signature help, semantic tokens, workspace symbols, MF2 ---
+
+#[test]
+fn completion_offers_messages_terms_variables_functions_and_options() {
+    let source = "# Greets someone\ngreeting = Hello, { $name }!\n    .label = Label\n-brand = Acme\nuse = { greeting } { -brand } { $name } { NUMBER($name, locale: \"en\") }\nattr_ref = { greeting.label }\ndatetime = { DATETIME($name, dateStyle: \"medium\") }\n";
+    let uri = "file:///complete.ftl";
+    let mut server = Server::new();
+    let init = init_server(&mut server, None, json!({}));
+    let capabilities = &init["result"]["capabilities"];
+    assert!(capabilities["completionProvider"]["triggerCharacters"]
+        .as_array()
+        .unwrap()
+        .contains(&json!(".")));
+    assert_eq!(capabilities["signatureHelpProvider"]["triggerCharacters"][0], "(");
+    assert_eq!(capabilities["semanticTokensProvider"]["full"], true);
+    assert_eq!(
+        capabilities["semanticTokensProvider"]["legend"]["tokenTypes"],
+        json!(["function", "enumMember", "property", "variable", "keyword", "comment", "string", "number"])
+    );
+    assert_eq!(capabilities["workspaceSymbolProvider"], true);
+    open(&mut server, uri, "fluent", source);
+
+    let complete = |server: &mut Server, position: Value| -> Vec<Value> {
+        let response = request(
+            server,
+            2,
+            "textDocument/completion",
+            json!({"textDocument": {"uri": uri}, "position": position}),
+        );
+        response["result"]["items"].as_array().cloned().unwrap()
+    };
+    let find = |items: &[Value], label: &str| -> Option<Value> {
+        items.iter().find(|item| item["label"] == label).cloned()
+    };
+
+    // A plain reference inside a placeable: messages, terms, functions, variables.
+    let items = complete(&mut server, at(source, "greeting", 1));
+    let greeting = find(&items, "greeting").expect("greeting completion");
+    assert_eq!(greeting["kind"], 12);
+    assert_eq!(greeting["detail"], "message");
+    assert_eq!(greeting["documentation"]["value"], "Greets someone");
+    assert_eq!(greeting["textEdit"]["newText"], "greeting");
+    assert_eq!(
+        greeting["textEdit"]["range"],
+        range(at(source, "greeting", 1), at(source, "greeting", 1))
+    );
+    let term = find(&items, "-brand").expect("term completion");
+    assert_eq!(term["kind"], 21);
+    assert_eq!(term["detail"], "term");
+    let function = find(&items, "NUMBER").expect("NUMBER completion");
+    assert_eq!(function["kind"], 3);
+    assert_eq!(function["detail"], "built-in function");
+    for name in ["DATETIME", "SPELLOUT", "ORDINAL", "LIST"] {
+        assert!(find(&items, name).is_some(), "function {name}");
+    }
+    let variable = find(&items, "$name").expect("variable completion");
+    assert_eq!(variable["kind"], 6);
+    assert_eq!(variable["textEdit"]["newText"], "$name");
+    assert_eq!(
+        variable["textEdit"]["range"],
+        range(at(source, "greeting", 1), at(source, "greeting", 1))
+    );
+
+    // After `-`: terms only.
+    let items = complete(&mut server, pos_after(source, "{ -", 0, 0));
+    assert!(find(&items, "-brand").is_some());
+    assert!(find(&items, "greeting").is_none());
+    assert!(find(&items, "NUMBER").is_none());
+    // After `$`: variables only.
+    let items = complete(&mut server, pos_after(source, "{ $", 0, 0));
+    assert!(find(&items, "$name").is_some());
+    assert!(find(&items, "greeting").is_none());
+
+    // After `greeting.`: the message's attributes.
+    let items = complete(&mut server, pos_after(source, "greeting.", 0, 0));
+    let label = find(&items, "label").expect("attribute completion");
+    assert_eq!(label["kind"], 5);
+    assert_eq!(label["detail"], "attribute");
+    assert!(find(&items, "greeting").is_none());
+
+    // At the start of a NUMBER argument: NUMBER's named options.
+    let items = complete(&mut server, at(source, "locale", 0));
+    let locale = find(&items, "locale").expect("locale option");
+    assert_eq!(locale["kind"], 10);
+    assert_eq!(locale["detail"], "option");
+    assert_eq!(locale["textEdit"]["newText"], "locale: ");
+    for option in ["style", "currency", "notation", "minimumFractionDigits", "signDisplay", "numberingSystem"] {
+        assert!(find(&items, option).is_some(), "NUMBER option {option}");
+    }
+    assert!(find(&items, "dateStyle").is_none());
+    // DATETIME options.
+    let items = complete(&mut server, at(source, "dateStyle", 0));
+    for option in ["dateStyle", "timeStyle", "hourCycle", "timeZoneName", "fractionalSecondDigits"] {
+        assert!(find(&items, option).is_some(), "DATETIME option {option}");
+    }
+    // No completion inside a string literal or outside a placeable.
+    assert!(complete(&mut server, pos_after(source, "\"en", 0, 0)).is_empty());
+    assert!(complete(&mut server, pos_after(source, "use = ", 0, 0)).is_empty());
+    // A missing position is invalid params.
+    let bad = request(&mut server, 3, "textDocument/completion", json!({"textDocument": {"uri": uri}}));
+    assert_eq!(bad["error"]["code"], -32602);
+}
+
+#[test]
+fn signature_help_tracks_the_active_parameter_and_named_option() {
+    let source = "n = { NUMBER($n, style: \"percent\", locale: \"en\") }\nd = { DATETIME($d, dateStyle: \"medium\") }\nplain = text\n";
+    let uri = "file:///sig.ftl";
+    let mut server = Server::new();
+    init_server(&mut server, None, json!({}));
+    open(&mut server, uri, "fluent", source);
+    let help = |server: &mut Server, position: Value| -> Value {
+        request(
+            server,
+            3,
+            "textDocument/signatureHelp",
+            json!({"textDocument": {"uri": uri}, "position": position}),
+        )["result"]
+            .clone()
+    };
+
+    // In the first argument: the value parameter.
+    let result = help(&mut server, pos_after(source, "NUMBER(", 0, 0));
+    let signature = &result["signatures"][0];
+    let label = signature["label"].as_str().unwrap();
+    assert!(label.starts_with("NUMBER(value, locale:, minimumIntegerDigits:"), "{label}");
+    assert_eq!(result["activeParameter"], 0);
+    assert_eq!(signature["parameters"][0]["label"], "value");
+    assert!(signature["documentation"]["value"]
+        .as_str()
+        .unwrap()
+        .contains("Intl.NumberFormat"));
+    // Right after the comma: the first option (`locale`).
+    let result = help(&mut server, pos_after(source, "NUMBER($n, ", 0, 0));
+    assert_eq!(result["activeParameter"], 1);
+    assert_eq!(result["signatures"][0]["parameters"][1]["label"], "locale:");
+    // Inside the `style:` value: the `style` option's parameter.
+    let parameters = result["signatures"][0]["parameters"].as_array().unwrap();
+    let style_index = parameters
+        .iter()
+        .position(|parameter| parameter["label"] == "style:")
+        .expect("style parameter");
+    let result = help(&mut server, pos_after(source, "style: \"per", 0, 0));
+    assert_eq!(result["activeParameter"].as_u64().unwrap() as usize, style_index, "{result}");
+    // After the second comma: the next positional parameter (clamped).
+    let result = help(&mut server, pos_after(source, "style: \"percent\", ", 0, 0));
+    let count = result["signatures"][0]["parameters"].as_array().unwrap().len();
+    assert_eq!(result["activeParameter"].as_u64().unwrap() as usize, 2.min(count - 1));
+    // DATETIME: `dateStyle` is its second option.
+    let result = help(&mut server, pos_after(source, "DATETIME($d, dateStyle: \"med", 0, 0));
+    let signature = &result["signatures"][0];
+    assert!(signature["label"]
+        .as_str()
+        .unwrap()
+        .starts_with("DATETIME(value, locale:, dateStyle:, timeStyle:"));
+    let active = result["activeParameter"].as_u64().unwrap() as usize;
+    assert_eq!(signature["parameters"][active]["label"], "dateStyle:");
+    // Outside a call: null.
+    assert!(help(&mut server, pos_after(source, "plain = tex", 0, 0)).is_null());
+    // An unknown (host) function has no signature: null.
+    let unknown_uri = "file:///unknown.ftl";
+    let unknown = "u = { FOO($x, ) }\n";
+    open(&mut server, unknown_uri, "fluent", unknown);
+    let result = request(
+        &mut server,
+        4,
+        "textDocument/signatureHelp",
+        json!({"textDocument": {"uri": unknown_uri}, "position": pos_after(unknown, "FOO($x, ", 0, 0)}),
+    );
+    assert!(result["result"].is_null());
+    let bad = request(&mut server, 5, "textDocument/signatureHelp", json!({"textDocument": {"uri": uri}}));
+    assert_eq!(bad["error"]["code"], -32602);
+}
+
+#[test]
+fn semantic_tokens_full_cover_fluent_and_mf2_documents() {
+    let source = "# Greeting\nmsg = Hi { $name } { -term } { NUMBER($name, style: \"percent\") } { 42 }\n    .attr = x\n-term = T\npick = { $n ->\n    [one] One\n   *[other] Other\n}\n";
+    let uri = "file:///sem.ftl";
+    let mut server = Server::new();
+    init_server(&mut server, None, json!({}));
+    open(&mut server, uri, "fluent", source);
+    let response = request(
+        &mut server,
+        2,
+        "textDocument/semanticTokens/full",
+        json!({"textDocument": {"uri": uri}}),
+    );
+    let data = response["result"]["data"].as_array().expect("data");
+    let decoded = decode_semantic_tokens(data);
+    // Legend: 0 function, 1 enumMember, 2 property, 3 variable, 4 keyword, 5 comment, 6 string, 7 number.
+    let comment: Vec<_> = decoded.iter().filter(|t| t.0 == 0).collect();
+    assert_eq!(comment.len(), 1, "{decoded:?}");
+    assert_eq!((comment[0].1, comment[0].2, comment[0].3), (0, "# Greeting".len() as u32, 5));
+    assert!(decoded.iter().any(|t| *t == (1, 0, 3, 0)), "msg id as function: {decoded:?}");
+    assert!(decoded.iter().any(|t| t.0 == 1 && t.3 == 3 && t.2 == "$name".len() as u32), "$name variable");
+    assert!(decoded.iter().any(|t| t.3 == 1 && t.2 == "-term".len() as u32), "-term enumMember");
+    assert!(decoded.iter().any(|t| t.3 == 4 && t.2 == "NUMBER".len() as u32), "NUMBER keyword");
+    assert!(decoded.iter().any(|t| t.3 == 6 && t.2 == "\"percent\"".len() as u32), "string");
+    assert!(decoded.iter().any(|t| t.3 == 7 && t.2 == 2), "number 42");
+    assert!(decoded.iter().any(|t| *t == (2, 5, 4, 2)), "attribute .attr as property: {decoded:?}");
+    assert!(decoded.iter().any(|t| t.0 == 5 && (t.1, t.2, t.3) == (5, 3, 1)), "variant key one");
+    // Sorted, non-overlapping, single-line, in bounds.
+    let lines: Vec<u32> = source.lines().map(|l| l.chars().map(|c| c.len_utf16() as u32).sum()).collect();
+    for (line, start, length, token_type) in &decoded {
+        assert!(*token_type < 8);
+        assert!(*length > 0);
+        assert!(
+            start + length <= lines[*line as usize],
+            "token out of its line: {line}:{start}+{length} in {decoded:?}"
+        );
+    }
+    for pair in decoded.windows(2) {
+        let (line0, start0, length0, _) = pair[0];
+        let (line1, start1, _, _) = pair[1];
+        assert!(
+            line1 > line0 || start1 >= start0 + length0,
+            "tokens overlap or are out of order: {pair:?}"
+        );
+    }
+
+    // An MF2 document: keywords, variables, functions and variant keys.
+    let mf2 = ".input {$count :number}\n.match $count\none {{One item}}\n* {{Many items}}\n";
+    let mf2_uri = "file:///sem.mf2";
+    open(&mut server, mf2_uri, "mf2", mf2);
+    let response = request(
+        &mut server,
+        3,
+        "textDocument/semanticTokens/full",
+        json!({"textDocument": {"uri": mf2_uri}}),
+    );
+    let decoded = decode_semantic_tokens(response["result"]["data"].as_array().unwrap());
+    assert!(decoded.iter().any(|t| t.0 == 0 && t.2 == ".input".len() as u32 && t.3 == 4), "{decoded:?}");
+    assert!(decoded.iter().any(|t| t.3 == 3 && t.2 == "$count".len() as u32));
+    assert!(decoded.iter().any(|t| t.3 == 4 && t.2 == ":number".len() as u32));
+    assert!(decoded.iter().any(|t| t.0 == 2 && (t.1, t.2, t.3) == (0, 3, 1)), "variant key one");
+    assert!(decoded.iter().any(|t| t.0 == 3 && (t.1, t.2, t.3) == (0, 1, 1)), "catch-all *");
+
+    // Unknown documents yield an empty token list.
+    let missing = request(
+        &mut server,
+        4,
+        "textDocument/semanticTokens/full",
+        json!({"textDocument": {"uri": "file:///nope.ftl"}}),
+    );
+    assert_eq!(missing["result"]["data"], json!([]));
+}
+
+#[test]
+fn workspace_symbols_search_open_and_disk_files() {
+    let dir = TempDir::new("symbols");
+    dir.write("strings.ftl", "greeting = Hello\n-brand = Acme\nfarewell = Bye\n");
+    let root_uri = path_to_uri(&dir.path);
+    let mut server = Server::new();
+    init_server(&mut server, Some(&root_uri), json!({}));
+    let open_uri = "file:///elsewhere/open.ftl";
+    open(&mut server, open_uri, "fluent", "opened = Open { greeting }\n");
+    let search = |server: &mut Server, query: &str| -> Vec<Value> {
+        request(server, 2, "workspace/symbol", json!({"query": query}))["result"]
+            .as_array()
+            .cloned()
+            .unwrap()
+    };
+    let all = search(&mut server, "");
+    let names: Vec<&str> = all.iter().map(|s| s["name"].as_str().unwrap()).collect();
+    for expected in ["greeting", "-brand", "farewell", "opened"] {
+        assert!(names.contains(&expected), "{names:?}");
+    }
+    let greeting = all.iter().find(|s| s["name"] == "greeting").unwrap();
+    assert_eq!(greeting["kind"], 12);
+    assert_eq!(greeting["location"]["uri"], path_to_uri(&dir.path.join("strings.ftl")));
+    assert_eq!(greeting["location"]["range"], range(pos(0, 0), pos(0, 8)));
+    assert_eq!(greeting["containerName"], "strings.ftl");
+    let brand = all.iter().find(|s| s["name"] == "-brand").unwrap();
+    assert_eq!(brand["kind"], 14);
+    let found = search(&mut server, "GREET");
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0]["name"], "greeting");
+    let found = search(&mut server, "opened");
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0]["location"]["uri"], open_uri);
+    assert!(search(&mut server, "zzz").is_empty());
+}
+
+#[test]
+fn mf2_documents_get_an_outline_and_variable_rename() {
+    let source = ".input {$count :number}\n.local $label = {$count}\n.match $count\none {{One item}}\n* {{Many items}}\n";
+    let uri = "file:///m.mf2";
+    let mut server = Server::new();
+    init_server(&mut server, None, json!({}));
+    open(&mut server, uri, "mf2", source);
+
+    // Outline: the declarations and the match variants.
+    let symbols = request(&mut server, 2, "textDocument/documentSymbol", json!({"textDocument": {"uri": uri}}));
+    let symbols = symbols["result"].as_array().unwrap();
+    assert_eq!(symbols.len(), 3, "{symbols:?}");
+    assert_eq!(symbols[0]["name"], "$count");
+    assert_eq!(symbols[0]["kind"], 13);
+    assert_eq!(symbols[0]["detail"], "input");
+    assert_eq!(symbols[0]["selectionRange"], at_range(source, "$count", 0));
+    assert_eq!(symbols[1]["name"], "$label");
+    assert_eq!(symbols[1]["kind"], 13);
+    assert_eq!(symbols[1]["detail"], "local");
+    assert_eq!(symbols[1]["selectionRange"], at_range(source, "$label", 0));
+    assert_eq!(symbols[2]["name"], ".match");
+    assert_eq!(symbols[2]["kind"], 20);
+    let children = symbols[2]["children"].as_array().unwrap();
+    assert_eq!(children.len(), 2, "{children:?}");
+    assert_eq!(children[0]["name"], "one");
+    assert_eq!(children[0]["kind"], 22);
+    assert_eq!(children[0]["selectionRange"], at_range(source, "one", 0));
+    assert_eq!(children[1]["name"], "*");
+    assert_eq!(children[1]["kind"], 22);
+
+    // prepareRename on a variable: the name's range (without `$`).
+    let prepared = request(
+        &mut server,
+        3,
+        "textDocument/prepareRename",
+        json!({"textDocument": {"uri": uri}, "position": at(source, "count", 0)}),
+    );
+    assert_eq!(prepared["result"]["placeholder"], "count");
+    assert_eq!(prepared["result"]["range"], at_range(source, "count", 0));
+    // Not a variable: prepareRename is null.
+    let prepared = request(
+        &mut server,
+        4,
+        "textDocument/prepareRename",
+        json!({"textDocument": {"uri": uri}, "position": at(source, "number", 0)}),
+    );
+    assert!(prepared["result"].is_null());
+
+    // Rename: every `$count` in the resource.
+    let renamed = request(
+        &mut server,
+        5,
+        "textDocument/rename",
+        json!({"textDocument": {"uri": uri}, "position": at(source, "count", 0), "newName": "total"}),
+    );
+    let edits = renamed["result"]["changes"][uri].as_array().unwrap();
+    assert_eq!(edits.len(), 3, "{edits:?}");
+    for edit in edits {
+        assert_eq!(edit["newText"], "total");
+    }
+    assert_eq!(edits[0]["range"], at_range(source, "count", 0));
+    assert_eq!(edits[1]["range"], at_range(source, "count", 1));
+    assert_eq!(edits[2]["range"], at_range(source, "count", 2));
+    // A `$`-prefixed new name is accepted; invalid names are refused.
+    let renamed = request(
+        &mut server,
+        6,
+        "textDocument/rename",
+        json!({"textDocument": {"uri": uri}, "position": at(source, "$label", 0), "newName": "$name"}),
+    );
+    assert_eq!(renamed["result"]["changes"][uri].as_array().unwrap().len(), 1);
+    let refused = request(
+        &mut server,
+        7,
+        "textDocument/rename",
+        json!({"textDocument": {"uri": uri}, "position": at(source, "$label", 0), "newName": "1bad"}),
+    );
+    assert_eq!(refused["error"]["code"], -32803);
+    // An unchanged name is a no-op.
+    let same = request(
+        &mut server,
+        8,
+        "textDocument/rename",
+        json!({"textDocument": {"uri": uri}, "position": at(source, "$label", 0), "newName": "label"}),
+    );
+    assert!(same["result"].is_null());
+    // Completion after `$` offers the resource's variables.
+    let completion = request(
+        &mut server,
+        9,
+        "textDocument/completion",
+        json!({"textDocument": {"uri": uri}, "position": pos_after(source, "{$", 0, 0)}),
+    );
+    let labels: Vec<&str> = completion["result"]["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|item| item["label"].as_str())
+        .collect();
+    assert_eq!(labels, vec!["$count", "$label"], "{completion}");
+    // MF2 has no formatter (null), as before.
+    let formatting = request(
+        &mut server,
+        10,
+        "textDocument/formatting",
+        json!({"textDocument": {"uri": uri}, "options": {}}),
+    );
+    assert!(formatting["result"].is_null());
 }

@@ -150,7 +150,7 @@ fn is_ident_start(c: char) -> bool {
     c.is_ascii_alphabetic() || c == '_'
 }
 
-fn is_ident_char(c: char) -> bool {
+pub(crate) fn is_ident_char(c: char) -> bool {
     c.is_ascii_alphanumeric() || c == '_' || c == '-'
 }
 
@@ -762,29 +762,935 @@ pub fn variable_hover(name: &str) -> String {
 /// summary from the engine's default registry; any other name is a
 /// host-registered function.
 pub fn function_hover(name: &str) -> String {
-    let summary = match name {
-        "NUMBER" => Some(
-            "Built-in: formats a number argument with the Intl.NumberFormat option subset (`locale`, fraction/significant digits, `useGrouping`, `signDisplay`, `style` + `currency`/`unit`, `notation` + `compactDisplay`, `numberingSystem`).",
-        ),
-        "DATETIME" => Some(
-            "Built-in: formats an ISO-8601 date or date-time through the locale's CLDR date patterns (options: `locale`, `dateStyle`, `timeStyle`, component options, `hour12`/`hourCycle`, `timeZoneName`, `timeZone`).",
-        ),
-        "SPELLOUT" => Some("Built-in: spells a number out in words (`locale` selects the language)."),
-        "ORDINAL" => Some("Built-in: formats a number as an ordinal (`locale` selects the language)."),
-        "LIST" => Some(
-            "Built-in: joins a comma-separated list with the locale's list pattern (options: `locale`, `conj`, `style`).",
-        ),
-        _ => None,
-    };
-    match summary {
-        Some(text) => format!(
-            "{}\n\n**built-in function** `{name}`\n\n{text}",
-            code_block(&[format!("{name}(…)")])
+    match function_sig(name) {
+        Some(sig) => format!(
+            "{}\n\n**built-in function** `{name}`\n\n{}",
+            code_block(&[format!("{name}(…)")]),
+            sig.summary
         ),
         None => format!(
             "{}\n\n**function** `{name}`\n\nA function reference (not one of the engine's built-ins: the host registers it).",
             code_block(&[format!("{name}(…)")])
         ),
+    }
+}
+
+// --- completion, signature help and semantic tokens ---------------------------
+
+/// What kind of completion a cursor position asks for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CompletionKind {
+    /// A plain identifier inside a placeable: messages, terms, functions.
+    Reference { prefix: String },
+    /// After `$`: variable names.
+    Variable { prefix: String },
+    /// After a leading `-`: terms.
+    Term { prefix: String },
+    /// After `id.`: the attributes of `id`.
+    Attribute { base: String, prefix: String },
+    /// At the start of a function call argument: the function's named options.
+    FunctionOption { function: String, prefix: String },
+}
+
+/// A completion request context: the kind plus the code-point offset where
+/// the replaced text starts (the sigil included for `$var` and `-term`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CompletionContext {
+    pub kind: CompletionKind,
+    pub start: usize,
+}
+
+/// The innermost open `{` before `offset` (outside any string, by a
+/// backwards brace balance), or `None` when the cursor is not inside a
+/// placeable.
+fn placeable_open(chars: &[char], offset: usize) -> Option<usize> {
+    let mut balance = 0usize;
+    let mut i = offset.min(chars.len());
+    while i > 0 {
+        i -= 1;
+        match chars[i] {
+            '}' => balance += 1,
+            '{' => {
+                if balance == 0 {
+                    return Some(i);
+                }
+                balance -= 1;
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+/// The innermost unclosed `(` between `open_brace` and `offset` (skipping
+/// quoted strings), or `None` when the cursor is not inside a call's
+/// argument list.
+fn open_paren(chars: &[char], open_brace: usize, offset: usize) -> Option<usize> {
+    let mut stack: Vec<usize> = Vec::new();
+    let mut i = open_brace + 1;
+    while i < offset.min(chars.len()) {
+        match chars[i] {
+            '"' => i = skip_string(chars, i + 1),
+            '(' => {
+                stack.push(i);
+                i += 1;
+            }
+            ')' => {
+                stack.pop();
+                i += 1;
+            }
+            _ => i += 1,
+        }
+    }
+    stack.last().copied()
+}
+
+/// Is the cursor inside a quoted string literal within the placeable
+/// opened at `open_brace`?
+fn in_string(chars: &[char], open_brace: usize, offset: usize) -> bool {
+    let mut i = open_brace + 1;
+    let end = offset.min(chars.len());
+    while i < end {
+        match chars[i] {
+            '"' => {
+                let next = skip_string(chars, i + 1);
+                if next > end {
+                    return true;
+                }
+                i = next;
+            }
+            _ => i += 1,
+        }
+    }
+    false
+}
+
+/// Scan the argument list of a call from `paren` to `offset`: the number of
+/// top-level commas, whether the current argument already has a `name:`
+/// colon, and where the current argument starts.
+fn split_args(chars: &[char], paren: usize, offset: usize) -> (usize, bool, usize) {
+    let mut commas = 0usize;
+    let mut depth = 0usize;
+    let mut has_colon = false;
+    let mut arg_start = paren + 1;
+    let mut i = paren + 1;
+    let end = offset.min(chars.len());
+    while i < end {
+        match chars[i] {
+            '"' => i = skip_string(chars, i + 1).min(end),
+            '(' | '{' => {
+                depth += 1;
+                i += 1;
+            }
+            ')' | '}' => {
+                depth = depth.saturating_sub(1);
+                i += 1;
+            }
+            ',' if depth == 0 => {
+                commas += 1;
+                has_colon = false;
+                arg_start = i + 1;
+                i += 1;
+            }
+            ':' if depth == 0 => {
+                has_colon = true;
+                i += 1;
+            }
+            _ => i += 1,
+        }
+    }
+    (commas, has_colon, arg_start)
+}
+
+/// The identifier just before `paren` (whitespace allowed between).
+fn function_name_before(chars: &[char], paren: usize) -> Option<String> {
+    let mut j = paren;
+    while j > 0 && matches!(chars[j - 1], ' ' | '\t') {
+        j -= 1;
+    }
+    let end = j;
+    while j > 0 && is_ident_char(chars[j - 1]) {
+        j -= 1;
+    }
+    if j == end {
+        return None;
+    }
+    let name: String = chars[j..end].iter().collect();
+    if name.chars().next().map_or(false, |c| c.is_ascii_alphabetic()) {
+        Some(name)
+    } else {
+        None
+    }
+}
+
+/// The completion context at a code-point offset in an FTL document, or
+/// `None` outside a placeable.
+pub fn completion_context(chars: &[char], offset: usize) -> Option<CompletionContext> {
+    let offset = offset.min(chars.len());
+    // The identifier word ending at the cursor (`-` is an identifier
+    // character, so a leading sigil is part of the word).
+    let mut word_start = offset;
+    while word_start > 0 && is_ident_char(chars[word_start - 1]) {
+        word_start -= 1;
+    }
+    let word: String = chars[word_start..offset].iter().collect();
+    let before = |n: usize| -> Option<char> {
+        if word_start >= n {
+            chars.get(word_start - n).copied()
+        } else {
+            None
+        }
+    };
+    // Attribute access: `id.` (the base may carry the term sigil).
+    if before(1) == Some('.') {
+        let dot = word_start - 1;
+        let mut base_start = dot;
+        while base_start > 0 && is_ident_char(chars[base_start - 1]) {
+            base_start -= 1;
+        }
+        let base: String = chars[base_start..dot].iter().collect();
+        if is_ident_start(base.chars().next().unwrap_or(' ')) || base.starts_with('-') {
+            placeable_open(chars, base_start)?;
+            return Some(CompletionContext {
+                kind: CompletionKind::Attribute { base, prefix: word },
+                start: word_start,
+            });
+        }
+    }
+    if before(1) == Some('$') {
+        placeable_open(chars, word_start - 1)?;
+        return Some(CompletionContext {
+            kind: CompletionKind::Variable { prefix: word },
+            start: word_start - 1,
+        });
+    }
+    if let Some(stripped) = word.strip_prefix('-') {
+        placeable_open(chars, word_start)?;
+        return Some(CompletionContext {
+            kind: CompletionKind::Term {
+                prefix: stripped.to_string(),
+            },
+            start: word_start,
+        });
+    }
+    let open_brace = placeable_open(chars, word_start)?;
+    if in_string(chars, open_brace, offset) {
+        return None;
+    }
+    if let Some(paren) = open_paren(chars, open_brace, offset) {
+        if let Some(function) = function_name_before(chars, paren) {
+            let (_, has_colon, arg_start) = split_args(chars, paren, offset);
+            if !has_colon && word_start >= arg_start {
+                return Some(CompletionContext {
+                    kind: CompletionKind::FunctionOption {
+                        function,
+                        prefix: word,
+                    },
+                    start: word_start,
+                });
+            }
+        }
+    }
+    Some(CompletionContext {
+        kind: CompletionKind::Reference { prefix: word },
+        start: word_start,
+    })
+}
+
+/// A function call site under the cursor, for signature help.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CallSite {
+    pub function: String,
+    /// The comma-separated argument index (0 is the value argument).
+    pub active_parameter: usize,
+    /// The named argument being edited (`name: …`), when there is one.
+    pub active_option: Option<String>,
+}
+
+/// The function call at a code-point offset, or `None` outside a call's
+/// argument list.
+pub fn call_site_at(chars: &[char], offset: usize) -> Option<CallSite> {
+    let offset = offset.min(chars.len());
+    let open_brace = placeable_open(chars, offset)?;
+    let paren = open_paren(chars, open_brace, offset)?;
+    let function = function_name_before(chars, paren)?;
+    let (commas, has_colon, arg_start) = split_args(chars, paren, offset);
+    let active_option = if has_colon {
+        let mut colon = None;
+        let mut i = arg_start;
+        while i < offset {
+            match chars[i] {
+                '"' => i = skip_string(chars, i + 1).min(offset),
+                ':' => {
+                    colon = Some(i);
+                    break;
+                }
+                _ => i += 1,
+            }
+        }
+        colon.and_then(|colon| {
+            let name: String = chars[arg_start..colon]
+                .iter()
+                .collect::<String>()
+                .trim()
+                .to_string();
+            if !name.is_empty() && name.chars().all(is_ident_char) {
+                Some(name)
+            } else {
+                None
+            }
+        })
+    } else {
+        None
+    };
+    Some(CallSite {
+        function,
+        active_parameter: commas,
+        active_option,
+    })
+}
+
+/// One built-in Fluent function: its summary and named options.
+pub struct FunctionSig {
+    pub name: &'static str,
+    pub summary: &'static str,
+    pub options: &'static [(&'static str, &'static str)],
+}
+
+const NUMBER_OPTIONS: &[(&str, &str)] = &[
+    ("locale", "The locale for the number symbols (for example `en-US`, `de`, `ar`)."),
+    ("minimumIntegerDigits", "Minimum integer digits."),
+    ("minimumFractionDigits", "Minimum fraction digits (default 0)."),
+    ("maximumFractionDigits", "Maximum fraction digits (default 3)."),
+    ("minimumSignificantDigits", "Minimum significant digits."),
+    ("maximumSignificantDigits", "Maximum significant digits."),
+    ("useGrouping", "Grouping: `auto`, `always`, `min2` or `never`."),
+    ("signDisplay", "Sign display: `auto`, `always`, `never` or `exceptZero`."),
+    ("style", "Style: `decimal`, `percent`, `currency` or `unit`."),
+    ("currency", "ISO 4217 currency code (with `style: \"currency\"`)."),
+    ("currencyDisplay", "Currency display: `symbol`, `narrowSymbol`, `code` or `name`."),
+    ("unit", "CLDR unit identifier (with `style: \"unit\"`)."),
+    ("unitDisplay", "Unit display: `short`, `long` or `narrow`."),
+    ("notation", "Notation: `standard`, `scientific`, `engineering` or `compact`."),
+    ("compactDisplay", "Compact display: `short` or `long`."),
+    ("numberingSystem", "A numeric numbering system (for example `arab`, `deva`)."),
+];
+
+const DATETIME_OPTIONS: &[(&str, &str)] = &[
+    ("locale", "The locale for the date patterns and names."),
+    ("dateStyle", "Date style: `full`, `long`, `medium` or `short`."),
+    ("timeStyle", "Time style: `full`, `long`, `medium` or `short`."),
+    ("weekday", "`long`, `short` or `narrow`."),
+    ("era", "`long`, `short` or `narrow`."),
+    ("year", "`numeric` or `2-digit`."),
+    ("month", "`numeric`, `2-digit`, `long`, `short` or `narrow`."),
+    ("day", "`numeric` or `2-digit`."),
+    ("hour", "`numeric` or `2-digit`."),
+    ("minute", "`numeric` or `2-digit`."),
+    ("second", "`numeric` or `2-digit`."),
+    ("fractionalSecondDigits", "Fractional second digits: `1`, `2` or `3` (needs `second`)."),
+    ("dayPeriod", "Day-period width: `narrow`, `short` or `long` (needs `hour`)."),
+    ("hour12", "`true` or `false`."),
+    ("hourCycle", "`h11`, `h12`, `h23` or `h24`."),
+    (
+        "timeZoneName",
+        "`short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+    ),
+    ("timeZone", "`UTC` or `Etc/UTC`."),
+];
+
+const SPELLOUT_OPTIONS: &[(&str, &str)] = &[
+    ("locale", "The locale whose RBNF rules spell the number out."),
+    ("ruleset", "The RBNF ruleset (default `spellout-cardinal`)."),
+];
+
+const ORDINAL_OPTIONS: &[(&str, &str)] = &[
+    ("locale", "The locale whose RBNF rules format the ordinal."),
+    ("ruleset", "The RBNF ruleset (default `spellout-ordinal`)."),
+];
+
+const LIST_OPTIONS: &[(&str, &str)] = &[
+    ("locale", "The locale whose list pattern joins the items."),
+    ("conj", "The conjunction: `and` or `or`."),
+    ("style", "The list width: `standard`, `short` or `narrow`."),
+];
+
+const FUNCTION_SIGNATURES: &[FunctionSig] = &[
+    FunctionSig {
+        name: "NUMBER",
+        summary: "Built-in: formats a number argument with the Intl.NumberFormat option subset (`locale`, fraction/significant digits, `useGrouping`, `signDisplay`, `style` + `currency`/`unit`, `notation` + `compactDisplay`, `numberingSystem`).",
+        options: NUMBER_OPTIONS,
+    },
+    FunctionSig {
+        name: "DATETIME",
+        summary: "Built-in: formats an ISO-8601 date or date-time through the locale's CLDR date patterns (options: `locale`, `dateStyle`, `timeStyle`, component options, `hour12`/`hourCycle`, `timeZoneName`, `timeZone`).",
+        options: DATETIME_OPTIONS,
+    },
+    FunctionSig {
+        name: "SPELLOUT",
+        summary: "Built-in: spells a number out in words (`locale` selects the language).",
+        options: SPELLOUT_OPTIONS,
+    },
+    FunctionSig {
+        name: "ORDINAL",
+        summary: "Built-in: formats a number as an ordinal (`locale` selects the language).",
+        options: ORDINAL_OPTIONS,
+    },
+    FunctionSig {
+        name: "LIST",
+        summary: "Built-in: joins a comma-separated list with the locale's list pattern (options: `locale`, `conj`, `style`).",
+        options: LIST_OPTIONS,
+    },
+];
+
+/// The built-in function signatures (completion and signature help).
+pub fn builtin_signatures() -> &'static [FunctionSig] {
+    FUNCTION_SIGNATURES
+}
+
+/// The signature (summary and named options) of a built-in function.
+pub fn function_sig(name: &str) -> Option<&'static FunctionSig> {
+    FUNCTION_SIGNATURES.iter().find(|sig| sig.name == name)
+}
+
+/// The label of a call signature: `NUMBER(value, locale:, minimumFractionDigits:, …)`.
+pub fn signature_label(sig: &FunctionSig) -> String {
+    let mut parts: Vec<String> = vec!["value".to_string()];
+    for (name, _) in sig.options {
+        parts.push(format!("{name}:"));
+    }
+    format!("{}({})", sig.name, parts.join(", "))
+}
+
+// --- semantic tokens ----------------------------------------------------------
+
+/// The semantic token types this server emits (the `initialize` legend order).
+pub const SEMANTIC_TOKEN_TYPES: &[&str] = &[
+    "function",
+    "enumMember",
+    "property",
+    "variable",
+    "keyword",
+    "comment",
+    "string",
+    "number",
+];
+
+/// One semantic token kind, mapped to [`SEMANTIC_TOKEN_TYPES`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SemKind {
+    /// A message id (definition or reference).
+    Function,
+    /// A term id (definition or reference) or a non-numeric variant key.
+    EnumMember,
+    /// An attribute name (definition or accessor).
+    Property,
+    /// A `$variable`.
+    Variable,
+    /// A function name, or an MF2 keyword (`.input`, `.local`, `.match`).
+    Keyword,
+    /// A `#` comment line.
+    Comment,
+    /// A string literal.
+    String,
+    /// A number literal (or a numeric variant key).
+    Number,
+}
+
+impl SemKind {
+    pub fn index(self) -> u32 {
+        match self {
+            SemKind::Function => 0,
+            SemKind::EnumMember => 1,
+            SemKind::Property => 2,
+            SemKind::Variable => 3,
+            SemKind::Keyword => 4,
+            SemKind::Comment => 5,
+            SemKind::String => 6,
+            SemKind::Number => 7,
+        }
+    }
+}
+
+/// A semantic token in code-point offsets.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SemToken {
+    pub span: Span,
+    pub kind: SemKind,
+}
+
+fn is_number_literal(text: &str) -> bool {
+    !text.is_empty()
+        && text
+            .chars()
+            .all(|c| c.is_ascii_digit() || c == '.' || c == '-')
+        && text.chars().any(|c| c.is_ascii_digit())
+}
+
+/// The string, variant-key and number tokens inside a message entry's
+/// placeables (comments, ids and references are added by the caller).
+fn placeable_literal_tokens(base: usize, local: &[char], out: &mut Vec<SemToken>) {
+    let mut i = 0usize;
+    let mut depth = 0usize;
+    let mut arms: Vec<bool> = Vec::new();
+    while i < local.len() {
+        let c = local[i];
+        if c == '"' && depth > 0 {
+            let end = skip_string(local, i + 1).min(local.len());
+            out.push(SemToken {
+                span: [base + i, base + end],
+                kind: SemKind::String,
+            });
+            i = end;
+            continue;
+        }
+        if c == '{' {
+            depth += 1;
+            arms.push(false);
+            i += 1;
+            continue;
+        }
+        if c == '}' {
+            depth = depth.saturating_sub(1);
+            arms.pop();
+            i += 1;
+            continue;
+        }
+        if depth == 0 {
+            i += 1;
+            continue;
+        }
+        if c == '-' && local.get(i + 1) == Some(&'>') {
+            if let Some(last) = arms.last_mut() {
+                *last = true;
+            }
+            i += 2;
+            continue;
+        }
+        if c == '[' && arms.last().copied().unwrap_or(false) {
+            let mut j = i + 1;
+            while j < local.len() && local[j] != ']' && local[j] != '\n' && local[j] != '\r' {
+                j += 1;
+            }
+            if j < local.len() && local[j] == ']' {
+                if j > i + 1 {
+                    let text: String = local[i + 1..j].iter().collect();
+                    out.push(SemToken {
+                        span: [base + i + 1, base + j],
+                        kind: if is_number_literal(&text) {
+                            SemKind::Number
+                        } else {
+                            SemKind::EnumMember
+                        },
+                    });
+                }
+                i = j + 1;
+                continue;
+            }
+            i += 1;
+            continue;
+        }
+        if c.is_ascii_digit() {
+            let prev = if i > 0 { Some(local[i - 1]) } else { None };
+            let prev_is_ident = prev.map_or(false, |p| is_ident_char(p) && p != '-');
+            let dash_ok = prev == Some('-')
+                && (i < 2 || !is_ident_char(local[i - 2]) || local[i - 2] == '{' || local[i - 2] == '(');
+            if !prev_is_ident && (prev != Some('-') || dash_ok) {
+                let start = if prev == Some('-') && dash_ok { i - 1 } else { i };
+                let mut j = i;
+                while j < local.len() && local[j].is_ascii_digit() {
+                    j += 1;
+                }
+                if local.get(j) == Some(&'.') && local.get(j + 1).map_or(false, |n| n.is_ascii_digit()) {
+                    j += 1;
+                    while j < local.len() && local[j].is_ascii_digit() {
+                        j += 1;
+                    }
+                }
+                let next_is_ident = local.get(j).map_or(false, |&n| is_ident_char(n) && n != '-');
+                if !next_is_ident {
+                    out.push(SemToken {
+                        span: [base + start, base + j],
+                        kind: SemKind::Number,
+                    });
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        i += 1;
+    }
+}
+
+/// The semantic tokens of an FTL document: comments (per line), message and
+/// term ids and their references, attribute names, `$variables`, function
+/// names, and the string, number and variant-key literals inside placeables.
+/// Sorted and non-overlapping; every token lies on one line.
+pub fn semantic_tokens(doc: &FluentDoc) -> Vec<SemToken> {
+    let mut out: Vec<SemToken> = Vec::new();
+    for entry in &doc.entries {
+        let span = [entry.span[0] as usize, entry.span[1] as usize];
+        match entry.kind.as_str() {
+            "comment" => {
+                for line in line_spans(&doc.chars, span) {
+                    let text: String = doc.chars[line[0]..line[1]].iter().collect();
+                    if !text.trim().is_empty() {
+                        out.push(SemToken {
+                            span: line,
+                            kind: SemKind::Comment,
+                        });
+                    }
+                }
+            }
+            "message" => {
+                if let (Some(id), Some(id_span)) = (&entry.id, entry.id_span) {
+                    out.push(SemToken {
+                        span: [id_span[0] as usize, id_span[1] as usize],
+                        kind: if id.starts_with('-') {
+                            SemKind::EnumMember
+                        } else {
+                            SemKind::Function
+                        },
+                    });
+                }
+                if let Some(attributes) = &entry.attributes {
+                    for attr in attributes {
+                        out.push(SemToken {
+                            span: [attr.name_span[0] as usize, attr.name_span[1] as usize],
+                            kind: SemKind::Property,
+                        });
+                    }
+                }
+                let local: Vec<char> = entry.text.chars().collect();
+                placeable_literal_tokens(span[0], &local, &mut out);
+            }
+            _ => {}
+        }
+    }
+    for reference in &doc.refs {
+        let (span, kind) = match reference.kind {
+            RefKind::Message => (reference.span, SemKind::Function),
+            RefKind::Term => (reference.span, SemKind::EnumMember),
+            RefKind::Attribute => (reference.span, SemKind::Property),
+            RefKind::Variable => {
+                let start = if reference.span[0] > 0
+                    && doc.chars.get(reference.span[0] - 1) == Some(&'$')
+                {
+                    reference.span[0] - 1
+                } else {
+                    reference.span[0]
+                };
+                ([start, reference.span[1]], SemKind::Variable)
+            }
+            RefKind::Function => (reference.span, SemKind::Keyword),
+        };
+        out.push(SemToken { span, kind });
+    }
+    normalize_tokens(out)
+}
+
+/// Split a span into per-line spans (code-point offsets, line breaks
+/// excluded).
+fn line_spans(chars: &[char], span: Span) -> Vec<Span> {
+    let mut out = Vec::new();
+    let mut start = span[0];
+    let mut i = span[0];
+    while i < span[1] {
+        match chars[i] {
+            '\n' => {
+                if i > start {
+                    out.push([start, i]);
+                }
+                start = i + 1;
+            }
+            '\r' => {
+                if i > start {
+                    out.push([start, i]);
+                }
+                if chars.get(i + 1) == Some(&'\n') && i + 1 < span[1] {
+                    i += 1;
+                }
+                start = i + 1;
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    if span[1] > start {
+        out.push([start, span[1]]);
+    }
+    out
+}
+
+/// Sort tokens by start and drop empty or overlapping ones, so the server
+/// can emit them as a flat LSP `data` array.
+fn normalize_tokens(mut tokens: Vec<SemToken>) -> Vec<SemToken> {
+    tokens.sort_by_key(|t| (t.span[0], t.span[1]));
+    let mut out: Vec<SemToken> = Vec::new();
+    let mut last_end = 0usize;
+    for token in tokens {
+        if token.span[1] <= token.span[0] || token.span[0] < last_end {
+            continue;
+        }
+        last_end = token.span[1];
+        out.push(token);
+    }
+    out
+}
+
+// --- MessageFormat 2 documents -------------------------------------------------
+
+/// The token kinds the MF2 scanner records.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mf2RefKind {
+    /// `$name`.
+    Variable,
+    /// `:name` inside a placeholder.
+    Function,
+    /// `.input`, `.local` or `.match` (the name excludes the dot).
+    Keyword,
+    /// A markup name (`{#b}`, `{/b}`, `{#b/}`).
+    Markup,
+    /// A quoted literal (`|…|`).
+    String,
+    /// A variant key (`*` or a literal key before `{{`).
+    Variant,
+    /// A number literal.
+    Number,
+}
+
+/// One MF2 reference token. `span` covers the name in code-point offsets
+/// (for variables and functions it excludes the `$` / `:` sigil; for
+/// keywords it includes the dot; for strings the whole `|…|`; for markup
+/// the name).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Mf2Ref {
+    pub kind: Mf2RefKind,
+    pub name: String,
+    pub span: Span,
+}
+
+/// A scanned MF2 resource: the source as code points and its tokens.
+#[derive(Debug, Clone)]
+pub struct Mf2Doc {
+    pub chars: Vec<char>,
+    pub refs: Vec<Mf2Ref>,
+}
+
+fn mf2_ident_start(c: char) -> bool {
+    c.is_ascii_alphabetic() || c == '_'
+}
+
+fn scan_mf2(chars: &[char]) -> Vec<Mf2Ref> {
+    let mut refs: Vec<Mf2Ref> = Vec::new();
+    let mut i = 0usize;
+    let mut depth = 0usize;
+    let mut in_match = false;
+    while i < chars.len() {
+        let c = chars[i];
+        let line_start = i == 0 || matches!(chars[i - 1], '\n' | '\r');
+        if line_start && in_match {
+            // Variant keys: `* {{…}}` or `key {{…}}` at the start of a line.
+            let mut j = i;
+            while j < chars.len() && matches!(chars[j], ' ' | '\t') {
+                j += 1;
+            }
+            if j < chars.len() && chars[j] == '*' && chars.get(j + 1).map_or(true, |&n| matches!(n, ' ' | '\t' | '{' | '\n' | '\r')) {
+                refs.push(Mf2Ref {
+                    kind: Mf2RefKind::Variant,
+                    name: "*".to_string(),
+                    span: [j, j + 1],
+                });
+                i = j + 1;
+                continue;
+            }
+            let mut k = j;
+            while k < chars.len()
+                && !matches!(chars[k], ' ' | '\t' | '\n' | '\r' | '{' | '}' | '|')
+            {
+                k += 1;
+            }
+            if k > j {
+                let mut m = k;
+                while m < chars.len() && matches!(chars[m], ' ' | '\t') {
+                    m += 1;
+                }
+                if chars.get(m) == Some(&'{') {
+                    let name: String = chars[j..k].iter().collect();
+                    refs.push(Mf2Ref {
+                        kind: Mf2RefKind::Variant,
+                        name,
+                        span: [j, k],
+                    });
+                    i = k;
+                    continue;
+                }
+            }
+        }
+        if c == '|' {
+            // A quoted literal: `|…|` with backslash escapes.
+            let mut j = i + 1;
+            while j < chars.len() {
+                match chars[j] {
+                    '\\' => j += 2,
+                    '|' => {
+                        j += 1;
+                        break;
+                    }
+                    _ => j += 1,
+                }
+            }
+            let j = j.min(chars.len());
+            refs.push(Mf2Ref {
+                kind: Mf2RefKind::String,
+                name: chars[i..j].iter().collect(),
+                span: [i, j],
+            });
+            i = j;
+            continue;
+        }
+        if c == '.' && chars.get(i + 1).map_or(false, |&n| mf2_ident_start(n)) {
+            let mut j = i + 2;
+            while j < chars.len() && is_ident_char(chars[j]) {
+                j += 1;
+            }
+            let name: String = chars[i + 1..j].iter().collect();
+            if matches!(name.as_str(), "input" | "local" | "match")
+                && (i == 0 || !is_ident_char(chars[i - 1]))
+            {
+                if name == "match" {
+                    in_match = true;
+                }
+                refs.push(Mf2Ref {
+                    kind: Mf2RefKind::Keyword,
+                    name,
+                    span: [i, j],
+                });
+                i = j;
+                continue;
+            }
+        }
+        if c == '$' && chars.get(i + 1).map_or(false, |&n| mf2_ident_start(n)) {
+            let mut j = i + 2;
+            while j < chars.len() && is_ident_char(chars[j]) {
+                j += 1;
+            }
+            refs.push(Mf2Ref {
+                kind: Mf2RefKind::Variable,
+                name: chars[i + 1..j].iter().collect(),
+                span: [i + 1, j],
+            });
+            i = j;
+            continue;
+        }
+        if c == ':' && depth > 0 && chars.get(i + 1).map_or(false, |&n| mf2_ident_start(n)) {
+            let mut j = i + 2;
+            while j < chars.len() && is_ident_char(chars[j]) {
+                j += 1;
+            }
+            refs.push(Mf2Ref {
+                kind: Mf2RefKind::Function,
+                name: chars[i + 1..j].iter().collect(),
+                span: [i + 1, j],
+            });
+            i = j;
+            continue;
+        }
+        if c == '{' {
+            depth += 1;
+            let j = i + 1;
+            if matches!(chars.get(j), Some('#') | Some('/')) {
+                let mut k = j + 1;
+                if chars.get(k).map_or(false, |&n| mf2_ident_start(n)) {
+                    let start = k;
+                    while k < chars.len() && is_ident_char(chars[k]) {
+                        k += 1;
+                    }
+                    refs.push(Mf2Ref {
+                        kind: Mf2RefKind::Markup,
+                        name: chars[start..k].iter().collect(),
+                        span: [start, k],
+                    });
+                }
+            }
+            i += 1;
+            continue;
+        }
+        if c == '}' {
+            depth = depth.saturating_sub(1);
+            i += 1;
+            continue;
+        }
+        if c.is_ascii_digit() && depth > 0 {
+            let prev_is_ident = i > 0 && is_ident_char(chars[i - 1]);
+            if !prev_is_ident {
+                let mut j = i;
+                while j < chars.len() && chars[j].is_ascii_digit() {
+                    j += 1;
+                }
+                if chars.get(j) == Some(&'.') && chars.get(j + 1).map_or(false, |n| n.is_ascii_digit()) {
+                    j += 1;
+                    while j < chars.len() && chars[j].is_ascii_digit() {
+                        j += 1;
+                    }
+                }
+                if !chars.get(j).map_or(false, |&n| is_ident_char(n)) {
+                    refs.push(Mf2Ref {
+                        kind: Mf2RefKind::Number,
+                        name: chars[i..j].iter().collect(),
+                        span: [i, j],
+                    });
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        i += 1;
+    }
+    refs.sort_by_key(|r| (r.span[0], r.span[1]));
+    refs
+}
+
+impl Mf2Doc {
+    pub fn new(text: &str) -> Mf2Doc {
+        let chars: Vec<char> = text.chars().collect();
+        let refs = scan_mf2(&chars);
+        Mf2Doc { chars, refs }
+    }
+
+    /// The `$variable` under a code-point offset (its `$` sigil selects it
+    /// too), as an index into [`Mf2Doc::refs`].
+    pub fn variable_at(&self, offset: usize) -> Option<usize> {
+        self.refs.iter().position(|r| {
+            r.kind == Mf2RefKind::Variable
+                && (contains(r.span, offset)
+                    || (r.span[0] > 0 && offset + 1 == r.span[0] && self.chars[r.span[0] - 1] == '$'))
+        })
+    }
+
+    /// The semantic tokens of an MF2 resource.
+    pub fn semantic_tokens(&self) -> Vec<SemToken> {
+        let mut out = Vec::new();
+        for r in &self.refs {
+            let (span, kind) = match r.kind {
+                Mf2RefKind::Variable => ([r.span[0].saturating_sub(1), r.span[1]], SemKind::Variable),
+                Mf2RefKind::Function => ([r.span[0].saturating_sub(1), r.span[1]], SemKind::Keyword),
+                Mf2RefKind::Keyword => (r.span, SemKind::Keyword),
+                Mf2RefKind::Markup => (r.span, SemKind::Property),
+                Mf2RefKind::String => (r.span, SemKind::String),
+                Mf2RefKind::Variant => (
+                    r.span,
+                    if is_number_literal(&r.name) && r.name != "*" {
+                        SemKind::Number
+                    } else {
+                        SemKind::EnumMember
+                    },
+                ),
+                Mf2RefKind::Number => (r.span, SemKind::Number),
+            };
+            out.push(SemToken { span, kind });
+        }
+        normalize_tokens(out)
     }
 }
 
@@ -970,5 +1876,202 @@ mod tests {
         let doc = FluentDoc::new("m = Hi { { $x } } and { y }\n");
         let names: Vec<&str> = doc.refs.iter().map(|r| r.name.as_str()).collect();
         assert_eq!(names, vec!["x", "y"]);
+    }
+
+    fn offset_after(source: &str, needle: &str) -> usize {
+        let byte = source.find(needle).unwrap_or_else(|| panic!("{needle:?} not in {source:?}")) + needle.len();
+        source[..byte].chars().count()
+    }
+
+    #[test]
+    fn completion_context_classifies_references_sigils_attributes_and_call_arguments() {
+        let source = "a = { greeting } { -brand } { $name } { msg.attr } { NUMBER($n, locale: \"en\") }\n";
+        let chars: Vec<char> = source.chars().collect();
+        // Right after `{ ` before `greeting`: a plain reference.
+        let offset = offset_after(source, "{ ");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(context.kind, CompletionKind::Reference { prefix: String::new() });
+        assert_eq!(context.start, offset);
+        // Typing a prefix.
+        let offset = offset_after(source, "{ gr");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(context.kind, CompletionKind::Reference { prefix: "gr".to_string() });
+        assert_eq!(context.start, offset_after(source, "{ gr") - 2);
+        // After `-`.
+        let offset = offset_after(source, "{ -b");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(context.kind, CompletionKind::Term { prefix: "b".to_string() });
+        assert_eq!(context.start, offset_after(source, "{ -b") - 2);
+        // After `$`.
+        let offset = offset_after(source, "{ $na");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(context.kind, CompletionKind::Variable { prefix: "na".to_string() });
+        assert_eq!(context.start, offset_after(source, "{ $na") - 3);
+        // After `msg.`.
+        let offset = offset_after(source, "{ msg.");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(
+            context.kind,
+            CompletionKind::Attribute { base: "msg".to_string(), prefix: String::new() }
+        );
+        let offset = offset_after(source, "{ msg.at");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(
+            context.kind,
+            CompletionKind::Attribute { base: "msg".to_string(), prefix: "at".to_string() }
+        );
+        // At the start of a call argument: the function's options.
+        let offset = offset_after(source, "NUMBER($n, ");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(
+            context.kind,
+            CompletionKind::FunctionOption { function: "NUMBER".to_string(), prefix: String::new() }
+        );
+        let offset = offset_after(source, "NUMBER($n, lo");
+        let context = completion_context(&chars, offset).unwrap();
+        assert_eq!(
+            context.kind,
+            CompletionKind::FunctionOption { function: "NUMBER".to_string(), prefix: "lo".to_string() }
+        );
+        // Inside the string value: no completion.
+        assert_eq!(completion_context(&chars, offset_after(source, "locale: \"e")), None);
+        // Outside a placeable: no completion.
+        assert_eq!(completion_context(&chars, offset_after(source, "a = ")), None);
+    }
+
+    #[test]
+    fn call_site_at_tracks_the_argument_and_the_named_option() {
+        let source = "a = { NUMBER($n, style: \"percent\", locale: \"en\") } { DATETIME($d, dateStyle: \"medium\") } { plain }\n";
+        let chars: Vec<char> = source.chars().collect();
+        let site = call_site_at(&chars, offset_after(source, "NUMBER(")).unwrap();
+        assert_eq!(site.function, "NUMBER");
+        assert_eq!(site.active_parameter, 0);
+        assert_eq!(site.active_option, None);
+        let site = call_site_at(&chars, offset_after(source, "NUMBER($n, ")).unwrap();
+        assert_eq!(site.active_parameter, 1);
+        assert_eq!(site.active_option, None);
+        let site = call_site_at(&chars, offset_after(source, "style: \"per")).unwrap();
+        assert_eq!(site.active_parameter, 1);
+        assert_eq!(site.active_option.as_deref(), Some("style"));
+        let site = call_site_at(&chars, offset_after(source, "style: \"percent\", ")).unwrap();
+        assert_eq!(site.active_parameter, 2);
+        assert_eq!(site.active_option, None);
+        let site = call_site_at(&chars, offset_after(source, "DATETIME($d, dateStyle: \"med")).unwrap();
+        assert_eq!(site.function, "DATETIME");
+        assert_eq!(site.active_option.as_deref(), Some("dateStyle"));
+        assert_eq!(call_site_at(&chars, offset_after(source, "{ plain ")), None);
+        assert_eq!(call_site_at(&chars, offset_after(source, "a = ")), None);
+    }
+
+    #[test]
+    fn function_signatures_cover_the_builtins() {
+        let number = function_sig("NUMBER").unwrap();
+        assert_eq!(signature_label(number), {
+            let mut expected = "NUMBER(value".to_string();
+            for (name, _) in number.options {
+                expected.push_str(", ");
+                expected.push_str(name);
+                expected.push(':');
+            }
+            expected.push(')');
+            expected
+        });
+        assert!(number.options.iter().any(|(name, _)| *name == "locale"));
+        assert!(number.options.iter().any(|(name, _)| *name == "signDisplay"));
+        let datetime = function_sig("DATETIME").unwrap();
+        assert!(datetime.options.iter().any(|(name, _)| *name == "dateStyle"));
+        assert!(datetime.options.iter().any(|(name, _)| *name == "timeZoneName"));
+        assert!(function_sig("LIST").unwrap().options.iter().any(|(name, _)| *name == "conj"));
+        assert!(function_sig("SPELLOUT").unwrap().options.iter().any(|(name, _)| *name == "ruleset"));
+        assert!(function_sig("ORDINAL").is_some());
+        assert!(function_sig("FOO").is_none());
+        let hover = function_hover("NUMBER");
+        assert!(hover.contains("**built-in function** `NUMBER`"), "{hover}");
+        assert!(hover.contains("Intl.NumberFormat"), "{hover}");
+    }
+
+    fn token_texts(doc: &FluentDoc, tokens: &[SemToken]) -> Vec<(String, SemKind)> {
+        tokens
+            .iter()
+            .map(|t| (doc.chars[t.span[0]..t.span[1]].iter().collect(), t.kind))
+            .collect()
+    }
+
+    #[test]
+    fn semantic_tokens_cover_comments_ids_refs_and_placeable_literals() {
+        let source = "# Greeting\nmsg = Hi { $name } { -term } { other.attr } { NUMBER($name, style: \"percent\") }\n    .attr = x\npick = { $n ->\n    [one] One { 5 }\n   *[other] Other\n}\n";
+        let doc = FluentDoc::new(source);
+        let tokens = semantic_tokens(&doc);
+        let texts = token_texts(&doc, &tokens);
+        assert!(texts.contains(&("# Greeting".to_string(), SemKind::Comment)), "{texts:?}");
+        assert!(texts.contains(&("msg".to_string(), SemKind::Function)), "{texts:?}");
+        assert!(texts.contains(&("attr".to_string(), SemKind::Property)), "{texts:?}");
+        assert!(texts.contains(&("$name".to_string(), SemKind::Variable)), "{texts:?}");
+        assert!(texts.contains(&("-term".to_string(), SemKind::EnumMember)), "{texts:?}");
+        assert!(texts.contains(&("other".to_string(), SemKind::Function)), "{texts:?}");
+        assert!(texts.contains(&("NUMBER".to_string(), SemKind::Keyword)), "{texts:?}");
+        assert!(texts.contains(&("\"percent\"".to_string(), SemKind::String)), "{texts:?}");
+        assert!(texts.contains(&("one".to_string(), SemKind::EnumMember)), "{texts:?}");
+        assert!(texts.contains(&("5".to_string(), SemKind::Number)), "{texts:?}");
+        assert!(texts.contains(&("other".to_string(), SemKind::EnumMember)), "{texts:?}");
+        // Sorted and non-overlapping.
+        let mut last_end = 0usize;
+        for token in &tokens {
+            assert!(token.span[0] >= last_end, "overlap at {token:?}");
+            assert!(token.span[1] > token.span[0]);
+            last_end = token.span[1];
+        }
+        // Numeric variant keys are numbers.
+        let pick = FluentDoc::new("p = { $n ->\n    [-1] Neg\n   *[other] Other\n}\n");
+        let texts = token_texts(&pick, &semantic_tokens(&pick));
+        assert!(texts.contains(&("-1".to_string(), SemKind::Number)), "{texts:?}");
+    }
+
+    #[test]
+    fn the_mf2_scanner_finds_declarations_selectors_functions_markup_and_keys() {
+        let source = ".input {$count :number}\n.local $label = {|{$count} items|}\n.match $count\none {{One {#b}item{/b}}}\n* {{Many}}\n";
+        let doc = Mf2Doc::new(source);
+        let refs: Vec<(Mf2RefKind, String)> = doc
+            .refs
+            .iter()
+            .map(|r| (r.kind, r.name.clone()))
+            .collect();
+        assert!(refs.contains(&(Mf2RefKind::Keyword, "input".to_string())), "{refs:?}");
+        assert!(refs.contains(&(Mf2RefKind::Keyword, "local".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Keyword, "match".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Function, "number".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Variable, "count".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Variable, "label".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Markup, "b".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Variant, "one".to_string())));
+        assert!(refs.contains(&(Mf2RefKind::Variant, "*".to_string())));
+        assert!(refs.iter().any(|(kind, _)| *kind == Mf2RefKind::String), "{refs:?}");
+        // Spans slice the source back to the token text.
+        for r in &doc.refs {
+            let text: String = doc.chars[r.span[0]..r.span[1]].iter().collect();
+            match r.kind {
+                Mf2RefKind::Keyword => assert_eq!(text, format!(".{}", r.name), "{r:?}"),
+                Mf2RefKind::Markup | Mf2RefKind::Variant => {
+                    assert_eq!(text, r.name, "{r:?}")
+                }
+                _ => assert!(text.contains(&r.name), "{r:?} {text:?}"),
+            }
+        }
+        // The variable under the cursor, and its `$` sigil.
+        let at = offset_after(source, ".input {");
+        assert!(doc.variable_at(at).is_some());
+        assert!(doc.variable_at(source.find(":number").unwrap()).is_none());
+        // Semantic tokens: keywords, variables, functions, keys.
+        let tokens = doc.semantic_tokens();
+        let texts: Vec<(String, SemKind)> = tokens
+            .iter()
+            .map(|t| (doc.chars[t.span[0]..t.span[1]].iter().collect(), t.kind))
+            .collect();
+        assert!(texts.contains(&(".input".to_string(), SemKind::Keyword)), "{texts:?}");
+        assert!(texts.contains(&(".match".to_string(), SemKind::Keyword)));
+        assert!(texts.contains(&(":number".to_string(), SemKind::Keyword)));
+        assert!(texts.contains(&("$count".to_string(), SemKind::Variable)));
+        assert!(texts.contains(&("one".to_string(), SemKind::EnumMember)));
+        assert!(texts.contains(&("*".to_string(), SemKind::EnumMember)));
     }
 }

@@ -6,9 +6,10 @@ name: cli-binaries
 # .sha256 beside it, carrying `rhoella`, `rhoella-lsp` (the language
 # server, rhoella/rhoella-rs#443) and `rhoella-mcp` (the MCP server,
 # rhoella/rhoella-rs#144); the `vsix` job packages
-# the VS Code extension (editors/vscode) into a universal .vsix and
-# attaches it to the same release; a final job writes the combined
-# SHA256SUMS. Runs when a Release is published (gh release create
+# the VS Code extension (editors/vscode) into a universal .vsix plus six
+# per-platform .vsix bundles that carry rhoella-lsp under bin/<platform>/
+# (rhoella/rhoella-rs#145) and attaches them to the same release; a
+# final job writes the combined SHA256SUMS. Runs when a Release is published (gh release create
 # vX.Y.Z ...) and can be re-dispatched for an existing tag — uploads
 # use --clobber, so a re-run replaces the assets idempotently. The
 # build is not --locked: Cargo.lock is not committed (library crate),
@@ -119,10 +120,15 @@ jobs:
           gh release upload "$TAG" "dist/${name}.tar.gz" "dist/${name}.tar.gz.sha256" --clobber
 
   # The VS Code extension (rhoella/rhoella-rs#443): the TextMate
-  # grammars, language configurations and the rhoella-lsp client,
-  # packaged into a universal .vsix. The language server binary itself
-  # ships inside the per-platform archives above.
+  # grammars, language configurations and the rhoella-lsp client. The
+  # universal .vsix leaves the language server to `rhoella-lsp` on PATH
+  # (or the `rhoella.lsp.path` setting); the six per-platform variants
+  # bundle the rhoella-lsp binary from the release archives under
+  # bin/<platform>/ (linux-x64, linux-arm64, darwin-x64, darwin-arm64,
+  # win32-x64, win32-arm64) — the location the extension's
+  # bundledPath() resolves first (rhoella/rhoella-rs#145).
   vsix:
+    needs: [build]
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
@@ -130,23 +136,43 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ env.TAG }}
-      - name: Package the VS Code extension
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="${TAG#v}"
-          cd editors/vscode
-          npm ci --no-audit --no-fund
-          bash package-vsix.sh "$version"
-          ls -la "dist/rhoella-lang-${version}.vsix"
-      - name: Attach the VSIX to the release
+      - name: Package the VS Code extension (universal and per-platform)
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           version="${TAG#v}"
-          gh release upload "$TAG" "editors/vscode/dist/rhoella-lang-${version}.vsix" --clobber
+          cd editors/vscode
+          npm ci --no-audit --no-fund
+          bash package-vsix.sh "$version"
+          for spec in \
+            x86_64-unknown-linux-gnu:linux-x64 \
+            aarch64-unknown-linux-gnu:linux-arm64 \
+            x86_64-apple-darwin:darwin-x64 \
+            aarch64-apple-darwin:darwin-arm64 \
+            x86_64-pc-windows-msvc:win32-x64 \
+            aarch64-pc-windows-msvc:win32-arm64; do
+            target="${spec%%:*}"
+            platform="${spec##*:}"
+            work="$(mktemp -d)"
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" \
+              --pattern "rhoella-${version}-${target}.tar.gz" --dir "$work"
+            tar -xzf "$work/rhoella-${version}-${target}.tar.gz" -C "$work"
+            lsp="rhoella-lsp"
+            case "$platform" in win32-*) lsp="rhoella-lsp.exe" ;; esac
+            bash package-vsix.sh "$version" --platform "$platform" \
+              --lsp "$work/rhoella-${version}-${target}/${lsp}"
+            rm -rf "$work"
+          done
+          ls -la dist/rhoella-lang-*.vsix
+      - name: Attach the VSIX packages to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" editors/vscode/dist/rhoella-lang-*.vsix --clobber
 
   checksums:
     needs: [build, vsix]

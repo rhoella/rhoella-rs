@@ -196,19 +196,26 @@ only `std` and `serde_json`. `cargo install rhoella` installs it beside
 | signature + `#` documentation comment of the definition under the cursor | `textDocument/hover` |
 | jump from `{ message }`, `{ message.attr }`, `{ -term }`, `{ -term.attr }` to the defining id or attribute | `textDocument/definition` |
 | all references across the open documents and the workspace's `.ftl` files | `textDocument/references` |
-| rename a message/term id and its references, or a `$variable` within the resource | `textDocument/prepareRename` / `textDocument/rename` |
-| the CST outline: messages, terms and their attributes | `textDocument/documentSymbol` |
+| rename a message/term id and its references, or a `$variable` within the resource (FTL and MF2 `$variables`) | `textDocument/prepareRename` / `textDocument/rename` |
+| the CST outline (messages, terms, attributes); the MF2 outline (declarations and `.match` variants) | `textDocument/documentSymbol` |
 | quick fixes: insert/remove the `-` term sigil, comment out a junk line | `textDocument/codeAction` |
 | the whole document through `rhoella::fmt::format_source` | `textDocument/formatting` |
+| messages, terms, `$variables`, functions, attributes after `id.`, and the built-in functions' named options at a call argument | `textDocument/completion` |
+| the active parameter and named option of a built-in function call | `textDocument/signatureHelp` |
+| semantic tokens (ids, terms, attributes, variables, functions/keywords, comments, strings, numbers, variant keys) — FTL and MF2 | `textDocument/semanticTokens/full` |
+| messages and terms across the open documents and the workspace's `.ftl` files | `workspace/symbol` |
 
 Editor support lives under `editors/`: the tree-sitter grammars
 `editors/tree-sitter/tree-sitter-fluent` and `tree-sitter-mf2`
 (`grammar.js`, generated parser, `queries/highlights.scm`, corpus
 tests), and the VS Code extension `editors/vscode` (`rhoella-lang`:
 TextMate grammars, language configurations, and a
-`vscode-languageclient` client for `rhoella-lsp`) packaged into a
-`.vsix` by `editors/vscode/package-vsix.sh`. The protocol surface,
-editor setup and known limits are in [`docs/lsp.md`](docs/lsp.md), and
+`vscode-languageclient` client for `rhoella-lsp`) packaged by
+`editors/vscode/package-vsix.sh` — a universal `.vsix` and, with
+`--platform <key> --lsp <path>`, a bundled variant carrying the
+`rhoella-lsp` binary under `bin/<platform>/` (release archives attach
+the universal VSIX plus six per-platform bundles). The protocol
+surface, editor setup and known limits are in [`docs/lsp.md`](docs/lsp.md), and
 `tests/lsp.rs` drives the real binary over pipes as well as the
 server in-process, including a sweep over the FTL corpus.
 

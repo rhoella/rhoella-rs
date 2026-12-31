@@ -4336,10 +4336,19 @@ impl<'a, 'v> Formatter<'a, 'v> {
                 Ok(())
             }
             Element::MessageRef(id) => {
+                self.budget.spend()?;
                 let Some(pattern) = self.messages.pattern(id) else {
                     Self::push_missing(out, id, None);
                     return Ok(());
                 };
+                // A cyclic reference (a message used as a select
+                // selector that reaches the message being formatted)
+                // falls back to its source form, as `format_ref` does —
+                // never recurses without bound (fuzz find, 2027-01-01).
+                if scope.on_stack(id, None) {
+                    Self::push_missing(out, id, None);
+                    return Ok(());
+                }
                 scope.push((id, None));
                 let resolved = self.format_pattern(pattern, scope, out);
                 scope.pop();

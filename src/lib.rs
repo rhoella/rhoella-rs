@@ -4254,6 +4254,17 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         }
+        // A term whose pattern is one plain text run (the common
+        // glossary term) formats directly: a single element cannot
+        // reference anything (no cycle), never isolates, and with no
+        // transform and no call arguments no frame is needed
+        // (rhoella-rs#124).
+        if args.is_none() && self.transform.is_none() {
+            if let [Element::Text(text)] = pattern {
+                out.push_str(text);
+                return Ok(());
+            }
+        }
         // The call arguments render in the caller's scope and bind in
         // a term frame on the scope (rhoella-rs#124: no nested
         // Formatter, and literal arguments bind by slice).

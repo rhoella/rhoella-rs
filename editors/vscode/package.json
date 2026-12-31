@@ -1,0 +1,95 @@
+{
+  "name": "rhoella-lang",
+  "displayName": "Rhoella FTL & MF2",
+  "description": "Fluent (FTL) and MessageFormat 2 (MF2) language support: syntax highlighting, diagnostics, hover, go-to-definition, references, rename, document outline, quick fixes and formatting from the rhoella-lsp language server.",
+  "version": "0.1.0",
+  "publisher": "rhoella",
+  "license": "BSD-2-Clause",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "keywords": [
+    "fluent",
+    "ftl",
+    "mf2",
+    "messageformat",
+    "localization",
+    "l10n",
+    "i18n"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:fluent",
+    "onLanguage:mf2",
+    "onCommand:rhoella.restartServer"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "fluent",
+        "aliases": [
+          "Fluent",
+          "FTL",
+          "fluent"
+        ],
+        "extensions": [
+          ".ftl"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "mf2",
+        "aliases": [
+          "MessageFormat 2",
+          "MF2",
+          "mf2"
+        ],
+        "extensions": [
+          ".mf2"
+        ],
+        "configuration": "./mf2-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fluent",
+        "scopeName": "source.fluent",
+        "path": "./syntaxes/fluent.tmLanguage.json"
+      },
+      {
+        "language": "mf2",
+        "scopeName": "source.mf2",
+        "path": "./syntaxes/mf2.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Rhoella",
+      "properties": {
+        "rhoella.lsp.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the rhoella-lsp executable. Empty: a bundled binary if present, else rhoella-lsp on PATH."
+        },
+        "rhoella.lsp.checkReferences": {
+          "type": "boolean",
+          "default": false,
+          "description": "Report undefined message, term and attribute references (the cross-reference checks of `rhoella validate`) as warnings across the open documents and the workspace's .ftl files."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "rhoella.restartServer",
+        "title": "Rhoella: Restart Language Server"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

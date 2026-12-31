@@ -1,0 +1,127 @@
+==================
+Select expression
+==================
+
+count = { $n ->
+    [one] One item
+   *[other] { $n } items
+}
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (select_expression
+          (variable_reference
+            (identifier))
+          (variant_list
+            (variant
+              (variant_key
+                (variant_key_name))
+              (pattern
+                (text)))
+            (default_variant
+              (variant_key
+                (variant_key_name))
+              (pattern
+                (text)
+                (placeable
+                  (variable_reference
+                    (identifier)))
+                (text)))))))))
+
+==================
+Numeric variant keys
+==================
+
+exact = { $n ->
+    [0] None
+    [1.5] One and a half
+   *[other] Other
+}
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (select_expression
+          (variable_reference
+            (identifier))
+          (variant_list
+            (variant
+              (variant_key
+                (number_literal))
+              (pattern
+                (text)))
+            (variant
+              (variant_key
+                (number_literal))
+              (pattern
+                (text)))
+            (default_variant
+              (variant_key
+                (variant_key_name))
+              (pattern
+                (text)))))))))
+
+==================
+Nested select in a variant
+==================
+
+nested = { $role ->
+    [admin] { $count ->
+        [one] One admin item
+       *[other] { $count } admin items
+    }
+   *[user] User view
+}
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (select_expression
+          (variable_reference
+            (identifier))
+          (variant_list
+            (variant
+              (variant_key
+                (variant_key_name))
+              (pattern
+                (text)
+                (placeable
+                  (select_expression
+                    (variable_reference
+                      (identifier))
+                    (variant_list
+                      (variant
+                        (variant_key
+                          (variant_key_name))
+                        (pattern
+                          (text)))
+                      (default_variant
+                        (variant_key
+                          (variant_key_name))
+                        (pattern
+                          (text)
+                          (placeable
+                            (variable_reference
+                              (identifier)))
+                          (text))))))))
+            (default_variant
+              (variant_key
+                (variant_key_name))
+              (pattern
+                (text)))))))))

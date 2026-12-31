@@ -1,3 +1,6 @@
 target/
 Cargo.lock
 mutants.out*/
+editors/vscode/node_modules/
+editors/vscode/dist/
+*.vsix

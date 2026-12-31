@@ -3,12 +3,15 @@ name: cli-binaries
 # Per-platform rhoella CLI binaries attached to a GitHub Release
 # (rhoella/rhoella-rs#125): linux x64/arm64 (gnu + musl), macOS
 # x64/arm64, Windows x64/arm64. Each target ships a tar.gz with its
-# .sha256 beside it; a final job writes the combined SHA256SUMS. Runs
-# when a Release is published (gh release create vX.Y.Z ...) and can be
-# re-dispatched for an existing tag — uploads use --clobber, so a
-# re-run replaces the assets idempotently. The build is not --locked:
-# Cargo.lock is not committed (library crate), the runner resolves the
-# graph from Cargo.toml.
+# .sha256 beside it, carrying both `rhoella` and `rhoella-lsp` (the
+# language server, rhoella/rhoella-rs#443); the `vsix` job packages
+# the VS Code extension (editors/vscode) into a universal .vsix and
+# attaches it to the same release; a final job writes the combined
+# SHA256SUMS. Runs when a Release is published (gh release create
+# vX.Y.Z ...) and can be re-dispatched for an existing tag — uploads
+# use --clobber, so a re-run replaces the assets idempotently. The
+# build is not --locked: Cargo.lock is not committed (library crate),
+# the runner resolves the graph from Cargo.toml.
 
 on:
   release:
@@ -52,27 +55,29 @@ jobs:
       - name: Install cross
         if: matrix.build == 'cross'
         run: cargo install cross --locked
-      - name: Build the binary
+      - name: Build the binaries
         shell: bash
         run: |
           set -euo pipefail
           if [ "${{ matrix.build }}" = "cross" ]; then
-            cross build --release --bin rhoella --target "${{ matrix.target }}"
+            cross build --release --bin rhoella --bin rhoella-lsp --target "${{ matrix.target }}"
           else
-            cargo build --release --bin rhoella --target "${{ matrix.target }}"
+            cargo build --release --bin rhoella --bin rhoella-lsp --target "${{ matrix.target }}"
           fi
-      - name: Smoke the binary (native arch)
+      - name: Smoke the binaries (native arch)
         shell: bash
         run: |
           set -euo pipefail
           target="${{ matrix.target }}"
-          exe="rhoella"
-          case "$target" in *-pc-windows-msvc) exe="rhoella.exe" ;; esac
-          bin="target/${target}/release/${exe}"
+          suffix=""
+          case "$target" in *-pc-windows-msvc) suffix=".exe" ;; esac
+          bin="target/${target}/release/rhoella${suffix}"
+          lsp="target/${target}/release/rhoella-lsp${suffix}"
           host_arch="$(rustc -vV | sed -n 's/^host: //p' | cut -d- -f1)"
           if [ "$host_arch" = "${target%%-*}" ]; then
             "$bin" version
             printf 'a=one\n' | "$bin" fmt --stdin | grep -q '^a = one$'
+            "$lsp" --version
           else
             echo "::notice::foreign-arch binary ($target on $host_arch): smoke skipped"
           fi
@@ -84,9 +89,11 @@ jobs:
           version="${TAG#v}"
           name="rhoella-${version}-${target}"
           exe="rhoella"
-          case "$target" in *-pc-windows-msvc) exe="rhoella.exe" ;; esac
+          lsp="rhoella-lsp"
+          case "$target" in *-pc-windows-msvc) exe="rhoella.exe"; lsp="rhoella-lsp.exe" ;; esac
           mkdir -p "dist/${name}"
           cp "target/${target}/release/${exe}" "dist/${name}/${exe}"
+          cp "target/${target}/release/${lsp}" "dist/${name}/${lsp}"
           cp README.md "dist/${name}/README.md"
           tar -czf "dist/${name}.tar.gz" -C dist "${name}"
           if command -v sha256sum > /dev/null 2>&1; then
@@ -104,8 +111,38 @@ jobs:
           name="rhoella-${TAG#v}-${{ matrix.target }}"
           gh release upload "$TAG" "dist/${name}.tar.gz" "dist/${name}.tar.gz.sha256" --clobber
 
+  # The VS Code extension (rhoella/rhoella-rs#443): the TextMate
+  # grammars, language configurations and the rhoella-lsp client,
+  # packaged into a universal .vsix. The language server binary itself
+  # ships inside the per-platform archives above.
+  vsix:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ env.TAG }}
+      - name: Package the VS Code extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          cd editors/vscode
+          npm ci --no-audit --no-fund
+          bash package-vsix.sh "$version"
+          ls -la "dist/rhoella-lang-${version}.vsix"
+      - name: Attach the VSIX to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          gh release upload "$TAG" "editors/vscode/dist/rhoella-lang-${version}.vsix" --clobber
+
   checksums:
-    needs: build
+    needs: [build, vsix]
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
@@ -119,7 +156,7 @@ jobs:
           mkdir -p dist
           # No checkout in this job: name the repository explicitly
           # (gh would otherwise infer it from a git remote).
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'rhoella-*.tar.gz' --dir dist --clobber
-          (cd dist && sha256sum rhoella-*.tar.gz | sort -k2 > SHA256SUMS)
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'rhoella-*.tar.gz' --pattern 'rhoella-lang-*.vsix' --dir dist --clobber
+          (cd dist && sha256sum rhoella-*.tar.gz rhoella-lang-*.vsix | sort -k2 > SHA256SUMS)
           cat dist/SHA256SUMS
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" dist/SHA256SUMS --clobber

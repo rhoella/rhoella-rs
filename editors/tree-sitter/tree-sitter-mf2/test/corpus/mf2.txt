@@ -1,0 +1,167 @@
+==================
+Simple message with a placeholder
+==================
+
+Hello, { $name }! You have { $count :number minimumFractionDigits=2 } messages.
+
+---
+
+(source_file
+  (simple_message
+    (text)
+    (expression
+      (variable_reference
+        (identifier)))
+    (text)
+    (expression
+      (variable_reference
+        (identifier))
+      (function_name
+        (identifier))
+      (option
+        (identifier)
+        (unquoted_literal)))
+    (text)))
+
+==================
+Quoted literal, markup and escape
+==================
+
+Press { |the button| } to {#b}continue{/b} or {#/br} \{ ok \}
+
+---
+
+(source_file
+  (simple_message
+    (text)
+    (expression
+      (quoted_literal))
+    (text)
+    (expression
+      (markup
+        (markup_sigil)
+        (identifier)))
+    (text)
+    (expression
+      (markup
+        (markup_sigil)
+        (identifier)))
+    (text)
+    (expression
+      (markup
+        (markup_sigil)
+        (identifier)))
+    (escape)
+    (text)
+    (escape)))
+
+==================
+Complex message with declarations
+==================
+
+.input {$count :number}
+.local $name = { $user :string }
+{{You have {$count} messages, {$name}.}}
+
+---
+
+(source_file
+  (complex_message
+    (declaration
+      (input_declaration
+        (input_keyword)
+        (expression
+          (variable_reference
+            (identifier))
+          (function_name
+            (identifier)))))
+    (declaration
+      (local_declaration
+        (local_keyword)
+        (variable_reference
+          (identifier))
+        (expression
+          (variable_reference
+            (identifier))
+          (function_name
+            (identifier)))))
+    (quoted_body
+      (text)
+      (expression
+        (variable_reference
+          (identifier)))
+      (text)
+      (expression
+        (variable_reference
+          (identifier)))
+      (text))))
+
+==================
+Match expression
+==================
+
+.local $n = { $count :integer }
+.match $n
+one {{One message}}
+*other {{{$n} messages}}
+
+---
+
+(source_file
+  (complex_message
+    (declaration
+      (local_declaration
+        (local_keyword)
+        (variable_reference
+          (identifier))
+        (expression
+          (variable_reference
+            (identifier))
+          (function_name
+            (identifier)))))
+    (match_body
+      (match_keyword)
+      (variable_reference
+        (identifier))
+      (variant
+        (variant_key
+          (unquoted_literal))
+        (quoted_body
+          (text)))
+      (variant
+        (variant_key
+          (catchall_key))
+        (variant_key
+          (unquoted_literal))
+        (quoted_body
+          (expression
+            (variable_reference
+              (identifier)))
+          (text))))))
+
+==================
+Quoted message
+==================
+
+{{Quoted pattern with { $x } and a {#em}span{/em}.}}
+
+---
+
+(source_file
+  (quoted_message
+    (quoted_body
+      (text)
+      (expression
+        (variable_reference
+          (identifier)))
+      (text)
+      (expression
+        (markup
+          (markup_sigil)
+          (identifier)))
+      (text)
+      (expression
+        (markup
+          (markup_sigil)
+          (identifier)))
+      (text))))

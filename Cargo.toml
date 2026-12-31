@@ -9,7 +9,7 @@ homepage = "https://www.rhoella.org"
 documentation = "https://www.rhoella.org"
 keywords = ["fluent", "l10n", "i18n", "localization", "cldr"]
 categories = ["internationalization", "localization", "parser-implementations"]
-exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**", "fuzz/**"]
+exclude = ["testsuite/**", "tests/**", ".github/**", "examples/**", "benches/**", "fuzz/**", "editors/**", "docs/**"]
 
 [lib]
 path = "src/lib.rs"

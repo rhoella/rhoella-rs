@@ -1,0 +1,252 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MessageFormat 2",
+  "scopeName": "source.mf2",
+  "fileTypes": [
+    "mf2"
+  ],
+  "patterns": [
+    {
+      "include": "#quoted-body"
+    },
+    {
+      "include": "#escape"
+    },
+    {
+      "include": "#local-declaration"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#expression"
+    },
+    {
+      "include": "#quoted-literal"
+    },
+    {
+      "include": "#variant-catchall"
+    },
+    {
+      "include": "#number"
+    }
+  ],
+  "repository": {
+    "escape": {
+      "match": "\\\\([\\\\{|}])",
+      "name": "string.escape"
+    },
+    "keyword": {
+      "match": "\\.(input|local|match)(?![A-Za-z0-9_.\\-+])",
+      "name": "keyword.declaration"
+    },
+    "quoted-body": {
+      "begin": "\\{\\{",
+      "end": "\\}\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.delimiter"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.delimiter"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#quoted-literal"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#function"
+        },
+        {
+          "include": "#option-name"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
+          "include": "#markup-sigil"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#option-ident"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "quoted-literal": {
+      "begin": "\\|",
+      "end": "\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "string.delimiter"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "string.delimiter"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\([\\\\{|}])",
+          "name": "string.escape"
+        },
+        {
+          "match": "[^\\\\|]+",
+          "name": "string.quoted"
+        }
+      ]
+    },
+    "variable": {
+      "match": "(\\$)([A-Za-z_+][A-Za-z0-9_.+\\-]*)(?![A-Za-z0-9_.+\\-])",
+      "captures": {
+        "1": {
+          "name": "punctuation"
+        },
+        "2": {
+          "name": "entity.name.variable"
+        }
+      }
+    },
+    "function": {
+      "match": "(:)([A-Za-z_+][A-Za-z0-9_.+\\-]*)(?::([A-Za-z_+][A-Za-z0-9_.+\\-]*))?",
+      "captures": {
+        "1": {
+          "name": "punctuation"
+        },
+        "2": {
+          "name": "entity.name.function"
+        },
+        "3": {
+          "name": "entity.name.function"
+        }
+      }
+    },
+    "option-name": {
+      "match": "([A-Za-z_+][A-Za-z0-9_.+\\-]*(?::[A-Za-z_+][A-Za-z0-9_.+\\-]*)?)(\\s*)(=)",
+      "captures": {
+        "1": {
+          "name": "entity.name.attribute"
+        },
+        "3": {
+          "name": "punctuation"
+        }
+      }
+    },
+    "attribute": {
+      "match": "(@)([A-Za-z_+][A-Za-z0-9_.+\\-]*(?::[A-Za-z_+][A-Za-z0-9_.+\\-]*)?)",
+      "captures": {
+        "1": {
+          "name": "punctuation"
+        },
+        "2": {
+          "name": "entity.name.attribute"
+        }
+      }
+    },
+    "markup-sigil": {
+      "patterns": [
+        {
+          "match": "(#/|#|/)([A-Za-z_+][A-Za-z0-9_.+\\-]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation"
+            },
+            "2": {
+              "name": "entity.name.attribute"
+            }
+          }
+        },
+        {
+          "match": "#/|#|/",
+          "name": "punctuation"
+        }
+      ]
+    },
+    "option-ident": {
+      "match": "(?<![A-Za-z0-9_.+\\-])[A-Za-z_+][A-Za-z0-9_.+\\-]*(?![A-Za-z0-9_.+\\-]|=|\\s*=)",
+      "name": "literal"
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "-?[0-9]+\\.[0-9]+(?![0-9])",
+          "name": "number.float"
+        },
+        {
+          "match": "-?[0-9]+(?![0-9.])",
+          "name": "number.integer"
+        }
+      ]
+    },
+    "variant-catchall": {
+      "match": "(^|\\s)(\\*)(?=\\s|[|A-Za-z_+0-9])",
+      "captures": {
+        "2": {
+          "name": "punctuation.indicator"
+        }
+      }
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[,:=|]",
+          "name": "punctuation"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation"
+        }
+      ]
+    },
+    "local-declaration": {
+      "match": "(\\.local)(\\s+)(\\$[A-Za-z_+][A-Za-z0-9_.+\\-]*)(\\s*)(=)",
+      "captures": {
+        "1": {
+          "name": "keyword.declaration"
+        },
+        "3": {
+          "name": "entity.name.variable"
+        },
+        "5": {
+          "name": "punctuation"
+        }
+      }
+    }
+  }
+}

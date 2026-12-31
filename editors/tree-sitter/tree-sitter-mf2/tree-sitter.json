@@ -1,0 +1,33 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "mf2",
+      "camelcase": "Mf2",
+      "title": "MessageFormat 2",
+      "scope": "source.mf2",
+      "path": ".",
+      "file-types": ["mf2"],
+      "highlights": "queries/highlights.scm",
+      "class-name": "TreeSitterMf2"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-2-Clause",
+    "description": "MessageFormat 2 (MF2) grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Rhoella"
+      }
+    ]
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
+  }
+}

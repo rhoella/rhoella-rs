@@ -68,13 +68,15 @@ The crate ships a standalone `rhoella` executable (`src/bin/rhoella.rs`,
 rhoella/rhoella-rs#125) — the Ruby gem's CLI semantics without a Ruby
 host, plus a canonical formatter and a catalog stub:
 
-    cargo install rhoella          # builds the lib and the `rhoella` binary
+    cargo install rhoella          # builds the lib and the `rhoella` + `rhoella-lsp` binaries
 
 Per-platform binaries (linux x86_64/aarch64 gnu+musl, macOS
 x86_64/aarch64, Windows x86_64/aarch64) are attached to every GitHub
-Release as `rhoella-<version>-<target>.tar.gz` with a `.sha256` beside
-it and a combined `SHA256SUMS` (the `cli-binaries` workflow), so a host
-without a Rust toolchain can unpack and run:
+Release as `rhoella-<version>-<target>.tar.gz` — carrying `rhoella` and
+`rhoella-lsp` — with a `.sha256` beside it, the VS Code extension as
+`rhoella-lang-<version>.vsix`, and a combined `SHA256SUMS` (the
+`cli-binaries` workflow), so a host without a Rust toolchain can unpack
+and run:
 
     rhoella version
     rhoella lint catalog.ftl
@@ -130,6 +132,37 @@ idempotent and the CST round-trip contract (`parse -> print -> parse`)
 holds over the whole vendored corpus (`tests/fmt.rs`: 77 error-free
 files format, 91 with parse errors are refused with their
 diagnostics).
+
+## Language server and editor support (`rhoella-lsp`)
+
+The crate also ships `rhoella-lsp` (`src/bin/rhoella-lsp.rs`, the
+`rhoella::lsp` module, rhoella/rhoella-rs#443) — a Language Server
+Protocol server for Fluent (FTL) and MessageFormat 2 (MF2) resources,
+speaking JSON-RPC over stdin/stdout (`Content-Length` framing) with
+only `std` and `serde_json`. `cargo install rhoella` installs it beside
+`rhoella`, and the release archives carry it.
+
+| feature | request |
+|---|---|
+| diagnostics on open/change (parse errors with narrowed ranges, duplicate ids, optional undefined-reference checks, MF2 syntax/data-model errors) | `textDocument/publishDiagnostics` |
+| signature + `#` documentation comment of the definition under the cursor | `textDocument/hover` |
+| jump from `{ message }`, `{ message.attr }`, `{ -term }`, `{ -term.attr }` to the defining id or attribute | `textDocument/definition` |
+| all references across the open documents and the workspace's `.ftl` files | `textDocument/references` |
+| rename a message/term id and its references, or a `$variable` within the resource | `textDocument/prepareRename` / `textDocument/rename` |
+| the CST outline: messages, terms and their attributes | `textDocument/documentSymbol` |
+| quick fixes: insert/remove the `-` term sigil, comment out a junk line | `textDocument/codeAction` |
+| the whole document through `rhoella::fmt::format_source` | `textDocument/formatting` |
+
+Editor support lives under `editors/`: the tree-sitter grammars
+`editors/tree-sitter/tree-sitter-fluent` and `tree-sitter-mf2`
+(`grammar.js`, generated parser, `queries/highlights.scm`, corpus
+tests), and the VS Code extension `editors/vscode` (`rhoella-lang`:
+TextMate grammars, language configurations, and a
+`vscode-languageclient` client for `rhoella-lsp`) packaged into a
+`.vsix` by `editors/vscode/package-vsix.sh`. The protocol surface,
+editor setup and known limits are in [`docs/lsp.md`](docs/lsp.md), and
+`tests/lsp.rs` drives the real binary over pipes as well as the
+server in-process, including a sweep over the FTL corpus.
 
 ## Performance
 

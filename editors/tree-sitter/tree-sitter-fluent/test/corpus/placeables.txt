@@ -1,0 +1,140 @@
+==================
+Variable and message references
+==================
+
+greeting = Hello, { $name }! See { other } and { other.label }.
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (variable_reference
+          (identifier)))
+      (text)
+      (placeable
+        (message_reference
+          (identifier)))
+      (text)
+      (placeable
+        (message_reference
+          (identifier)
+          (attribute_accessor
+            (identifier))))
+      (text))))
+
+==================
+Term references
+==================
+
+usage = { -brand } and { -brand.gender } and { -brand(case: "genitive") }
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (term_reference
+          (term_id)))
+      (text)
+      (placeable
+        (term_reference
+          (term_id)
+          (attribute_accessor
+            (identifier))))
+      (text)
+      (placeable
+        (term_reference
+          (term_id)
+          (call_arguments
+            (argument_list
+              (argument
+                (named_argument
+                  (identifier)
+                  (string_literal))))))))))
+
+==================
+Function reference with arguments
+==================
+
+price = { NUMBER($amount, minimumFractionDigits: 2) } and { LIST($items) }
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (function_reference
+          (identifier)
+          (call_arguments
+            (argument_list
+              (argument
+                (variable_reference
+                  (identifier)))
+              (argument
+                (named_argument
+                  (identifier)
+                  (number_literal)))))))
+      (text)
+      (placeable
+        (function_reference
+          (identifier)
+          (call_arguments
+            (argument_list
+              (argument
+                (variable_reference
+                  (identifier))))))))))
+
+==================
+Literals
+==================
+
+literals = { "quoted \"text\"" } { 42 } { -7 } { 3.14 }
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (string_literal
+          (escape_sequence)
+          (escape_sequence)))
+      (text)
+      (placeable
+        (number_literal))
+      (text)
+      (placeable
+        (number_literal))
+      (text)
+      (placeable
+        (number_literal)))))
+
+==================
+Nested placeable
+==================
+
+nested = { { $x } }
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (placeable
+          (variable_reference
+            (identifier)))))))

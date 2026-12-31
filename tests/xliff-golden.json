@@ -1,0 +1,211 @@
+{
+  "generator": "reference/ruby/rhoella/xliff.rb @ rhoella 412204a",
+  "cases": [
+    {
+      "name": "ftl/plain",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source>Hello, <ph id=\"1\" disp=\"$who\"/>! <ph id=\"2\" disp=\"NUMBER($n, minimumFractionDigits: 2)\"/> items, see <ph id=\"3\" disp=\"other.attr\"/> and <ph id=\"4\" disp=\"-brand\"/>.</source>\n      </segment>\n    </unit>\n    <unit id=\"other\" rh:format=\"ftl\">\n      <segment id=\"other-1\">\n        <source>O</source>\n      </segment>\n    </unit>\n    <unit id=\"other.attr\" rh:format=\"ftl\">\n      <segment id=\"other.attr-1\">\n        <source>A</source>\n      </segment>\n    </unit>\n    <unit id=\"-brand\" rh:format=\"ftl\">\n      <segment id=\"-brand-1\">\n        <source>B</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = Hello, { $who }! { NUMBER($n, minimumFractionDigits: 2) } items, see { other.attr } and { -brand }.\n\nother = O\n    .attr = A\n\n-brand = B\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/escapes",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source>Brace {x} and quote \"q\" ok</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = Brace {\"{\"}x{\"}\"} and quote \"q\" ok\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/literal-newline",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source>line one\nline two</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = line one{\"\\u000A\"}line two\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/terms",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source>Brand <ph id=\"1\" disp=\"-brand\"/>, <ph id=\"2\" disp=\"-brand.tagline\"/></source>\n      </segment>\n    </unit>\n    <unit id=\"-brand\" rh:format=\"ftl\">\n      <segment id=\"-brand-1\">\n        <source>Metanorma</source>\n      </segment>\n    </unit>\n    <unit id=\"-brand.tagline\" rh:format=\"ftl\">\n      <segment id=\"-brand.tagline-1\">\n        <source>the standard</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = Brand { -brand }, { -brand.tagline }\n\n-brand = Metanorma\n    .tagline = the standard\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/attribute",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source>Base <ph id=\"1\" disp=\"$who\"/></source>\n      </segment>\n    </unit>\n    <unit id=\"m.title\" rh:format=\"ftl\">\n      <segment id=\"m.title-1\">\n        <source>Title <ph id=\"1\" disp=\"$who\"/></source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = Base { $who }\n    .title = Title { $who }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/plural",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"plural:count\">\n      <segment id=\"m-1\" pgs:case=\"one\">\n        <source>One item</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"other\">\n        <source><ph id=\"1\" disp=\"$count\"/> items</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $count -> [one] One item *[other] { $count } items }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/plural-full",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"plural:n\">\n      <segment id=\"m-1\" pgs:case=\"zero\">\n        <source>none</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"one\">\n        <source>one</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"two\">\n        <source>two</source>\n      </segment>\n      <segment id=\"m-4\" pgs:case=\"few\">\n        <source>few</source>\n      </segment>\n      <segment id=\"m-5\" pgs:case=\"many\">\n        <source>many</source>\n      </segment>\n      <segment id=\"m-6\" pgs:case=\"other\">\n        <source>other</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $n -> [zero] none [one] one [two] two [few] few [many] many *[other] other }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/select-plus-text",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"plural:n\">\n      <segment id=\"m-1\" pgs:case=\"one\">\n        <source>You have one file in <ph id=\"1\" disp=\"$dir\"/>.</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"other\">\n        <source>You have <ph id=\"2\" disp=\"$n\"/> files in <ph id=\"1\" disp=\"$dir\"/>.</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $n -> [one] You have one file in { $dir }. *[other] You have { $n } files in { $dir }. }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/gender",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"gender:g\">\n      <segment id=\"m-1\" pgs:case=\"feminine\">\n        <source>She replied</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"masculine\">\n        <source>He replied</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"other\">\n        <source>They replied</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $g -> [feminine] She replied [masculine] He replied *[other] They replied }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/select",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"select:kind\">\n      <segment id=\"m-1\" pgs:case=\"alpha\">\n        <source>First</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"beta\">\n        <source>Second</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"other\">\n        <source>Default</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $kind -> [alpha] First [beta] Second *[other] Default }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/ordinal-hint",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"ordinal:place\">\n      <segment id=\"m-1\" pgs:case=\"one\">\n        <source>1st</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"two\">\n        <source>2nd</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"few\">\n        <source>3rd</source>\n      </segment>\n      <segment id=\"m-4\" pgs:case=\"other\">\n        <source>th</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $place -> [one] 1st [two] 2nd [few] 3rd *[other] th }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/numeric-keys",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"plural:n\">\n      <segment id=\"m-1\" pgs:case=\"0\">\n        <source>none</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"1\">\n        <source>one</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"other\">\n        <source>some</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $n -> [0] none [1] one *[other] some }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/nested-select",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"select:g plural:n\">\n      <segment id=\"m-1\" pgs:case=\"male one\">\n        <source>He has one thing</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"male other\">\n        <source>He has <ph id=\"1\" disp=\"$n\"/> things</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"other one\">\n        <source>They have one thing</source>\n      </segment>\n      <segment id=\"m-4\" pgs:case=\"other other\">\n        <source>They have <ph id=\"1\" disp=\"$n\"/> things</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $g -> [male] { $n -> [one] He has one thing *[other] He has { $n } things } *[other] { $n -> [one] They have one thing *[other] They have { $n } things } }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/default-key-other",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\" pgs:switch=\"select:n\">\n      <segment id=\"m-1\" pgs:case=\"one\">\n        <source>1</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"other\">\n        <source>rest</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $n -> [one] 1 *[other] rest }\n",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/opaque-selector",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source><ph id=\"1\" disp=\"{ other -&gt; [a] A *[other] B }\"/></source>\n      </segment>\n    </unit>\n    <unit id=\"other\" rh:format=\"ftl\">\n      <segment id=\"other-1\">\n        <source>M</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { other -> [a] A *[other] B }\n\nother = M\n",
+      "export_losses": [
+        {
+          "severity": "note",
+          "category": "select-not-pgs",
+          "message": "m: select kept as an opaque inline code (not representable as a pgs:1.0 switch)"
+        }
+      ],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/opaque-key-space",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source><ph id=\"1\" disp=\"{ $k -&gt; [a b] X *[other] Y }\"/></source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $k -> [a b] X *[other] Y }\n",
+      "export_losses": [
+        {
+          "severity": "note",
+          "category": "select-not-pgs",
+          "message": "m: select kept as an opaque inline code (not representable as a pgs:1.0 switch)"
+        }
+      ],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/opaque-default-collision",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source><ph id=\"1\" disp=\"{ $k -&gt; [other] O *[z] Z }\"/></source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { $k -> [other] O *[z] Z }\n",
+      "export_losses": [
+        {
+          "severity": "note",
+          "category": "select-not-pgs",
+          "message": "m: select kept as an opaque inline code (not representable as a pgs:1.0 switch)"
+        }
+      ],
+      "import_losses": []
+    },
+    {
+      "name": "ftl/opaque-term-attr",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"ftl\">\n      <segment id=\"m-1\">\n        <source><ph id=\"1\" disp=\"{ -brand.kind -&gt; [std] standard label *[other] other label }\"/></source>\n      </segment>\n    </unit>\n    <unit id=\"-brand\" rh:format=\"ftl\">\n      <segment id=\"-brand-1\">\n        <source>B</source>\n      </segment>\n    </unit>\n    <unit id=\"-brand.kind\" rh:format=\"ftl\">\n      <segment id=\"-brand.kind-1\">\n        <source>std</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "m = { -brand.kind -> [std] standard label *[other] other label }\n\n-brand = B\n    .kind = std\n",
+      "export_losses": [
+        {
+          "severity": "note",
+          "category": "select-not-pgs",
+          "message": "m: select kept as an opaque inline code (not representable as a pgs:1.0 switch)"
+        }
+      ],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/simple",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\">\n      <segment id=\"m-1\">\n        <source>Hello <ph id=\"1\" disp=\"{ $who }\"/>, you have <ph id=\"2\" disp=\"{ $n :number }\"/> items and <ph id=\"3\" disp=\"{#b}\"/>bold<ph id=\"4\" disp=\"{/b}\"/> <ph id=\"5\" disp=\"{|lit|}\"/>!</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "{{Hello { $who }, you have { $n :number } items and {#b}bold{/b} {|lit|}!}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/plural",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\" pgs:switch=\"plural:count\">\n      <segment id=\"m-1\" pgs:case=\"one\">\n        <source>You have one item</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"other\">\n        <source>You have <ph id=\"1\" disp=\"{$count}\"/> items</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": ".input {$count :number}\n.match $count\none {{You have one item}}\n* {{You have {$count} items}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/ordinal",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\" pgs:switch=\"ordinal:place\">\n      <segment id=\"m-1\" pgs:case=\"one\">\n        <source>You won <ph id=\"1\" disp=\"{$place}\"/>st</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"two\">\n        <source>You won <ph id=\"1\" disp=\"{$place}\"/>nd</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"few\">\n        <source>You won <ph id=\"1\" disp=\"{$place}\"/>rd</source>\n      </segment>\n      <segment id=\"m-4\" pgs:case=\"other\">\n        <source>You won <ph id=\"1\" disp=\"{$place}\"/>th</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": ".input {$place :number select=ordinal}\n.match $place\none {{You won {$place}st}}\ntwo {{You won {$place}nd}}\nfew {{You won {$place}rd}}\n* {{You won {$place}th}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/string-select",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\" pgs:switch=\"select:g\">\n      <segment id=\"m-1\" pgs:case=\"feminine\">\n        <source>She replied</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"masculine\">\n        <source>He replied</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"other\">\n        <source>They replied</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": ".input {$g :string}\n.match $g\nfeminine {{She replied}}\nmasculine {{He replied}}\n* {{They replied}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/multi-selector",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\" pgs:switch=\"plural:count select:g\">\n      <segment id=\"m-1\" pgs:case=\"one feminine\">\n        <source>she has one</source>\n      </segment>\n      <segment id=\"m-2\" pgs:case=\"one other\">\n        <source>one thing</source>\n      </segment>\n      <segment id=\"m-3\" pgs:case=\"other feminine\">\n        <source>she has <ph id=\"1\" disp=\"{$count}\"/></source>\n      </segment>\n      <segment id=\"m-4\" pgs:case=\"other other\">\n        <source>they have <ph id=\"1\" disp=\"{$count}\"/></source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": ".input {$count :number}\n.input {$g :string}\n.match $count $g\none feminine {{she has one}}\none * {{one thing}}\n* feminine {{she has {$count}}}\n* * {{they have {$count}}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/markup-options",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\">\n      <segment id=\"m-1\">\n        <source>Hello <ph id=\"1\" disp=\"{#a title=hi opt=|two words|}\"/>x<ph id=\"2\" disp=\"{/a}\"/> <ph id=\"3\" disp=\"{#br /}\"/></source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "{{Hello {#a title=hi opt=|two words|}x{/a} {#br /}}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/quoted-message",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\">\n      <segment id=\"m-1\">\n        <source>Hello <ph id=\"1\" disp=\"{ $who}\"/>!</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "{{Hello { $who}!}}",
+      "export_losses": [],
+      "import_losses": []
+    },
+    {
+      "name": "mf2/escapes",
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xliff xmlns=\"urn:oasis:names:tc:xliff:document:2.2\" xmlns:pgs=\"urn:oasis:names:tc:xliff:pgs:1.0\" xmlns:rh=\"urn:rhoella:xliff:1.0\" version=\"2.2\" srcLang=\"en\">\n  <file id=\"f1\">\n    <unit id=\"m\" rh:format=\"mf2\">\n      <segment id=\"m-1\">\n        <source>A { brace and } brace and \\ slash</source>\n      </segment>\n    </unit>\n  </file>\n</xliff>\n",
+      "imported": "{{A \\{ brace and \\} brace and \\\\ slash}}",
+      "export_losses": [],
+      "import_losses": []
+    }
+  ]
+}

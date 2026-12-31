@@ -1,0 +1,688 @@
+{
+  "generator": "tools/xliff_oracle.rb",
+  "version": 1,
+  "note": "XLIFF 2.2 round-trip corpus (rhoella/rhoella#464): export -> import -> format; expect.outputs are the formatted strings of the original source (the imported source must reproduce them); expect.losses pins the export loss categories; expect.pgs_switch / expect.pgs_cases pin the Plural, Gender, and Select module mapping.",
+  "cases": [
+    {
+      "name": "ftl/plain",
+      "format": "ftl",
+      "source": "m = Hello, { $who }! { NUMBER($n, minimumFractionDigits: 2) } items, see { other.attr } and { -brand }.\nother = O\n    .attr = A\n-brand = B\n",
+      "id": "m",
+      "params": [
+        {
+          "who": "Ann",
+          "n": "3"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "Hello, Ann! 3.00 items, see A and B."
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/escapes",
+      "format": "ftl",
+      "source": "m = Brace {\"{\"}x{\"}\"} and quote \"q\" ok\n",
+      "id": "m",
+      "params": [
+        {}
+      ],
+      "expect": {
+        "outputs": [
+          "Brace {x} and quote \"q\" ok"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/literal-newline",
+      "format": "ftl",
+      "source": "m = line one{\"\\u000A\"}line two\n",
+      "id": "m",
+      "params": [
+        {}
+      ],
+      "expect": {
+        "outputs": [
+          "line one\nline two"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/terms",
+      "format": "ftl",
+      "source": "m = Brand { -brand }, { -brand.tagline }\n-brand = Metanorma\n    .tagline = the standard\n",
+      "id": "m",
+      "params": [
+        {}
+      ],
+      "expect": {
+        "outputs": [
+          "Brand Metanorma, the standard"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/attribute",
+      "format": "ftl",
+      "source": "m = Base { $who }\n    .title = Title { $who }\n",
+      "id": "m",
+      "attribute": "title",
+      "params": [
+        {
+          "who": "Ann"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "Title Ann"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/plural",
+      "format": "ftl",
+      "source": "m = { $count ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "count": "1"
+        },
+        {
+          "count": "5"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "One item",
+          "5 items"
+        ],
+        "losses": [],
+        "pgs_switch": "plural:count",
+        "pgs_cases": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/plural-full",
+      "format": "ftl",
+      "source": "m = { $n ->\n    [zero] none\n    [one] one\n    [two] two\n    [few] few\n    [many] many\n   *[other] other\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "n": "0"
+        },
+        {
+          "n": "1"
+        },
+        {
+          "n": "2"
+        },
+        {
+          "n": "9"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "other",
+          "one",
+          "other",
+          "other"
+        ],
+        "losses": [],
+        "pgs_switch": "plural:n",
+        "pgs_cases": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/select-plus-text",
+      "format": "ftl",
+      "source": "m = You have { $n ->\n    [one] one file\n   *[other] { $n } files\n} in { $dir }.\n",
+      "id": "m",
+      "params": [
+        {
+          "n": "1",
+          "dir": "src"
+        },
+        {
+          "n": "2",
+          "dir": "src"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "You have one file in src.",
+          "You have 2 files in src."
+        ],
+        "losses": [],
+        "pgs_switch": "plural:n",
+        "pgs_cases": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/gender",
+      "format": "ftl",
+      "source": "m = { $g ->\n    [feminine] She replied\n    [masculine] He replied\n   *[other] They replied\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "g": "feminine"
+        },
+        {
+          "g": "masculine"
+        },
+        {
+          "g": "other"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "She replied",
+          "He replied",
+          "They replied"
+        ],
+        "losses": [],
+        "pgs_switch": "gender:g",
+        "pgs_cases": [
+          "feminine",
+          "masculine",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/select",
+      "format": "ftl",
+      "source": "m = { $kind ->\n    [alpha] First\n    [beta] Second\n   *[other] Default\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "kind": "alpha"
+        },
+        {
+          "kind": "beta"
+        },
+        {
+          "kind": "zzz"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "First",
+          "Second",
+          "Default"
+        ],
+        "losses": [],
+        "pgs_switch": "select:kind",
+        "pgs_cases": [
+          "alpha",
+          "beta",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/ordinal-hint",
+      "format": "ftl",
+      "source": "m = { $place ->\n    [one] 1st\n    [two] 2nd\n    [few] 3rd\n   *[other] th\n}\n",
+      "id": "m",
+      "kinds": {
+        "place": "ordinal"
+      },
+      "params": [
+        {
+          "place": "1"
+        },
+        {
+          "place": "2"
+        },
+        {
+          "place": "3"
+        },
+        {
+          "place": "4"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "1st",
+          "th",
+          "th",
+          "th"
+        ],
+        "losses": [],
+        "pgs_switch": "ordinal:place",
+        "pgs_cases": [
+          "one",
+          "two",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/numeric-keys",
+      "format": "ftl",
+      "source": "m = { $n ->\n    [0] none\n    [1] one\n   *[other] some\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "n": "0"
+        },
+        {
+          "n": "1"
+        },
+        {
+          "n": "7"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "none",
+          "one",
+          "some"
+        ],
+        "losses": [],
+        "pgs_switch": "plural:n",
+        "pgs_cases": [
+          "0",
+          "1",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/nested-select",
+      "format": "ftl",
+      "source": "m = { $g ->\n    [male] He has { $n ->\n        [one] one thing\n       *[other] { $n } things\n    }\n   *[other] They have { $n ->\n        [one] one thing\n       *[other] { $n } things\n    }\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "g": "male",
+          "n": "one"
+        },
+        {
+          "g": "male",
+          "n": "3"
+        },
+        {
+          "g": "x",
+          "n": "one"
+        },
+        {
+          "g": "x",
+          "n": "3"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "He has one thing",
+          "He has 3 things",
+          "They have one thing",
+          "They have 3 things"
+        ],
+        "losses": [],
+        "pgs_switch": "select:g plural:n",
+        "pgs_cases": [
+          "male one",
+          "male other",
+          "other one",
+          "other other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/default-key-other",
+      "format": "ftl",
+      "source": "m = { $n ->\n    [one] 1\n   *[fallback] rest\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "n": "1"
+        },
+        {
+          "n": "9"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "1",
+          "rest"
+        ],
+        "losses": [],
+        "pgs_switch": "select:n",
+        "pgs_cases": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "ftl/opaque-selector",
+      "format": "ftl",
+      "source": "m = { other ->\n    [a] A\n   *[b] B\n}\nother = M\n",
+      "id": "m",
+      "params": [
+        {
+          "other": "a"
+        },
+        {
+          "other": "b"
+        },
+        {
+          "other": "zz"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "B",
+          "B",
+          "B"
+        ],
+        "losses": [
+          "select-not-pgs"
+        ],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/opaque-key-space",
+      "format": "ftl",
+      "source": "m = { $k ->\n    [a b] X\n   *[other] Y\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "k": "a b"
+        },
+        {
+          "k": "other"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "X",
+          "Y"
+        ],
+        "losses": [
+          "select-not-pgs"
+        ],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/opaque-default-collision",
+      "format": "ftl",
+      "source": "m = { $k ->\n    [other] O\n   *[z] Z\n}\n",
+      "id": "m",
+      "params": [
+        {
+          "k": "other"
+        },
+        {
+          "k": "z"
+        },
+        {
+          "k": "q"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "O",
+          "Z",
+          "Z"
+        ],
+        "losses": [
+          "select-not-pgs"
+        ],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "ftl/opaque-term-attr",
+      "format": "ftl",
+      "source": "m = { -brand.kind ->\n    [std] standard label\n   *[alt] other label\n}\n-brand = B\n    .kind = std\n",
+      "id": "m",
+      "params": [
+        {}
+      ],
+      "expect": {
+        "outputs": [
+          "standard label"
+        ],
+        "losses": [
+          "select-not-pgs"
+        ],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "mf2/simple",
+      "format": "mf2",
+      "source": "Hello { $who }, you have { $n :number } items and {#b}bold{/b} {|lit|}!",
+      "params": [
+        {
+          "who": "Ann",
+          "n": 3
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "Hello Ann, you have 3 items and bold lit!"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "mf2/plural",
+      "format": "mf2",
+      "source": ".input {$count :number}\n.match $count\none {{You have one item}}\n* {{You have {$count} items}}\n",
+      "params": [
+        {
+          "count": 1
+        },
+        {
+          "count": 5
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "You have one item",
+          "You have 5 items"
+        ],
+        "losses": [],
+        "pgs_switch": "plural:count",
+        "pgs_cases": [
+          "one",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "mf2/ordinal",
+      "format": "mf2",
+      "source": ".input {$place :number select=ordinal}\n.match $place\none {{You won {$place}st}}\ntwo {{You won {$place}nd}}\nfew {{You won {$place}rd}}\n* {{You won {$place}th}}\n",
+      "params": [
+        {
+          "place": 1
+        },
+        {
+          "place": 2
+        },
+        {
+          "place": 3
+        },
+        {
+          "place": 4
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "You won 1st",
+          "You won 2nd",
+          "You won 3rd",
+          "You won 4th"
+        ],
+        "losses": [],
+        "pgs_switch": "ordinal:place",
+        "pgs_cases": [
+          "one",
+          "two",
+          "few",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "mf2/string-select",
+      "format": "mf2",
+      "source": ".input {$g :string}\n.match $g\n|feminine| {{She replied}}\n|masculine| {{He replied}}\n* {{They replied}}\n",
+      "params": [
+        {
+          "g": "feminine"
+        },
+        {
+          "g": "masculine"
+        },
+        {
+          "g": "x"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "She replied",
+          "He replied",
+          "They replied"
+        ],
+        "losses": [],
+        "pgs_switch": "select:g",
+        "pgs_cases": [
+          "feminine",
+          "masculine",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "mf2/multi-selector",
+      "format": "mf2",
+      "source": ".input {$count :number}\n.input {$g :string}\n.match $count $g\none |feminine| {{she has one}}\none * {{one thing}}\n* |feminine| {{she has {$count}}}\n* * {{they have {$count}}}\n",
+      "params": [
+        {
+          "count": 1,
+          "g": "feminine"
+        },
+        {
+          "count": 1,
+          "g": "x"
+        },
+        {
+          "count": 5,
+          "g": "feminine"
+        },
+        {
+          "count": 5,
+          "g": "x"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "she has one",
+          "one thing",
+          "she has 5",
+          "they have 5"
+        ],
+        "losses": [],
+        "pgs_switch": "plural:count select:g",
+        "pgs_cases": [
+          "one feminine",
+          "one other",
+          "other feminine",
+          "other other"
+        ]
+      }
+    },
+    {
+      "name": "mf2/markup-options",
+      "format": "mf2",
+      "source": "Hello {#a title=hi opt=|two words|}x{/a} {#br /}",
+      "params": [
+        {}
+      ],
+      "expect": {
+        "outputs": [
+          "Hello x "
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "mf2/quoted-message",
+      "format": "mf2",
+      "source": "{{Hello { $who}!}}",
+      "params": [
+        {
+          "who": "Ann"
+        }
+      ],
+      "expect": {
+        "outputs": [
+          "Hello Ann!"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    },
+    {
+      "name": "mf2/escapes",
+      "format": "mf2",
+      "source": "{{A \\{ brace and \\} brace and \\\\ slash}}",
+      "params": [
+        {}
+      ],
+      "expect": {
+        "outputs": [
+          "A { brace and } brace and \\ slash"
+        ],
+        "losses": [],
+        "pgs_switch": null,
+        "pgs_cases": []
+      }
+    }
+  ]
+}

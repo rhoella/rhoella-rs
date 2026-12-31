@@ -21,6 +21,13 @@
 //!   the files that would change and exits 1.
 //! * `extract FILE...` — a JSON catalog stub: per file, per message,
 //!   its attributes, variables and references.
+//! * `xliff export FILE [--format ftl|mf2] [--source-locale L]
+//!   [--target-locale L] [--out FILE] [--json]` / `xliff import FILE
+//!   [--format ftl|mf2] [--out FILE] [--source] [--json]` — the XLIFF
+//!   2.2 round-trip (Core + the Plural, Gender, and Select module
+//!   `pgs:1.0`) over [`rhoella::xliff`]; losses and the summary go to
+//!   standard error, exit 0 on success, 1 on a conversion error, 2 on a
+//!   usage error or a missing file.
 //! * `version` / `help`.
 
 use std::io::Read;
@@ -42,6 +49,12 @@ Commands:
                                files that would change and exits 1; --stdin formats stdin
   extract FILE...              emit a JSON catalog stub of message ids, attributes, variables
                                and references
+  xliff export FILE [--format ftl|mf2] [--source-locale L] [--target-locale L] [--out FILE] [--json]
+                               write an XLIFF 2.2 document (Core + the Plural, Gender, and Select
+                               module pgs:1.0) from FTL (default) or MessageFormat 2 source
+  xliff import FILE [--format ftl|mf2] [--out FILE] [--source] [--json]
+                               read an XLIFF 2.2 document back into FTL (default) or MessageFormat 2
+                               source (a segment's <target> when present, else <source>)
   cldr verify [PATH]           verify the sealed CLDR data package (every artifact's seal)
   cldr locales [PATH]          list the sealed package's locales and its release
   doctor [--cldr PATH]         print the engine and CLDR package diagnostics
@@ -64,6 +77,7 @@ fn run(args: &[String]) -> u8 {
         "validate" => validate(rest),
         "fmt" => fmt_command(rest),
         "extract" => extract(rest),
+        "xliff" => xliff(rest),
         "cldr" => cldr(rest),
         "doctor" => doctor(rest),
         "version" | "--version" | "-v" => {
@@ -318,6 +332,237 @@ fn extract(args: &[String]) -> u8 {
     } else {
         1
     }
+}
+
+// --- xliff --------------------------------------------------------------
+
+fn xliff(args: &[String]) -> u8 {
+    match args.first().map(|s| s.as_str()) {
+        Some("export") => xliff_export(&args[1..]),
+        Some("import") => xliff_import(&args[1..]),
+        _ => usage_error("xliff needs a subcommand: export | import"),
+    }
+}
+
+fn xliff_json_doc(file: &str, result: &rhoella::xliff::XliffResult) -> serde_json::Value {
+    let losses: Vec<serde_json::Value> = result
+        .losses
+        .iter()
+        .map(|loss| {
+            let mut object = serde_json::Map::new();
+            object.insert(
+                "severity".to_string(),
+                serde_json::json!(loss.severity.as_str()),
+            );
+            object.insert("category".to_string(), serde_json::json!(loss.category));
+            object.insert("message".to_string(), serde_json::json!(loss.message));
+            serde_json::Value::Object(object)
+        })
+        .collect();
+    let mut file_object = serde_json::Map::new();
+    file_object.insert("path".to_string(), serde_json::json!(file));
+    file_object.insert("format".to_string(), serde_json::json!(result.format));
+    file_object.insert(
+        "id".to_string(),
+        match &result.id {
+            Some(id) => serde_json::json!(id),
+            None => serde_json::Value::Null,
+        },
+    );
+    file_object.insert("text".to_string(), serde_json::json!(result.text));
+    file_object.insert(
+        "losses".to_string(),
+        serde_json::Value::Array(losses),
+    );
+    let mut summary = serde_json::Map::new();
+    summary.insert("files".to_string(), serde_json::json!(1));
+    summary.insert("errors".to_string(), serde_json::json!(0));
+    summary.insert("losses".to_string(), serde_json::json!(result.losses.len()));
+    let mut doc = serde_json::Map::new();
+    doc.insert(
+        "files".to_string(),
+        serde_json::Value::Array(vec![serde_json::Value::Object(file_object)]),
+    );
+    doc.insert("summary".to_string(), serde_json::Value::Object(summary));
+    serde_json::Value::Object(doc)
+}
+
+fn xliff_export(args: &[String]) -> u8 {
+    let mut format = "ftl".to_string();
+    let mut source_locale = "en".to_string();
+    let mut target_locale: Option<String> = None;
+    let mut out_file: Option<String> = None;
+    let mut json = false;
+    let mut files: Vec<String> = Vec::new();
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--format" => {
+                format = args.get(i + 1).cloned().unwrap_or_default();
+                if format != "ftl" && format != "mf2" {
+                    return usage_error("--format must be ftl or mf2");
+                }
+                i += 2;
+            }
+            "--source-locale" => {
+                source_locale = args.get(i + 1).cloned().unwrap_or_default();
+                i += 2;
+            }
+            "--target-locale" => {
+                target_locale = Some(args.get(i + 1).cloned().unwrap_or_default());
+                i += 2;
+            }
+            "--out" => {
+                out_file = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--json" => {
+                json = true;
+                i += 1;
+            }
+            other => {
+                if other.starts_with("--") {
+                    return usage_error(&format!("unknown option {other}"));
+                }
+                files.push(other.to_string());
+                i += 1;
+            }
+        }
+    }
+    if files.len() != 1 {
+        return usage_error("xliff export needs exactly one FILE");
+    }
+    let file = &files[0];
+    let Some(source) = read_file(file) else {
+        return 2;
+    };
+    let options = rhoella::xliff::ExportOptions {
+        format,
+        id: None,
+        source_language: source_locale,
+        target_language: target_locale,
+        original: None,
+        kinds: Vec::new(),
+    };
+    let result = match rhoella::xliff::export_with(&source, &options) {
+        Ok(result) => result,
+        Err(error) => {
+            eprintln!("{file}: {}", error.message());
+            eprintln!("xliff export: 1 file(s), 0 loss(es), 1 error(s)");
+            return 1;
+        }
+    };
+    for loss in &result.losses {
+        eprintln!(
+            "{file}: {} [{}]: {}",
+            loss.severity.as_str(),
+            loss.category,
+            loss.message
+        );
+    }
+    if json {
+        let doc = xliff_json_doc(file, &result);
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&doc).expect("a JSON tree serializes")
+        );
+    } else if let Some(out) = &out_file {
+        if let Err(error) = std::fs::write(out, &result.text) {
+            eprintln!("rhoella: cannot write {out}: {error}");
+            return 2;
+        }
+        eprintln!("xliff export: wrote {out}");
+    } else {
+        print!("{}", result.text);
+    }
+    eprintln!(
+        "xliff export: 1 file(s), {} loss(es), 0 error(s)",
+        result.losses.len()
+    );
+    0
+}
+
+fn xliff_import(args: &[String]) -> u8 {
+    let mut format = "ftl".to_string();
+    let mut out_file: Option<String> = None;
+    let mut json = false;
+    let mut source = false;
+    let mut files: Vec<String> = Vec::new();
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--format" => {
+                format = args.get(i + 1).cloned().unwrap_or_default();
+                if format != "ftl" && format != "mf2" {
+                    return usage_error("--format must be ftl or mf2");
+                }
+                i += 2;
+            }
+            "--out" => {
+                out_file = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--json" => {
+                json = true;
+                i += 1;
+            }
+            "--source" => {
+                source = true;
+                i += 1;
+            }
+            other => {
+                if other.starts_with("--") {
+                    return usage_error(&format!("unknown option {other}"));
+                }
+                files.push(other.to_string());
+                i += 1;
+            }
+        }
+    }
+    if files.len() != 1 {
+        return usage_error("xliff import needs exactly one FILE");
+    }
+    let file = &files[0];
+    let Some(xml) = read_file(file) else {
+        return 2;
+    };
+    let translation = if source { "source" } else { "target" };
+    let result = match rhoella::xliff::import_with(&xml, &format, translation) {
+        Ok(result) => result,
+        Err(error) => {
+            eprintln!("{file}: {}", error.message());
+            eprintln!("xliff import: 1 file(s), 0 loss(es), 1 error(s)");
+            return 1;
+        }
+    };
+    for loss in &result.losses {
+        eprintln!(
+            "{file}: {} [{}]: {}",
+            loss.severity.as_str(),
+            loss.category,
+            loss.message
+        );
+    }
+    if json {
+        let doc = xliff_json_doc(file, &result);
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&doc).expect("a JSON tree serializes")
+        );
+    } else if let Some(out) = &out_file {
+        if let Err(error) = std::fs::write(out, &result.text) {
+            eprintln!("rhoella: cannot write {out}: {error}");
+            return 2;
+        }
+        eprintln!("xliff import: wrote {out}");
+    } else {
+        print!("{}", result.text);
+    }
+    eprintln!(
+        "xliff import: 1 file(s), {} loss(es), 0 error(s)",
+        result.losses.len()
+    );
+    0
 }
 
 // --- cldr ---------------------------------------------------------------

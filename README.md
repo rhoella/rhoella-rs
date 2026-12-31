@@ -130,7 +130,8 @@ explicit host configuration, not one of the layers.
 
 The crate ships a standalone `rhoella` executable (`src/bin/rhoella.rs`,
 rhoella/rhoella-rs#125) — the Ruby gem's CLI semantics without a Ruby
-host, plus a canonical formatter and a catalog stub:
+host, plus a canonical formatter, a catalog stub and the XLIFF 2.2
+round-trip:
 
     cargo install rhoella          # builds the lib and the `rhoella` + `rhoella-lsp` + `rhoella-mcp` binaries
 
@@ -155,17 +156,21 @@ and run:
 | `validate FILE... [--locale LOCALE] [--cldr PATH]` | duplicate ids, undefined message/term/attribute references, `NUMBER(...)` select keys against the sealed CLDR plural categories; exit 0 clean, 1 errors |
 | `fmt [--check] [--stdin] FILE...` | canonical pretty-printing over the CST/AST; `--check` lists the files that would change and exits 1; `--stdin` reads stdin and writes stdout |
 | `extract FILE...` | JSON catalog stub: per file, per message — `id`, `attributes`, `variables`, `references` |
+| `xliff export FILE [--format ftl\|mf2] [--source-locale L] [--target-locale L] [--out FILE] [--json]` | XLIFF 2.2 document (Core + the Plural, Gender, and Select module `pgs:1.0`) from FTL (default) or MessageFormat 2 source; loss records `FILE: severity [category]: message` and `xliff export: 1 file(s), M loss(es), K error(s)` on stderr |
+| `xliff import FILE [--format ftl\|mf2] [--out FILE] [--source] [--json]` | read an XLIFF 2.2 document back into FTL (default) or MF2 source (a segment's `<target>` when present, else `<source>`); `--source` forces `<source>` |
 | `cldr verify [PATH]` / `cldr locales [PATH]` | verify every artifact's seal in the sealed package, or list its locales |
 | `doctor [--cldr PATH]` | engine, platform, CLDR package directory and seal status |
 | `version`, `help` | `rhoella <version>` / the usage text |
 
-`lint`, `validate`, `cldr verify`, `cldr locales` and `doctor` are the
-same semantics as the gem's `exe/rhoella` (the Ruby reference CLI): the
+`lint`, `validate`, `cldr verify`, `cldr locales`, `doctor` and the
+`xliff export|import` commands are the same semantics as the gem's
+`exe/rhoella` (the Ruby reference CLI): the
 error records, message wording, summary lines and exit codes are
 identical — `tests/cli.rs` pins them against the gem's
 `spec/cli_spec.rb` expectations, and the corpus lint count (168 files,
 448 records) matches the reference. `fmt` and `extract` are additions
-of the standalone binary. The package resolves through `--cldr PATH`
+of the standalone binary; `migrate icu-mf1` remains a gem-executable
+command (its converter is not ported to the Rust binary). The package resolves through `--cldr PATH`
 (then `RHOELLA_CLDR_DATA`), like the library loader.
 
 ### `rhoella fmt`
@@ -196,6 +201,36 @@ idempotent and the CST round-trip contract (`parse -> print -> parse`)
 holds over the whole vendored corpus (`tests/fmt.rs`: 77 error-free
 files format, 91 with parse errors are refused with their
 diagnostics).
+
+### `rhoella xliff`
+
+`rhoella::xliff` is the Rust port of the XLIFF 2.2 round-trip (Core +
+the Plural, Gender, and Select module `pgs:1.0`, rhoella/rhoella#464;
+the contract is `docs/xliff.md` in rhoella/rhoella):
+
+    rhoella xliff export catalog.ftl                 # XLIFF 2.2 XML on stdout
+    rhoella xliff export message.mf2 --format mf2 --target-locale fr
+    rhoella xliff import catalog.xlf --out catalog.ftl
+    rhoella xliff import out.xlf --format mf2 --source
+
+One `<unit>` per FTL message value, per attribute (`msg.attr`) and per
+term (`-term`); doc comments become `<notes><note appliesTo="source">`;
+placeables and MF2 placeholders/markup are inline `<ph id="N"
+disp="…"/>` codes. A select with a plain-variable selector maps to
+`pgs:switch="<kind>:<var>"` / `<segment pgs:case="<key>">` (nested and
+multi-selector selects expand to the tuple form, cap 64 segments);
+anything the module cannot express exactly stays an opaque `<ph>` with a
+`:note` loss (`select-not-pgs`, `pgs-expansion-cap`,
+`select-tuple-mismatch`, `select-repeated-variable`). Import rebuilds
+the source from `pgs:switch`/`pgs:case`/`<ph disp>`/`<notes>`,
+preferring a segment's `<target>` when present (`--source` reads
+`<source>`); the writer, the strict XML reader (no DTDs) and the
+mapping tables mirror the Ruby reference byte for byte —
+`tests/xliff.rs` replays the committed 26-case corpus against the
+reference's exported XML and imported source
+(`tests/xliff-corpus.json`, `tests/xliff-golden.json`) and sweeps the
+vendored FTL corpus (`export -> import` preserves the canonical sign,
+or the file is refused loudly).
 
 ## Language server and editor support (`rhoella-lsp`)
 

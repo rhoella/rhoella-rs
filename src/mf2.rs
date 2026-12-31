@@ -299,8 +299,17 @@ pub enum Mf2Operand {
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Mf2OptionValue {
-    Literal(String),
+    Literal { value: String, quoted: bool },
     Variable(String),
+}
+
+/// A literal value with its source quoting (the reference `Literal`
+/// value/quoted pair): XLIFF markup serialization needs to know
+/// whether the literal was written `|…|` or bare.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Mf2Literal {
+    pub value: String,
+    pub quoted: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -318,7 +327,7 @@ pub struct Mf2Function {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Mf2Attribute {
     pub name: String,
-    pub value: Option<String>,
+    pub value: Option<Mf2Literal>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -326,6 +335,9 @@ pub struct Mf2Expr {
     pub operand: Option<Mf2Operand>,
     pub function: Option<Mf2Function>,
     pub attributes: Vec<Mf2Attribute>,
+    /// The expression's source text with its braces (`{ $x :number }`),
+    /// verbatim from the message (the reference `Expr#source`).
+    pub source: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -647,10 +659,14 @@ impl<'a> Parser<'a> {
     fn parse_option_value(&mut self) -> Result<Mf2OptionValue, FluentError> {
         match self.peek() {
             Some('$') => Ok(Mf2OptionValue::Variable(self.parse_variable_ref()?)),
-            Some('|') => Ok(Mf2OptionValue::Literal(self.parse_quoted_literal()?)),
-            Some(c) if is_name_char(c) => {
-                Ok(Mf2OptionValue::Literal(self.parse_unquoted_literal()?))
-            }
+            Some('|') => Ok(Mf2OptionValue::Literal {
+                value: self.parse_quoted_literal()?,
+                quoted: true,
+            }),
+            Some(c) if is_name_char(c) => Ok(Mf2OptionValue::Literal {
+                value: self.parse_unquoted_literal()?,
+                quoted: false,
+            }),
             _ => Err(self.fail("expected an option value")),
         }
     }
@@ -697,7 +713,17 @@ impl<'a> Parser<'a> {
         if self.peek() == Some('=') {
             self.pos += 1;
             self.skip_o();
-            let value = self.parse_literal_value()?;
+            let value = match self.peek() {
+                Some('|') => Mf2Literal {
+                    value: self.parse_quoted_literal()?,
+                    quoted: true,
+                },
+                Some(c) if is_name_char(c) => Mf2Literal {
+                    value: self.parse_unquoted_literal()?,
+                    quoted: false,
+                },
+                _ => return Err(self.fail("expected a literal")),
+            };
             Ok(Mf2Attribute {
                 name,
                 value: Some(value),
@@ -768,6 +794,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_expression(&mut self) -> Result<Mf2Placeholder, FluentError> {
+        let start = self.pos;
         if self.peek() != Some('{') {
             return Err(self.fail("expected {"));
         }
@@ -788,6 +815,7 @@ impl<'a> Parser<'a> {
                 operand: None,
                 function: Some(function),
                 attributes,
+                source: self.source[start..self.pos].to_string(),
             }));
         }
         let operand = self.parse_operand()?;
@@ -816,6 +844,7 @@ impl<'a> Parser<'a> {
             operand: Some(operand),
             function,
             attributes,
+            source: self.source[start..self.pos].to_string(),
         }))
     }
 
@@ -3252,7 +3281,7 @@ impl<'a> Evaluator<'a> {
         let mut result = HashMap::new();
         for option in option_list {
             match &option.value {
-                Mf2OptionValue::Literal(text) => {
+                Mf2OptionValue::Literal { value: text, .. } => {
                     result.insert(
                         option.name.clone(),
                         ROpt {
@@ -3440,7 +3469,7 @@ impl<'a> Evaluator<'a> {
         let mut id: Option<String> = None;
         for option in &markup.options {
             let ropt = match &option.value {
-                Mf2OptionValue::Literal(text) => ROpt {
+                Mf2OptionValue::Literal { value: text, .. } => ROpt {
                     value: OptValue::Text(text.clone()),
                     literal: true,
                 },

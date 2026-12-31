@@ -114,12 +114,12 @@ The crate ships a standalone `rhoella` executable (`src/bin/rhoella.rs`,
 rhoella/rhoella-rs#125) — the Ruby gem's CLI semantics without a Ruby
 host, plus a canonical formatter and a catalog stub:
 
-    cargo install rhoella          # builds the lib and the `rhoella` + `rhoella-lsp` binaries
+    cargo install rhoella          # builds the lib and the `rhoella` + `rhoella-lsp` + `rhoella-mcp` binaries
 
 Per-platform binaries (linux x86_64/aarch64 gnu+musl, macOS
 x86_64/aarch64, Windows x86_64/aarch64) are attached to every GitHub
-Release as `rhoella-<version>-<target>.tar.gz` — carrying `rhoella` and
-`rhoella-lsp` — with a `.sha256` beside it, the VS Code extension as
+Release as `rhoella-<version>-<target>.tar.gz` — carrying `rhoella`,
+`rhoella-lsp` and `rhoella-mcp` — with a `.sha256` beside it, the VS Code extension as
 `rhoella-lang-<version>.vsix`, and a combined `SHA256SUMS` (the
 `cli-binaries` workflow), so a host without a Rust toolchain can unpack
 and run:
@@ -209,6 +209,38 @@ TextMate grammars, language configurations, and a
 editor setup and known limits are in [`docs/lsp.md`](docs/lsp.md), and
 `tests/lsp.rs` drives the real binary over pipes as well as the
 server in-process, including a sweep over the FTL corpus.
+
+## Model Context Protocol server (`rhoella-mcp`)
+
+The crate also ships `rhoella-mcp` (`src/bin/rhoella-mcp.rs`, the
+`rhoella::mcp` module, rhoella/rhoella-rs#144) — a Model Context
+Protocol server for agents and MCP-capable editors, speaking
+newline-delimited JSON-RPC 2.0 over stdin/stdout with only `std` and
+`serde_json`. It serves both the stateless **2026-07-28** revision
+(`server/discover`, per-request `_meta` protocol versions,
+`resultType: "complete"`, cacheable `tools/list`) and the classic
+`initialize` handshake (2025-11-25 and earlier). `cargo install
+rhoella` installs it beside `rhoella` and `rhoella-lsp`; the release
+archives carry it too.
+
+| tool | behavior |
+|---|---|
+| `rhoella_lint` | parser diagnostics of an FTL resource (`source` or `path`) with line, column and byte span |
+| `rhoella_validate` | undefined message/term/attribute references, duplicate ids, and NUMBER-select keys against the sealed CLDR plural categories (`locale`, `cldrPath`; one or many resources) |
+| `rhoella_format` | canonical formatting through `rhoella::fmt` — returns the formatted text and whether it changed; never writes files |
+| `rhoella_extract` | catalog stub: per message its id, attributes, `$variables` and references |
+| `rhoella_segment` | UAX #29 grapheme/word/sentence boundaries and UAX #14 line-break opportunities (code point offsets + segments; optional locale override) |
+| `rhoella_collate` | UCA compare (`a`/`b`), sort (`strings`), sort key (`key`) with the runtime options (strength, case-first, case-level, numeric, ignore-punctuation) and the locale's CLDR tailoring |
+| `rhoella_transliterate` | CLDR transform rules (e.g. `Cyrillic-Latin`, `Hiragana-Latin`) |
+| `rhoella_convert_unit` | unit conversion — direct (`value`/`from`/`to`), mixed-unit chain (`to` as a list), preferred unit (`locale`, `usage`), or the quantity of a unit id (`unit`) |
+| `rhoella_cldr_verify` | verify every seal of a sealed rhoella-cldr package (`path` optional) and report its release and locales |
+| `rhoella_conformance` | server/engine version, platform, formats, supported protocol versions, tool list, CLDR package status |
+
+The protocol surface, the tool schemas, the client configuration
+(`{"mcpServers": {"rhoella": {"command": "rhoella-mcp"}}}`) and the
+known limits are in [`docs/mcp.md`](docs/mcp.md); `tests/mcp.rs` drives
+the real binary over pipes and the server in-process against a sealed
+CLDR package.
 
 ## Performance
 

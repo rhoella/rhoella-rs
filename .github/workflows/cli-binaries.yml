@@ -3,8 +3,9 @@ name: cli-binaries
 # Per-platform rhoella CLI binaries attached to a GitHub Release
 # (rhoella/rhoella-rs#125): linux x64/arm64 (gnu + musl), macOS
 # x64/arm64, Windows x64/arm64. Each target ships a tar.gz with its
-# .sha256 beside it, carrying both `rhoella` and `rhoella-lsp` (the
-# language server, rhoella/rhoella-rs#443); the `vsix` job packages
+# .sha256 beside it, carrying `rhoella`, `rhoella-lsp` (the language
+# server, rhoella/rhoella-rs#443) and `rhoella-mcp` (the MCP server,
+# rhoella/rhoella-rs#144); the `vsix` job packages
 # the VS Code extension (editors/vscode) into a universal .vsix and
 # attaches it to the same release; a final job writes the combined
 # SHA256SUMS. Runs when a Release is published (gh release create
@@ -60,9 +61,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${{ matrix.build }}" = "cross" ]; then
-            cross build --release --bin rhoella --bin rhoella-lsp --target "${{ matrix.target }}"
+            cross build --release --bin rhoella --bin rhoella-lsp --bin rhoella-mcp --target "${{ matrix.target }}"
           else
-            cargo build --release --bin rhoella --bin rhoella-lsp --target "${{ matrix.target }}"
+            cargo build --release --bin rhoella --bin rhoella-lsp --bin rhoella-mcp --target "${{ matrix.target }}"
           fi
       - name: Smoke the binaries (native arch)
         shell: bash
@@ -73,11 +74,13 @@ jobs:
           case "$target" in *-pc-windows-msvc) suffix=".exe" ;; esac
           bin="target/${target}/release/rhoella${suffix}"
           lsp="target/${target}/release/rhoella-lsp${suffix}"
+          mcp="target/${target}/release/rhoella-mcp${suffix}"
           host_arch="$(rustc -vV | sed -n 's/^host: //p' | cut -d- -f1)"
           if [ "$host_arch" = "${target%%-*}" ]; then
             "$bin" version
             printf 'a=one\n' | "$bin" fmt --stdin | grep -q '^a = one$'
             "$lsp" --version
+            "$mcp" --version
           else
             echo "::notice::foreign-arch binary ($target on $host_arch): smoke skipped"
           fi
@@ -90,10 +93,12 @@ jobs:
           name="rhoella-${version}-${target}"
           exe="rhoella"
           lsp="rhoella-lsp"
-          case "$target" in *-pc-windows-msvc) exe="rhoella.exe"; lsp="rhoella-lsp.exe" ;; esac
+          mcp="rhoella-mcp"
+          case "$target" in *-pc-windows-msvc) exe="rhoella.exe"; lsp="rhoella-lsp.exe"; mcp="rhoella-mcp.exe" ;; esac
           mkdir -p "dist/${name}"
           cp "target/${target}/release/${exe}" "dist/${name}/${exe}"
           cp "target/${target}/release/${lsp}" "dist/${name}/${lsp}"
+          cp "target/${target}/release/${mcp}" "dist/${name}/${mcp}"
           cp README.md "dist/${name}/README.md"
           tar -czf "dist/${name}.tar.gz" -C dist "${name}"
           if command -v sha256sum > /dev/null 2>&1; then

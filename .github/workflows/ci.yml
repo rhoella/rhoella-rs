@@ -87,9 +87,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           toolchain: nightly
+          components: rust-src
       - name: Install cargo-fuzz
         run: cargo install cargo-fuzz --locked
+      # Each sanitizer gets its own target directory: cargo-fuzz builds
+      # the standard library with -Zbuild-std, and swapping sanitizers
+      # inside one target directory reuses std artifacts built for the
+      # other sanitizer (rustc then refuses the ABI mismatch).
       - name: ASan smoke — every fuzz target
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target-asan
         run: |
           for target in fluent_bundle mf2 cst collation rbnf; do
             echo "::group::asan $target"
@@ -97,6 +104,8 @@ jobs:
             echo "::endgroup::"
           done
       - name: TSan smoke — the thread-shared core targets
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target-tsan
         run: |
           for target in fluent_bundle mf2 cst; do
             echo "::group::tsan $target"

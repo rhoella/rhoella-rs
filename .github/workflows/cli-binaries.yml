@@ -117,7 +117,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          gh release download "$TAG" --pattern 'rhoella-*.tar.gz' --dir dist --clobber
+          # No checkout in this job: name the repository explicitly
+          # (gh would otherwise infer it from a git remote).
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'rhoella-*.tar.gz' --dir dist --clobber
           (cd dist && sha256sum rhoella-*.tar.gz | sort -k2 > SHA256SUMS)
           cat dist/SHA256SUMS
-          gh release upload "$TAG" dist/SHA256SUMS --clobber
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" dist/SHA256SUMS --clobber

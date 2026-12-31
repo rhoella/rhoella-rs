@@ -103,6 +103,9 @@ struct Context {
     /// (language, plural table). None caches "the package has no table
     /// for this language".
     plural_rules: HashMap<(String, String), Option<std::sync::Arc<crate::plural_rules::CompiledRules>>>,
+    /// Compiled segmentation rulesets (rhoella/rhoella#442), keyed by
+    /// (break kind, resolved locale override key) — None for the root chain.
+    segmentation: HashMap<(String, Option<String>), std::sync::Arc<crate::segmentation::Ruleset>>,
 }
 
 impl Context {
@@ -113,6 +116,7 @@ impl Context {
         self.collation = None;
         self.tailored.clear();
         self.plural_rules.clear();
+        self.segmentation.clear();
     }
 }
 
@@ -1701,6 +1705,76 @@ pub fn sentence_suppressions(locale: &str) -> Result<Option<Value>, FluentError>
         .and_then(|value| value.get("SentenceBreak"))
         .and_then(|value| value.get("standard"))
         .cloned())
+}
+
+/// The compiled segmentation ruleset for a break kind and locale
+/// argument (rhoella/rhoella#442): the CLDR rule chain merged with the
+/// baked locale override section (through the subtag ladder), compiled
+/// once per Context and cached under (kind, resolved locale). Cleared
+/// with every data-source change.
+fn segmentation_ruleset(
+    kind: &str,
+    locale: Option<&str>,
+) -> Result<std::sync::Arc<crate::segmentation::Ruleset>, FluentError> {
+    let mut state = state();
+    let locale_key = {
+        let artifact = ensure_artifact(&mut state, "segmentation-rules.json")?;
+        crate::segmentation::locale_key(artifact, locale)
+    };
+    let cache_key = (kind.to_string(), locale_key.clone());
+    if let Some(cached) = state.context.segmentation.get(&cache_key) {
+        return Ok(cached.clone());
+    }
+    ensure_artifact(&mut state, "segmentation-rules.json")?;
+    ensure_artifact(&mut state, "unicode-properties.json")?;
+    let built = {
+        let rules = state
+            .data
+            .artifacts
+            .get("segmentation-rules.json")
+            .expect("loaded above");
+        let props = state
+            .data
+            .artifacts
+            .get("unicode-properties.json")
+            .expect("loaded above");
+        std::sync::Arc::new(crate::segmentation::Ruleset::new(
+            kind,
+            locale_key.as_deref(),
+            rules,
+            props,
+        )?)
+    };
+    state.context.segmentation.insert(cache_key, built.clone());
+    Ok(built)
+}
+
+/// The segmentation boundary offsets (Unicode code point indices) of text
+/// for a break kind — `grapheme`, `word`, `sentence` or `line` (with the
+/// reference's kind aliases) — evaluated from the sealed CLDR rule chains
+/// (segmentation-rules.json) over the Unicode property tables
+/// (unicode-properties.json). `locale` selects a baked locale rule
+/// override through the subtag ladder; None evaluates the root chain.
+pub fn segmentation_boundaries(
+    kind: &str,
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Vec<usize>, FluentError> {
+    let kind = crate::segmentation::canonical_kind(kind)?;
+    let ruleset = segmentation_ruleset(kind, locale)?;
+    Ok(ruleset.boundaries(text))
+}
+
+/// The substrings of text between consecutive boundary offsets for a
+/// break kind (rhoella/rhoella#442).
+pub fn segmentation_segments(
+    kind: &str,
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Vec<String>, FluentError> {
+    let kind = crate::segmentation::canonical_kind(kind)?;
+    let ruleset = segmentation_ruleset(kind, locale)?;
+    Ok(ruleset.segments(text))
 }
 
 /// The unit's grammatical gender (rhoella/rhoella#250): the per-unit

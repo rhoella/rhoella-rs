@@ -1,0 +1,2944 @@
+{
+  "cldr_release": "49.1.0",
+  "unicode_version": "18.0.0",
+  "generator": "tools/segmentation_oracle.rb",
+  "offset_unit": "code_point",
+  "cases": [
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "Hello, world!",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "é",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "ạ̈b",
+      "want": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "ộ",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "́abc",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": " ́",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "\r\n",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "a\r\nb",
+      "want": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "a\rb\nc\nd",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "\u0001x\u0002",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "\r\ń",
+      "want": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "‍",
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "a‍b",
+      "want": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "​​",
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "각",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "가각",
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "각가",
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "각ᄀ",
+      "want": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "각",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "👨‍👩‍👧‍👦",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "👩‍❤️‍👨",
+      "want": [
+        0,
+        6
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "🏳️‍🌈",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "👍🏽",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "🇺🇸",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "🇺🇸🇫🇷🇩🇪",
+      "want": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "🇺🇸🇫🇷🇩",
+      "want": [
+        0,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "1️⃣#️⃣",
+      "want": [
+        0,
+        3,
+        6
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "❤️",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "☺️",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "✌🏿",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "a👍🏽b",
+      "want": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "👩‍👩",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "नमस्ते",
+      "want": [
+        0,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "क्षत्रिय",
+      "want": [
+        0,
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "क्‍ष",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "हिन्दी",
+      "want": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "বাংলা",
+      "want": [
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "ᬓ᭄ᬱ",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "ක්",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "မြန်မာ",
+      "want": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "ไทย",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "日本語のテキスト",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "中文abc",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "한국어",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "العربية",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "עברית",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "Ελληνικά",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "Русский",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "𝕳𝖊𝖑𝖑𝖔",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "𠀀𠀁",
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "á̂̃",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "ab",
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "a",
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": "",
+      "want": [
+        0
+      ]
+    },
+    {
+      "kind": "grapheme",
+      "locale": null,
+      "text": " \r\ń",
+      "want": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "Hello, world! It's 3.14.",
+      "want": [
+        0,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        18,
+        19,
+        23,
+        24
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "can't stop",
+      "want": [
+        0,
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "O’Neill’s book",
+      "want": [
+        0,
+        9,
+        10,
+        14
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo_bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a-b",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "x@y.com",
+      "want": [
+        0,
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "The U.S.A. is big.",
+      "want": [
+        0,
+        3,
+        4,
+        9,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "3.14",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "1,000,000",
+      "want": [
+        0,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "1.2.3",
+      "want": [
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "42nd",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a1b2c3",
+      "want": [
+        0,
+        6
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo.bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo,bar",
+      "want": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo;bar",
+      "want": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo:bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a'b",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "'a'",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "\"quoted\" text",
+      "want": [
+        0,
+        1,
+        7,
+        8,
+        9,
+        13
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "don't-stop me",
+      "want": [
+        0,
+        5,
+        6,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "rock 'n' roll",
+      "want": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "l'été",
+      "want": [
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "d’accord",
+      "want": [
+        0,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "email: a.b@example.com",
+      "want": [
+        0,
+        5,
+        6,
+        7,
+        10,
+        11,
+        22
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "http://example.com/path",
+      "want": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        18,
+        19,
+        23
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "שלום עולם",
+      "want": [
+        0,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "שלום'עולם",
+      "want": [
+        0,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "שלום\"עולם\"",
+      "want": [
+        0,
+        9,
+        10
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "مرحبا بالعالم",
+      "want": [
+        0,
+        5,
+        6,
+        13
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "مرحبا، بالعالم",
+      "want": [
+        0,
+        5,
+        6,
+        7,
+        14
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "γειά σου",
+      "want": [
+        0,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "привет мир",
+      "want": [
+        0,
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "日本語のテキストです",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "これはテストです",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "カタカナとひらがな",
+      "want": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "中文English混排",
+      "want": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "中文，标点。测试",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "ภาษาไทย",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "한국어 문장",
+      "want": [
+        0,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "한국어문장",
+      "want": [
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "각",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "👨‍👩‍👧‍👦 👍🏽 🇺🇸",
+      "want": [
+        0,
+        7,
+        8,
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a👍b",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "👍🏽🇺🇸",
+      "want": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "1️⃣2️⃣",
+      "want": [
+        0,
+        6
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a‍b",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a‌b",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "👍‍👩",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "áb",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "é è",
+      "want": [
+        0,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a b",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a​b",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a­b",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": " ́x",
+      "want": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "word́s",
+      "want": [
+        0,
+        6
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "_foo_",
+      "want": [
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo\nbar",
+      "want": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo\r\nbar",
+      "want": [
+        0,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo\tbar",
+      "want": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo  bar",
+      "want": [
+        0,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "abc123def",
+      "want": [
+        0,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "123abc",
+      "want": [
+        0,
+        6
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a1",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "1a",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "Ⅷ",
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "½",
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "١٢٣",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "१२३",
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "....",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "!!",
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": " — ",
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a — b",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "",
+      "want": [
+        0
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "a",
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Hello world. How are you? Fine!",
+      "want": [
+        0,
+        13,
+        26,
+        31
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Dr. Smith went home. He slept.",
+      "want": [
+        0,
+        4,
+        21,
+        30
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "e.g. this is one.",
+      "want": [
+        0,
+        17
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Wait... What?! Yes.",
+      "want": [
+        0,
+        8,
+        15,
+        19
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "He said \"Hi.\" Then left.",
+      "want": [
+        0,
+        14,
+        24
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Line1\nLine2",
+      "want": [
+        0,
+        6,
+        11
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Line1\r\nLine2",
+      "want": [
+        0,
+        7,
+        12
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "π ≈ 3.14. Yes.",
+      "want": [
+        0,
+        10,
+        14
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "No punctuation",
+      "want": [
+        0,
+        14
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "？！",
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "日本語の文。次の文！終わり？",
+      "want": [
+        0,
+        6,
+        10,
+        14
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Αυτό είναι. Τι κάνεις; Καλά.",
+      "want": [
+        0,
+        12,
+        28
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Это предложение. И второе! Третье?",
+      "want": [
+        0,
+        17,
+        27,
+        34
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Hello (world.) Next",
+      "want": [
+        0,
+        15,
+        19
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "He said, 'Hello.' Then left.",
+      "want": [
+        0,
+        18,
+        28
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Mr. Smith arrived.",
+      "want": [
+        0,
+        4,
+        18
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "etc. and so on",
+      "want": [
+        0,
+        14
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Version 3.14 is out. Try it.",
+      "want": [
+        0,
+        21,
+        28
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "U.S.A. Today",
+      "want": [
+        0,
+        7,
+        12
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "The end.",
+      "want": [
+        0,
+        8
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "One. Two. Three.",
+      "want": [
+        0,
+        5,
+        10,
+        16
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "a.b.c.d",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "3.14",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Hello!World",
+      "want": [
+        0,
+        6,
+        11
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "What?No",
+      "want": [
+        0,
+        5,
+        7
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Hi... Bye",
+      "want": [
+        0,
+        6,
+        9
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "A. B. C. D.",
+      "want": [
+        0,
+        3,
+        6,
+        9,
+        11
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": " para next",
+      "want": [
+        0,
+        1,
+        6,
+        10
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "tab\there. space here.",
+      "want": [
+        0,
+        21
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "「文中。」次",
+      "want": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "",
+      "want": [
+        0
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "A; B",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "a. b",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "A. b",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "want": [
+        4,
+        10,
+        16,
+        20,
+        26,
+        31,
+        35,
+        40,
+        44
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a — b",
+      "want": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "foo(bar) baz",
+      "want": [
+        9,
+        12
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "Price: $12.50 (USD)",
+      "want": [
+        7,
+        14,
+        19
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "100%",
+      "want": [
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "50 km/h",
+      "want": [
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "1.2.3",
+      "want": [
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "−5°C",
+      "want": [
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "“Hello” ‘world’",
+      "want": [
+        8,
+        15
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "「引用」",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "（括弧）",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "…",
+      "want": [
+        1
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a b",
+      "want": [
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "word​break",
+      "want": [
+        5,
+        10
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "hyphen­ation",
+      "want": [
+        7,
+        12
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a\r\nb\nc\rd",
+      "want": [
+        3,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a\tb",
+      "want": [
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a  b",
+      "want": [
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "ab",
+      "want": [
+        2
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a",
+      "want": [
+        1
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "",
+      "want": []
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "日本語のテキストです。次",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "あいうえお、カタカナ",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "中文，标点。测试",
+      "want": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "한국어 줄바꿈 테스트",
+      "want": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "α β γ",
+      "want": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "привет мир",
+      "want": [
+        7,
+        10
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "שלום עולם",
+      "want": [
+        5,
+        9
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "مرحبا بالعالم",
+      "want": [
+        6,
+        13
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "abc مرحبا def",
+      "want": [
+        4,
+        10,
+        13
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "नमस्ते दुनिया",
+      "want": [
+        7,
+        13
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "क्षत्रिय",
+      "want": [
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "ภาษาไทย",
+      "want": [
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "áb",
+      "want": [
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "é̂ x",
+      "want": [
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": " ́a",
+      "want": [
+        1,
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "foo-bar",
+      "want": [
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "foo‐bar",
+      "want": [
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "foo−bar",
+      "want": [
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "0x1F",
+      "want": [
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "$100",
+      "want": [
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "100$",
+      "want": [
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "50% off",
+      "want": [
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "$ 50",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "10/20/30",
+      "want": [
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a‍b",
+      "want": [
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a​b",
+      "want": [
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "x‌y",
+      "want": [
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "😀😀",
+      "want": [
+        1,
+        2
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "👨‍👩‍👧‍👦",
+      "want": [
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "🇺🇸🇫🇷",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "👍🏽",
+      "want": [
+        2
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a👍🏽b",
+      "want": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "L'été à Paris.",
+      "want": [
+        6,
+        8,
+        14
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "«Bonjour» dit-il.",
+      "want": [
+        10,
+        14,
+        17
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "¿Qué tal? ¡Bien!",
+      "want": [
+        5,
+        10,
+        16
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "Ⅰ.Ⅱ.Ⅲ",
+      "want": [
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "ab\u000bcd",
+      "want": [
+        3,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "ab\fcd",
+      "want": [
+        3,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "abcd",
+      "want": [
+        3,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "この文章は長いですから、改行の機会がいくつかあります。",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "https://example.com/a/b?c=d",
+      "want": [
+        8,
+        20,
+        22,
+        24,
+        27
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "(a) [b] {c}",
+      "want": [
+        4,
+        8,
+        11
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a/b\\c",
+      "want": [
+        2,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "1⁠ 000",
+      "want": [
+        3,
+        6
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "10 %",
+      "want": [
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "5 km",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "a⁠b",
+      "want": [
+        3
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja",
+      "text": "これはテストです",
+      "want": [
+        0,
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja",
+      "text": "日本語の文章です",
+      "want": [
+        0,
+        3,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja",
+      "text": "カタカナとひらがな",
+      "want": [
+        0,
+        4,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja",
+      "text": "漢字とひらがな混在",
+      "want": [
+        0,
+        2,
+        7,
+        9
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja",
+      "text": "ひらがなひらがな",
+      "want": [
+        0,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja",
+      "text": "々と〇と〻",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "ja-JP",
+      "text": "これはテストです",
+      "want": [
+        0,
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "これはテストです",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja",
+      "text": "あいうえお",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja",
+      "text": "日本語のテキスト、カタカナ。",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja",
+      "text": "「引用」",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja",
+      "text": "小書き文字ゃゅょ",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja",
+      "text": "ー",
+      "want": [
+        1
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja",
+      "text": "あーい",
+      "want": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "ja-JP",
+      "text": "日本語のテキスト、カタカナ。",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "あいうえお",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh",
+      "text": "中文，标点。测试",
+      "want": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh",
+      "text": "「引用」",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh",
+      "text": "（括弧）",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh-Hant",
+      "text": "「引用」",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh-Hant-TW",
+      "text": "中文，标点。测试",
+      "want": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh-Hant-HK",
+      "text": "「引用」",
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "zh-Hans",
+      "text": "中文，标点。测试",
+      "want": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": null,
+      "text": "中文，标点。测试",
+      "want": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": "el",
+      "text": "Το κείμενο; Ναί.",
+      "want": [
+        0,
+        12,
+        16
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": "el",
+      "text": "Τι κάνεις; Καλά.",
+      "want": [
+        0,
+        11,
+        16
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": "el",
+      "text": "Αυτό είναι; Ναι.",
+      "want": [
+        0,
+        12,
+        16
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": "el",
+      "text": "Ένα δυο. Τρία τέσσερα;",
+      "want": [
+        0,
+        9,
+        22
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": "el-GR",
+      "text": "Τι κάνεις; Καλά.",
+      "want": [
+        0,
+        11,
+        16
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": null,
+      "text": "Το κείμενο; Ναί.",
+      "want": [
+        0,
+        16
+      ]
+    },
+    {
+      "kind": "sentence",
+      "locale": "fr",
+      "text": "Το κείμενο; Ναί.",
+      "want": [
+        0,
+        16
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US-POSIX",
+      "text": "3.14",
+      "want": [
+        0,
+        4
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US-POSIX",
+      "text": "1,000",
+      "want": [
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US-POSIX",
+      "text": "foo.bar",
+      "want": [
+        0,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US-POSIX",
+      "text": "3.14.15",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US-POSIX",
+      "text": "U.S.A.",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US-POSIX",
+      "text": "a.b c.d",
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": null,
+      "text": "foo.bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en-US",
+      "text": "foo.bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "en",
+      "text": "foo.bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "word",
+      "locale": "xx",
+      "text": "foo.bar",
+      "want": [
+        0,
+        7
+      ]
+    },
+    {
+      "kind": "line",
+      "locale": "xx",
+      "text": "あいうえお",
+      "want": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "grapheme_segments",
+      "locale": null,
+      "text": "héllo",
+      "want": [
+        "h",
+        "é",
+        "l",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "kind": "grapheme_segments",
+      "locale": null,
+      "text": "👨‍👩‍👧‍👦a",
+      "want": [
+        "👨‍👩‍👧‍👦",
+        "a"
+      ]
+    },
+    {
+      "kind": "word_segments",
+      "locale": null,
+      "text": "Hello, world! It's 3.14.",
+      "want": [
+        "Hello",
+        ",",
+        " ",
+        "world",
+        "!",
+        " ",
+        "It's",
+        " ",
+        "3.14",
+        "."
+      ]
+    },
+    {
+      "kind": "sentence_segments",
+      "locale": null,
+      "text": "Hello world. How are you? Fine!",
+      "want": [
+        "Hello world. ",
+        "How are you? ",
+        "Fine!"
+      ]
+    },
+    {
+      "kind": "line_segments",
+      "locale": null,
+      "text": "ab cd",
+      "want": [
+        "ab ",
+        "cd"
+      ]
+    },
+    {
+      "kind": "line_segments",
+      "locale": "ja",
+      "text": "あいうえお",
+      "want": [
+        "あ",
+        "い",
+        "う",
+        "え",
+        "お"
+      ]
+    },
+    {
+      "kind": "line_segments",
+      "locale": null,
+      "text": "ab",
+      "want": [
+        "ab"
+      ]
+    },
+    {
+      "kind": "word_segments",
+      "locale": "ja",
+      "text": "これはテストです",
+      "want": [
+        "これは",
+        "テスト",
+        "です"
+      ]
+    }
+  ]
+}

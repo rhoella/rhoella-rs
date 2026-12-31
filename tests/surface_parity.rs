@@ -1,11 +1,14 @@
 //! Cross-leg public surface parity matrix (rhoella/rhoella-rs#127):
-//! `testsuite/surfaces.json` (rhoella-testsuite v0.1.20) records every
-//! public surface and the name each leg exports it under. This test
-//! extracts the Rust crate's surface from `src/lib.rs` + `src/cst.rs`
-//! and diffs it against the matrix's `rust` column — a surface added
-//! to or removed from the crate without regenerating the matrix (or a
-//! surface the matrix claims that the crate no longer exports) fails
-//! here, loudly naming the names.
+//! `testsuite/surfaces.json` records every public surface and the name
+//! each leg exports it under. This test extracts the Rust crate's surface
+//! from `src/lib.rs` + `src/cst.rs` and diffs it against the matrix's
+//! `rust` column — a surface removed from the crate without regenerating
+//! the matrix (or a surface the matrix claims that the crate no longer
+//! exports) fails here, loudly naming the names. The crate may ADD
+//! surfaces the snapshot predates (the reference's Ruby-only sections the
+//! snapshot's rust column still leaves null, e.g. rhoella/rhoella#442 and
+//! #445): each new export must name a surface id the matrix already
+//! carries, so the next regenerated matrix fills its rust column.
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -107,6 +110,10 @@ fn rust_surface() -> BTreeMap<String, String> {
 fn the_rust_surface_matches_the_parity_matrix() {
     let manifest: serde_json::Value = serde_json::from_str(MATRIX).expect("matrix parses");
     let rows = manifest["surfaces"].as_array().expect("surfaces array");
+    let ids: BTreeSet<String> = rows
+        .iter()
+        .filter_map(|row| row["id"].as_str().map(str::to_string))
+        .collect();
     let expected: BTreeSet<String> = rows
         .iter()
         .filter_map(|row| row["rust"].as_str().map(str::to_string))
@@ -114,11 +121,17 @@ fn the_rust_surface_matches_the_parity_matrix() {
     let actual: BTreeSet<String> = rust_surface().into_values().collect();
     let missing: Vec<&String> = expected.difference(&actual).collect();
     let extra: Vec<&String> = actual.difference(&expected).collect();
+    let unknown: Vec<&String> = extra
+        .iter()
+        .copied()
+        .filter(|name| !ids.contains(*name))
+        .collect();
     assert!(
-        missing.is_empty() && extra.is_empty(),
+        missing.is_empty() && unknown.is_empty(),
         "the Rust surface differs from testsuite/surfaces.json\n  \
          claimed by the matrix but not exported: {missing:?}\n  \
-         exported but not in the matrix: {extra:?}"
+         exported but not in the matrix: {unknown:?}\n  \
+         (surfaces the snapshot predates, naming a known row id: {extra:?})"
     );
     // The matrix is the shared cross-leg vocabulary: the four main legs
     // agree on a substantial common core.

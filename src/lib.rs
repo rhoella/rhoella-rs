@@ -4339,6 +4339,7 @@ mod fluent_functions;
 mod nfd;
 mod plural_rules;
 mod rbnf;
+mod segmentation;
 mod sha256;
 
 pub mod cst;
@@ -4906,6 +4907,60 @@ pub fn segmentations(locale: &str) -> Result<Option<serde_json::Value>, FluentEr
 /// The SentenceBreak suppression list for a locale (rhoella/rhoella#249).
 pub fn sentence_suppressions(locale: &str) -> Result<Option<serde_json::Value>, FluentError> {
     cldr::sentence_suppressions(locale)
+}
+
+/// The UAX #29 extended grapheme-cluster boundaries of text
+/// (rhoella/rhoella#442), as Unicode code point offsets into the text (an
+/// astral character counts as one), always including 0 and the text
+/// length — `[0]` for the empty text. `locale` selects a baked CLDR
+/// locale rule override through the subtag ladder (the ja word and line
+/// rules, the zh / zh-Hant line rules, …); None evaluates the root
+/// ruleset, as does a locale with no override.
+pub fn grapheme_boundaries(
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Vec<usize>, FluentError> {
+    cldr::segmentation_boundaries("grapheme", text, locale)
+}
+
+/// The UAX #29 word boundaries of text (rhoella/rhoella#442), as Unicode
+/// code point offsets.
+pub fn word_boundaries(text: &str, locale: Option<&str>) -> Result<Vec<usize>, FluentError> {
+    cldr::segmentation_boundaries("word", text, locale)
+}
+
+/// The UAX #29 sentence boundaries of text (rhoella/rhoella#442), as
+/// Unicode code point offsets. The CLDR abbreviation suppressions
+/// (sentence_suppressions) are a separate vocabulary the caller applies.
+pub fn sentence_boundaries(
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Vec<usize>, FluentError> {
+    cldr::segmentation_boundaries("sentence", text, locale)
+}
+
+/// The UAX #14 line-break opportunities of text (rhoella/rhoella#442), as
+/// Unicode code point offsets (no 0 — LB2 never breaks at the start of
+/// text — and always ending with the text length; `[]` for the empty
+/// text). Mandatory breaks (after BK, CR, LF and NL) are included among
+/// the opportunities.
+pub fn line_break_opportunities(
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Vec<usize>, FluentError> {
+    cldr::segmentation_boundaries("line", text, locale)
+}
+
+/// The segments of text cut at its boundaries (rhoella/rhoella#442): the
+/// substrings between consecutive offsets of the kind's boundary list.
+/// `kind` is `grapheme`, `word`, `sentence` or `line` (with the
+/// reference's aliases); an unknown kind is a loud CldrError.
+pub fn segment(
+    text: &str,
+    kind: &str,
+    locale: Option<&str>,
+) -> Result<Vec<String>, FluentError> {
+    cldr::segmentation_segments(kind, text, locale)
 }
 
 /// The unit's grammatical gender (rhoella/rhoella#250).

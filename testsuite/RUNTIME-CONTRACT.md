@@ -177,7 +177,7 @@ it. Enumerated public surface:
 | `Bundle#has_message?(id)` | returns Boolean | public messages only — terms, unknown ids, junk and the degenerate no-value shapes are never present; an entry counts when it carries a parsed value or at least one attribute with a parsed value (a message whose broken attribute was dropped still counts) |
 | `Bundle#errors` | returns Array<Error> | the construction-error list (fluent-rs's bundle errors): `Error(type:, desc:)` records with `type` `"Parser"` (junk lines/entries, broken values, broken attributes — the attribute is dropped, the message keeps its recoverable parts — and the degenerate no-value/no-attribute-value shapes) or `"Overriding"` (duplicate message ids and function registrations). Format-time reference failures are NOT recorded here — the engine falls back to the placeable source form |
 | `Bundle#functions`, `#locales`, `#use_isolating` | attr_readers | the registry starts as `Functions::DEFAULT` (`{"NUMBER" => …}`); locales drive the CLDR plural lookup; isolation defaults OFF (0.1.4: this engine feeds normative publication — see Bundle) |
-| `Rhoella::Functions` | module | `NUMBER` (grouping, half-up rounding, min/max fraction and integer digits — decimal-string math), `SPELLOUT`/`ORDINAL`/`LIST` (the sealed-package CLDR surfaces: RBNF spellout/ordinal, list conjunction) and `DEFAULT` (the default registry hash, all four) |
+| `Rhoella::Functions` | module | `NUMBER` (exact decimal math with the Intl.NumberFormat option subset: grouping, fraction/significant digits, signDisplay, style percent/currency/unit, notation scientific/engineering/compact, numberingSystem), `DATETIME` (Fluent DATETIME over the sealed date patterns/skeletons, UTC ISO-8601 input), `SPELLOUT`/`ORDINAL`/`LIST` (the sealed-package CLDR surfaces: RBNF spellout/ordinal, list conjunction) and `DEFAULT` (the default registry hash, all five) |
 | `Rhoella::PluralRules` | module | package-fed compact CLDR rule strings (the sealed data package, cardinal + ordinal tables), no ICU; `category(number, locale, type = :cardinal)` → "zero"/"one"/"two"/"few"/"many"/"other"; `RULES` is the locale-keyed OVERRIDE table (empty by default; an entry wins over the package) |
 | `Rhoella::Cldr` | module | the sealed-package loader: `release`, `locales`, `plural_rules(locale, type:)`, `calendar_symbols(locale)`, `list(items, locale:, conj:, style:)`, `spellout(number, locale:, ruleset:)`, `ordinal(number, locale:, ruleset:)`, `rbnf(locale)`, `verify!` — lazy, checksum-verified against `manifest.json` (the seal), deep-frozen artifacts |
 | `Rhoella::Rbnf` | module | the CLDR RBNF evaluator (spellout subset): `Rule`/`RuleSet`/`Group`; rule syntax documented in `rhoella/rbnf.rb` (base values incl. `base/radix`, `<<`/`>>` + the four ruleset-reference shapes, decimal formats, `[optional]` and the TR35 `[left\|right]` alternative, `$(cardinal,…)$$` agreement; integers; multi-variant bodies cut at `;` render the citation variant); anything beyond it raises `Rhoella::Rbnf::UnsupportedRuleError` |
@@ -205,6 +205,66 @@ stored pattern, attributes excluded); junk-entry metadata
 messages plus each dropped entry's id and raw source, making the
 reference's silent drop introspectable); and the call-arguments
 `named`/`positional` introspection.
+
+## Unicode text segmentation (rhoella/rhoella#442)
+
+The segmentation surfaces evaluate the sealed CLDR 49.1 rule chains
+(`segmentation-rules.json`) over the sealed UCD 18.0.0 property tables
+(`unicode-properties.json`; `docs/segmentation.md` is the full
+contract). Every leg exports the same five surfaces and replays the
+281-case oracle (`tools/segmentation_oracle.rb`) byte-identically:
+
+| Surface | Reference shape | Notes |
+|---|---|---|
+| `grapheme_boundaries(text, locale: nil)` | Array of code point offsets | UAX #29 extended grapheme clusters; the list always starts with 0 and ends with the text length; `[0]` for the empty text |
+| `word_boundaries(text, locale: nil)` | Array of code point offsets | UAX #29 default word boundaries; includes the non-word segments (whitespace, punctuation); no word-likeness classification |
+| `sentence_boundaries(text, locale: nil)` | Array of code point offsets | UAX #29 default sentence boundaries; the CLDR abbreviation suppressions (`sentence_suppressions`) are a separate vocabulary the caller applies |
+| `line_break_opportunities(text, locale: nil)` | Array of code point offsets | UAX #14 break opportunities: no 0 (LB2 never breaks at the start), ends with the text length (LB3); mandatory breaks included; `[]` for the empty text |
+| `segment(text, kind, locale: nil)` | Array of String | the substrings between consecutive boundary offsets; kind `:grapheme` / `:word` / `:sentence` / `:line` (strings and the aliases `graphemes`, `words`, `sentences`, `lines`, `grapheme_cluster(s)` accepted); unknown kind → `ArgumentError` |
+
+Offsets are **Unicode code point (scalar value) indices** — the Ruby and
+Python character index, so an astral character counts as one. `locale:`
+selects a baked CLDR override section (el, en-US-POSIX, ja, zh,
+zh-Hant) through the subtag ladder; `nil` or a locale with no override
+evaluates the root chain. The rules run in numeric id order (decimal
+numbers: 8 < 8.1 < 15.3 < 15.11); the ignore rule `(?<X>[^SEP]) (IGN)*
+→ ${X}` collapses attached ignore characters into their base character
+for the later rules (UAX #29 §6.2 / UAX #14 LB9); the remap rule `(
+$CM | $ZWJ ) → A` classifies unattached ignore characters as AL
+(LB10); variable references resolve to the locale's final definition
+(textual inheritance; a self-reference resolves to the previous
+definition; an undefined variable is the empty set — CLDR 49.1's ja
+word rules reference an undefined `$FE`).
+
+The two documented differences against the UCD 18.0.0 default break
+tests (the engine follows the baked CLDR rules; see
+`docs/segmentation.md`): the UCD 18.0 GB9c revision vs CLDR 49.1 rule
+9.3; and UAX #14's LB12a test-rule text without BA vs CLDR's `[^SP BA
+HY HH] × GL`. (The Line_Break `@missing` default gap — U+1FFFD — was
+fixed by rhoella-cldr 0.2.52.) The ICU differential
+(`tools/segmentation_gate.rb`) differs only where ICU's dictionary break
+engines segment CJK/Thai/Lao/Khmer/Myanmar words.
+
+## CLDR transforms and unit conversion (rhoella/rhoella#445)
+
+The transliteration and unit-conversion surfaces evaluate the sealed
+CLDR 49 data (`transforms.json` + `unicode-properties.json`,
+`unit-conversion.json` + the existing `unit-preferences.json`). Every
+leg exports the same surfaces and replays the oracles byte-identically:
+the transforms oracle (`tools/transforms_oracle.rb`: 119 cases, 19
+lookups, the 265-id supported list, 4 error cases) and the unit
+conversion oracle (`tools/unit_conversion_oracle.rb`: 600 cases, 11
+error cases).
+
+| Surface | Reference shape | Notes |
+|---|---|---|
+| `transforms` | Array of Records | the 380 baked transforms sorted by id: id, aliases, backward_aliases, source, target, direction, visibility, variant, draft, supported |
+| `transform_lookup(id)` | Record or nil | `{ "transform", "direction", "supported" }` through the alias index (CLDR ids, BCP 47 aliases, backward aliases, script short names, case-insensitive, the predefined operations); nil for an unknown id |
+| `transliterate(text, id)` | String | the rule engine; `Transforms::UnknownTransformError` for an unknown id, `Transforms::UnsupportedTransformError` for an unsupported transform (the `supported` flag names the compiled scope; `Title` is not implemented) |
+| `convert_unit(value, from:, to:)` | String | a plain decimal: exact rational arithmetic rounded half-up to 15 significant digits (12 for the Beaufort scale); `UnitConversion::UnknownUnitError` / `IncompatibleUnitsError`, `ArgumentError` for a mixed id or a non-numeric value |
+| `convert_unit_to_parts(value, from:, to:)` | Array of `{ "unit", "value" }` | mixed-unit chain (a mixed unit id or an Array of ids); each part but the last is the truncated count, the sign applies to each part |
+| `convert_unit_to_preferred(value, from:, locale:, usage:)` | `{ "unit", "parts" }` | the TR35 unit-preference selection (usage alias, usage truncation, `geq` thresholds compared in base units against the absolute value, a mixed candidate decomposed); the base unit when the locale or quantity has no preference list |
+| `unit_quantity(unit)` | String or nil | the unit's CLDR quantity (category) |
 
 ## How a runtime consumes the suite
 

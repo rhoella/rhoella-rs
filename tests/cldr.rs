@@ -47,6 +47,14 @@ fn absent_state() {
     assert_eq!(error.kind(), "CldrError");
     let error = rhoella::plural_category("1", "en-US", "cardinal").unwrap_err();
     assert_eq!(error.kind(), "CldrError");
+    // The segmentation surfaces need the sealed rule chains + property
+    // tables too (rhoella/rhoella#442): absent data is the same loud
+    // CldrError, never a silent ASCII fallback.
+    let error = rhoella::grapheme_boundaries("a", None).unwrap_err();
+    assert_eq!(error.kind(), "CldrError");
+    assert!(error.to_string().contains("rhoella-cldr"), "{error}");
+    let error = rhoella::segment("a", "word", None).unwrap_err();
+    assert_eq!(error.kind(), "CldrError");
 
     // The core Fluent functions are unaffected.
     let mut bundle = Bundle::new();

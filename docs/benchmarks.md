@@ -11,7 +11,7 @@ they are never hand-typed.
 | harness | engines | what it answers | how it runs |
 |---|---|---|---|
 | `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
-| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0 | the four-way board: the same rows across the Rust and JS ecosystems, plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) — the four ICU4X rows are gated (`--check-primitives`, see "The primitive gate") | `ruby tools/fourway.rb --check-primitives` in the `fourway` job of `.github/workflows/bench.yml` |
+| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0, FormatJS Rust (`formatjs_icu_messageformat` 0.4.0, `formatjs_intl` 2.3.0), `messageformat` 4.1.0 (MF2) | the four-way board: the same rows across the Rust and JS ecosystems, the newer rivals (rhoella-rs#146), plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) — the four ICU4X rows are gated (`--check-primitives`, see "The primitive gate") | `ruby tools/fourway.rb --check-primitives` in the `fourway` job of `.github/workflows/bench.yml` |
 | `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process**; a borderline row is re-measured with more batches before it can fail (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
 | `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
 | `examples/prims.rs` | rhoella only | a local probe of the four primitive-gate calls (min-of-rounds thread CPU time per call) | `cargo run --release --example prims` |
@@ -86,6 +86,24 @@ comparison honestly:
   other {{count} items}}` for the plural select, and the cold start =
   construct the formatter + format one message). Terms have no MF1
   equivalent, so those rows show `—`.
+- **FormatJS's Rust formatters** (rhoella-rs#146, the Rust ports of
+  intl-messageformat) run the same ICU MF1 equivalents:
+  `formatjs_icu_messageformat` 0.4.0 (message-level:
+  `IcuMessageFormat::try_new` + `format_to_string`) joins the variables,
+  plural select, cold start and parse → bundle rows;
+  `formatjs_intl` 2.3.0 (catalog/bundle-level: `MessageCatalog::insert` +
+  `Intl::try_new` + `format_message_to_string_ref`, compiled messages
+  cached in the `IntlCache`) joins the same rows plus the 8- and
+  200-message parse → bundle rows (its bundle build formats every
+  message once to compile them). Terms and message references have no
+  MF1 equivalent, so those rows show `—` for both.
+- **`messageformat` 4.1.0** (the Unicode MessageFormat 2 polyfill,
+  LDML 48.2 / TC39 `Intl.MessageFormat`-shaped) implements MF2, not
+  Fluent or MF1: it runs the rows in MF2 syntax (`Hello, {$who}!`, the
+  `.input`/`.match` plural with `:number`, the 8- and 200-message MF2
+  equivalents) with `bidiIsolation: 'none'` (the convention the other
+  engines measure under) and the draft function registry for `:number`.
+  Term rows show `—`.
 
 ## Measurement method
 
@@ -210,12 +228,12 @@ the workflow:
    `rhoella.github.io/src/lib/benchmarks.ts`.
 4. **Four-way board** (`fourway` job): runs `ruby tools/fourway.rb
    --check-primitives` (Rust runner via `cargo`, Node runner via `node`;
-   `npm ci --prefix benches/fourway/js` installs `@fluent/bundle` and
-   `intl-messageformat`), fails on an identical-output mismatch, gates
-   the four ICU4X primitive rows against their ratio bars (above), and
-   uploads `fourway-board.json` / `fourway-board.md` and writes the board
-   to the job summary. The Fluent rows' timings are recorded, never
-   gated on noise.
+   `npm ci --prefix benches/fourway/js` installs `@fluent/bundle`,
+   `intl-messageformat` and `messageformat`), fails on an
+   identical-output mismatch, gates the four ICU4X primitive rows
+   against their ratio bars (above), and uploads `fourway-board.json` /
+   `fourway-board.md` and writes the board to the job summary. The
+   Fluent and MF1/MF2 rows' timings are recorded, never gated on noise.
 
 The test job additionally runs `tests/alloc_profile.rs`, whose
 assertions keep rhoella ≤ fluent-rs on allocation counts.

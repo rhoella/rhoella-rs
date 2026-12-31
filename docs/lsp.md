@@ -206,6 +206,38 @@ and language configurations (bracket pairs, auto-closing, `#` comments in FTL, f
 **Rhoella: Restart Language Server** restarts the client (also done automatically when the
 settings change).
 
+#### Publishing the extension (owner runbook)
+
+The extension manifest carries everything the Marketplaces require (`publisher: rhoella`,
+`license: BSD-2-Clause` with `editors/vscode/LICENSE`, `icon.png`, `repository` pointing at
+`editors/vscode`, `homepage`, `bugs`); `package-vsix.sh` runs `@vscode/vsce package` without
+`--allow-missing-repository`. Each GitHub Release also attaches `rhoella-lang-<version>.vsix`
+built by CI, which is the artifact to publish.
+
+Visual Studio Marketplace (owner, one-time setup):
+
+1. Create the publisher `rhoella` at <https://marketplace.visualstudio.com/manage> (the
+   publisher id must equal `publisher` in `editors/vscode/package.json`).
+2. Create an Azure DevOps personal access token with **Marketplace → Manage** scope.
+3. Publish:
+
+   ```sh
+   npx @vscode/vsce@4.1.1 publish --packagePath dist/rhoella-lang-<version>.vsix --pat "$VSCE_PAT"
+   ```
+
+Open VSX (owner, one-time setup):
+
+1. Sign in at <https://open-vsx.org> and create the namespace (`npx ovsx create-namespace rhoella`).
+2. Create an access token and publish:
+
+   ```sh
+   npx ovsx publish dist/rhoella-lang-<version>.vsix -p "$OVSX_TOKEN"
+   ```
+
+Both commands take the VSIX CI builds for a release (`gh release download v<version>
+--pattern 'rhoella-lang-*.vsix'`); bump the version by tagging a release — the VSIX is stamped
+with the release version by `package-vsix.sh`.
+
 ### Neovim
 
 ```lua

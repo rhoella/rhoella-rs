@@ -54,3 +54,22 @@ Commands: **Rhoella: Restart Language Server**.
 MF2 documents get diagnostics from the rhoella MF2 parser (syntax and data-model errors) and
 syntax highlighting; FTL documents get the full feature set. See `docs/lsp.md` in the
 rhoella-rs repository for the complete protocol surface.
+
+## Publishing (maintainers)
+
+The extension ships two ways: as `rhoella-lang-<version>.vsix` attached to each
+[rhoella-rs release](https://github.com/rhoella/rhoella-rs/releases) (built in CI by
+`package-vsix.sh`), and — once the owner has created the publisher and tokens — on the Visual
+Studio Marketplace and Open VSX. The manifest carries the fields both registries require
+(`publisher: rhoella`, `license` + `LICENSE`, `icon.png`, `repository`, `homepage`, `bugs`).
+
+```sh
+# Visual Studio Marketplace (publisher `rhoella` at marketplace.visualstudio.com/manage,
+# Azure DevOps PAT with Marketplace → Manage scope)
+npx @vscode/vsce@4.1.1 publish --packagePath dist/rhoella-lang-<version>.vsix --pat "$VSCE_PAT"
+
+# Open VSX (namespace `rhoella`: npx ovsx create-namespace rhoella)
+npx ovsx publish dist/rhoella-lang-<version>.vsix -p "$OVSX_TOKEN"
+```
+
+See `docs/lsp.md` ("Publishing the extension") for the full runbook.

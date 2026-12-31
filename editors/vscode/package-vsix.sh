@@ -37,5 +37,5 @@ node -e '
 
 mkdir -p dist
 out="dist/rhoella-lang-${version}.vsix"
-npx --yes @vscode/vsce@4.1.1 package --allow-missing-repository --out "$out"
+npx --yes @vscode/vsce@4.1.1 package --out "$out"
 ls -la "$out"

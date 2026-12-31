@@ -1,0 +1,53 @@
+# Supply-chain gate (rhoella/rhoella-rs#127): `cargo deny check` runs in
+# CI over the library + dev-dependency graph and in the release workflow.
+# See README "Assurance gates" for the failure modes.
+
+[graph]
+# Check against every target the crate builds for (the wasm leg has no
+# memmap2; the native legs do).
+all-features = true
+
+[output]
+feature-depth = 1
+
+[advisories]
+# Deny vulnerabilities; unmaintained and yanked dependencies are reported.
+version = 2
+ignore = [
+  # unsafe-libyaml is reached only through the dev-dependency serde_yaml,
+  # which tests/behavior.rs uses to parse the upstream fluent-rs YAML
+  # fixtures. It is not linked into the published crate or any binary.
+  { id = "RUSTSEC-2024-0449", reason = "dev-dependency only (serde_yaml parsing the upstream behavior fixtures); not in the published crate" },
+]
+
+[licenses]
+version = 2
+# rhoella ships under BSD-2-Clause: every dependency must be a permissive
+# license compatible with redistribution under it.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.9
+exceptions = []
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+allow = []
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

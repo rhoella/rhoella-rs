@@ -1,0 +1,15 @@
+# Mutation-testing gate (rhoella/rhoella-rs#127): the pinned module set.
+#
+# `cargo mutants` (run in CI) mutates src/nfd.rs — the Unicode NFD
+# decomposition table reader, the Hangul decomposition algorithm and the
+# canonical-ordering pass shared by collation and MF2 key comparison —
+# and runs the module's unit tests over each mutant. The gate
+# (tools/mutation_gate.py) fails on any missed mutant (a test that
+# stops catching a known mutation) or failed build; timeouts count as
+# caught (the mutated code hangs the tests).
+examine_globs = ["src/nfd.rs"]
+additional_cargo_test_args = ["--lib", "--", "nfd::tests"]
+# The scratch copies resolve from the warmed registry cache (the CI job
+# runs `cargo fetch` first): no index refresh, no package-cache lock
+# contention between the parallel jobs.
+additional_cargo_args = ["--offline"]

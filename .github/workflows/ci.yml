@@ -6,7 +6,7 @@ name: CI
 # loudly on drift; the parity + conformance suites then run against the
 # vendored copy.
 env:
-  TESTSUITE_REF: "v0.1.19"
+  TESTSUITE_REF: "v0.1.20"
 
 on:
   push:
@@ -51,3 +51,88 @@ jobs:
             cargo fuzz run "$target" -- -max_total_time=30 -rss_limit_mb=4096
             echo "::endgroup::"
           done
+
+  # Miri: the pure core subset under the interpreter (rhoella/rhoella-rs#127).
+  # Miri does not execute mmap, so the baked-artifact readers and the
+  # CLDR fixture loads stay outside the subset; the subset pins the NFD
+  # tables and canonical ordering, the plural-rule decimal parsing and
+  # the in-memory sealed-package seam.
+  miri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: nightly
+          components: miri, rust-src
+      - name: Miri — NFD tables and ordering
+        env:
+          MIRIFLAGS: -Zmiri-disable-isolation
+        run: cargo miri test --lib -- nfd::tests
+      - name: Miri — plural-rule decimal parsing
+        env:
+          MIRIFLAGS: -Zmiri-disable-isolation
+        run: cargo miri test --lib -- plural_rules::tests::decimal_from_parts_equals_parse
+      - name: Miri — the in-memory sealed-package seam
+        env:
+          MIRIFLAGS: -Zmiri-disable-isolation
+        run: cargo miri test --lib -- cldr::global_state_tests::in_memory_package_supplies_the_manifest_and_artifacts
+
+  # AddressSanitizer and ThreadSanitizer smoke runs of the fuzz targets
+  # over their seed corpora (rhoella/rhoella-rs#127).
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: nightly
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      - name: ASan smoke — every fuzz target
+        run: |
+          for target in fluent_bundle mf2 cst collation rbnf; do
+            echo "::group::asan $target"
+            cargo fuzz run --sanitizer address "$target" -- -max_total_time=20 -rss_limit_mb=4096
+            echo "::endgroup::"
+          done
+      - name: TSan smoke — the thread-shared core targets
+        run: |
+          for target in fluent_bundle mf2 cst; do
+            echo "::group::tsan $target"
+            cargo fuzz run --sanitizer thread "$target" -- -max_total_time=15 -rss_limit_mb=4096
+            echo "::endgroup::"
+          done
+
+  # Mutation testing on the pinned module set (.cargo/mutants.toml:
+  # src/nfd.rs) — a surviving mutant fails the job: a test that stops
+  # catching a mutant is a regression (rhoella/rhoella-rs#127).
+  mutants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - name: Install cargo-mutants
+        run: cargo install cargo-mutants --locked
+      - name: Mutation gate — src/nfd.rs
+        run: |
+          set +e
+          cargo fetch
+          cargo mutants -j 4
+          set -e
+          # A timeout is a detected mutant (the mutation hangs the tests);
+          # the gate fails on missed mutants or failed builds.
+          python3 tools/mutation_gate.py mutants.out/outcomes.json
+
+  # Supply-chain gate (rhoella/rhoella-rs#127): advisories, the license
+  # allowlist (deny.toml), bans and sources over the library + dev
+  # dependency graph.
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - name: Install cargo-deny
+        run: cargo install cargo-deny --locked
+      - name: cargo deny check
+        run: cargo deny check

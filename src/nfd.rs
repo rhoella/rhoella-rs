@@ -116,6 +116,11 @@ mod tests {
         assert_eq!(key("\u{AC00}"), key("\u{1100}\u{1161}"));
         assert_eq!(key("\u{AC01}"), key("\u{1100}\u{1161}\u{11A8}"));
         assert_ne!(key("\u{AC00}"), key("\u{AC01}"));
+        // The full range: U+AC1C (L index 0, V index 1), U+BC14 바
+        // (L index 7), U+D7A3 힣 (L 18, V 20, T 27).
+        assert_eq!(key("\u{AC1C}"), key("\u{1100}\u{1162}"));
+        assert_eq!(key("\u{BC14}"), key("\u{1107}\u{1161}"));
+        assert_eq!(key("\u{D7A3}"), key("\u{1112}\u{1175}\u{11C2}"));
     }
 
     #[test]
@@ -151,5 +156,20 @@ mod tests {
         let mut cps = vec![0x301, 0x300];
         canonical_order(&mut cps);
         assert_eq!(cps, vec![0x301, 0x300]);
+    }
+
+    #[test]
+    fn canonical_order_sorts_leading_marks_and_blocks_on_starters() {
+        // A run with no starter (a leading non-starter swaps down to
+        // index 0), and a three-mark descending run (two swaps down).
+        let mut cps = vec![0x301, 0x323];
+        canonical_order(&mut cps);
+        assert_eq!(cps, vec![0x323, 0x301]);
+        let mut cps = vec![0x301, 0x323, 0x327];
+        canonical_order(&mut cps);
+        assert_eq!(cps, vec![0x327, 0x323, 0x301]);
+        // A starter (ccc 0) is never reordered past a following mark.
+        assert_eq!(key("a\u{301}b"), "a\u{301}b");
+        assert_eq!(key("\u{301}a"), "\u{301}a");
     }
 }

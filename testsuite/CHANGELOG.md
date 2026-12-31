@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.20](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.20) — 2026-12-31
+
+`surfaces.json` — the cross-leg public surface parity matrix (rhoella/rhoella-rs#127): one row per public surface (canonical snake_case id plus the exported name in each of ruby, rust, ts, python, wasm, or null), generated from the four legs' sources by `rhoella/tools/surface_manifest.rb`. Each leg's CI diffs its extracted surface against its column; a surface present in three or more of the four main legs is required in all four (the two punctuation canonical-JSON/digest exceptions are recorded in the generator).
+
 ## [v0.1.19](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.19) — 2026-12-30
 
 The behavior layer records its upstream pin and skip rulings in `upstream/behavior/manifest.json` (rhoella/rhoella#444): the fluent-rs commit `0f87afbbc3fe7d20c61a3fc75cb5d0e123aefdda` (checked against upstream HEAD on 2026-12-30 — still current, the 17 fixture files are unchanged), each fixture's sha256, the gated assert counts (175 pass, 4 skipped: whole-suite `bomb` 1, upstream 3) and the five overridden upstream flags. Message references now isolate in the canonical expectation (`bar = { foo } Bar` → `\u2068Foo\u2069 Bar`, nested references compose), closing three upstream skips (`isolating.yaml`'s message-reference, date-typed variable and complex interpolation cases); the three remaining upstream skips carry documented rulings (`allowOverrides`, the `{???}` null-value fallback, the attribute-only null-value assert — the null-value ruling returns nil) plus the `bomb` suite's ruling. `RUNTIME-CONTRACT.md`'s "Documented skip classes and rulings" is rewritten to match, and every port runner gates on the pinned counts (a new skip fails the run).

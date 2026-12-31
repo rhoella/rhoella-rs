@@ -12,7 +12,9 @@ name: cli-binaries
 # vX.Y.Z ...) and can be re-dispatched for an existing tag — uploads
 # use --clobber, so a re-run replaces the assets idempotently. The
 # build is not --locked: Cargo.lock is not committed (library crate),
-# the runner resolves the graph from Cargo.toml.
+# the runner resolves the graph from Cargo.toml. The checksums job also
+# attests the archives, the VSIX and SHA256SUMS with SLSA build
+# provenance (rhoella/rhoella#466).
 
 on:
   release:
@@ -149,6 +151,14 @@ jobs:
   checksums:
     needs: [build, vsix]
     runs-on: ubuntu-latest
+    # Trust signals (rhoella/rhoella#466): the combined job attests every
+    # release archive, the VSIX and SHA256SUMS with SLSA build provenance
+    # (Sigstore OIDC). Verify with
+    # `gh attestation verify rhoella-<version>-<target>.tar.gz --repo rhoella/rhoella-rs`.
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
     steps:
@@ -164,4 +174,17 @@ jobs:
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'rhoella-*.tar.gz' --pattern 'rhoella-lang-*.vsix' --dir dist --clobber
           (cd dist && sha256sum rhoella-*.tar.gz rhoella-lang-*.vsix | sort -k2 > SHA256SUMS)
           cat dist/SHA256SUMS
+      - name: Attest the release archives (SLSA build provenance)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/rhoella-*.tar.gz
+            dist/rhoella-lang-*.vsix
+            dist/SHA256SUMS
+      - name: Upload SHA256SUMS to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" dist/SHA256SUMS --clobber

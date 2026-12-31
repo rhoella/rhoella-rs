@@ -1,5 +1,7 @@
 # rhoella-rs
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/rhoella/rhoella-rs/badge)](https://scorecard.dev/viewer/?uri=github.com/rhoella/rhoella-rs)
+
 The Rust port of [rhoella](https://github.com/rhoella/rhoella) — a
 minimal Fluent (FTL) engine for Metanorma (from the Greek ῥοία: the
 flow). Conformance contract: the vendored `testsuite/` snapshots
@@ -288,16 +290,18 @@ and the observed differences are in
 The four-way board (`benches/fourway/`, `benches/fourway/js/`,
 `tools/fourway.rb`; the `fourway` job in `bench.yml`) measures rhoella,
 fluent-rs, ICU4X 2.4's CLDR formatters (`icu` — ICU4X publishes no
-message-formatting runtime) and the JS engines (`@fluent/bundle` and
-FormatJS `intl-messageformat`) on the same sources; every row passes an
-identical-output precheck across the engines that render it before its
-timings are reported, and the board is uploaded as the `fourway-board`
-artifact. The four ICU4X primitive rows (plural category, number format,
-list format, collation compare) are gated: `ruby tools/fourway.rb
---check-primitives` fails the job when rhoella's ratio to ICU4X exceeds
-the row's bar (rhoella-rs#143 — the Context caches that close the gap
-are described there and in the methodology doc). Methodology, expected
-differences and the gate list are in
+message-formatting runtime), the JS engines (`@fluent/bundle`,
+FormatJS `intl-messageformat` and the MF2 `messageformat` 4.x polyfill)
+and FormatJS's Rust formatters (`formatjs_icu_messageformat`,
+`formatjs_intl`; rhoella-rs#146) on the same sources; every row passes
+an identical-output precheck across the engines that render it before
+its timings are reported, and the board is uploaded as the
+`fourway-board` artifact. The four ICU4X primitive rows (plural
+category, number format, list format, collation compare) are gated:
+`ruby tools/fourway.rb --check-primitives` fails the job when rhoella's
+ratio to ICU4X exceeds the row's bar (rhoella-rs#143 — the Context
+caches that close the gap are described there and in the methodology
+doc). Methodology, expected differences and the gate list are in
 [`docs/benchmarks.md`](docs/benchmarks.md).
 
 The cross-engine comparison (same 16.4 KB junk corpus, same catalog,
@@ -360,6 +364,26 @@ before the crates.io publish; `cli-binaries.yml` attaches the
 per-platform CLI archives. Continuous fuzzing (ClusterFuzzLite /
 OSS-Fuzz) and `cargo vet` audits are deferred pending an owner decision
 on the external service and the audit set.
+
+## Security and supply chain
+
+Report vulnerabilities privately through GitHub's private vulnerability
+reporting — see [SECURITY.md](SECURITY.md).
+
+The `.crate` published to crates.io and the CycloneDX SBOM are attested
+with SLSA build provenance (`actions/attest-build-provenance` in
+`.github/workflows/release.yml`), and the release archives, the VS Code
+extension VSIX and the combined `SHA256SUMS` are attested in
+`.github/workflows/cli-binaries.yml`. Verify a downloaded file with:
+
+    gh attestation verify rhoella-<version>.crate --repo rhoella/rhoella-rs
+    gh attestation verify rhoella-<version>-<target>.tar.gz --repo rhoella/rhoella-rs
+
+crates.io releases use Trusted Publishing (OIDC — no long-lived publish
+token). `.github/workflows/scorecard.yml` runs OpenSSF Scorecard weekly
+and publishes the result to the Scorecard API (badge above). The
+optional CLDR data package (`rhoella-cldr`) checksum-verifies every
+artifact against its sealed manifest; the core needs no ICU at runtime.
 
 ## WebAssembly
 

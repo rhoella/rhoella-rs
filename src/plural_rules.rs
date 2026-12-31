@@ -16,6 +16,12 @@
 //! parses the number's operands and walks the tree — no rule text is
 //! re-parsed per call, where the data-driven path cost ~20x fluent-rs.
 //! Override rules (host configuration, rare) compile on the fly.
+//!
+//! Three TR35 laws (rhoella/rhoella#462): `n` is the absolute value of
+//! the number; a `a..b` range matches an integer-valued operand only;
+//! the lookup is the full locale through the CLDR subtag ladder (pt-PT
+//! wins over pt), with the override table tried under the full locale
+//! first, then the language.
 
 use std::collections::HashMap;
 use std::sync::{OnceLock, RwLock};
@@ -105,6 +111,13 @@ impl Decimal {
             den: self.den,
         }
     }
+
+    /// Whether the value is an integer (the reference's reduced
+    /// Rational `denominator == 1`; this representation is not
+    /// reduced, so test divisibility).
+    fn is_integer(&self) -> bool {
+        self.num % self.den == 0
+    }
 }
 
 /// The plural category for a decimal number string in a locale, in
@@ -112,6 +125,13 @@ impl Decimal {
 /// tables keep each locale's entries in that order); the first
 /// matching rule wins, "other" otherwise. `plural_type` selects the
 /// CLDR table: cardinal (default) or ordinal.
+///
+/// Three TR35 laws (rhoella/rhoella#462, the #455 findings): `n` is
+/// the absolute value of the number; a `a..b` range matches only an
+/// integer-valued operand; the table lookup is the full locale through
+/// the CLDR subtag ladder (the package's own pt-PT table wins over
+/// pt), with the override table tried under the full locale first,
+/// then the language subtag.
 pub fn category(
     number: &str,
     locale: &str,
@@ -121,11 +141,13 @@ pub fn category(
     // The host override table (rare, explicit configuration): compile
     // the override rules on the fly. The lock is still taken on every
     // call — the host may change the table between calls — and the
-    // hashed lookup runs only once an entry exists.
+    // hashed lookups run only once an entry exists. The full locale
+    // wins over the language (the reference's
+    // `RULES[locale] || RULES[language]`).
     {
         let overrides = rule_overrides().read().unwrap();
         if !overrides.is_empty() {
-            if let Some(table) = overrides.get(language) {
+            if let Some(table) = overrides.get(locale).or_else(|| overrides.get(language)) {
                 let compiled: CompiledRules = table
                     .iter()
                     .map(|(key, rule)| (key.clone(), compile_rule(rule)))
@@ -134,9 +156,10 @@ pub fn category(
             }
         }
     }
-    // The package rules: evaluated through the Context lock, so the
-    // cached Arc is borrowed, never cloned (rhoella-rs#143).
-    cldr::with_compiled_plural_rules(language, plural_type, |rules| match rules {
+    // The package rules, resolved through the CLDR subtag ladder and
+    // evaluated through the Context lock, so the cached Arc is
+    // borrowed, never cloned (rhoella-rs#143).
+    cldr::with_compiled_plural_rules(locale, plural_type, |rules| match rules {
         None => "other".to_string(),
         Some(rules) => evaluate(rules, number),
     })
@@ -271,7 +294,10 @@ fn relation_matches(relation: &Relation, operands: &Operands) -> bool {
     }
     let hit = relation.bounds.iter().any(|bound| match bound {
         RangeBound::Range(begin, end) => {
-            value.compare(begin) != std::cmp::Ordering::Less
+            // TR35 value lists are integers: a range matches an
+            // integer-valued operand only (n = 3.5 is outside 3..10).
+            value.is_integer()
+                && value.compare(begin) != std::cmp::Ordering::Less
                 && value.compare(end) != std::cmp::Ordering::Greater
         }
         RangeBound::Value(expected) => value.compare(expected) == std::cmp::Ordering::Equal,
@@ -293,12 +319,12 @@ fn language_of(locale: &str) -> &str {
     locale
 }
 
-/// CLDR operands for a decimal string: n (the number itself — the
-/// reference keeps the sign on `n` verbatim), i (integer digits,
-/// leading zeros stripped), v (visible fraction digit count, trailing
-/// zeros kept), w (without trailing zeros), f and t (the fraction
-/// digits as integers, with/without trailing zeros), e = c (the
-/// exponent; Fluent numbers carry none).
+/// CLDR operands for a decimal string: n (the absolute value of the
+/// number — TR35: every operand is a magnitude, the sign never enters
+/// an operand), i (integer digits, leading zeros stripped), v (visible
+/// fraction digit count, trailing zeros kept), w (without trailing
+/// zeros), f and t (the fraction digits as integers, with/without
+/// trailing zeros), e = c (the exponent; Fluent numbers carry none).
 pub(crate) struct Operands {
     n: Decimal,
     i: Decimal,
@@ -315,22 +341,15 @@ fn operands_for(number: &str) -> Option<Operands> {
         Some((a, b)) => (a, b),
         None => {
             // The common plural-select input is a plain integer: one
-            // parse, no fraction work (rhoella-rs#143).
-            let (negative, digits) = match text.strip_prefix('-') {
-                Some(rest) => (true, rest),
-                None => (false, text),
-            };
+            // parse, no fraction work (rhoella-rs#143). The sign is
+            // dropped — every operand is a magnitude (TR35 n = |x|).
+            let digits = text.strip_prefix('-').unwrap_or(text);
             if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
                 return None;
             }
             let magnitude: i128 = digits.parse().ok()?;
-            let signed = if negative && magnitude > 0 {
-                -magnitude
-            } else {
-                magnitude
-            };
             return Some(Operands {
-                n: Decimal::whole(signed),
+                n: Decimal::whole(magnitude),
                 i: Decimal::whole(magnitude),
                 v: Decimal::whole(0),
                 w: Decimal::whole(0),
@@ -351,10 +370,9 @@ fn operands_for(number: &str) -> Option<Operands> {
         return None;
     }
     let trimmed = frac.trim_end_matches('0');
-    // n is the number itself, sign and decimal point included (the
-    // reference's `Rational(match[0])`) — the magnitude over the
-    // power-of-ten denominator, exact.
-    let n = Decimal::from_parts(int_digits, frac, text.starts_with('-'))?;
+    // n is the magnitude: the sign is dropped (TR35 n = |x|), the
+    // value exact over the power-of-ten denominator.
+    let n = Decimal::from_parts(int_digits, frac, false)?;
     let i = int_digits.trim_start_matches('0');
     Some(Operands {
         n,
@@ -496,7 +514,10 @@ fn relation_match(relation: &str, operands: &Operands) -> bool {
     }
     let hit = range_list(value_text).iter().any(|bound| match bound {
         RangeBound::Range(begin, end) => {
-            value.compare(begin) != std::cmp::Ordering::Less
+            // TR35 value lists are integers: a range matches an
+            // integer-valued operand only (n = 3.5 is outside 3..10).
+            value.is_integer()
+                && value.compare(begin) != std::cmp::Ordering::Less
                 && value.compare(end) != std::cmp::Ordering::Greater
         }
         RangeBound::Value(expected) => value.compare(expected) == std::cmp::Ordering::Equal,
@@ -599,5 +620,73 @@ mod tests {
                 "{text}"
             );
         }
+    }
+
+    // rhoella/rhoella#462: every operand is a magnitude (TR35 n = |x|)
+    // — the sign never enters an operand, so a negative number selects
+    // the same category as its magnitude.
+    #[test]
+    fn operands_are_magnitudes() {
+        let one = operands_for("-1").expect("operands");
+        assert_eq!(one.n, Decimal::whole(1));
+        assert_eq!(one.i, Decimal::whole(1));
+        let half = operands_for("-1.5").expect("operands");
+        assert_eq!(half.n, Decimal { num: 15, den: 10 });
+        assert_eq!(half.i, Decimal::whole(1));
+        assert_eq!(half.f, Decimal::whole(5));
+        assert_eq!(half.v, Decimal::whole(1));
+        // n = 1 holds for -1 (it did not while n kept the sign).
+        let is_one = compile_rule("n = 1");
+        assert!(condition_matches(&is_one, &one));
+        assert!(condition_matches(&is_one, &operands_for("1").expect("operands")));
+        assert!(!condition_matches(&is_one, &operands_for("-2").expect("operands")));
+    }
+
+    // rhoella/rhoella#462: a `a..b` range matches an integer-valued
+    // operand only (TR35 value lists are integers); the operands stay
+    // exact, so `n` and the comma lists still match decimals.
+    #[test]
+    fn ranges_match_integer_valued_operands_only() {
+        let range = compile_rule("n % 10 = 2..4");
+        let in_range = |number: &str| {
+            let operands = operands_for(number).expect("operands");
+            assert_eq!(
+                condition_matches(&range, &operands),
+                rule_match("n % 10 = 2..4", &operands),
+                "string evaluator agrees on {number}"
+            );
+            condition_matches(&range, &operands)
+        };
+        assert!(in_range("3"));
+        assert!(in_range("3.0"), "a decimal that is integer-valued is an integer");
+        assert!(!in_range("3.5"), "3.5 is outside the integer range 2..4");
+        let zero_to_one = compile_rule("n = 0..1");
+        assert!(condition_matches(&zero_to_one, &operands_for("1").expect("operands")));
+        assert!(!condition_matches(&zero_to_one, &operands_for("0.5").expect("operands")));
+        // Integer operands (i) still match decimals: shi one = i = 0,1.
+        let comma = compile_rule("i = 0,1");
+        assert!(condition_matches(&comma, &operands_for("0.5").expect("operands")));
+    }
+
+    // rhoella/rhoella#462: the override table is tried under the full
+    // locale before the language subtag (the reference's
+    // `RULES[locale] || RULES[language]`).
+    #[test]
+    fn overrides_try_the_full_locale_before_the_language() {
+        {
+            let mut overrides = rule_overrides().write().unwrap();
+            overrides.insert(
+                "zz-OVR".into(),
+                HashMap::from([("one".to_string(), "n = 5".to_string())]),
+            );
+            overrides.insert(
+                "zz".into(),
+                HashMap::from([("two".to_string(), "n = 5".to_string())]),
+            );
+        }
+        assert_eq!(category("5", "zz-OVR", "cardinal").unwrap(), "one");
+        assert_eq!(category("5", "zz", "cardinal").unwrap(), "two");
+        assert_eq!(category("6", "zz-OVR", "cardinal").unwrap(), "other");
+        rule_overrides().write().unwrap().clear();
     }
 }

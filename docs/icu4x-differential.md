@@ -72,26 +72,31 @@ Contract notes:
   module has language, script, region, variant and locale names only) —
   recorded as a not-applicable row, not compared.
 
-## Results (2026-12-31)
+## Results (2026-12-31, after the rhoella/rhoella#462 plural fixes)
 
-78,205 cases, 77,550 agree, 655 differ — **every difference is ruled
+78,205 cases, 77,777 agree, 428 differ — **every difference is ruled
 (0 undocumented)**.
 
 | suite | cases | agree | differ | ruled | undocumented |
 |---|---:|---:|---:|---:|---:|
-| plural | 58,368 | 58,034 | 334 | 334 | 0 |
+| plural | 58,368 | 58,261 | 107 | 107 | 0 |
 | collation | 64 | 63 | 1 | 1 | 0 |
 | date | 1,343 | 1,035 | 308 | 308 | 0 |
 | names | 18,430 | 18,418 | 12 | 12 | 0 |
+
+The plural suite differs from ICU4X only in the ICU4X-side
+script-qualified Serbian lookup below: with the three TR35 laws fixed
+in rhoella (unsigned `n`, integer-only `a..b` ranges, full-locale
+table lookup — rhoella/rhoella#462) the 227 plural differences the
+harness previously ruled under `plural-signed-n`,
+`plural-rational-range` and `plural-locale-collapse` now agree with
+ICU4X.
 
 ### Ruled differences by cause
 
 | cause | count | where |
 |---|---:|---|
-| `plural-signed-n` | 145 | negative numbers whose rule tests the signed operand `n` (e.g. en ordinal `-1`: rhoella `other` — `n % 10` on a negative `n` is negative — vs ICU4X `one`) |
 | `icu4x-sr-latn-lookup` | 107 | `sr-Latn-ME`: ICU4X resolves the script-qualified locale to the root `other` table for every number; rhoella resolves the Serbian table via the subtag ladder (`sr` and `sr-Cyrl-ME` resolve to the Serbian table in ICU4X too) |
-| `plural-rational-range` | 45 | decimal operands inside integer ranges: ar, be, ga, lt, lv, mt (`3.5` in `n % 100 = 3..10` — rhoella's continuous rational range match gives `few`/`many`/`zero`, ICU4X requires an integer in the range and gives `other`/`one`/`many`) |
-| `plural-locale-collapse` | 37 | `pt-PT`: rhoella's plural lookup collapses the locale to `pt` (`one: i = 0..1` → `0` is `one`); ICU4X resolves pt-PT's own table (`one: i = 1 and v = 0` → `0` is `other`) |
 | `semantic-skeleton-length` | 18 | hour padding on the time skeletons: `hms` (12-hour) rhoella numeric vs ICU4X padded in 11 locales (it, it-CH, es-AR, es-MX, af, bs, gu, lt, sr, sr-Cyrl-ME, sr-Latn-ME); `Hms` (24-hour) rhoella padded vs ICU4X numeric in 7 locales (zh-Hant, es, es-CO, bn, et, mk, my) |
 | `semantic-skeleton-order` | 2 | `hms`: es-AR — rhoella's raw pattern `hh:mm:ss` carries no day period, ICU4X's 12-hour formatter appends `p. m.`; tr — rhoella's pattern `a h:mm:ss` places the day period first (`ÖS 3:45:30`), ICU4X places it last (`3:45:30 ÖS`) |
 | `fr-ca-backwards-secondary` | 1 | fr-CA, the đ/ð pair: ICU4X's fr-CA collator (backwards secondary) orders `ð` before `đ`; rhoella (and both engines' root collation) order `đ` before `ð` |
@@ -112,15 +117,15 @@ Contract notes:
 
 ### What the differences mean
 
-- The three plural operand/lookup causes are the three findings
-  recorded by the Node `Intl.PluralRules` differential gate
-  (rhoella/rhoella#455): rhoella's plural evaluation keeps the sign in
-  `n`, matches `a..b` ranges continuously over rationals, and collapses
-  the locale to its language subtag. The ICU4X harness confirms all
-  three independently and adds the script-qualified Serbian lookup,
-  which is an **ICU4X-side** observation (ICU4X returns `other` for
-  every number of `sr-Latn`/`sr-Latn-ME`; CLDR's plural rules are
-  language-level, and rhoella's subtag ladder resolves them).
+- The script-qualified Serbian lookup is an **ICU4X-side**
+  observation (ICU4X returns `other` for every number of
+  `sr-Latn`/`sr-Latn-ME`; CLDR's plural rules are language-level, and
+  rhoella's subtag ladder resolves them). The three plural findings the
+  Node `Intl.PluralRules` differential gate recorded
+  (rhoella/rhoella#455 — the sign in `n`, the continuous rational
+  range match, the language-collapsed locale lookup) were fixed in
+  rhoella/rhoella#462; with the three TR35 laws in place the harness's
+  227 plural differences they caused now agree with ICU4X.
 - The date differences follow the two engines' different contracts:
   ICU4X semantic skeletons resolve their own patterns (padding/styles)
   and compose their own field sets (day-period placement), while

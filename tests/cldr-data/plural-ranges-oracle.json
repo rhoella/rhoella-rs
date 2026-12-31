@@ -14097,7 +14097,7 @@
       "locale": "be",
       "start": "1.5",
       "end": "2.5",
-      "want": "few"
+      "want": "other"
     },
     {
       "kind": "number",
@@ -24177,7 +24177,7 @@
       "locale": "lt",
       "start": "1.5",
       "end": "2.5",
-      "want": "few"
+      "want": "many"
     },
     {
       "kind": "number",

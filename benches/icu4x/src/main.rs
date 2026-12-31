@@ -54,18 +54,6 @@ pub const ICU4X_DATA_UNICODE: &str = "18.0.0";
 /// classifier returns None is undocumented and fails `--check`.
 pub const TAXONOMY: &[(&str, &str)] = &[
     (
-        "plural-rational-range",
-        "rhoella matches a..b rule ranges continuously over rationals (rhoella/rhoella#455 finding 2): a decimal operand falls inside an integer range (e.g. ar 3.5 in n % 100 = 3..10) where TR35 / ICU4X require an integer in the range",
-    ),
-    (
-        "plural-signed-n",
-        "rhoella keeps the sign in the plural operand n; ICU4X uses |n| (rhoella/rhoella#455 finding 1) — a negative number whose rule tests n|i selects differently",
-    ),
-    (
-        "plural-locale-collapse",
-        "rhoella's plural lookup collapses the locale to its language subtag (rhoella/rhoella#455 finding 3): pt-PT resolves to pt while ICU4X resolves pt-PT's own table",
-    ),
-    (
         "icu4x-sr-latn-lookup",
         "ICU4X 2.4 resolves the script-qualified sr-Latn / sr-Latn-ME to the root \"other\" table; rhoella resolves the Serbian table via the subtag ladder (sr and sr-Cyrl-ME resolve to the Serbian table in ICU4X)",
     ),

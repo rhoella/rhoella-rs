@@ -52,21 +52,23 @@ data):
   18.0.0 property tables (`unicode-properties.json`), with the baked
   locale overrides (el, en-US-POSIX, ja, zh, zh-Hant), behind an
   optional **break-DFA fast path** over the sealed `break-dfa.json`
-  tables (L2/26-135 / PRI #555, Unicode 18.0.0; rhoella-cldr 0.2.55):
+  tables (L2/26-135 / PRI #555, Unicode 18.0.0; rhoella-cldr 0.2.56):
   the rule interpreter stays the reference and the fallback, the DFA
   answers when the package carries the tables and the output is
-  identical — the `ja` word override (rules 13.3/13.4) and line texts
-  with `BA` before `GL` (the CLDR 49.1 LB12a text) take the rule engine
-  (see `docs/segmentation.md`). `cargo test --test segmentation` (the
+  identical — the `ja` word override (rules 13.3/13.4) takes the rule
+  engine, and the LB12a guard routes line texts with `BA` before `GL` to
+  it too (inert since rhoella-cldr 0.2.56 overrode line rule 12.1 to the
+  Unicode 18 final LB12a text; see `docs/segmentation.md`). `cargo test --test segmentation` (the
   281-case oracle); the `src/break_dfa.rs` unit tests replay the UCD
   18.0.0 default break tests against the DFA (grapheme 853/853, word
   1,944/1,944, sentence 512/512, line 19,346/19,346) and a rule-vs-DFA
   differential; the DFA is 3.7× (grapheme) to 9.6× (line) faster than
   the rule engine in a release build (7.6× aggregate). The fixture is
-  rhoella-cldr 0.2.55: grapheme rule 9.3 carries the Unicode 18.0.0
-  GB9c revision (`InCB=Linker InCB=Extend* × InCB=Consonant`) as a
-  recorded override, so the UCD 18.0.0 grapheme break tests pass
-  853/853 with no rulings; Node `Intl.Segmenter` (ICU 78.3, Unicode 17)
+  rhoella-cldr 0.2.56: grapheme rule 9.3 and line rule 12.1 carry the
+  Unicode 18.0.0 GB9c (`InCB=Linker InCB=Extend* × InCB=Consonant`) and
+  LB12a (`[^SP HY HH] × GL`) revisions as recorded overrides, so the UCD
+  18.0.0 break tests pass with no rulings (grapheme 853/853, word
+  1,944/1,944, sentence 512/512, line 19,346/19,346); Node `Intl.Segmenter` (ICU 78.3, Unicode 17)
   differs on the three pre-revision cases (094D 0915, 094D 0301 0915,
   094D 200D 0915) by design.
 - **transforms** (rhoella/rhoella#445, #470) — `transforms` (the

@@ -2,7 +2,8 @@
 //! Unicode deterministic-finite-automaton tables for line breaking and
 //! the three UAX #29 segmentation algorithms — L2/26-135, the PRI #555
 //! review data files for Unicode 18.0.0, sealed in `break-dfa.json`
-//! (rhoella-cldr 0.2.55).
+//! (rhoella-cldr 0.2.55+; 0.2.56 overrides line rule 12.1 to the Unicode 18
+//! final LB12a text).
 //!
 //! The algorithm is the L2/26-135 §9.3.2 pseudocode (`Get_Breaks`): the
 //! DFA recognises the break-to-break language. From a break position it
@@ -43,7 +44,11 @@
 //!   (no break between BA and GL, matching the UCD 18.0 test data
 //!   19,346/19,346), while the CLDR 49.1 rule chain still breaks after
 //!   BA before GL (`[^SP BA HY HH] × GL`), the reference's 9 ruled
-//!   `line-break-lb12a-ba-gl` UCD test lines.
+//!   `line-break-lb12a-ba-gl` UCD test lines. Since rhoella-cldr 0.2.56
+//!   bakes the Unicode 18 final LB12a text as a second override (line
+//!   rule 12.1), the rule engine and the DFA agree on BA before GL and
+//!   this guard is inert (it only routes those texts to the rule
+//!   engine, which returns the identical boundaries).
 //!
 //! Compiled once per (kind, resolved locale key) in the CLDR Context
 //! layer; cleared with the data source.

@@ -14,7 +14,7 @@ them, with identical outputs:
    It stays the reference and the fallback.
 2. **The break-DFA fast path** (`src/break_dfa.rs`) — the Unicode
    deterministic-finite-automaton tables for the four kinds, sealed in
-   `break-dfa.json` (rhoella-cldr 0.2.55; L2/26-135, *Finite automata
+   `break-dfa.json` (rhoella-cldr 0.2.56; L2/26-135, *Finite automata
    for line breaking and segmentation*, and the PRI #555 Unicode 18.0.0
    review data files — see rhoella-cldr's `docs/break-dfa.md`).
 
@@ -69,24 +69,26 @@ The tailoring's `to` is the single element of the UnicodeSet: a string
 naming a shadow symbol, or a code point whose symbol definition (the
 untailored partition) holds it.
 
-## The LB12a guard
+## The LB12a guard (inert since rhoella-cldr 0.2.56)
 
 The PRI #555 tables carry the Unicode 18 final rule LB12a
 ([187-C46]: no break between `BA` and `GL` — they pass the UCD 18.0.0
-`LineBreakTest.txt` 19,346/19,346), while the baked CLDR 49.1 line rule
-12.1 still breaks after `BA` before `GL` (`[^SP BA HY HH] × GL` — the
-reference's 9 ruled `line-break-lb12a-ba-gl` UCD test lines). To keep
-the outputs identical to the reference for every input, a **line** text
-containing a `Line_Break=BA` character (possibly followed by its
-attached `CM`/`ZWJ` run) immediately before a `Line_Break=GL` character
-is handed to the rule engine. The guard is a symbol-stream scan over
-the same symbols the DFA reads; other texts — including BA not before
-GL, and other kinds — stay on the DFA.
+`LineBreakTest.txt` 19,346/19,346). When the fast path was written the
+baked CLDR 49.1 line rule 12.1 still broke after `BA` before `GL`
+(`[^SP BA HY HH] × GL`), so a **line** text containing a
+`Line_Break=BA` character (possibly followed by its attached `CM`/`ZWJ`
+run) immediately before a `Line_Break=GL` character is handed to the
+rule engine (a symbol-stream scan over the same symbols the DFA reads;
+other texts — including BA not before GL, and other kinds — stay on the
+DFA).
 
-(If the CLDR bake ever overrides line rule 12.1 to the Unicode 18
-final text — the GB9c override's precedent in
-`bake_segmentation_rules.rb` — the divergence, the guard and the 9
-rulings disappear together.)
+rhoella-cldr **0.2.56** now bakes the Unicode 18 final text as a
+recorded override (`bake_segmentation_rules.rb`: line rule 12.1 →
+`[^ $SP $HY $HH] × $GL`, the GB9c override's precedent). The rule
+engine and the DFA agree on `BA` before `GL`, so the guard is **inert**
+— it only routes those texts to the rule engine, which returns the
+identical boundaries — and the UCD 18.0.0 break tests pass with 0
+ruled on both engines (22,655 cases).
 
 ## Reference, fallback and verification
 
@@ -95,7 +97,7 @@ rule engine exactly as before; an absent package is the same loud
 `CldrError`.
 
 Tests (`cargo test --lib -- break_dfa`; the fixture is rhoella-cldr
-0.2.55):
+0.2.56):
 
 - **UCD 18.0.0 break tests against the unguarded DFA**
   (`tests/ucd-18.0.0/`, vendored verbatim with their sha256s):

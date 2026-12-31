@@ -236,25 +236,25 @@
     {
       "id": "convert_unit",
       "ruby": "convert_unit",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "convert_unit",
+      "ts": "convertUnit",
+      "python": "convert_unit",
       "wasm": null
     },
     {
       "id": "convert_unit_to_parts",
       "ruby": "convert_unit_to_parts",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "convert_unit_to_parts",
+      "ts": "convertUnitToParts",
+      "python": "convert_unit_to_parts",
       "wasm": null
     },
     {
       "id": "convert_unit_to_preferred",
       "ruby": "convert_unit_to_preferred",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "convert_unit_to_preferred",
+      "ts": "convertUnitToPreferred",
+      "python": "convert_unit_to_preferred",
       "wasm": null
     },
     {
@@ -532,9 +532,9 @@
     {
       "id": "grapheme_boundaries",
       "ruby": "grapheme_boundaries",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "grapheme_boundaries",
+      "ts": "graphemeBoundaries",
+      "python": "grapheme_boundaries",
       "wasm": null
     },
     {
@@ -572,9 +572,9 @@
     {
       "id": "line_break_opportunities",
       "ruby": "line_break_opportunities",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "line_break_opportunities",
+      "ts": "lineBreakOpportunities",
+      "python": "line_break_opportunities",
       "wasm": null
     },
     {
@@ -1052,9 +1052,9 @@
     {
       "id": "segment",
       "ruby": "segment",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "segment",
+      "ts": "segment",
+      "python": "segment",
       "wasm": null
     },
     {
@@ -1068,9 +1068,9 @@
     {
       "id": "sentence_boundaries",
       "ruby": "sentence_boundaries",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "sentence_boundaries",
+      "ts": "sentenceBoundaries",
+      "python": "sentence_boundaries",
       "wasm": null
     },
     {
@@ -1260,25 +1260,25 @@
     {
       "id": "transform_lookup",
       "ruby": "transform_lookup",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "transform_lookup",
+      "ts": "transformLookup",
+      "python": "transform_lookup",
       "wasm": null
     },
     {
       "id": "transforms",
       "ruby": "transforms",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "transforms",
+      "ts": "transforms",
+      "python": "transforms",
       "wasm": null
     },
     {
       "id": "transliterate",
       "ruby": "transliterate",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "transliterate",
+      "ts": "transliterate",
+      "python": "transliterate",
       "wasm": null
     },
     {
@@ -1356,9 +1356,9 @@
     {
       "id": "unit_quantity",
       "ruby": "unit_quantity",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "unit_quantity",
+      "ts": "unitQuantity",
+      "python": "unit_quantity",
       "wasm": null
     },
     {
@@ -1428,9 +1428,9 @@
     {
       "id": "word_boundaries",
       "ruby": "word_boundaries",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "word_boundaries",
+      "ts": "wordBoundaries",
+      "python": "word_boundaries",
       "wasm": null
     },
     {

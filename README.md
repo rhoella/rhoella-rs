@@ -227,8 +227,9 @@ refreshes them through `tools/bench_refresh.rb` — it refuses unless the
 same rows measured interleaved in one process on thread CPU time, the
 fastest of fifteen batches per engine (a row beyond the tie band is
 re-measured with three times the batches before it can fail); the run
-fails when rhoella is
-slower than fluent-rs beyond the 1.02× tie band. The main-push run
+fails when rhoella is slower than fluent-rs beyond its tie band —
+1.02× on the nanosecond rows, 1.05× on the two microsecond rows
+(parse → bundle 8 messages, cold start). The main-push run
 uploads the refreshed `BENCHMARKS` block as the `bench-refresh-push`
 artifact.
 

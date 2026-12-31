@@ -124,7 +124,7 @@ jobs:
       - name: Run the four-way board
         run: |
           set -o pipefail
-          ruby tools/fourway.rb --out fourway-board.json | tee fourway-board.md
+          ruby tools/fourway.rb --check-primitives --out fourway-board.json | tee fourway-board.md
       - name: Add the board to the job summary
         run: cat fourway-board.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the board

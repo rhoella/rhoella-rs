@@ -60,8 +60,10 @@ use std::collections::HashMap;
 /// dominated the `format variables` row against fluent-rs
 /// (rhoella-rs#124). Keys are message and term ids the host supplied
 /// in its own resources — there is no untrusted-key DoS surface.
+/// Reused by the CLDR Context caches (rhoella-rs#143): their keys are
+/// the same host-supplied locale/unit spellings.
 #[derive(Default, Clone, Copy)]
-struct FxHasher {
+pub(crate) struct FxHasher {
     hash: u64,
 }
 
@@ -108,6 +110,11 @@ impl std::hash::Hasher for FxHasher {
 
 /// id → message ordinal. The hasher is internal (private field).
 type IdMap = HashMap<String, u32, std::hash::BuildHasherDefault<FxHasher>>;
+
+/// The Fx-hashed map/set aliases for hot internal lookups (private
+/// key domains: message ids, locale/unit/codepoint keys, rhoella-rs#143).
+pub(crate) type FxHashMap<K, V> = HashMap<K, V, std::hash::BuildHasherDefault<FxHasher>>;
+pub(crate) type FxHashSet<K> = std::collections::HashSet<K, std::hash::BuildHasherDefault<FxHasher>>;
 
 #[derive(Debug, Clone)]
 pub enum FluentError {

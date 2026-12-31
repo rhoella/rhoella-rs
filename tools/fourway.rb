@@ -22,13 +22,14 @@ require "optparse"
 
 ROOT = File.expand_path("..", __dir__)
 
-options = { skip_build: false, rust_json: nil, js_json: nil, out: nil }
+options = { skip_build: false, rust_json: nil, js_json: nil, out: nil, check_primitives: false }
 OptionParser.new do |opts|
   opts.banner = "Usage: ruby tools/fourway.rb [options]"
   opts.on("--skip-build", "do not run cargo build first") { options[:skip_build] = true }
   opts.on("--rust-json FILE", "read the Rust runner's JSON from FILE instead of running it") { |v| options[:rust_json] = v }
   opts.on("--js-json FILE", "read the Node runner's JSON from FILE instead of running it") { |v| options[:js_json] = v }
   opts.on("--out FILE", "write the merged board as JSON to FILE") { |v| options[:out] = v }
+  opts.on("--check-primitives", "fail when rhoella / ICU4X exceeds a bar on a primitive row (rhoella-rs#143)") { options[:check_primitives] = true }
 end.parse!
 
 ENGINES = %w[rhoella fluent-rs icu4x fluent-js intl-messageformat].freeze
@@ -48,7 +49,9 @@ def run_rust(options)
     unless options[:skip_build]
       system("cargo", "build", "--release", "--manifest-path", manifest) || abort("cargo build failed")
     end
-    out = IO.popen(["cargo", "run", "--release", "--quiet", "--manifest-path", manifest], &:read)
+    args = ["cargo", "run", "--release", "--quiet", "--manifest-path", manifest]
+    args += ["--", "--check-primitives"] if options[:check_primitives]
+    out = IO.popen(args, &:read)
     abort("the Rust four-way runner failed") unless $?.success?
     JSON.parse(out)
   end

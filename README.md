@@ -254,7 +254,12 @@ message-formatting runtime) and the JS engines (`@fluent/bundle` and
 FormatJS `intl-messageformat`) on the same sources; every row passes an
 identical-output precheck across the engines that render it before its
 timings are reported, and the board is uploaded as the `fourway-board`
-artifact. Methodology, expected differences and the gate list are in
+artifact. The four ICU4X primitive rows (plural category, number format,
+list format, collation compare) are gated: `ruby tools/fourway.rb
+--check-primitives` fails the job when rhoella's ratio to ICU4X exceeds
+the row's bar (rhoella-rs#143 — the Context caches that close the gap
+are described there and in the methodology doc). Methodology, expected
+differences and the gate list are in
 [`docs/benchmarks.md`](docs/benchmarks.md).
 
 The cross-engine comparison (same 16.4 KB junk corpus, same catalog,
@@ -300,6 +305,7 @@ rhoella/rhoella-rs#127):
 | supply chain | `deny` | a RUSTSEC advisory (the dev-only `unsafe-libyaml` advisory is the one recorded exception), a license outside `deny.toml`'s allowlist, a wildcard dependency, or an unknown registry/source |
 | surface parity | `test` + leg suites | a public surface missing from `testsuite/surfaces.json`'s column for a leg, or a surface the matrix claims the leg no longer exports |
 | ICU4X differential (`bench.yml`) | `icu4x` | an undocumented difference from ICU4X 2.4 on plural categories, collation order, date skeleton shape or display names (`--check`; every difference must match a documented cause in `docs/icu4x-differential.md`) |
+| ICU4X primitive ratios (`bench.yml`) | `fourway` | rhoella / ICU4X above the row's bar on plural category (13×), number format (4×), list format (4×) or collation compare (5×) — `ruby tools/fourway.rb --check-primitives` (rhoella-rs#143) |
 
 The surface-parity matrix (`testsuite/surfaces.json`, shipped in the
 rhoella-testsuite snapshot) records every public surface per leg

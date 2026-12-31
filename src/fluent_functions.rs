@@ -180,25 +180,33 @@ fn incr_digits(digits: &[u8]) -> Vec<u8> {
 /// dropped digit ≥ 5 rounds up), returning the integer digits without
 /// leading zeros (empty = zero).
 fn round_dec_to_integer(mag: &Dec) -> Vec<u8> {
-    if mag.is_zero() {
+    round_digits_to_integer(&mag.digits, mag.exp)
+}
+
+/// `round_dec_to_integer` over a (digits, exp) pair directly: lets
+/// `round_fraction_fluent` scale by 10^max_frac without cloning the
+/// Dec (rhoella-rs#143). Empty digits = zero.
+fn round_digits_to_integer(digits: &[u8], exp: i32) -> Vec<u8> {
+    if digits.is_empty() {
         return Vec::new();
     }
-    if mag.exp >= 0 {
-        let mut digits = mag.digits.clone();
-        digits.extend(std::iter::repeat_n(0u8, mag.exp as usize));
-        return digits;
+    if exp >= 0 {
+        let mut out = Vec::with_capacity(digits.len() + exp as usize);
+        out.extend_from_slice(digits);
+        out.extend(std::iter::repeat_n(0u8, exp as usize));
+        return out;
     }
-    let drop = (-mag.exp) as usize;
-    let len = mag.digits.len();
+    let drop = (-exp) as usize;
+    let len = digits.len();
     if drop > len {
         return Vec::new();
     }
     let split = len - drop;
-    let first_dropped = mag.digits[split];
+    let first_dropped = digits[split];
     if first_dropped >= 5 {
-        return incr_digits(&mag.digits[..split]);
+        return incr_digits(&digits[..split]);
     }
-    let kept = &mag.digits[..split];
+    let kept = &digits[..split];
     let lead = kept.iter().take_while(|&&d| d == 0).count();
     kept[lead..].to_vec()
 }
@@ -270,28 +278,27 @@ fn decimal_digits(value: i64) -> usize {
 fn round_fraction_fluent(mag: &Dec, max_frac: i32, min_frac: i32) -> (String, String) {
     let max_frac = max_frac.clamp(0, 1000);
     let min_frac = min_frac.clamp(0, max_frac);
-    let scaled = mag.mul_pow10(max_frac);
-    let n = round_dec_to_integer(&scaled);
+    // The integer digits of mag × 10^max_frac (half-up), straight from
+    // the digits/exponent pair: no scaled Dec clone, no digit-string
+    // round trip (rhoella-rs#143).
+    let digits = round_digits_to_integer(&mag.digits, mag.exp + max_frac);
     let mf = max_frac as usize;
-    let (int_str, mut frac_str) = if mf == 0 {
-        let s = digits_string(&n);
-        (
-            if s.is_empty() { "0".to_string() } else { s },
-            String::new(),
-        )
-    } else {
-        let mut s = digits_string(&n);
-        if s.len() <= mf {
-            s = format!("{}{}", "0".repeat(mf + 1 - s.len()), s);
+    let total = digits.len().max(mf + 1);
+    let lead = total - digits.len();
+    let int_len = total - mf;
+    let mut int_str = String::with_capacity(int_len);
+    let mut frac_str = String::with_capacity(mf);
+    for i in 0..total {
+        let d = if i < lead { 0 } else { digits[i - lead] };
+        let ch = (b'0' + d) as char;
+        if i < int_len {
+            int_str.push(ch);
+        } else {
+            frac_str.push(ch);
         }
-        let split = s.len() - mf;
-        (s[..split].to_string(), s[split..].to_string())
-    };
+    }
     while frac_str.len() as i32 > min_frac && frac_str.ends_with('0') {
         frac_str.pop();
-    }
-    if (frac_str.len() as i32) < min_frac {
-        frac_str.push_str(&"0".repeat(min_frac as usize - frac_str.len()));
     }
     (int_str, frac_str)
 }
@@ -418,9 +425,10 @@ struct NumberOptions {
     maximum_significant_digits: Option<u32>,
 }
 
-/// The per-call formatting data (the reference's `number_data`): the
-/// numbered symbols, patterns and digits of a full/reduced record or
-/// the static en-US defaults when no option needs the sealed package.
+/// The formatting data (the reference's `number_data`): the numbered
+/// symbols, patterns and digits of a full/reduced record or the
+/// static en-US defaults when no option needs the sealed package.
+#[derive(Clone)]
 struct NumberData {
     decimal: String,
     group: String,
@@ -438,8 +446,13 @@ struct NumberData {
 }
 
 impl NumberData {
-    fn static_en() -> NumberData {
-        NumberData {
+    /// The static en-US defaults: built once, borrowed by every call
+    /// that needs no sealed-package data (rhoella-rs#143: building the
+    /// eleven Strings per call was a fixed cost on the default NUMBER
+    /// path).
+    fn static_en() -> &'static NumberData {
+        static STATIC_EN: std::sync::OnceLock<NumberData> = std::sync::OnceLock::new();
+        STATIC_EN.get_or_init(|| NumberData {
             decimal: ".".into(),
             group: ",".into(),
             plus: "+".into(),
@@ -453,7 +466,7 @@ impl NumberData {
             locale: None,
             digits: None,
             scientific_pattern: "#E0".into(),
-        }
+        })
     }
 
     fn locale_name(&self) -> &str {
@@ -469,14 +482,14 @@ fn primary_group_size(pattern: &str) -> usize {
 }
 
 fn number_enum<T: Copy>(
-    named: &HashMap<String, String>,
+    raw: Option<&str>,
     name: &str,
     table: &[(&str, T)],
     default: T,
 ) -> Result<T, FluentError> {
-    match named.get(name) {
+    match raw {
         None => Ok(default),
-        Some(raw) => match table.iter().find(|(key, _)| *key == raw.as_str()) {
+        Some(raw) => match table.iter().find(|(key, _)| *key == raw) {
             Some((_, value)) => Ok(*value),
             None => {
                 let allowed: Vec<&str> = table.iter().map(|(key, _)| *key).collect();
@@ -490,11 +503,8 @@ fn number_enum<T: Copy>(
     }
 }
 
-fn number_digit_option(
-    named: &HashMap<String, String>,
-    name: &str,
-) -> Result<Option<u32>, FluentError> {
-    match named.get(name) {
+fn number_digit_option(raw: Option<&str>, name: &str) -> Result<Option<u32>, FluentError> {
+    match raw {
         None => Ok(None),
         Some(raw) => {
             let text = raw.trim();
@@ -558,14 +568,64 @@ fn number_options(named: &HashMap<String, String>) -> Result<NumberOptions, Flue
         ("min2", UseGrouping::Min2),
     ];
 
-    let style = number_enum(named, "style", STYLES, FluentStyle::Decimal)?;
+    // The optionless call (the Fluent `NUMBER($n)` default path) is the
+    // hot case: all the unwrap_or defaults below equal the empty
+    // options (rhoella-rs#143).
+    if named.is_empty() {
+        return Ok(NumberOptions::default());
+    }
+
+    // One pass over the options: the caller's map is small, and
+    // matching the names directly avoids a hashed lookup per known
+    // option name (rhoella-rs#143). Unknown option names are ignored,
+    // like the reference.
+    let mut raw_style = None;
+    let mut raw_currency = None;
+    let mut raw_unit = None;
+    let mut raw_notation = None;
+    let mut raw_compact_display = None;
+    let mut raw_sign_display = None;
+    let mut raw_use_grouping = None;
+    let mut raw_currency_display = None;
+    let mut raw_unit_display = None;
+    let mut raw_numbering_system = None;
+    let mut raw_locale = None;
+    let mut raw_min_integer = None;
+    let mut raw_min_fraction = None;
+    let mut raw_max_fraction = None;
+    let mut raw_min_significant = None;
+    let mut raw_max_significant = None;
+    for (name, value) in named {
+        match name.as_str() {
+            "style" => raw_style = Some(value.as_str()),
+            "currency" => raw_currency = Some(value.as_str()),
+            "unit" => raw_unit = Some(value.as_str()),
+            "notation" => raw_notation = Some(value.as_str()),
+            "compactDisplay" => raw_compact_display = Some(value.as_str()),
+            "signDisplay" => raw_sign_display = Some(value.as_str()),
+            "useGrouping" => raw_use_grouping = Some(value.as_str()),
+            "currencyDisplay" => raw_currency_display = Some(value.as_str()),
+            "unitDisplay" => raw_unit_display = Some(value.as_str()),
+            "numberingSystem" => raw_numbering_system = Some(value.as_str()),
+            "locale" => raw_locale = Some(value.as_str()),
+            "minimumIntegerDigits" => raw_min_integer = Some(value.as_str()),
+            "minimumFractionDigits" => raw_min_fraction = Some(value.as_str()),
+            "maximumFractionDigits" => raw_max_fraction = Some(value.as_str()),
+            "minimumSignificantDigits" => raw_min_significant = Some(value.as_str()),
+            "maximumSignificantDigits" => raw_max_significant = Some(value.as_str()),
+            _ => {}
+        }
+    }
+
+    // The same validation order and messages as the reference.
+    let style = number_enum(raw_style, "style", STYLES, FluentStyle::Decimal)?;
     let mut currency = None;
     let mut unit = None;
     if style == FluentStyle::Currency {
-        let raw = named.get("currency").map(String::as_str).unwrap_or("");
+        let raw = raw_currency.unwrap_or("");
         let valid = raw.len() == 3 && raw.bytes().all(|b| b.is_ascii_alphabetic());
         if !valid {
-            let shown = match named.get("currency") {
+            let shown = match raw_currency {
                 Some(value) => ruby_inspect(value),
                 None => "nil".to_string(),
             };
@@ -576,7 +636,7 @@ fn number_options(named: &HashMap<String, String>) -> Result<NumberOptions, Flue
         currency = Some(raw.to_ascii_uppercase());
     }
     if style == FluentStyle::Unit {
-        let raw = named.get("unit").map(String::as_str).unwrap_or("");
+        let raw = raw_unit.unwrap_or("");
         let mut chars = raw.chars();
         let valid = match chars.next() {
             Some(first) if first.is_ascii_alphabetic() => {
@@ -585,7 +645,7 @@ fn number_options(named: &HashMap<String, String>) -> Result<NumberOptions, Flue
             _ => false,
         };
         if !valid {
-            let shown = match named.get("unit") {
+            let shown = match raw_unit {
                 Some(value) => ruby_inspect(value),
                 None => "nil".to_string(),
             };
@@ -595,20 +655,28 @@ fn number_options(named: &HashMap<String, String>) -> Result<NumberOptions, Flue
         }
         unit = Some(raw.to_string());
     }
-    let notation = number_enum(named, "notation", NOTATIONS, Notation::Standard)?;
-    let compact_display = number_enum(named, "compactDisplay", COMPACT_DISPLAYS, CompactDisplay::Short)?;
-    let sign_display = number_enum(named, "signDisplay", SIGNS, SignDisplay::Auto)?;
-    let use_grouping = number_enum(named, "useGrouping", USE_GROUPING, UseGrouping::Auto)?;
-    let currency_display =
-        number_enum(named, "currencyDisplay", CURRENCY_DISPLAYS, CurrencyDisplay::Symbol)?;
-    let unit_display = number_enum(named, "unitDisplay", UNIT_DISPLAYS, UnitDisplay::Short)?;
-    let numbering_system = named.get("numberingSystem").cloned();
-    let locale = named.get("locale").cloned();
-    let minimum_integer_digits = number_digit_option(named, "minimumIntegerDigits")?;
-    let minimum_fraction_digits = number_digit_option(named, "minimumFractionDigits")?;
-    let maximum_fraction_digits = number_digit_option(named, "maximumFractionDigits")?;
-    let minimum_significant_digits = number_digit_option(named, "minimumSignificantDigits")?;
-    let maximum_significant_digits = number_digit_option(named, "maximumSignificantDigits")?;
+    let notation = number_enum(raw_notation, "notation", NOTATIONS, Notation::Standard)?;
+    let compact_display =
+        number_enum(raw_compact_display, "compactDisplay", COMPACT_DISPLAYS, CompactDisplay::Short)?;
+    let sign_display = number_enum(raw_sign_display, "signDisplay", SIGNS, SignDisplay::Auto)?;
+    let use_grouping = number_enum(raw_use_grouping, "useGrouping", USE_GROUPING, UseGrouping::Auto)?;
+    let currency_display = number_enum(
+        raw_currency_display,
+        "currencyDisplay",
+        CURRENCY_DISPLAYS,
+        CurrencyDisplay::Symbol,
+    )?;
+    let unit_display =
+        number_enum(raw_unit_display, "unitDisplay", UNIT_DISPLAYS, UnitDisplay::Short)?;
+    let numbering_system = raw_numbering_system.map(str::to_string);
+    let locale = raw_locale.map(str::to_string);
+    let minimum_integer_digits = number_digit_option(raw_min_integer, "minimumIntegerDigits")?;
+    let minimum_fraction_digits = number_digit_option(raw_min_fraction, "minimumFractionDigits")?;
+    let maximum_fraction_digits = number_digit_option(raw_max_fraction, "maximumFractionDigits")?;
+    let minimum_significant_digits =
+        number_digit_option(raw_min_significant, "minimumSignificantDigits")?;
+    let maximum_significant_digits =
+        number_digit_option(raw_max_significant, "maximumSignificantDigits")?;
     Ok(NumberOptions {
         style: Some(style),
         notation: Some(notation),
@@ -692,7 +760,10 @@ fn number_data_from_record(
     data
 }
 
-fn number_data(locale: Option<&str>, options: &NumberOptions) -> Result<NumberData, FluentError> {
+fn number_data(
+    locale: Option<&str>,
+    options: &NumberOptions,
+) -> Result<std::borrow::Cow<'static, NumberData>, FluentError> {
     let style = options.style.unwrap_or(FluentStyle::Decimal);
     let notation = options.notation.unwrap_or(Notation::Standard);
     let needs_package = locale.is_some()
@@ -701,7 +772,7 @@ fn number_data(locale: Option<&str>, options: &NumberOptions) -> Result<NumberDa
         || notation == Notation::Compact
         || options.numbering_system.is_some();
     if !needs_package {
-        return Ok(NumberData::static_en());
+        return Ok(std::borrow::Cow::Borrowed(NumberData::static_en()));
     }
     let loc = locale.unwrap_or("en-US");
     let base = match locale {
@@ -756,12 +827,12 @@ fn number_data(locale: Option<&str>, options: &NumberOptions) -> Result<NumberDa
                 .map(str::to_string)
         })
         .unwrap_or_else(|| "#E0".to_string());
-    Ok(number_data_from_record(
+    Ok(std::borrow::Cow::Owned(number_data_from_record(
         record.as_ref(),
         loc,
         digits,
         scientific_pattern,
-    ))
+    )))
 }
 
 // ---- the Fluent NUMBER pipeline ---------------------------------------------
@@ -843,31 +914,9 @@ fn map_digits(text: &str, data: &NumberData) -> String {
         .collect()
 }
 
-fn group_chunks_fluent(
-    int_str: &str,
-    options: &NumberOptions,
-    data: &NumberData,
-) -> Vec<String> {
-    let min_group = match options.use_grouping.unwrap_or(UseGrouping::Auto) {
-        UseGrouping::Never => return vec![int_str.to_string()],
-        UseGrouping::Always => 1,
-        UseGrouping::Min2 => 2,
-        UseGrouping::Auto => data.min_grouping,
-    };
-    let size = data.group_size;
-    if size == 0 || int_str.len() < size + min_group {
-        return vec![int_str.to_string()];
-    }
-    let mut chunks = Vec::new();
-    let mut end = int_str.len();
-    while end > 0 {
-        let start = end.saturating_sub(size);
-        chunks.insert(0, int_str[start..end].to_string());
-        end = start;
-    }
-    chunks
-}
-
+/// Appends the grouped integer and fraction digits to `out` — the
+/// grouping walks `int_str` in place (no chunk Strings, no per-chunk
+/// digit-mapping copies; rhoella-rs#143).
 fn append_body_fluent(
     out: &mut String,
     int_str: &str,
@@ -875,18 +924,52 @@ fn append_body_fluent(
     data: &NumberData,
     options: &NumberOptions,
 ) {
-    for (index, chunk) in group_chunks_fluent(int_str, options, data)
-        .iter()
-        .enumerate()
-    {
-        if index > 0 {
-            out.push_str(&data.group);
+    let min_group = match options.use_grouping.unwrap_or(UseGrouping::Auto) {
+        UseGrouping::Never => None,
+        UseGrouping::Always => Some(1),
+        UseGrouping::Min2 => Some(2),
+        UseGrouping::Auto => Some(data.min_grouping),
+    };
+    let size = data.group_size;
+    let width = match min_group {
+        Some(min) if size != 0 && int_str.len() >= size + min => size,
+        _ => 0,
+    };
+    let mapped: Option<Vec<char>> = data
+        .digits
+        .as_ref()
+        .map(|d| d.chars().collect::<Vec<char>>())
+        .filter(|table| table.len() == 10);
+    let push_digits = |out: &mut String, text: &str| match &mapped {
+        Some(table) => {
+            for ch in text.chars() {
+                if ch.is_ascii_digit() {
+                    out.push(table[(ch as u32 - '0' as u32) as usize]);
+                } else {
+                    out.push(ch);
+                }
+            }
         }
-        out.push_str(&map_digits(chunk, data));
+        None => out.push_str(text),
+    };
+    if width == 0 {
+        push_digits(out, int_str);
+    } else {
+        let mut first = int_str.len() % width;
+        if first == 0 {
+            first = width;
+        }
+        push_digits(out, &int_str[..first]);
+        let mut at = first;
+        while at < int_str.len() {
+            out.push_str(&data.group);
+            push_digits(out, &int_str[at..at + width]);
+            at += width;
+        }
     }
     if !frac_str.is_empty() {
         out.push_str(&data.decimal);
-        out.push_str(&map_digits(frac_str, data));
+        push_digits(out, frac_str);
     }
 }
 
@@ -1016,8 +1099,10 @@ fn fluent_decimal_core(
     negative_zero: bool,
 ) -> Core {
     let negative = value.is_negative() || (value.is_zero() && negative_zero);
-    let mag = value.abs();
-    let (int_str, frac_str) = digits_for(&mag, options, FluentStyle::Decimal, negative);
+    // The rounding only reads the magnitude digits and exponent (the
+    // sign is the `neg` flag), so no `abs()` clone is needed
+    // (rhoella-rs#143).
+    let (int_str, frac_str) = digits_for(value, options, FluentStyle::Decimal, negative);
     let min_int = options.minimum_integer_digits.unwrap_or(1) as usize;
     let int_str = if int_str.len() < min_int {
         format!("{}{}", "0".repeat(min_int - int_str.len()), int_str)
@@ -1374,7 +1459,18 @@ fn assemble_core(
             suffix = pos.1;
         }
     }
-    let mut out = String::new();
+    let mut out = String::with_capacity(
+        data.minus.len()
+            + prefix.len()
+            + core.prefix.len()
+            + core.int.len()
+            + core.frac.len()
+            + data.group.len() * (core.int.len() / data.group_size.max(1) + 1)
+            + data.decimal.len()
+            + core.suffix.len()
+            + suffix.len()
+            + 1,
+    );
     match sign {
         Some(true) => out.push_str(&data.minus),
         Some(false) => out.push_str(&data.plus),
@@ -1478,18 +1574,20 @@ fn fluent_format(
         || options.maximum_significant_digits.is_some();
     let eff = fluent_effective_options(options);
     let style = eff.style.unwrap_or(FluentStyle::Decimal);
-    let v = if style == FluentStyle::Percent {
-        value.mul_pow10(2)
+    let percent_value;
+    let v: &Dec = if style == FluentStyle::Percent {
+        percent_value = value.mul_pow10(2);
+        &percent_value
     } else {
-        value.clone()
+        value
     };
     let notation = eff.notation.unwrap_or(Notation::Standard);
     let core = match notation {
         Notation::Scientific | Notation::Engineering => {
-            fluent_scientific_core(&v, &eff, data, notation, negative_zero)
+            fluent_scientific_core(v, &eff, data, notation, negative_zero)
         }
-        Notation::Compact => fluent_compact_core(&v, &eff, data, negative_zero, explicit_rounding)?,
-        Notation::Standard => fluent_decimal_core(&v, &eff, negative_zero),
+        Notation::Compact => fluent_compact_core(v, &eff, data, negative_zero, explicit_rounding)?,
+        Notation::Standard => fluent_decimal_core(v, &eff, negative_zero),
     };
     if style == FluentStyle::Unit {
         return fluent_unit_format(&core, &eff, data);
@@ -1521,7 +1619,7 @@ pub(crate) fn number_function(
     };
     let options = number_options(named)?;
     let data = number_data(options.locale.as_deref(), &options)?;
-    fluent_format(&rational, &options, &data, negative_zero)
+    fluent_format(&rational, &options, data.as_ref(), negative_zero)
 }
 
 // ---- the Fluent DATETIME builtin (rhoella/rhoella#441) ----------------------

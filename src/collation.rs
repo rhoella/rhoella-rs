@@ -23,6 +23,8 @@ use serde::Deserialize;
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
+use crate::{FxHashMap, FxHashSet};
+
 #[derive(Clone, Copy, Deserialize)]
 #[repr(C)]
 pub struct Element {
@@ -37,8 +39,8 @@ pub struct Element {
 /// from its mmap.
 enum RootWeights {
     Owned {
-        weights: HashMap<String, Vec<Element>>,
-        single: HashMap<u32, Vec<Element>>,
+        weights: FxHashMap<String, Vec<Element>>,
+        single: FxHashMap<u32, Vec<Element>>,
     },
     #[cfg(not(target_arch = "wasm32"))]
     Baked(std::sync::Arc<crate::baked::BakedRoot>),
@@ -89,7 +91,7 @@ pub struct RootData {
     pub uca_version: String,
     #[serde(default)]
     pub cldr_release: String,
-    weights: HashMap<String, Vec<Element>>,
+    weights: FxHashMap<String, Vec<Element>>,
     #[serde(default)]
     combining_classes: HashMap<String, u8>,
     #[serde(default)]
@@ -154,8 +156,8 @@ fn implicit_weights(cp: u32, assigned: bool) -> Vec<Element> {
     ]
 }
 
-struct Match {
-    key: String,
+struct Match<'a> {
+    key: &'a str,
     pos: usize,
     skipped: Vec<u32>,
 }
@@ -189,24 +191,24 @@ struct Seven(pub [u32; 7]);
 struct Tailoring {
     /// The tailoring's own single-code-point weight deltas (keyed by cp);
     /// every other cp resolves through the root at emit time.
-    singles: HashMap<u32, Vec<Seven>>,
+    singles: FxHashMap<u32, Vec<Seven>>,
     /// The tailoring's own contraction weight deltas (keyed by hex
     /// spelling); every other key resolves through the root.
-    multi: HashMap<String, Vec<Seven>>,
-    prefixes: HashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>>,
+    multi: FxHashMap<String, Vec<Seven>>,
+    prefixes: FxHashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>>,
     reorder_map: Vec<(u32, u32, i64)>,
     backwards_secondary: bool,
     case_first_upper: bool,
     alternate_shifted: bool,
-    suppress: std::collections::HashSet<u32>,
-    sequences: HashMap<u32, Vec<(Vec<u32>, String)>>,
+    suppress: FxHashSet<u32>,
+    sequences: FxHashMap<u32, Vec<(Vec<u32>, String)>>,
 }
 
 pub struct Collation {
     uca_version: String,
     root: RootWeights,
-    sequences: HashMap<u32, Vec<(Vec<u32>, String)>>,
-    ccc_table: HashMap<u32, u8>,
+    sequences: FxHashMap<u32, Vec<(Vec<u32>, String)>>,
+    ccc_table: FxHashMap<u32, u8>,
     assigned_ranges: Vec<(u32, u32)>,
     tailoring: Option<Tailoring>,
 }
@@ -245,7 +247,7 @@ impl Collation {
     /// baked tailoring (rhoella#38). `None` tailoring = the root
     /// comparator (byte-identical keys with the pre-tailoring engine).
     pub fn with_tailoring(root: RootData, tailoring: Option<TailoringData>) -> Self {
-        let mut single: HashMap<u32, Vec<Element>> = HashMap::new();
+        let mut single: FxHashMap<u32, Vec<Element>> = FxHashMap::default();
         let mut candidates: Vec<(Vec<u32>, String)> = Vec::new();
         for (key, els) in &root.weights {
             let seq: Vec<u32> = key
@@ -291,7 +293,7 @@ impl Collation {
             let seq = baked.multi_sequence(index);
             candidates.push((seq.to_vec(), hex_key(seq)));
         }
-        let ccc_table: HashMap<u32, u8> = baked.ccc_entries().collect();
+        let ccc_table: FxHashMap<u32, u8> = baked.ccc_entries().collect();
         let assigned_ranges: Vec<(u32, u32)> = baked.assigned_ranges().collect();
         let uca_version = baked.uca_version().to_string();
         Collation::assemble(
@@ -308,13 +310,13 @@ impl Collation {
         root: RootWeights,
         uca_version: String,
         candidates: Vec<(Vec<u32>, String)>,
-        ccc_table: HashMap<u32, u8>,
+        ccc_table: FxHashMap<u32, u8>,
         assigned_ranges: Vec<(u32, u32)>,
         tailoring: Option<TailoringData>,
     ) -> Self {
         let tailoring = tailoring.map(|t| build_tailoring(&t, &candidates));
         let suppress = tailoring.as_ref().map(|t| t.suppress.clone());
-        let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
+        let mut sequences: FxHashMap<u32, Vec<(Vec<u32>, String)>> = FxHashMap::default();
         for (seq, key) in candidates {
             if let Some(s) = &suppress {
                 if seq.iter().any(|cp| s.contains(cp)) {
@@ -327,6 +329,10 @@ impl Collation {
             // longest first: the greedy match scans only its bucket
             bucket.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
         }
+        debug_assert!(
+            ccc_table.keys().all(|&cp| cp >= 0x0300),
+            "combining classes start at U+0300 (fast path in ccc())"
+        );
         Collation {
             uca_version,
             root,
@@ -341,20 +347,34 @@ impl Collation {
         &self.uca_version
     }
 
+    #[inline]
     fn ccc(&self, cp: u32) -> u32 {
+        // Combining classes start at U+0300 (every ASCII/Latin starter
+        // takes the fast path; the table build asserts no entry below).
+        if cp < 0x0300 {
+            return 0;
+        }
         self.ccc_table.get(&cp).copied().unwrap_or(0) as u32
     }
 
-    fn decompose(cp: u32) -> Vec<u32> {
-        match char::from_u32(cp) {
-            // surrogates have no decompositions and ccc 0
-            Some(_) => {
-                let mut out = Vec::new();
-                crate::nfd::decompose_into(cp, &mut out);
-                out
-            }
-            None => vec![cp],
+    /// The full canonical decomposition of a codepoint array into one
+    /// work buffer (rhoella-rs#143: one allocation, not one per
+    /// codepoint; a codepoint without a decomposition — surrogates
+    /// included — passes through unchanged).
+    fn decomposed(input: &[u32]) -> Vec<u32> {
+        let mut cps: Vec<u32> = Vec::with_capacity(input.len() + 4);
+        for &cp in input {
+            crate::nfd::decompose_into(cp, &mut cps);
         }
+        cps
+    }
+
+    fn decomposed_str(input: &str) -> Vec<u32> {
+        let mut cps: Vec<u32> = Vec::with_capacity(input.len() + 4);
+        for ch in input.chars() {
+            crate::nfd::decompose_into(ch as u32, &mut cps);
+        }
+        cps
     }
 
     fn emit_own(&self, els: &mut Vec<Element>, cp: u32) {
@@ -388,7 +408,7 @@ impl Collation {
     }
 
     fn emit_matched(&self, els: &mut Vec<Element>, matched: &Match) {
-        if let Some(entry) = self.root.weight_key(&matched.key) {
+        if let Some(entry) = self.root.weight_key(matched.key) {
             els.extend(entry.iter().copied());
         }
         for c in &matched.skipped {
@@ -405,11 +425,14 @@ impl Collation {
     /// AND differs from the sought tail's ccc (a same-ccc mark blocks,
     /// as does any ccc-0 code point). Skipped marks' elements follow
     /// the contraction's elements, in input order.
-    fn match_contraction(&self, key: &str, cps: &[u32], i: usize, bound: usize) -> Option<Match> {
-        let seq: Vec<u32> = key
-            .split(' ')
-            .map(|h| u32::from_str_radix(h, 16).expect("baked hex key"))
-            .collect();
+    fn match_contraction<'a>(
+        &self,
+        seq: &[u32],
+        key: &'a str,
+        cps: &[u32],
+        i: usize,
+        bound: usize,
+    ) -> Option<Match<'a>> {
         let mut pos = i + 1;
         let mut skipped: Vec<u32> = Vec::new();
         for &expected in &seq[1..] {
@@ -436,20 +459,16 @@ impl Collation {
                 return None;
             }
         }
-        Some(Match {
-            key: key.to_string(),
-            pos,
-            skipped,
-        })
+        Some(Match { key, pos, skipped })
     }
 
     /// The collation elements for one codepoint array.
     pub fn elements(&self, input: &[u32]) -> Vec<Element> {
-        let mut els: Vec<Element> = Vec::new();
-        let mut cps: Vec<u32> = input
-            .iter()
-            .flat_map(|&cp| Collation::decompose(cp))
-            .collect();
+        self.elements_decomposed(Self::decomposed(input))
+    }
+
+    fn elements_decomposed(&self, mut cps: Vec<u32>) -> Vec<Element> {
+        let mut els: Vec<Element> = Vec::with_capacity(cps.len());
         let mut i = 0usize;
         while i < cps.len() {
             // the combining cluster: the head (a ccc-0 starter, or a
@@ -468,14 +487,14 @@ impl Collation {
                 cps[lo..j].sort_by_key(|&cp| self.ccc(cp)); // stable
             }
 
-            let mut matched: Option<Match> = None;
-            for (_, key) in self
+            let mut matched: Option<Match<'_>> = None;
+            for (seq, key) in self
                 .sequences
                 .get(&cps[i])
                 .map(|b| b.as_slice())
                 .unwrap_or(&[])
             {
-                if let Some(consumed) = self.match_contraction(key, &cps, i, cps.len()) {
+                if let Some(consumed) = self.match_contraction(seq, key, &cps, i, cps.len()) {
                     matched = Some(consumed);
                     break;
                 }
@@ -497,14 +516,14 @@ impl Collation {
                     if j > lo {
                         let mut m = lo;
                         while m < j {
-                            let mut consumed: Option<Match> = None;
-                            for (_, key) in self
+                            let mut consumed: Option<Match<'_>> = None;
+                            for (seq, key) in self
                                 .sequences
                                 .get(&cps[m])
                                 .map(|b| b.as_slice())
                                 .unwrap_or(&[])
                             {
-                                if let Some(c) = self.match_contraction(key, &cps, m, cps.len()) {
+                                if let Some(c) = self.match_contraction(seq, key, &cps, m, cps.len()) {
                                     consumed = Some(c);
                                     break;
                                 }
@@ -588,25 +607,59 @@ impl Collation {
     /// API only; pairwise order always goes through the elements.
     pub fn compare(&self, a: &[u32], b: &[u32]) -> Ordering {
         if self.tailoring.is_some() {
-            let ea = self.elements_seven(a);
-            let eb = self.elements_seven(b);
+            let ea = self.elements_seven_decomposed(Self::decomposed(a));
+            let eb = self.elements_seven_decomposed(Self::decomposed(b));
             return self.compare_streams(&ea, &eb);
         }
-        let ea = self.elements(a);
-        let eb = self.elements(b);
+        let ea = self.elements_decomposed(Self::decomposed(a));
+        let eb = self.elements_decomposed(Self::decomposed(b));
+        self.compare_elements(&ea, &eb)
+    }
+
+    /// The string-level comparison (rhoella-rs#143): each text is
+    /// decomposed straight into its work buffer — no intermediate
+    /// code point vector per input.
+    pub fn compare_str(&self, a: &str, b: &str) -> Ordering {
+        if self.tailoring.is_some() {
+            let ea = self.elements_seven_decomposed(Self::decomposed_str(a));
+            let eb = self.elements_seven_decomposed(Self::decomposed_str(b));
+            return self.compare_streams(&ea, &eb);
+        }
+        let ea = self.elements_decomposed(Self::decomposed_str(a));
+        let eb = self.elements_decomposed(Self::decomposed_str(b));
+        self.compare_elements(&ea, &eb)
+    }
+
+    /// The root comparator over two element streams, level by level,
+    /// without the per-level weight vectors (rhoella-rs#143): the
+    /// non-zero weights compare lexicographically, the variable
+    /// tiebreak sum last.
+    fn compare_elements(&self, ea: &[Element], eb: &[Element]) -> Ordering {
         for level in 0..3usize {
-            let wa: Vec<u32> = ea
-                .iter()
-                .map(|el| [el.p, el.s, el.t][level])
-                .filter(|w| *w != 0)
-                .collect();
-            let wb: Vec<u32> = eb
-                .iter()
-                .map(|el| [el.p, el.s, el.t][level])
-                .filter(|w| *w != 0)
-                .collect();
-            if wa != wb {
-                return wa.cmp(&wb);
+            let mut ia = ea.iter().filter_map(|el| {
+                let w = [el.p, el.s, el.t][level];
+                if w != 0 {
+                    Some(w)
+                } else {
+                    None
+                }
+            });
+            let mut ib = eb.iter().filter_map(|el| {
+                let w = [el.p, el.s, el.t][level];
+                if w != 0 {
+                    Some(w)
+                } else {
+                    None
+                }
+            });
+            loop {
+                match (ia.next(), ib.next()) {
+                    (None, None) => break,
+                    (None, Some(_)) => return Ordering::Less,
+                    (Some(_), None) => return Ordering::Greater,
+                    (Some(x), Some(y)) if x != y => return x.cmp(&y),
+                    (Some(_), Some(_)) => {}
+                }
             }
         }
         ea.iter()
@@ -635,8 +688,8 @@ fn hex_seq(key: &str) -> Vec<u32> {
 /// root at emit time (rhoella-rs#111: copying the root into a seven-field
 /// map cost ~24 MB per tailored comparator).
 fn build_tailoring(data: &TailoringData, root_candidates: &[(Vec<u32>, String)]) -> Tailoring {
-    let mut singles: HashMap<u32, Vec<Seven>> = HashMap::new();
-    let mut multi: HashMap<String, Vec<Seven>> = HashMap::new();
+    let mut singles: FxHashMap<u32, Vec<Seven>> = FxHashMap::default();
+    let mut multi: FxHashMap<String, Vec<Seven>> = FxHashMap::default();
     for (key, els) in &data.weights {
         let seven: Vec<Seven> = els
             .iter()
@@ -649,7 +702,7 @@ fn build_tailoring(data: &TailoringData, root_candidates: &[(Vec<u32>, String)])
         }
     }
 
-    let suppress: std::collections::HashSet<u32> = data
+    let suppress: FxHashSet<u32> = data
         .suppress_contractions
         .iter()
         .filter_map(|h| u32::from_str_radix(h, 16).ok())
@@ -658,7 +711,7 @@ fn build_tailoring(data: &TailoringData, root_candidates: &[(Vec<u32>, String)])
     // Contraction candidates: the root's multi keys (the candidates the
     // Collation already carries) plus the tailoring's own multi deltas,
     // deduplicated by key (a tailoring override of a root contraction).
-    let mut sequences: HashMap<u32, Vec<(Vec<u32>, String)>> = HashMap::new();
+    let mut sequences: FxHashMap<u32, Vec<(Vec<u32>, String)>> = FxHashMap::default();
     for (seq, key) in root_candidates {
         if seq.iter().any(|cp| suppress.contains(cp)) {
             continue;
@@ -681,7 +734,8 @@ fn build_tailoring(data: &TailoringData, root_candidates: &[(Vec<u32>, String)])
         bucket.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
     }
 
-    let mut prefixes: HashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>> = HashMap::new();
+    let mut prefixes: FxHashMap<u32, Vec<(Vec<u32>, Vec<(Vec<u32>, Vec<Seven>)>)>> =
+        FxHashMap::default();
     for (target_key, rules) in &data.prefixes {
         let seq = hex_seq(target_key);
         let entries: Vec<(Vec<u32>, Vec<Seven>)> = rules
@@ -724,12 +778,12 @@ fn build_tailoring(data: &TailoringData, root_candidates: &[(Vec<u32>, String)])
 impl Collation {
     /// The seven-field element stream (tailored mode)
     pub fn elements_seven(&self, input: &[u32]) -> Vec<Seven> {
+        self.elements_seven_decomposed(Self::decomposed(input))
+    }
+
+    fn elements_seven_decomposed(&self, mut cps: Vec<u32>) -> Vec<Seven> {
         let tailoring = self.tailoring.as_ref().expect("tailored mode");
-        let mut els: Vec<Seven> = Vec::new();
-        let mut cps: Vec<u32> = input
-            .iter()
-            .flat_map(|&cp| Collation::decompose(cp))
-            .collect();
+        let mut els: Vec<Seven> = Vec::with_capacity(cps.len());
         let mut i = 0usize;
         while i < cps.len() {
             let mut j = i + 1;
@@ -768,13 +822,13 @@ impl Collation {
                 }
             }
             if !matched {
-                for (_, key) in tailoring
+                for (seq, key) in tailoring
                     .sequences
                     .get(&cps[i])
                     .map(|b| b.as_slice())
                     .unwrap_or(&[])
                 {
-                    if let Some(consumed) = self.match_contraction(key, &cps, i, cps.len()) {
+                    if let Some(consumed) = self.match_contraction(seq, key, &cps, i, cps.len()) {
                         self.emit_matched_seven(&mut els, tailoring, &consumed);
                         i = consumed.pos;
                         matched = true;
@@ -790,14 +844,14 @@ impl Collation {
                 if j > lo {
                     let mut m = lo;
                     while m < j {
-                        let mut consumed: Option<Match> = None;
-                        for (_, key) in tailoring
+                        let mut consumed: Option<Match<'_>> = None;
+                        for (seq, key) in tailoring
                             .sequences
                             .get(&cps[m])
                             .map(|b| b.as_slice())
                             .unwrap_or(&[])
                         {
-                            if let Some(c) = self.match_contraction(key, &cps, m, cps.len()) {
+                            if let Some(c) = self.match_contraction(seq, key, &cps, m, cps.len()) {
                                 consumed = Some(c);
                                 break;
                             }
@@ -847,9 +901,9 @@ impl Collation {
     }
 
     fn emit_matched_seven(&self, els: &mut Vec<Seven>, tailoring: &Tailoring, matched: &Match) {
-        if let Some(entry) = tailoring.multi.get(&matched.key) {
+        if let Some(entry) = tailoring.multi.get(matched.key) {
             els.extend(entry.iter().copied());
-        } else if let Some(entry) = self.root.weight_key(&matched.key) {
+        } else if let Some(entry) = self.root.weight_key(matched.key) {
             els.extend(
                 entry
                     .iter()
@@ -918,16 +972,100 @@ impl Collation {
     pub fn compare_streams(&self, ea: &[Seven], eb: &[Seven]) -> Ordering {
         let tailoring = self.tailoring.as_ref().expect("tailored mode");
         for level in [0usize, 2, 4] {
-            let wa = self.pair_stream(tailoring, ea, level);
-            let wb = self.pair_stream(tailoring, eb, level);
-            if wa != wb {
-                return wa.cmp(&wb);
+            // the pair streams compared lazily — the per-level weight
+            // vectors of `pair_stream` stay for the sort key only
+            // (rhoella-rs#143)
+            let mut ia = PairStream::new(ea, tailoring, level);
+            let mut ib = PairStream::new(eb, tailoring, level);
+            loop {
+                match (ia.next(), ib.next()) {
+                    (None, None) => break,
+                    (None, Some(_)) => return Ordering::Less,
+                    (Some(_), None) => return Ordering::Greater,
+                    (Some(x), Some(y)) if x != y => {
+                        return if x.0 != y.0 {
+                            x.0.cmp(&y.0)
+                        } else {
+                            x.1.cmp(&y.1)
+                        };
+                    }
+                    (Some(_), Some(_)) => {}
+                }
             }
         }
         ea.iter()
             .map(|el| el.0[6])
             .sum::<u32>()
             .cmp(&eb.iter().map(|el| el.0[6]).sum::<u32>())
+    }
+}
+
+/// The lazy (base, sub) pair stream of one level over a seven-field
+/// element stream (the `pair_stream` filter/transform, without its
+/// vector; `backwards_secondary` iterates the secondary level in
+/// reverse, as the reversed vector does). rhoella-rs#143.
+struct PairStream<'a> {
+    els: &'a [Seven],
+    tailoring: &'a Tailoring,
+    level: usize,
+    front: usize,
+    back: usize,
+    reverse: bool,
+}
+
+impl<'a> PairStream<'a> {
+    #[inline]
+    fn new(els: &'a [Seven], tailoring: &'a Tailoring, level: usize) -> Self {
+        PairStream {
+            els,
+            tailoring,
+            level,
+            front: 0,
+            back: els.len(),
+            reverse: level == 2 && tailoring.backwards_secondary,
+        }
+    }
+
+    #[inline]
+    fn transform(&self, el: &Seven) -> Option<(u32, u32)> {
+        let base = el.0[self.level];
+        let sub = el.0[self.level + 1];
+        if base == 0 && sub == 0 {
+            return None;
+        }
+        if self.level < 4 && self.tailoring.alternate_shifted && el.0[6] == 1 {
+            return None;
+        }
+        let base = if self.level == 0 && !self.tailoring.reorder_map.is_empty() {
+            reorder_primary(self.tailoring, base)
+        } else if self.level == 4 && self.tailoring.case_first_upper {
+            (u64::from(case_rank(base) as u32) << 16) as u32 | base
+        } else {
+            base
+        };
+        Some((base, sub))
+    }
+}
+
+impl Iterator for PairStream<'_> {
+    type Item = (u32, u32);
+
+    #[inline]
+    fn next(&mut self) -> Option<(u32, u32)> {
+        while self.front < self.back {
+            let el = if self.reverse {
+                self.back -= 1;
+                &self.els[self.back]
+            } else {
+                let el = &self.els[self.front];
+                self.front += 1;
+                el
+            };
+            if let Some(pair) = self.transform(el) {
+                return Some(pair);
+            }
+        }
+        None
     }
 }
 
@@ -1310,6 +1448,44 @@ mod baked_tests {
 
     fn baked_root() -> crate::baked::BakedRoot {
         crate::baked::BakedRoot::from_file(&fixture("collation/root.bin")).expect("root.bin")
+    }
+
+    #[test]
+    fn ccc_table_starts_at_u0300_and_compare_str_matches_compare() {
+        let coll = Collation::from_root(json_root());
+        assert!(
+            coll.ccc_table.keys().all(|&cp| cp >= 0x0300),
+            "the combining-class fast path (cp < U+0300 is class 0) needs the table to start at U+0300"
+        );
+        assert_eq!(coll.ccc(0x41), 0);
+        assert_eq!(coll.ccc(0x0301), 230);
+        assert_eq!(coll.ccc(0x0308), 230);
+        let samples: &[&str] = &["résumé", "resume", "a", "ä", "e\u{0301}", "z", "l·l", "Å", "A"];
+        let cps = |s: &str| s.chars().map(|c| c as u32).collect::<Vec<u32>>();
+        for a in samples {
+            for b in samples {
+                assert_eq!(
+                    coll.compare_str(a, b),
+                    coll.compare(&cps(a), &cps(b)),
+                    "root compare_str differs for {a:?} vs {b:?}"
+                );
+            }
+        }
+        // the tailored path: the same strings through the ja tailoring
+        let tailoring: TailoringData =
+            serde_json::from_str(&std::fs::read_to_string(fixture("collation/ja.json")).expect("ja.json"))
+                .expect("ja.json parses");
+        let tailored = Collation::with_baked(std::sync::Arc::new(baked_root()), Some(tailoring));
+        let samples: &[&str] = &["あ", "ア", "ぁ", "a", "ä", "漢", "か", "が", "résumé", "resume"];
+        for a in samples {
+            for b in samples {
+                assert_eq!(
+                    tailored.compare_str(a, b),
+                    tailored.compare(&cps(a), &cps(b)),
+                    "tailored compare_str differs for {a:?} vs {b:?}"
+                );
+            }
+        }
     }
 
     #[test]

@@ -1,9 +1,9 @@
 //! CLDR transforms parity (rhoella/rhoella#445): the Rust core's
 //! transforms / transform_lookup / transliterate must match the Ruby
-//! reference exactly across the transforms oracle — the 119
-//! transliterate cases (29 transforms, forward and inverse), the 19
+//! reference exactly across the transforms oracle — the 137
+//! transliterate cases (38 transforms, forward and inverse), the 20
 //! lookups (CLDR ids, BCP 47 tokens, backward aliases, script short
-//! names, case-insensitive ids, predefined names, unknown), the 265-id
+//! names, case-insensitive ids, predefined names, unknown), the 285-id
 //! supported list and the 4 error cases.
 
 use rhoella::cldr_data;
@@ -36,6 +36,10 @@ fn absent_state() {
         .unwrap()
         .expect("NFD lookup");
     assert_eq!(lookup["transform"], "NFD");
+    // Title reads the sealed properties (Cased / Case_Ignorable): with
+    // no package it raises the named CldrError, like the reference.
+    let error = rhoella::transliterate("hello", "Any-Title").unwrap_err();
+    assert_eq!(error.kind(), "CldrError");
 }
 
 fn present_state() {
@@ -49,7 +53,7 @@ fn present_state() {
 
     // ---- the lookup oracle -------------------------------------------------
     let lookups = oracle["lookups"].as_array().expect("lookups");
-    assert_eq!(lookups.len(), 19);
+    assert_eq!(lookups.len(), 20);
     for l in lookups {
         let id = l["id"].as_str().expect("id");
         let want = &l["want"];
@@ -63,7 +67,7 @@ fn present_state() {
 
     // ---- the transliterate oracle -------------------------------------------
     let cases = oracle["cases"].as_array().expect("cases");
-    assert_eq!(cases.len(), 119);
+    assert_eq!(cases.len(), 137);
     for c in cases {
         let id = c["id"].as_str().expect("id");
         let text = c["text"].as_str().expect("text");
@@ -195,8 +199,66 @@ fn present_state() {
     );
     let error = rhoella::transliterate("x", "No-Such-Transform").unwrap_err();
     assert_eq!(error.kind(), "UnknownTransformError");
-    let error = rhoella::transliterate("x", "Title").unwrap_err();
-    assert_eq!(error.kind(), "UnsupportedTransformError");
+    // Any-Title / Title (rhoella#470): ICU TitlecaseTransliterator.
+    assert_eq!(
+        rhoella::transliterate("hello world. can't stop", "Any-Title").unwrap(),
+        "Hello World. Can't Stop"
+    );
+    assert_eq!(rhoella::transliterate("ǆungla", "Title").unwrap(), "ǅungla");
+    assert_eq!(
+        rhoella::transliterate("ijsselmeer en ijsland", "nl-t-d0-title").unwrap(),
+        "IJsselmeer En IJsland"
+    );
+    assert_eq!(
+        rhoella::transliterate("het IJsselmeer", "nl-t-d0-title").unwrap(),
+        "Het IJsselmeer"
+    );
+    // UnicodeSet string elements ({abc}), \xHH escapes, quoted
+    // backslashes and the width inverse (rhoella#470).
+    assert_eq!(
+        rhoella::transliterate("ԵՎ", "Armenian-Latin/BGN").unwrap(),
+        "YEV"
+    );
+    assert_eq!(
+        rhoella::transliterate("Եվ", "Armenian-Latin/BGN").unwrap(),
+        "Yev"
+    );
+    assert_eq!(
+        rhoella::transliterate("Հայաստան", "Armenian-Latin/BGN").unwrap(),
+        "Hayastan"
+    );
+    assert_eq!(
+        rhoella::transliterate("ሁለቱም", "am-fonipa-t-am").unwrap(),
+        "hu.lə.tu.mɨ"
+    );
+    assert_eq!(
+        rhoella::transliterate("i", "cy-fonipa-t-cy").unwrap(),
+        "ˈiː"
+    );
+    assert_eq!(
+        rhoella::transliterate("zhōng guó", "und-pinyin-t-d0-npinyin").unwrap(),
+        "zhong1 guo2"
+    );
+    assert_eq!(
+        rhoella::transliterate("ኢትዮጵያ", "Ethiopic-Latin/ES3842").unwrap(),
+        "ityopya"
+    );
+    assert_eq!(
+        rhoella::transliterate("፨ ፠ ፧", "Ethiopic-Latin/ES3842").unwrap(),
+        "# + ?"
+    );
+    assert_eq!(
+        rhoella::transliterate("ＴＥＳＴ ﹨ ﹩", "und-t-und-latn-d0-ascii").unwrap(),
+        "TEST \\ $"
+    );
+    assert_eq!(
+        rhoella::transliterate("φ ꞎ", "IPA-XSampa").unwrap(),
+        "p\\ K`"
+    );
+    assert_eq!(
+        rhoella::transliterate("zhong guo.", "Spacedhan-Han").unwrap(),
+        "ｚｈｏｎｇ　ｇｕｏ．"
+    );
     let lookup = rhoella::transform_lookup("Latin-Cyrillic")
         .unwrap()
         .expect("backward alias");

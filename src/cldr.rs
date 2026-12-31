@@ -4374,9 +4374,6 @@ impl crate::transforms::CompileHost for CompileHostImpl<'_> {
             return Ok(crate::transforms::InvokeTarget::Compiled(compiled));
         }
         if let Some(op) = crate::transforms::predef_op(name) {
-            if op == crate::transforms::Predef::Title {
-                return Err("the Title transform is not implemented".to_string());
-            }
             return Ok(crate::transforms::InvokeTarget::Predef(op));
         }
         let entry = self
@@ -4399,17 +4396,17 @@ struct RuntimeHost<'a> {
         std::sync::Arc<Value>,
     )>,
     compose: std::sync::Arc<crate::norm::ComposeTable>,
+    /// The Cased / Case_Ignorable property sets for Any-Title, built
+    /// lazily from unicode-properties.json (rhoella#470).
+    title_tables: Option<(
+        crate::unicode_set::ClassSet,
+        crate::unicode_set::ClassSet,
+    )>,
 }
 
 impl crate::transforms::TransformHost for RuntimeHost<'_> {
     fn apply_function(&mut self, name: &str, cps: Vec<u32>) -> Result<Vec<u32>, FluentError> {
         if let Some(op) = crate::transforms::predef_op(name) {
-            if op == crate::transforms::Predef::Title {
-                return Err(crate::transforms::unsupported_transform(format!(
-                    "the {} transform is not implemented",
-                    op.name()
-                )));
-            }
             let mut out = cps;
             let len = out.len();
             crate::transforms::apply_predef(op, &mut out, 0, len, self)?;
@@ -4444,6 +4441,35 @@ impl crate::transforms::TransformHost for RuntimeHost<'_> {
 
     fn compose_table(&self) -> &crate::norm::ComposeTable {
         &self.compose
+    }
+
+    /// Any-Title: the Cased / Case_Ignorable property sets come from
+    /// the sealed unicode-properties.json (rhoella#470).
+    fn titlecase(
+        &mut self,
+        cps: &[u32],
+        start: usize,
+        limit: usize,
+    ) -> Result<Vec<u32>, FluentError> {
+        if self.title_tables.is_none() {
+            let properties = match &self.data {
+                Some((_, _, properties)) => properties.clone(),
+                None => {
+                    return Err(crate::transforms::unsupported_transform(format!(
+                        "the {} transform needs the sealed CLDR package",
+                        crate::transforms::Predef::Title.name()
+                    )))
+                }
+            };
+            let mut props = crate::unicode_set::Properties::new(&properties)?;
+            let cased = props.property("Cased", false)?;
+            let ignorable = props.property("Case_Ignorable", false)?;
+            self.title_tables = Some((cased, ignorable));
+        }
+        let (cased, ignorable) = self.title_tables.as_ref().expect("set above");
+        Ok(crate::transforms::titlecase_cps(
+            cps, start, limit, cased, ignorable,
+        ))
     }
 }
 
@@ -4529,7 +4555,7 @@ pub fn transform_lookup(id: &str) -> Result<Option<Value>, FluentError> {
         return Ok(Some(serde_json::json!({
             "transform": op.name(),
             "direction": "forward",
-            "supported": op != crate::transforms::Predef::Title,
+            "supported": true,
         })));
     }
     let mut guard = state();
@@ -4564,16 +4590,21 @@ pub fn transliterate(text: &str, id: &str) -> Result<String, FluentError> {
     let mut guard = state();
     let compose = compose_table(&mut guard);
     if let Some(op) = crate::transforms::predef_op(key) {
-        if op == crate::transforms::Predef::Title {
-            return Err(crate::transforms::unsupported_transform(format!(
-                "the {} transform is not implemented",
-                op.name()
-            )));
-        }
+        // Title reads the sealed properties (Cased / Case_Ignorable) —
+        // the package is required, as in the reference; the other
+        // predefined operations need no data.
+        let data = if op == crate::transforms::Predef::Title {
+            let index = transform_index(&mut guard)?;
+            let (transforms, properties) = transform_data(&mut guard)?;
+            Some((index, transforms, properties))
+        } else {
+            None
+        };
         let mut host = RuntimeHost {
             state: &mut *guard,
-            data: None,
+            data,
             compose,
+            title_tables: None,
         };
         let mut cps: Vec<u32> = text.chars().map(|c| c as u32).collect();
         let len = cps.len();
@@ -4602,6 +4633,7 @@ pub fn transliterate(text: &str, id: &str) -> Result<String, FluentError> {
         state: &mut *guard,
         data: Some((index, transforms, properties)),
         compose,
+        title_tables: None,
     };
     compiled.apply_text(text, &mut runtime)
 }

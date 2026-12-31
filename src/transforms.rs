@@ -17,9 +17,11 @@
 //! `(...)` captures with `$1` references, possessive `?` `*` `+`,
 //! `^`/`$` anchors, `&Name(...)` functions). Sets: `[ ... ]` union,
 //! `&` intersection, `-` difference, ranges, nesting, `^` complement,
-//! `[:name:]` / `\p{...}` / `\P{...}` property sets, `\uXXXX` escapes,
-//! `$` as the aether U+FFFF and `$var` variable sets. A `{abc}`
-//! UnicodeSet string element is not supported.
+//! `[:name:]` / `\p{...}` / `\P{...}` property sets, `\uXXXX` /
+//! `\UXXXXXXXX` / `\x{...}` / `\xHH` escapes, `$` as the aether U+FFFF,
+//! `$var` variable sets and the `{abc}` string elements (a sequence
+//! matched as one alternative, longest first beside the single code
+//! points).
 //!
 //! Matching follows ICU: rules are tried in order at the current
 //! position; the before context is matched right to left, the key and
@@ -31,8 +33,14 @@
 //! A transform is *supported* when its rule text (both directions for a
 //! bidirectional transform) compiles and every transform it invokes is
 //! supported. The predefined operations are NFC/NFD/NFKC/NFKD, Lower,
-//! Upper, Null, Remove (Title is not implemented) and the two ICU
-//! width builtins Fullwidth-Halfwidth / Halfwidth-Fullwidth.
+//! Upper, Title, Null, Remove and the two ICU width builtins
+//! Fullwidth-Halfwidth / Halfwidth-Fullwidth. 285 of the 380 baked
+//! transforms are supported; the 95 unsupported ones are the chains to
+//! transforms the package does not carry (the FONIPA/`-t-` language
+//! transform targets, `Any-BreakInternal`, `Latin-ASCII`,
+//! `Latin-NumericPinyin`). `Any-Title` (`Title`), the UnicodeSet string
+//! elements, `\xHH` escapes, quoted backslashes and the width
+//! special-inverse pair are implemented (rhoella#470).
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -120,7 +128,9 @@ impl Predef {
             Predef::Upper => Some(Predef::Lower),
             Predef::Null => Some(Predef::Null),
             Predef::Title => Some(Predef::Lower),
-            Predef::Remove | Predef::FullwidthHalfwidth | Predef::HalfwidthFullwidth => None,
+            Predef::FullwidthHalfwidth => Some(Predef::HalfwidthFullwidth),
+            Predef::HalfwidthFullwidth => Some(Predef::FullwidthHalfwidth),
+            Predef::Remove => None,
         }
     }
 }
@@ -313,10 +323,116 @@ pub(crate) fn swap_id(name: &str) -> Option<String> {
 
 // --- the match-side AST --------------------------------------------------------
 
+/// A compiled UnicodeSet expression (rhoella#470): the code-point
+/// ranges (a ClassSet) plus the UnicodeSet string elements — `{abc}`
+/// in a rule set, a multi-code-point alternative. A CharSet matches one
+/// of the string elements (longest first) or one code point from the
+/// ranges; the set operators keep both parts.
+#[derive(Clone, Debug)]
+pub(crate) struct SetExpr {
+    ranges: ClassSet,
+    strings: Vec<Vec<u32>>,
+}
+
+impl SetExpr {
+    fn new(ranges: ClassSet, strings: Vec<Vec<u32>>) -> SetExpr {
+        let mut unique: Vec<Vec<u32>> = Vec::new();
+        for s in strings {
+            if !unique.contains(&s) {
+                unique.push(s);
+            }
+        }
+        // Longest first (a stable sort; equal lengths match the same
+        // way whichever comes first).
+        unique.sort_by(|a, b| b.len().cmp(&a.len()));
+        SetExpr {
+            ranges,
+            strings: unique,
+        }
+    }
+
+    fn of(set: ClassSet) -> SetExpr {
+        SetExpr::new(set, Vec::new())
+    }
+
+    fn point(cp: u32) -> SetExpr {
+        SetExpr::new(ClassSet::from_range(cp, cp), Vec::new())
+    }
+
+    fn empty() -> SetExpr {
+        SetExpr::new(ClassSet::empty(), Vec::new())
+    }
+
+    fn union(&self, other: &SetExpr) -> SetExpr {
+        let mut strings = self.strings.clone();
+        strings.extend(other.strings.iter().cloned());
+        SetExpr::new(self.ranges.union(&other.ranges), strings)
+    }
+
+    fn intersect(&self, other: &SetExpr) -> SetExpr {
+        let strings: Vec<Vec<u32>> = self
+            .strings
+            .iter()
+            .filter(|s| other.strings.contains(s))
+            .cloned()
+            .collect();
+        SetExpr::new(self.ranges.intersect(&other.ranges), strings)
+    }
+
+    fn difference(&self, other: &SetExpr) -> SetExpr {
+        let strings: Vec<Vec<u32>> = self
+            .strings
+            .iter()
+            .filter(|s| !other.strings.contains(s))
+            .cloned()
+            .collect();
+        SetExpr::new(self.ranges.difference(&other.ranges), strings)
+    }
+
+    fn complement(&self) -> SetExpr {
+        SetExpr::new(self.ranges.complement(), self.strings.clone())
+    }
+
+    fn member(&self, cp: u32) -> bool {
+        self.ranges.member(cp)
+    }
+
+    /// Match at `pos`, forward: the longest string element, else one
+    /// code point from the ranges. Returns the new position.
+    fn match_forward(&self, cps: &[u32], pos: usize) -> Option<usize> {
+        let n = cps.len();
+        for s in &self.strings {
+            let len = s.len();
+            if pos + len <= n && cps[pos..pos + len] == s[..] {
+                return Some(pos + len);
+            }
+        }
+        if pos < n && self.ranges.member(cps[pos]) {
+            return Some(pos + 1);
+        }
+        None
+    }
+
+    /// Match before `pos`, backward (the string's last code point is at
+    /// `pos - 1`): the longest string element, else one code point.
+    fn match_backward(&self, cps: &[u32], pos: usize) -> Option<usize> {
+        for s in &self.strings {
+            let len = s.len();
+            if pos >= len && cps[pos - len..pos] == s[..] {
+                return Some(pos - len);
+            }
+        }
+        if pos > 0 && self.ranges.member(cps[pos - 1]) {
+            return Some(pos - 1);
+        }
+        None
+    }
+}
+
 #[derive(Clone, Debug)]
 enum Element {
     Lit(Vec<u32>),
-    CharSet(ClassSet),
+    CharSet(SetExpr),
     Group {
         children: Vec<Element>,
         cap: usize,
@@ -560,10 +676,10 @@ fn forward(
             }
             Element::CharSet(set) => {
                 if pos < cps.len() {
-                    if !set.member(cps[pos]) {
-                        return Ok(None);
+                    match set.match_forward(cps, pos) {
+                        Some(npos) => pos = npos,
+                        None => return Ok(None),
                     }
-                    pos += 1;
                 } else if !(ether && set.member(AETHER)) {
                     return Ok(None);
                 }
@@ -650,10 +766,10 @@ fn backward(
             }
             Element::CharSet(set) => {
                 if pos > 0 {
-                    if !set.member(cps[pos - 1]) {
-                        return Ok(None);
+                    match set.match_backward(cps, pos) {
+                        Some(npos) => pos = npos,
+                        None => return Ok(None),
                     }
-                    pos -= 1;
                 } else if !set.member(AETHER) {
                     return Ok(None);
                 }
@@ -909,6 +1025,16 @@ pub(crate) trait CompileHost {
 pub(crate) trait TransformHost {
     fn apply_function(&mut self, name: &str, cps: Vec<u32>) -> Result<Vec<u32>, FluentError>;
     fn compose_table(&self) -> &norm::ComposeTable;
+    /// Any-Title (rhoella#470): map cps[start..limit] with ICU's
+    /// TitlecaseTransliterator semantics; cps[..start] is the preceding
+    /// context that decides the starting mode. The Cased /
+    /// Case_Ignorable properties come from the sealed package.
+    fn titlecase(
+        &mut self,
+        cps: &[u32],
+        start: usize,
+        limit: usize,
+    ) -> Result<Vec<u32>, FluentError>;
 }
 
 // --- the predefined operations -------------------------------------------------
@@ -1018,16 +1144,269 @@ pub(crate) fn apply_predef(
             let text = cps_to_string(&slice);
             text.to_uppercase().chars().map(|c| c as u32).collect()
         }
-        Predef::Title => {
-            return Err(unsupported_transform(format!(
-                "the {} transform is not implemented",
-                op.name()
-            )))
-        }
+        Predef::Title => host.titlecase(cps, start, limit)?,
     };
     cps.splice(start..limit, out.iter().copied());
     Ok(start + out.len())
 }
+
+/// Any-Title (ICU's TitlecaseTransliterator, rhoella#470): the first
+/// cased character of each word is titlecased and the rest of the word
+/// lowercased; a word starts at the start of the run or after an
+/// uncased, non-case-ignorable character (case-ignorable characters are
+/// copied unchanged and keep the mode); the preceding context of the
+/// run decides the starting mode (`cased case-ignorable*` → lowercase
+/// mode). Ported from the Ruby reference (`titlecase_cps`).
+pub(crate) fn titlecase_cps(
+    cps: &[u32],
+    start: usize,
+    limit: usize,
+    cased: &ClassSet,
+    ignorable: &ClassSet,
+) -> Vec<u32> {
+    let mut do_title = true;
+    let mut i = start as isize - 1;
+    while i >= 0 {
+        let cp = cps[i as usize];
+        if cased.member(cp) {
+            do_title = false;
+            break;
+        } else if !ignorable.member(cp) {
+            break;
+        }
+        i -= 1;
+    }
+
+    let mut out: Vec<u32> = Vec::new();
+    let mut k = start;
+    while k < limit {
+        let cp = cps[k];
+        k += 1;
+        let is_cased = cased.member(cp);
+        if !is_cased && ignorable.member(cp) {
+            out.push(cp);
+            continue;
+        }
+        if do_title {
+            case_map_title(cp, &mut out);
+        } else {
+            case_map_lower(cp, &mut out);
+        }
+        do_title = !is_cased;
+    }
+    out
+}
+
+/// One code point's full titlecase mapping (the Ruby reference's
+/// `ch.capitalize`): the Unicode titlecase mapping — Rust's full
+/// uppercase mapping beside the titlecase exceptions (the digraphs,
+/// the Greek ypogegrammeni forms, ß → Ss, the ligatures, ...).
+fn case_map_title(cp: u32, out: &mut Vec<u32>) {
+    if let Ok(idx) = TITLE_EXCEPTIONS.binary_search_by_key(&cp, |(c, _)| *c) {
+        out.extend_from_slice(TITLE_EXCEPTIONS[idx].1);
+        return;
+    }
+    match char::from_u32(cp) {
+        Some(ch) => out.extend(ch.to_uppercase().map(|c| c as u32)),
+        None => out.push(cp),
+    }
+}
+
+/// One code point's full lowercase mapping (Rust's `to_lowercase`
+/// equals the Ruby reference's `ch.downcase` for every code point).
+fn case_map_lower(cp: u32, out: &mut Vec<u32>) {
+    match char::from_u32(cp) {
+        Some(ch) => out.extend(ch.to_lowercase().map(|c| c as u32)),
+        None => out.push(cp),
+    }
+}
+
+/// The code points whose Unicode titlecase mapping differs from the
+/// full uppercase mapping (generated from the Ruby reference's
+/// `ch.capitalize` over every code point — 181 entries).
+const TITLE_EXCEPTIONS: &[(u32, &[u32])] = &[
+    (0x00DF, &[0x0053, 0x0073]),
+    (0x01C4, &[0x01C5]),
+    (0x01C5, &[0x01C5]),
+    (0x01C6, &[0x01C5]),
+    (0x01C7, &[0x01C8]),
+    (0x01C8, &[0x01C8]),
+    (0x01C9, &[0x01C8]),
+    (0x01CA, &[0x01CB]),
+    (0x01CB, &[0x01CB]),
+    (0x01CC, &[0x01CB]),
+    (0x01F1, &[0x01F2]),
+    (0x01F2, &[0x01F2]),
+    (0x01F3, &[0x01F2]),
+    (0x0587, &[0x0535, 0x0582]),
+    (0x10D0, &[0x10D0]),
+    (0x10D1, &[0x10D1]),
+    (0x10D2, &[0x10D2]),
+    (0x10D3, &[0x10D3]),
+    (0x10D4, &[0x10D4]),
+    (0x10D5, &[0x10D5]),
+    (0x10D6, &[0x10D6]),
+    (0x10D7, &[0x10D7]),
+    (0x10D8, &[0x10D8]),
+    (0x10D9, &[0x10D9]),
+    (0x10DA, &[0x10DA]),
+    (0x10DB, &[0x10DB]),
+    (0x10DC, &[0x10DC]),
+    (0x10DD, &[0x10DD]),
+    (0x10DE, &[0x10DE]),
+    (0x10DF, &[0x10DF]),
+    (0x10E0, &[0x10E0]),
+    (0x10E1, &[0x10E1]),
+    (0x10E2, &[0x10E2]),
+    (0x10E3, &[0x10E3]),
+    (0x10E4, &[0x10E4]),
+    (0x10E5, &[0x10E5]),
+    (0x10E6, &[0x10E6]),
+    (0x10E7, &[0x10E7]),
+    (0x10E8, &[0x10E8]),
+    (0x10E9, &[0x10E9]),
+    (0x10EA, &[0x10EA]),
+    (0x10EB, &[0x10EB]),
+    (0x10EC, &[0x10EC]),
+    (0x10ED, &[0x10ED]),
+    (0x10EE, &[0x10EE]),
+    (0x10EF, &[0x10EF]),
+    (0x10F0, &[0x10F0]),
+    (0x10F1, &[0x10F1]),
+    (0x10F2, &[0x10F2]),
+    (0x10F3, &[0x10F3]),
+    (0x10F4, &[0x10F4]),
+    (0x10F5, &[0x10F5]),
+    (0x10F6, &[0x10F6]),
+    (0x10F7, &[0x10F7]),
+    (0x10F8, &[0x10F8]),
+    (0x10F9, &[0x10F9]),
+    (0x10FA, &[0x10FA]),
+    (0x10FD, &[0x10FD]),
+    (0x10FE, &[0x10FE]),
+    (0x10FF, &[0x10FF]),
+    (0x1C90, &[0x10D0]),
+    (0x1C91, &[0x10D1]),
+    (0x1C92, &[0x10D2]),
+    (0x1C93, &[0x10D3]),
+    (0x1C94, &[0x10D4]),
+    (0x1C95, &[0x10D5]),
+    (0x1C96, &[0x10D6]),
+    (0x1C97, &[0x10D7]),
+    (0x1C98, &[0x10D8]),
+    (0x1C99, &[0x10D9]),
+    (0x1C9A, &[0x10DA]),
+    (0x1C9B, &[0x10DB]),
+    (0x1C9C, &[0x10DC]),
+    (0x1C9D, &[0x10DD]),
+    (0x1C9E, &[0x10DE]),
+    (0x1C9F, &[0x10DF]),
+    (0x1CA0, &[0x10E0]),
+    (0x1CA1, &[0x10E1]),
+    (0x1CA2, &[0x10E2]),
+    (0x1CA3, &[0x10E3]),
+    (0x1CA4, &[0x10E4]),
+    (0x1CA5, &[0x10E5]),
+    (0x1CA6, &[0x10E6]),
+    (0x1CA7, &[0x10E7]),
+    (0x1CA8, &[0x10E8]),
+    (0x1CA9, &[0x10E9]),
+    (0x1CAA, &[0x10EA]),
+    (0x1CAB, &[0x10EB]),
+    (0x1CAC, &[0x10EC]),
+    (0x1CAD, &[0x10ED]),
+    (0x1CAE, &[0x10EE]),
+    (0x1CAF, &[0x10EF]),
+    (0x1CB0, &[0x10F0]),
+    (0x1CB1, &[0x10F1]),
+    (0x1CB2, &[0x10F2]),
+    (0x1CB3, &[0x10F3]),
+    (0x1CB4, &[0x10F4]),
+    (0x1CB5, &[0x10F5]),
+    (0x1CB6, &[0x10F6]),
+    (0x1CB7, &[0x10F7]),
+    (0x1CB8, &[0x10F8]),
+    (0x1CB9, &[0x10F9]),
+    (0x1CBA, &[0x10FA]),
+    (0x1CBD, &[0x10FD]),
+    (0x1CBE, &[0x10FE]),
+    (0x1CBF, &[0x10FF]),
+    (0x1F80, &[0x1F88]),
+    (0x1F81, &[0x1F89]),
+    (0x1F82, &[0x1F8A]),
+    (0x1F83, &[0x1F8B]),
+    (0x1F84, &[0x1F8C]),
+    (0x1F85, &[0x1F8D]),
+    (0x1F86, &[0x1F8E]),
+    (0x1F87, &[0x1F8F]),
+    (0x1F88, &[0x1F88]),
+    (0x1F89, &[0x1F89]),
+    (0x1F8A, &[0x1F8A]),
+    (0x1F8B, &[0x1F8B]),
+    (0x1F8C, &[0x1F8C]),
+    (0x1F8D, &[0x1F8D]),
+    (0x1F8E, &[0x1F8E]),
+    (0x1F8F, &[0x1F8F]),
+    (0x1F90, &[0x1F98]),
+    (0x1F91, &[0x1F99]),
+    (0x1F92, &[0x1F9A]),
+    (0x1F93, &[0x1F9B]),
+    (0x1F94, &[0x1F9C]),
+    (0x1F95, &[0x1F9D]),
+    (0x1F96, &[0x1F9E]),
+    (0x1F97, &[0x1F9F]),
+    (0x1F98, &[0x1F98]),
+    (0x1F99, &[0x1F99]),
+    (0x1F9A, &[0x1F9A]),
+    (0x1F9B, &[0x1F9B]),
+    (0x1F9C, &[0x1F9C]),
+    (0x1F9D, &[0x1F9D]),
+    (0x1F9E, &[0x1F9E]),
+    (0x1F9F, &[0x1F9F]),
+    (0x1FA0, &[0x1FA8]),
+    (0x1FA1, &[0x1FA9]),
+    (0x1FA2, &[0x1FAA]),
+    (0x1FA3, &[0x1FAB]),
+    (0x1FA4, &[0x1FAC]),
+    (0x1FA5, &[0x1FAD]),
+    (0x1FA6, &[0x1FAE]),
+    (0x1FA7, &[0x1FAF]),
+    (0x1FA8, &[0x1FA8]),
+    (0x1FA9, &[0x1FA9]),
+    (0x1FAA, &[0x1FAA]),
+    (0x1FAB, &[0x1FAB]),
+    (0x1FAC, &[0x1FAC]),
+    (0x1FAD, &[0x1FAD]),
+    (0x1FAE, &[0x1FAE]),
+    (0x1FAF, &[0x1FAF]),
+    (0x1FB2, &[0x1FBA, 0x0345]),
+    (0x1FB3, &[0x1FBC]),
+    (0x1FB4, &[0x0386, 0x0345]),
+    (0x1FB7, &[0x0391, 0x0342, 0x0345]),
+    (0x1FBC, &[0x1FBC]),
+    (0x1FC2, &[0x1FCA, 0x0345]),
+    (0x1FC3, &[0x1FCC]),
+    (0x1FC4, &[0x0389, 0x0345]),
+    (0x1FC7, &[0x0397, 0x0342, 0x0345]),
+    (0x1FCC, &[0x1FCC]),
+    (0x1FF2, &[0x1FFA, 0x0345]),
+    (0x1FF3, &[0x1FFC]),
+    (0x1FF4, &[0x038F, 0x0345]),
+    (0x1FF7, &[0x03A9, 0x0342, 0x0345]),
+    (0x1FFC, &[0x1FFC]),
+    (0xFB00, &[0x0046, 0x0066]),
+    (0xFB01, &[0x0046, 0x0069]),
+    (0xFB02, &[0x0046, 0x006C]),
+    (0xFB03, &[0x0046, 0x0066, 0x0069]),
+    (0xFB04, &[0x0046, 0x0066, 0x006C]),
+    (0xFB05, &[0x0053, 0x0074]),
+    (0xFB06, &[0x0053, 0x0074]),
+    (0xFB13, &[0x0544, 0x0576]),
+    (0xFB14, &[0x0544, 0x0565]),
+    (0xFB15, &[0x0544, 0x056B]),
+    (0xFB16, &[0x054E, 0x0576]),
+    (0xFB17, &[0x0544, 0x056D]),
+];
 
 // --- character utilities -------------------------------------------------------
 
@@ -1112,7 +1491,14 @@ fn read_escape(chars: &[char], pos: &mut usize) -> Result<u32, FluentError> {
         }
         'x' => {
             if chars.get(*pos + 2) != Some(&'{') {
-                return Err(unsupported_transform("bad \\x escape"));
+                // The two-digit form, \xHH (rhoella#470).
+                let hex: String = chars.iter().skip(*pos + 2).take(2).collect();
+                if hex.chars().count() != 2 || !hex.chars().all(is_hex) {
+                    return Err(unsupported_transform("bad \\x escape"));
+                }
+                *pos += 4;
+                return u32::from_str_radix(&hex, 16)
+                    .map_err(|_| unsupported_transform("bad \\x escape"));
             }
             let mut j = *pos + 3;
             let mut hex = String::new();
@@ -1187,14 +1573,15 @@ fn read_quoted(chars: &[char], i: usize) -> Result<(String, usize), FluentError>
 // --- UnicodeSet expressions in rule text ---------------------------------------
 
 /// The character set of a variable's elements (when a `$var` is used
-/// inside a set).
-fn char_set_of(elements: &[Element]) -> Result<ClassSet, FluentError> {
-    let mut acc = ClassSet::empty();
+/// inside a set): a SetExpr carrying the string elements too
+/// (rhoella#470).
+fn char_set_of(elements: &[Element]) -> Result<SetExpr, FluentError> {
+    let mut acc = SetExpr::empty();
     for el in elements {
         match el {
             Element::Lit(cps) => {
                 if cps.len() == 1 {
-                    acc = acc.union(&ClassSet::from_range(cps[0], cps[0]));
+                    acc = acc.union(&SetExpr::point(cps[0]));
                 } else {
                     return Err(unsupported_transform(
                         "a multi-character variable cannot be used inside a set",
@@ -1226,7 +1613,7 @@ struct SetReader<'a, 'p, 'v> {
 
 impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
     /// Parse `[ ... ]` at pos; returns (set, end_pos).
-    fn parse_bracket(&mut self) -> Result<(ClassSet, usize), FluentError> {
+    fn parse_bracket(&mut self) -> Result<(SetExpr, usize), FluentError> {
         if self.chars.get(self.pos) != Some(&'[') {
             return Err(unsupported_transform("expected ["));
         }
@@ -1251,7 +1638,7 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
     }
 
     /// Parse `[:name:]` at pos; returns (set, end_pos).
-    fn parse_posix(&mut self) -> Result<(ClassSet, usize), FluentError> {
+    fn parse_posix(&mut self) -> Result<(SetExpr, usize), FluentError> {
         let save = self.pos;
         self.pos += 1;
         if self.chars.get(self.pos) != Some(&':') {
@@ -1269,7 +1656,7 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
             if c == ':' && self.chars.get(self.pos + 1) == Some(&']') {
                 self.pos += 2;
                 let set = self.props.property(name.trim(), negate)?;
-                return Ok((set, self.pos));
+                return Ok((SetExpr::of(set), self.pos));
             }
             name.push(c);
             self.pos += 1;
@@ -1279,7 +1666,7 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
     }
 
     /// Parse `\p{...}` / `\P{...}` at pos; returns (set, end_pos).
-    fn parse_property_escape(&mut self) -> Result<(ClassSet, usize), FluentError> {
+    fn parse_property_escape(&mut self) -> Result<(SetExpr, usize), FluentError> {
         if self.chars.get(self.pos) != Some(&'\\')
             || !matches!(self.chars.get(self.pos + 1), Some('p') | Some('P'))
             || self.chars.get(self.pos + 2) != Some(&'{')
@@ -1293,7 +1680,7 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
             if c == '}' {
                 self.pos += 1;
                 let set = self.props.property(name.trim(), negate)?;
-                return Ok((set, self.pos));
+                return Ok((SetExpr::of(set), self.pos));
             }
             name.push(c);
             self.pos += 1;
@@ -1301,8 +1688,13 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
         Err(unsupported_transform("unterminated property escape"))
     }
 
-    fn parse_content(&mut self, stop: char) -> Result<ClassSet, FluentError> {
+    fn parse_content(&mut self, stop: char) -> Result<SetExpr, FluentError> {
+        // Accumulate the plain union as raw ranges (a ClassSet normalize
+        // per item would be quadratic on the big Han sets); materialize
+        // a SetExpr only for the set operators. String elements
+        // (`{abc}`) collect beside the ranges (rhoella#470).
         let mut ranges: Vec<(u32, u32)> = Vec::new();
+        let mut strings: Vec<Vec<u32>> = Vec::new();
         let mut pending: Option<u32> = None;
         loop {
             self.skip_ws();
@@ -1316,12 +1708,17 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
                 '&' => {
                     self.pos += 1;
                     let rhs = self.parse_chunk(stop)?;
-                    let current = ClassSet::new(std::mem::take(&mut ranges));
-                    ranges = current.intersect(&rhs).ranges.clone();
+                    let cur = SetExpr::new(
+                        ClassSet::new(std::mem::take(&mut ranges)),
+                        std::mem::take(&mut strings),
+                    )
+                    .intersect(&rhs);
+                    ranges = cur.ranges.ranges.clone();
+                    strings = cur.strings.clone();
                     pending = None;
                 }
                 '-' => {
-                    if pending.is_none() && ranges.is_empty() {
+                    if pending.is_none() && ranges.is_empty() && strings.is_empty() {
                         ranges.push((0x2D, 0x2D));
                         self.pos += 1;
                         continue;
@@ -1344,23 +1741,29 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
                         continue;
                     }
                     let rhs = self.parse_chunk(stop)?;
-                    let current = ClassSet::new(std::mem::take(&mut ranges));
-                    ranges = current.difference(&rhs).ranges.clone();
+                    let cur = SetExpr::new(
+                        ClassSet::new(std::mem::take(&mut ranges)),
+                        std::mem::take(&mut strings),
+                    )
+                    .difference(&rhs);
+                    ranges = cur.ranges.ranges.clone();
+                    strings = cur.strings.clone();
                     pending = None;
                 }
                 _ => {
                     let (set, single) = self.parse_item()?;
-                    ranges.extend_from_slice(&set.ranges);
+                    ranges.extend_from_slice(&set.ranges.ranges);
+                    strings.extend(set.strings.iter().cloned());
                     pending = single;
                 }
             }
         }
-        Ok(ClassSet::new(ranges))
+        Ok(SetExpr::new(ClassSet::new(ranges), strings))
     }
 
     /// One operand of `&` / `-`: a bracketed set, property, variable
     /// reference or single character.
-    fn parse_chunk(&mut self, stop: char) -> Result<ClassSet, FluentError> {
+    fn parse_chunk(&mut self, stop: char) -> Result<SetExpr, FluentError> {
         self.skip_ws();
         if self.pos >= self.chars.len() || self.chars.get(self.pos) == Some(&stop) {
             return Err(unsupported_transform("missing set operand"));
@@ -1369,7 +1772,7 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
         Ok(set)
     }
 
-    fn parse_item(&mut self) -> Result<(ClassSet, Option<u32>), FluentError> {
+    fn parse_item(&mut self) -> Result<(SetExpr, Option<u32>), FluentError> {
         let c = self.chars[self.pos];
         match c {
             '[' => {
@@ -1382,7 +1785,7 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
                     Ok((set, None))
                 } else {
                     let cp = read_escape(self.chars, &mut self.pos)?;
-                    Ok((ClassSet::from_range(cp, cp), Some(cp)))
+                    Ok((SetExpr::point(cp), Some(cp)))
                 }
             }
             '$' => {
@@ -1405,21 +1808,49 @@ impl<'a, 'p, 'v> SetReader<'a, 'p, 'v> {
                     Ok((set, None))
                 } else {
                     self.pos += 1;
-                    Ok((ClassSet::from_range(AETHER, AETHER), Some(AETHER)))
+                    Ok((SetExpr::point(AETHER), Some(AETHER)))
                 }
             }
-            '{' => Err(unsupported_transform(
-                "UnicodeSet string elements ({...}) are not supported",
-            )),
+            '{' => {
+                let set = self.parse_string_element()?;
+                Ok((set, None))
+            }
             ']' => Err(unsupported_transform("unexpected ] in UnicodeSet")),
             _ => match self.read_char_item()? {
-                Some(cp) => Ok((ClassSet::from_range(cp, cp), Some(cp))),
+                Some(cp) => Ok((SetExpr::point(cp), Some(cp))),
                 None => Err(unsupported_transform(format!(
                     "unexpected {} in UnicodeSet",
                     inspect(&c.to_string())
                 ))),
             },
         }
+    }
+
+    /// A UnicodeSet string element at self.pos: `{...}` — a sequence of
+    /// code points matched as one alternative (ICU's string elements,
+    /// e.g. {ԵՎ} or {t͡ʃ}; escapes allowed). rhoella#470.
+    fn parse_string_element(&mut self) -> Result<SetExpr, FluentError> {
+        self.pos += 1;
+        let mut cps: Vec<u32> = Vec::new();
+        loop {
+            let Some(&c) = self.chars.get(self.pos) else {
+                return Err(unsupported_transform("unterminated string element"));
+            };
+            if c == '}' {
+                self.pos += 1;
+                break;
+            }
+            if c == '\\' {
+                cps.push(read_escape(self.chars, &mut self.pos)?);
+            } else {
+                cps.push(c as u32);
+                self.pos += 1;
+            }
+        }
+        if cps.is_empty() {
+            return Err(unsupported_transform("empty string element"));
+        }
+        Ok(SetExpr::new(ClassSet::empty(), vec![cps]))
     }
 
     /// True if a single-character item is next.
@@ -1489,7 +1920,7 @@ struct RuleCompiler<'p, 'h> {
     rules: Vec<Rule>,
     filter: Option<ClassSet>,
     capture_counter: usize,
-    dot: Option<ClassSet>,
+    dot: Option<SetExpr>,
 }
 
 impl<'p, 'h> RuleCompiler<'p, 'h> {
@@ -1745,7 +2176,7 @@ impl<'p, 'h> RuleCompiler<'p, 'h> {
         if !rest.is_empty() {
             return Ok(None);
         }
-        Ok(Some((set, with_parens)))
+        Ok(Some((set.ranges, with_parens)))
     }
 
     fn parse_single_id(&mut self, chars: &[char]) -> Result<IdParse, FluentError> {
@@ -1768,7 +2199,7 @@ impl<'p, 'h> RuleCompiler<'p, 'h> {
                 };
                 reader.parse_bracket()?
             };
-            f0 = Some(set);
+            f0 = Some(set.ranges);
             i = ni;
             skip_ws(&mut i);
         }
@@ -1790,7 +2221,7 @@ impl<'p, 'h> RuleCompiler<'p, 'h> {
                     };
                     reader.parse_bracket()?
                 };
-                f1 = Some(set);
+                f1 = Some(set.ranges);
                 i = ni;
                 skip_ws(&mut i);
             }
@@ -1836,7 +2267,7 @@ impl<'p, 'h> RuleCompiler<'p, 'h> {
                         };
                         reader.parse_bracket()?
                     };
-                    f1 = Some(set);
+                    f1 = Some(set.ranges);
                     i = ni;
                     skip_ws(&mut i);
                 }
@@ -2118,12 +2549,15 @@ impl<'p, 'h> RuleCompiler<'p, 'h> {
                 continue;
             }
             if c == '[' {
+                // A set in the scan may reference a variable: resolve it
+                // with the half's variable table so the bracket balances
+                // (rhoella#470).
                 let (_, ni) = {
                     let mut reader = SetReader {
                         chars,
                         pos: i,
                         props: &mut self.props,
-                        variables: None,
+                        variables: Some(&self.variables),
                     };
                     reader.parse_bracket()?
                 };
@@ -2189,7 +2623,7 @@ impl<'p, 'h> RuleCompiler<'p, 'h> {
         ))
     }
 
-    fn dot_set(&mut self) -> Result<ClassSet, FluentError> {
+    fn dot_set(&mut self) -> Result<SetExpr, FluentError> {
         if let Some(set) = &self.dot {
             return Ok(set.clone());
         }
@@ -2383,18 +2817,22 @@ fn split_statements(rule_text: &str) -> Vec<String> {
     let mut quote: Option<char> = None;
     while i < n {
         let c = chars[i];
-        if c == '\\' && i + 1 < n {
-            buf.push(c);
-            buf.push(chars[i + 1]);
-            i += 2;
-            continue;
-        }
+        // Inside a quoted literal nothing is an escape (a quote is
+        // closed only by the next quote, and `''` toggles closed and
+        // open again) — so a backslash there is an ordinary character
+        // ('\\' is the one-character string "\\"). rhoella#470.
         if let Some(q) = quote {
             buf.push(c);
             if c == q {
                 quote = None;
             }
             i += 1;
+            continue;
+        }
+        if c == '\\' && i + 1 < n {
+            buf.push(c);
+            buf.push(chars[i + 1]);
+            i += 2;
             continue;
         }
         if c == '\'' && depth == 0 {
@@ -2541,7 +2979,14 @@ mod tests {
         assert_eq!(predef_op("Cyrillic-Latin"), None);
         assert_eq!(predef_op("title").unwrap().name(), "Title");
         assert_eq!(Predef::Nfc.special_inverse(), Some(Predef::Nfd));
-        assert_eq!(Predef::FullwidthHalfwidth.special_inverse(), None);
+        assert_eq!(
+            Predef::FullwidthHalfwidth.special_inverse(),
+            Some(Predef::HalfwidthFullwidth)
+        );
+        assert_eq!(
+            Predef::HalfwidthFullwidth.special_inverse(),
+            Some(Predef::FullwidthHalfwidth)
+        );
     }
 
     #[test]

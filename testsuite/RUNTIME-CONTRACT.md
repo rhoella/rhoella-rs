@@ -236,14 +236,18 @@ $CM | $ZWJ ) → A` classifies unattached ignore characters as AL
 definition; an undefined variable is the empty set — CLDR 49.1's ja
 word rules reference an undefined `$FE`).
 
-The two documented differences against the UCD 18.0.0 default break
-tests (the engine follows the baked CLDR rules; see
-`docs/segmentation.md`): the UCD 18.0 GB9c revision vs CLDR 49.1 rule
-9.3; and UAX #14's LB12a test-rule text without BA vs CLDR's `[^SP BA
-HY HH] × GL`. (The Line_Break `@missing` default gap — U+1FFFD — was
-fixed by rhoella-cldr 0.2.52.) The ICU differential
+The one documented difference against the UCD 18.0.0 default break tests
+(the engine follows the baked rules; see `docs/segmentation.md`): UAX
+#14's LB12a test-rule text without BA vs CLDR's `[^SP BA HY HH] × GL`.
+(The Line_Break `@missing` default gap — U+1FFFD — was fixed by
+rhoella-cldr 0.2.52, and the UAX #29 GB9c revision is baked by
+rhoella-cldr 0.2.54 as the grapheme rule 9.3 override
+`\p{InCB=Linker} \p{InCB=Extend}* × \p{InCB=Consonant}` — the grapheme
+tests pass 853/853 with no ruling.) The ICU differential
 (`tools/segmentation_gate.rb`) differs only where ICU's dictionary break
-engines segment CJK/Thai/Lao/Khmer/Myanmar words.
+engines segment CJK/Thai/Lao/Khmer/Myanmar words and where ICU 78.3
+(Unicode 17) applies the pre-revision GB9c rule (3 cases, ruled
+`icu-gb9c-revision`).
 
 ## CLDR transforms and unit conversion (rhoella/rhoella#445)
 
@@ -251,8 +255,8 @@ The transliteration and unit-conversion surfaces evaluate the sealed
 CLDR 49 data (`transforms.json` + `unicode-properties.json`,
 `unit-conversion.json` + the existing `unit-preferences.json`). Every
 leg exports the same surfaces and replays the oracles byte-identically:
-the transforms oracle (`tools/transforms_oracle.rb`: 119 cases, 19
-lookups, the 265-id supported list, 4 error cases) and the unit
+the transforms oracle (`tools/transforms_oracle.rb`: 137 cases, 20
+lookups, the 285-id supported list, 4 error cases) and the unit
 conversion oracle (`tools/unit_conversion_oracle.rb`: 600 cases, 11
 error cases).
 
@@ -260,7 +264,7 @@ error cases).
 |---|---|---|
 | `transforms` | Array of Records | the 380 baked transforms sorted by id: id, aliases, backward_aliases, source, target, direction, visibility, variant, draft, supported |
 | `transform_lookup(id)` | Record or nil | `{ "transform", "direction", "supported" }` through the alias index (CLDR ids, BCP 47 aliases, backward aliases, script short names, case-insensitive, the predefined operations); nil for an unknown id |
-| `transliterate(text, id)` | String | the rule engine; `Transforms::UnknownTransformError` for an unknown id, `Transforms::UnsupportedTransformError` for an unsupported transform (the `supported` flag names the compiled scope; `Title` is not implemented) |
+| `transliterate(text, id)` | String | the rule engine (UnicodeSet string elements, `Any-Title`, `\xHH` escapes, quoted backslashes, the width special-inverse pair); `Transforms::UnknownTransformError` for an unknown id, `Transforms::UnsupportedTransformError` for an unsupported transform (the `supported` flag names the compiled scope — 285 of 380; only transforms chaining to transforms the package lacks are unsupported) |
 | `convert_unit(value, from:, to:)` | String | a plain decimal: exact rational arithmetic rounded half-up to 15 significant digits (12 for the Beaufort scale); `UnitConversion::UnknownUnitError` / `IncompatibleUnitsError`, `ArgumentError` for a mixed id or a non-numeric value |
 | `convert_unit_to_parts(value, from:, to:)` | Array of `{ "unit", "value" }` | mixed-unit chain (a mixed unit id or an Array of ids); each part but the last is the truncated count, the sign applies to each part |
 | `convert_unit_to_preferred(value, from:, locale:, usage:)` | `{ "unit", "parts" }` | the TR35 unit-preference selection (usage alias, usage truncation, `geq` thresholds compared in base units against the absolute value, a mixed candidate decomposed); the base unit when the locale or quantity has no preference list |

@@ -313,7 +313,32 @@ fn operands_for(number: &str) -> Option<Operands> {
     let text = number.trim();
     let (sign_and_int, frac) = match text.split_once('.') {
         Some((a, b)) => (a, b),
-        None => (text, ""),
+        None => {
+            // The common plural-select input is a plain integer: one
+            // parse, no fraction work (rhoella-rs#143).
+            let (negative, digits) = match text.strip_prefix('-') {
+                Some(rest) => (true, rest),
+                None => (false, text),
+            };
+            if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+                return None;
+            }
+            let magnitude: i128 = digits.parse().ok()?;
+            let signed = if negative && magnitude > 0 {
+                -magnitude
+            } else {
+                magnitude
+            };
+            return Some(Operands {
+                n: Decimal::whole(signed),
+                i: Decimal::whole(magnitude),
+                v: Decimal::whole(0),
+                w: Decimal::whole(0),
+                f: Decimal::whole(0),
+                t: Decimal::whole(0),
+                e: Decimal::whole(0),
+            });
+        }
     };
     let int_digits = match sign_and_int.strip_prefix('-') {
         Some(rest) => rest,

@@ -31,7 +31,7 @@
       "rust": "bcp47_keyword",
       "ts": "bcp47Keyword",
       "python": "bcp47_keyword",
-      "wasm": null
+      "wasm": "bcp47_keyword"
     },
     {
       "id": "bcp47_keywords",
@@ -39,7 +39,7 @@
       "rust": "bcp47_keywords",
       "ts": "bcp47Keywords",
       "python": "bcp47_keywords",
-      "wasm": null
+      "wasm": "bcp47_keywords"
     },
     {
       "id": "calendar_preference",
@@ -47,7 +47,7 @@
       "rust": "calendar_preference",
       "ts": "calendarPreference",
       "python": "calendar_preference",
-      "wasm": null
+      "wasm": "calendar_preference"
     },
     {
       "id": "calendar_symbols",
@@ -55,7 +55,7 @@
       "rust": "calendar_symbols",
       "ts": "calendarSymbols",
       "python": "calendar_symbols",
-      "wasm": null
+      "wasm": "calendar_symbols"
     },
     {
       "id": "calendar_symbols_in",
@@ -63,7 +63,7 @@
       "rust": "calendar_symbols_in",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "calendar_symbols_in"
     },
     {
       "id": "canonical_locale",
@@ -71,7 +71,7 @@
       "rust": "canonical_locale",
       "ts": "canonicalLocale",
       "python": "canonical_locale",
-      "wasm": null
+      "wasm": "canonical_locale"
     },
     {
       "id": "character_fallback",
@@ -79,7 +79,7 @@
       "rust": "character_fallback",
       "ts": "characterFallback",
       "python": "character_fallback",
-      "wasm": null
+      "wasm": "character_fallback"
     },
     {
       "id": "character_fallbacks",
@@ -87,7 +87,7 @@
       "rust": "character_fallbacks",
       "ts": "characterFallbacks",
       "python": "character_fallbacks",
-      "wasm": null
+      "wasm": "character_fallbacks"
     },
     {
       "id": "character_label",
@@ -95,7 +95,7 @@
       "rust": "character_label",
       "ts": "characterLabel",
       "python": "character_label",
-      "wasm": null
+      "wasm": "character_label"
     },
     {
       "id": "character_label_pattern",
@@ -103,7 +103,7 @@
       "rust": "character_label_pattern",
       "ts": "characterLabelPattern",
       "python": "character_label_pattern",
-      "wasm": null
+      "wasm": "character_label_pattern"
     },
     {
       "id": "character_labels",
@@ -111,7 +111,7 @@
       "rust": "character_labels",
       "ts": "characterLabels",
       "python": "character_labels",
-      "wasm": null
+      "wasm": "character_labels"
     },
     {
       "id": "cldr_data_available",
@@ -135,7 +135,7 @@
       "rust": "cldr_data::code_pattern",
       "ts": "codePattern",
       "python": "code_pattern",
-      "wasm": null
+      "wasm": "code_pattern"
     },
     {
       "id": "collation_compare",
@@ -143,7 +143,7 @@
       "rust": "cldr_data::collation_compare",
       "ts": "collationCompare",
       "python": "collation_compare",
-      "wasm": null
+      "wasm": "collation_compare"
     },
     {
       "id": "collation_compare_cps",
@@ -167,7 +167,7 @@
       "rust": "collation_parent",
       "ts": "collationParent",
       "python": "collation_parent",
-      "wasm": null
+      "wasm": "collation_parent"
     },
     {
       "id": "collation_search",
@@ -175,7 +175,7 @@
       "rust": "cldr_data::collation_search",
       "ts": "collationSearch",
       "python": "collation_search",
-      "wasm": null
+      "wasm": "collation_search"
     },
     {
       "id": "collation_sort_key",
@@ -183,7 +183,7 @@
       "rust": "cldr_data::collation_sort_key",
       "ts": "collationSortKey",
       "python": "collation_sort_key",
-      "wasm": null
+      "wasm": "collation_sort_key"
     },
     {
       "id": "collation_sort_key_cps",
@@ -207,7 +207,7 @@
       "rust": "compact_decimal_formats",
       "ts": "compactDecimalFormats",
       "python": "compact_decimal_formats",
-      "wasm": null
+      "wasm": "compact_decimal_formats"
     },
     {
       "id": "compact_decimal_pattern",
@@ -215,7 +215,7 @@
       "rust": "compact_decimal_pattern",
       "ts": "compactDecimalPattern",
       "python": "compact_decimal_pattern",
-      "wasm": null
+      "wasm": "compact_decimal_pattern"
     },
     {
       "id": "context_transform",
@@ -223,7 +223,7 @@
       "rust": "context_transform",
       "ts": "contextTransform",
       "python": "context_transform",
-      "wasm": null
+      "wasm": "context_transform"
     },
     {
       "id": "context_transforms",
@@ -231,6 +231,30 @@
       "rust": "context_transforms",
       "ts": "contextTransforms",
       "python": "context_transforms",
+      "wasm": "context_transforms"
+    },
+    {
+      "id": "convert_unit",
+      "ruby": "convert_unit",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "convert_unit_to_parts",
+      "ruby": "convert_unit_to_parts",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "convert_unit_to_preferred",
+      "ruby": "convert_unit_to_preferred",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -239,7 +263,7 @@
       "rust": "cldr_data::coordinate_unit_name",
       "ts": "coordinateUnitName",
       "python": "coordinate_unit_name",
-      "wasm": null
+      "wasm": "coordinate_unit_name"
     },
     {
       "id": "coordinate_unit_pattern",
@@ -247,7 +271,7 @@
       "rust": "cldr_data::coordinate_unit_pattern",
       "ts": "coordinateUnitPattern",
       "python": "coordinate_unit_pattern",
-      "wasm": null
+      "wasm": "coordinate_unit_pattern"
     },
     {
       "id": "cst_diagnostics",
@@ -279,7 +303,7 @@
       "rust": "currency_fraction",
       "ts": "currencyFraction",
       "python": "currency_fraction",
-      "wasm": null
+      "wasm": "currency_fraction"
     },
     {
       "id": "currency_name",
@@ -287,7 +311,7 @@
       "rust": "cldr_data::currency_name",
       "ts": "currencyName",
       "python": "currency_name",
-      "wasm": null
+      "wasm": "currency_name"
     },
     {
       "id": "currency_pattern",
@@ -295,7 +319,7 @@
       "rust": "cldr_data::currency_pattern",
       "ts": "currencyPattern",
       "python": "currency_pattern",
-      "wasm": null
+      "wasm": "currency_pattern"
     },
     {
       "id": "currency_spacing",
@@ -303,7 +327,7 @@
       "rust": "currency_spacing",
       "ts": "currencySpacing",
       "python": "currency_spacing",
-      "wasm": null
+      "wasm": "currency_spacing"
     },
     {
       "id": "currency_symbol",
@@ -311,7 +335,7 @@
       "rust": "cldr_data::currency_symbol",
       "ts": "currencySymbol",
       "python": "currency_symbol",
-      "wasm": null
+      "wasm": "currency_symbol"
     },
     {
       "id": "date_field_name",
@@ -319,7 +343,7 @@
       "rust": "cldr_data::date_field_name",
       "ts": "dateFieldName",
       "python": "date_field_name",
-      "wasm": null
+      "wasm": "date_field_name"
     },
     {
       "id": "date_interval_pattern",
@@ -327,7 +351,7 @@
       "rust": "cldr_data::date_interval_pattern",
       "ts": "dateIntervalPattern",
       "python": "date_interval_pattern",
-      "wasm": null
+      "wasm": "date_interval_pattern"
     },
     {
       "id": "date_interval_patterns",
@@ -335,7 +359,7 @@
       "rust": "cldr_data::date_interval_patterns",
       "ts": "dateIntervalPatterns",
       "python": "date_interval_patterns",
-      "wasm": null
+      "wasm": "date_interval_patterns"
     },
     {
       "id": "date_pattern",
@@ -343,7 +367,7 @@
       "rust": "cldr_data::date_pattern",
       "ts": "datePattern",
       "python": "date_pattern",
-      "wasm": null
+      "wasm": "date_pattern"
     },
     {
       "id": "date_skeleton",
@@ -351,7 +375,7 @@
       "rust": "cldr_data::date_skeleton",
       "ts": "dateSkeleton",
       "python": "date_skeleton",
-      "wasm": null
+      "wasm": "date_skeleton"
     },
     {
       "id": "day_period",
@@ -359,7 +383,7 @@
       "rust": "day_period",
       "ts": "dayPeriod",
       "python": "day_period",
-      "wasm": null
+      "wasm": "day_period"
     },
     {
       "id": "day_period_rules",
@@ -367,7 +391,7 @@
       "rust": "day_period_rules",
       "ts": "dayPeriodRules",
       "python": "day_period_rules",
-      "wasm": null
+      "wasm": "day_period_rules"
     },
     {
       "id": "default_functions",
@@ -383,7 +407,7 @@
       "rust": "default_numbering_system",
       "ts": "defaultNumberingSystem",
       "python": "default_numbering_system",
-      "wasm": null
+      "wasm": "default_numbering_system"
     },
     {
       "id": "delimiters",
@@ -391,7 +415,7 @@
       "rust": "delimiters",
       "ts": "delimiters",
       "python": "delimiters",
-      "wasm": null
+      "wasm": "delimiters"
     },
     {
       "id": "display_name",
@@ -399,7 +423,7 @@
       "rust": "display_name",
       "ts": "displayName",
       "python": "display_name",
-      "wasm": null
+      "wasm": "display_name"
     },
     {
       "id": "duration_pattern",
@@ -407,7 +431,7 @@
       "rust": "cldr_data::duration_pattern",
       "ts": "durationPattern",
       "python": "duration_pattern",
-      "wasm": null
+      "wasm": "duration_pattern"
     },
     {
       "id": "emoji_annotation",
@@ -415,7 +439,7 @@
       "rust": "emoji_annotation",
       "ts": "emojiAnnotation",
       "python": "emoji_annotation",
-      "wasm": null
+      "wasm": "emoji_annotation"
     },
     {
       "id": "emoji_annotations",
@@ -423,7 +447,7 @@
       "rust": "emoji_annotations",
       "ts": "emojiAnnotations",
       "python": "emoji_annotations",
-      "wasm": null
+      "wasm": "emoji_annotations"
     },
     {
       "id": "emoji_derived_annotation",
@@ -431,7 +455,7 @@
       "rust": "emoji_derived_annotation",
       "ts": "emojiDerivedAnnotation",
       "python": "emoji_derived_annotation",
-      "wasm": null
+      "wasm": "emoji_derived_annotation"
     },
     {
       "id": "emoji_derived_annotations",
@@ -439,7 +463,7 @@
       "rust": "emoji_derived_annotations",
       "ts": "emojiDerivedAnnotations",
       "python": "emoji_derived_annotations",
-      "wasm": null
+      "wasm": "emoji_derived_annotations"
     },
     {
       "id": "errors",
@@ -455,7 +479,7 @@
       "rust": "exemplar_characters",
       "ts": "exemplarCharacters",
       "python": "exemplar_characters",
-      "wasm": null
+      "wasm": "exemplar_characters"
     },
     {
       "id": "format",
@@ -487,7 +511,7 @@
       "rust": "grammatical_data",
       "ts": "grammaticalData",
       "python": "grammatical_data",
-      "wasm": null
+      "wasm": "grammatical_data"
     },
     {
       "id": "grammatical_derivations",
@@ -495,7 +519,7 @@
       "rust": "grammatical_derivations",
       "ts": "grammaticalDerivations",
       "python": "grammatical_derivations",
-      "wasm": null
+      "wasm": "grammatical_derivations"
     },
     {
       "id": "grammatical_features",
@@ -503,6 +527,14 @@
       "rust": "grammatical_features",
       "ts": "grammaticalFeatures",
       "python": "grammatical_features",
+      "wasm": "grammatical_features"
+    },
+    {
+      "id": "grapheme_boundaries",
+      "ruby": "grapheme_boundaries",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -519,7 +551,7 @@
       "rust": "cldr_data::interval_format_fallback",
       "ts": "intervalFormatFallback",
       "python": "interval_format_fallback",
-      "wasm": null
+      "wasm": "interval_format_fallback"
     },
     {
       "id": "language_match_distance",
@@ -527,7 +559,7 @@
       "rust": "language_match_distance",
       "ts": "languageMatchDistance",
       "python": "language_match_distance",
-      "wasm": null
+      "wasm": "language_match_distance"
     },
     {
       "id": "language_matching",
@@ -535,6 +567,14 @@
       "rust": "language_matching",
       "ts": "languageMatching",
       "python": "language_matching",
+      "wasm": "language_matching"
+    },
+    {
+      "id": "line_break_opportunities",
+      "ruby": "line_break_opportunities",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -543,7 +583,7 @@
       "rust": "list",
       "ts": "list",
       "python": "list",
-      "wasm": null
+      "wasm": "list"
     },
     {
       "id": "list_function",
@@ -559,7 +599,7 @@
       "rust": "cldr_data::list_patterns",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "list_patterns"
     },
     {
       "id": "load_cldr_data",
@@ -583,7 +623,7 @@
       "rust": "locale_display_pattern",
       "ts": "localeDisplayPattern",
       "python": "locale_display_pattern",
-      "wasm": null
+      "wasm": "locale_display_pattern"
     },
     {
       "id": "locale_keywords",
@@ -591,7 +631,7 @@
       "rust": "locale_keywords",
       "ts": "localeKeywords",
       "python": "locale_keywords",
-      "wasm": null
+      "wasm": "locale_keywords"
     },
     {
       "id": "locale_layout",
@@ -599,7 +639,7 @@
       "rust": "locale_layout",
       "ts": "localeLayout",
       "python": "locale_layout",
-      "wasm": null
+      "wasm": "locale_layout"
     },
     {
       "id": "locales",
@@ -607,7 +647,7 @@
       "rust": "cldr_data::locales",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "locales"
     },
     {
       "id": "maximize_locale",
@@ -615,7 +655,7 @@
       "rust": "maximize_locale",
       "ts": "maximizeLocale",
       "python": "maximize_locale",
-      "wasm": null
+      "wasm": "maximize_locale"
     },
     {
       "id": "measurement_data",
@@ -623,7 +663,7 @@
       "rust": "measurement_data",
       "ts": "measurementData",
       "python": "measurement_data",
-      "wasm": null
+      "wasm": "measurement_data"
     },
     {
       "id": "message_attributes",
@@ -647,7 +687,7 @@
       "rust": "metazone_name",
       "ts": "metazoneName",
       "python": "metazone_name",
-      "wasm": null
+      "wasm": "metazone_name"
     },
     {
       "id": "mf2_format",
@@ -695,7 +735,7 @@
       "rust": "minimize_locale",
       "ts": "minimizeLocale",
       "python": "minimize_locale",
-      "wasm": null
+      "wasm": "minimize_locale"
     },
     {
       "id": "number_format",
@@ -703,7 +743,7 @@
       "rust": "number_format",
       "ts": "numberFormat",
       "python": "number_format",
-      "wasm": null
+      "wasm": "number_format"
     },
     {
       "id": "number_function",
@@ -719,7 +759,7 @@
       "rust": "number_patterns",
       "ts": "numberPatterns",
       "python": "number_patterns",
-      "wasm": null
+      "wasm": "number_patterns"
     },
     {
       "id": "number_symbols",
@@ -727,7 +767,7 @@
       "rust": "number_symbols",
       "ts": "numberSymbols",
       "python": "number_symbols",
-      "wasm": null
+      "wasm": "number_symbols"
     },
     {
       "id": "number_symbols_for",
@@ -735,7 +775,7 @@
       "rust": "number_symbols_for",
       "ts": "numberSymbolsFor",
       "python": "number_symbols_for",
-      "wasm": null
+      "wasm": "number_symbols_for"
     },
     {
       "id": "numbering_system",
@@ -743,7 +783,7 @@
       "rust": "numbering_system",
       "ts": "numberingSystem",
       "python": "numbering_system",
-      "wasm": null
+      "wasm": "numbering_system"
     },
     {
       "id": "numbering_systems",
@@ -751,7 +791,7 @@
       "rust": "numbering_systems",
       "ts": "numberingSystems",
       "python": "numbering_systems",
-      "wasm": null
+      "wasm": "numbering_systems"
     },
     {
       "id": "ordinal",
@@ -759,7 +799,7 @@
       "rust": "ordinal",
       "ts": "ordinal",
       "python": "ordinal",
-      "wasm": null
+      "wasm": "ordinal"
     },
     {
       "id": "ordinal_decimal",
@@ -767,7 +807,7 @@
       "rust": "ordinal_decimal",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "ordinal_decimal"
     },
     {
       "id": "ordinal_function",
@@ -783,7 +823,7 @@
       "rust": "other_numbering_systems",
       "ts": "otherNumberingSystems",
       "python": "other_numbering_systems",
-      "wasm": null
+      "wasm": "other_numbering_systems"
     },
     {
       "id": "parent_locale",
@@ -791,7 +831,7 @@
       "rust": "parent_locale",
       "ts": "parentLocale",
       "python": "parent_locale",
-      "wasm": null
+      "wasm": "parent_locale"
     },
     {
       "id": "parse",
@@ -815,7 +855,7 @@
       "rust": "person_list_gender",
       "ts": "personListGender",
       "python": "person_list_gender",
-      "wasm": null
+      "wasm": "person_list_gender"
     },
     {
       "id": "person_name_order",
@@ -823,7 +863,7 @@
       "rust": "person_name_order",
       "ts": "personNameOrder",
       "python": "person_name_order",
-      "wasm": null
+      "wasm": "person_name_order"
     },
     {
       "id": "person_name_pattern",
@@ -831,7 +871,7 @@
       "rust": "person_name_pattern",
       "ts": "personNamePattern",
       "python": "person_name_pattern",
-      "wasm": null
+      "wasm": "person_name_pattern"
     },
     {
       "id": "person_names",
@@ -839,7 +879,7 @@
       "rust": "person_names",
       "ts": "personNames",
       "python": "person_names",
-      "wasm": null
+      "wasm": "person_names"
     },
     {
       "id": "plural_category",
@@ -847,7 +887,7 @@
       "rust": "plural_category",
       "ts": "pluralCategory",
       "python": "plural_category",
-      "wasm": null
+      "wasm": "plural_category"
     },
     {
       "id": "plural_range",
@@ -855,7 +895,7 @@
       "rust": "plural_range",
       "ts": "pluralRange",
       "python": "plural_range",
-      "wasm": null
+      "wasm": "plural_range"
     },
     {
       "id": "plural_rules",
@@ -863,7 +903,7 @@
       "rust": "cldr_data::plural_rules",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "plural_rules"
     },
     {
       "id": "punctuation",
@@ -943,7 +983,7 @@
       "rust": "cldr_data::rbnf",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "rbnf"
     },
     {
       "id": "rbnf_rulesets",
@@ -951,7 +991,7 @@
       "rust": "cldr_data::rbnf_rulesets",
       "ts": "rbnfRulesets",
       "python": "rbnf_rulesets",
-      "wasm": null
+      "wasm": "rbnf_rulesets"
     },
     {
       "id": "rbnf_strip_name",
@@ -983,7 +1023,7 @@
       "rust": "cldr_data::relative_date",
       "ts": "relativeDate",
       "python": "relative_date",
-      "wasm": null
+      "wasm": "relative_date"
     },
     {
       "id": "relative_time_pattern",
@@ -991,7 +1031,7 @@
       "rust": "cldr_data::relative_time_pattern",
       "ts": "relativeTimePattern",
       "python": "relative_time_pattern",
-      "wasm": null
+      "wasm": "relative_time_pattern"
     },
     {
       "id": "release",
@@ -999,7 +1039,7 @@
       "rust": "cldr_data::release",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "release"
     },
     {
       "id": "rg_scope",
@@ -1007,6 +1047,14 @@
       "rust": "rg_scope",
       "ts": "rgScope",
       "python": "rg_scope",
+      "wasm": "rg_scope"
+    },
+    {
+      "id": "segment",
+      "ruby": "segment",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -1015,6 +1063,14 @@
       "rust": "segmentations",
       "ts": "segmentations",
       "python": "segmentations",
+      "wasm": "segmentations"
+    },
+    {
+      "id": "sentence_boundaries",
+      "ruby": "sentence_boundaries",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -1023,7 +1079,7 @@
       "rust": "sentence_suppressions",
       "ts": "sentenceSuppressions",
       "python": "sentence_suppressions",
-      "wasm": null
+      "wasm": "sentence_suppressions"
     },
     {
       "id": "set_artifact_text",
@@ -1071,7 +1127,7 @@
       "rust": "spellout",
       "ts": "spellout",
       "python": "spellout",
-      "wasm": null
+      "wasm": "spellout"
     },
     {
       "id": "spellout_decimal",
@@ -1079,7 +1135,7 @@
       "rust": "spellout_decimal",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "spellout_decimal"
     },
     {
       "id": "spellout_function",
@@ -1095,7 +1151,7 @@
       "rust": "subdivision_alias",
       "ts": "subdivisionAlias",
       "python": "subdivision_alias",
-      "wasm": null
+      "wasm": "subdivision_alias"
     },
     {
       "id": "subdivision_container",
@@ -1103,7 +1159,7 @@
       "rust": "subdivision_container",
       "ts": "subdivisionContainer",
       "python": "subdivision_container",
-      "wasm": null
+      "wasm": "subdivision_container"
     },
     {
       "id": "subdivision_containment",
@@ -1111,7 +1167,7 @@
       "rust": "subdivision_containment",
       "ts": "subdivisionContainment",
       "python": "subdivision_containment",
-      "wasm": null
+      "wasm": "subdivision_containment"
     },
     {
       "id": "subdivision_contains",
@@ -1119,7 +1175,7 @@
       "rust": "subdivision_contains",
       "ts": "subdivisionContains",
       "python": "subdivision_contains",
-      "wasm": null
+      "wasm": "subdivision_contains"
     },
     {
       "id": "subdivision_name",
@@ -1127,7 +1183,7 @@
       "rust": "subdivision_name",
       "ts": "subdivisionName",
       "python": "subdivision_name",
-      "wasm": null
+      "wasm": "subdivision_name"
     },
     {
       "id": "subdivision_names",
@@ -1135,7 +1191,7 @@
       "rust": "subdivision_names",
       "ts": "subdivisionNames",
       "python": "subdivision_names",
-      "wasm": null
+      "wasm": "subdivision_names"
     },
     {
       "id": "territory_containers",
@@ -1143,7 +1199,7 @@
       "rust": "territory_containers",
       "ts": "territoryContainers",
       "python": "territory_containers",
-      "wasm": null
+      "wasm": "territory_containers"
     },
     {
       "id": "territory_containment",
@@ -1151,7 +1207,7 @@
       "rust": "territory_containment",
       "ts": "territoryContainment",
       "python": "territory_containment",
-      "wasm": null
+      "wasm": "territory_containment"
     },
     {
       "id": "territory_contains",
@@ -1159,7 +1215,7 @@
       "rust": "territory_contains",
       "ts": "territoryContains",
       "python": "territory_contains",
-      "wasm": null
+      "wasm": "territory_contains"
     },
     {
       "id": "time_data",
@@ -1167,7 +1223,7 @@
       "rust": "time_data",
       "ts": "timeData",
       "python": "time_data",
-      "wasm": null
+      "wasm": "time_data"
     },
     {
       "id": "time_zone_exemplar_city",
@@ -1175,7 +1231,7 @@
       "rust": "time_zone_exemplar_city",
       "ts": "timeZoneExemplarCity",
       "python": "time_zone_exemplar_city",
-      "wasm": null
+      "wasm": "time_zone_exemplar_city"
     },
     {
       "id": "time_zone_formats",
@@ -1183,7 +1239,7 @@
       "rust": "time_zone_formats",
       "ts": "timeZoneFormats",
       "python": "time_zone_formats",
-      "wasm": null
+      "wasm": "time_zone_formats"
     },
     {
       "id": "time_zone_metazone",
@@ -1191,7 +1247,7 @@
       "rust": "time_zone_metazone",
       "ts": "timeZoneMetazone",
       "python": "time_zone_metazone",
-      "wasm": null
+      "wasm": "time_zone_metazone"
     },
     {
       "id": "time_zone_name",
@@ -1199,6 +1255,30 @@
       "rust": "time_zone_name",
       "ts": "timeZoneName",
       "python": "time_zone_name",
+      "wasm": "time_zone_name"
+    },
+    {
+      "id": "transform_lookup",
+      "ruby": "transform_lookup",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "transforms",
+      "ruby": "transforms",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "transliterate",
+      "ruby": "transliterate",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -1207,7 +1287,7 @@
       "rust": "typographic_name",
       "ts": "typographicName",
       "python": "typographic_name",
-      "wasm": null
+      "wasm": "typographic_name"
     },
     {
       "id": "typographic_names",
@@ -1215,7 +1295,7 @@
       "rust": "typographic_names",
       "ts": "typographicNames",
       "python": "typographic_names",
-      "wasm": null
+      "wasm": "typographic_names"
     },
     {
       "id": "unit_compound_pattern",
@@ -1223,7 +1303,7 @@
       "rust": "cldr_data::unit_compound_pattern",
       "ts": "unitCompoundPattern",
       "python": "unit_compound_pattern",
-      "wasm": null
+      "wasm": "unit_compound_pattern"
     },
     {
       "id": "unit_gender",
@@ -1231,7 +1311,7 @@
       "rust": "unit_gender",
       "ts": "unitGender",
       "python": "unit_gender",
-      "wasm": null
+      "wasm": "unit_gender"
     },
     {
       "id": "unit_grammatical_pattern",
@@ -1239,7 +1319,7 @@
       "rust": "unit_grammatical_pattern",
       "ts": "unitGrammaticalPattern",
       "python": "unit_grammatical_pattern",
-      "wasm": null
+      "wasm": "unit_grammatical_pattern"
     },
     {
       "id": "unit_name",
@@ -1247,7 +1327,7 @@
       "rust": "cldr_data::unit_name",
       "ts": "unitName",
       "python": "unit_name",
-      "wasm": null
+      "wasm": "unit_name"
     },
     {
       "id": "unit_pattern",
@@ -1255,7 +1335,7 @@
       "rust": "cldr_data::unit_pattern",
       "ts": "unitPattern",
       "python": "unit_pattern",
-      "wasm": null
+      "wasm": "unit_pattern"
     },
     {
       "id": "unit_preference",
@@ -1263,7 +1343,7 @@
       "rust": "unit_preference",
       "ts": "unitPreference",
       "python": "unit_preference",
-      "wasm": null
+      "wasm": "unit_preference"
     },
     {
       "id": "unit_preferences",
@@ -1271,6 +1351,14 @@
       "rust": "unit_preferences",
       "ts": "unitPreferences",
       "python": "unit_preferences",
+      "wasm": "unit_preferences"
+    },
+    {
+      "id": "unit_quantity",
+      "ruby": "unit_quantity",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -1279,7 +1367,7 @@
       "rust": "cldr_data::unit_sequence",
       "ts": "unitSequence",
       "python": "unit_sequence",
-      "wasm": null
+      "wasm": "unit_sequence"
     },
     {
       "id": "use_cldr_data",
@@ -1303,7 +1391,7 @@
       "rust": "cldr_data::verify",
       "ts": null,
       "python": null,
-      "wasm": null
+      "wasm": "verify"
     },
     {
       "id": "week_data",
@@ -1311,7 +1399,7 @@
       "rust": "week_data",
       "ts": "weekData",
       "python": "week_data",
-      "wasm": null
+      "wasm": "week_data"
     },
     {
       "id": "windows_zone",
@@ -1319,7 +1407,7 @@
       "rust": "windows_zone",
       "ts": "windowsZone",
       "python": "windows_zone",
-      "wasm": null
+      "wasm": "windows_zone"
     },
     {
       "id": "windows_zone_name",
@@ -1327,7 +1415,7 @@
       "rust": "windows_zone_name",
       "ts": "windowsZoneName",
       "python": "windows_zone_name",
-      "wasm": null
+      "wasm": "windows_zone_name"
     },
     {
       "id": "windows_zones",
@@ -1335,6 +1423,14 @@
       "rust": "windows_zones",
       "ts": "windowsZones",
       "python": "windows_zones",
+      "wasm": "windows_zones"
+    },
+    {
+      "id": "word_boundaries",
+      "ruby": "word_boundaries",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -1343,7 +1439,7 @@
       "rust": "zone_alias",
       "ts": "zoneAlias",
       "python": "zone_alias",
-      "wasm": null
+      "wasm": "zone_alias"
     }
   ]
 }

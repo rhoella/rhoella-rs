@@ -1217,10 +1217,10 @@ fn check_pattern_options(pattern: &[Mf2Element]) -> Result<(), FluentError> {
 /// An exact decimal: sign × digits × 10^exp, with normalized digits
 /// (no leading/trailing zeros; zero has no digits).
 #[derive(Debug, Clone, PartialEq)]
-struct Dec {
-    neg: bool,
-    digits: Vec<u8>,
-    exp: i32,
+pub(crate) struct Dec {
+    pub(crate) neg: bool,
+    pub(crate) digits: Vec<u8>,
+    pub(crate) exp: i32,
 }
 
 /// The number functions' supported range (rhoella/rhoella#444): the
@@ -1359,7 +1359,7 @@ fn frac_cmp_half(dropped: &[u8]) -> Ordering {
 }
 
 impl Dec {
-    fn zero() -> Dec {
+    pub(crate) fn zero() -> Dec {
         Dec {
             neg: false,
             digits: Vec::new(),
@@ -1451,11 +1451,11 @@ impl Dec {
         Dec::parse(&format!("{}", value)).unwrap_or_else(Dec::zero)
     }
 
-    fn is_zero(&self) -> bool {
+    pub(crate) fn is_zero(&self) -> bool {
         self.digits.is_empty()
     }
 
-    fn is_negative(&self) -> bool {
+    pub(crate) fn is_negative(&self) -> bool {
         self.neg && !self.is_zero()
     }
 
@@ -1463,14 +1463,14 @@ impl Dec {
         self.is_zero() || self.exp >= 0
     }
 
-    fn abs(&self) -> Dec {
+    pub(crate) fn abs(&self) -> Dec {
         Dec {
             neg: false,
             ..self.clone()
         }
     }
 
-    fn negated(&self) -> Dec {
+    pub(crate) fn negated(&self) -> Dec {
         let mut d = self.clone();
         if !d.is_zero() {
             d.neg = !d.neg;
@@ -1478,7 +1478,7 @@ impl Dec {
         d
     }
 
-    fn mul_pow10(&self, k: i32) -> Dec {
+    pub(crate) fn mul_pow10(&self, k: i32) -> Dec {
         let mut d = self.clone();
         if !d.is_zero() {
             d.exp += k;

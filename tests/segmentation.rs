@@ -97,6 +97,27 @@ fn the_segmentation_contract_laws() {
         vec![0, 7, 8]
     );
 
+    // Unicode 18.0.0 GB9c revision (rhoella-cldr 0.2.54 overrides baked
+    // grapheme rule 9.3 to Linker Extend* × Consonant — no leading
+    // consonant required); ICU 78.3 (Unicode 17) still breaks these.
+    assert_eq!(
+        rhoella::grapheme_boundaries("\u{94D}\u{915}", None).unwrap(),
+        vec![0, 2]
+    );
+    assert_eq!(
+        rhoella::grapheme_boundaries("\u{94D}\u{301}\u{915}", None).unwrap(),
+        vec![0, 3]
+    );
+    assert_eq!(
+        rhoella::grapheme_boundaries("\u{94D}\u{200D}\u{915}", None).unwrap(),
+        vec![0, 3]
+    );
+    // The original GB9c case (leading consonant) still holds.
+    assert_eq!(
+        rhoella::grapheme_boundaries("\u{915}\u{94D}\u{937}", None).unwrap(),
+        vec![0, 3]
+    );
+
     // The line-break opportunities exclude the start (LB2) and include
     // the end (LB3); segment prepends 0 to cut the first segment.
     assert_eq!(

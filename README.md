@@ -62,6 +62,75 @@ whenever the source changes: `set_data_dir`, `load_cldr_data_text`, and
 conservatively `set_artifact_text`). `plural_rules::rule_overrides` is
 explicit host configuration, not one of the layers.
 
+## Command line (`rhoella`)
+
+The crate ships a standalone `rhoella` executable (`src/bin/rhoella.rs`,
+rhoella/rhoella-rs#125) — the Ruby gem's CLI semantics without a Ruby
+host, plus a canonical formatter and a catalog stub:
+
+    cargo install rhoella          # builds the lib and the `rhoella` binary
+
+Per-platform binaries (linux x86_64/aarch64 gnu+musl, macOS
+x86_64/aarch64, Windows x86_64/aarch64) are attached to every GitHub
+Release as `rhoella-<version>-<target>.tar.gz` with a `.sha256` beside
+it and a combined `SHA256SUMS` (the `cli-binaries` workflow), so a host
+without a Rust toolchain can unpack and run:
+
+    rhoella version
+    rhoella lint catalog.ftl
+    rhoella validate catalog.ftl --locale en --cldr /path/to/rhoella-cldr
+    rhoella fmt --check catalog.ftl
+    rhoella cldr verify /path/to/rhoella-cldr
+    rhoella doctor
+
+| command | behavior |
+|---|---|
+| `lint FILE...` | parser error records `FILE: TYPE: DESC`, then `lint: N file(s), M error(s)`; exit 0 clean, 1 errors, 2 usage/unreadable file |
+| `validate FILE... [--locale LOCALE] [--cldr PATH]` | duplicate ids, undefined message/term/attribute references, `NUMBER(...)` select keys against the sealed CLDR plural categories; exit 0 clean, 1 errors |
+| `fmt [--check] [--stdin] FILE...` | canonical pretty-printing over the CST/AST; `--check` lists the files that would change and exits 1; `--stdin` reads stdin and writes stdout |
+| `extract FILE...` | JSON catalog stub: per file, per message — `id`, `attributes`, `variables`, `references` |
+| `cldr verify [PATH]` / `cldr locales [PATH]` | verify every artifact's seal in the sealed package, or list its locales |
+| `doctor [--cldr PATH]` | engine, platform, CLDR package directory and seal status |
+| `version`, `help` | `rhoella <version>` / the usage text |
+
+`lint`, `validate`, `cldr verify`, `cldr locales` and `doctor` are the
+same semantics as the gem's `exe/rhoella` (the Ruby reference CLI): the
+error records, message wording, summary lines and exit codes are
+identical — `tests/cli.rs` pins them against the gem's
+`spec/cli_spec.rb` expectations, and the corpus lint count (168 files,
+448 records) matches the reference. `fmt` and `extract` are additions
+of the standalone binary. The package resolves through `--cldr PATH`
+(then `RHOELLA_CLDR_DATA`), like the library loader.
+
+### `rhoella fmt`
+
+`rhoella::fmt::format_source` is a semantics-preserving canonicalisation:
+
+* LF line endings, one trailing newline, comment lines trimmed of
+  trailing whitespace;
+* `id = value` with one space either side of `=`, attributes as
+  `    .name = value` at a four-space indent;
+* runs of blank lines between entries collapse to one (leading and
+  trailing blank lines drop); blank lines inside a value are part of
+  its text and stay verbatim;
+* placeables `{ $var }`, `{ msg.attr }`, `{ -term(K: v) }`; selects laid
+  out multiline with the arms indented four spaces and the default arm
+  marked `*`;
+* pattern text is never reflowed — continuation-line indentation is
+  part of the Fluent value — and literals are re-emitted as `{"..."}`
+  with `\\`, `\"` and control characters escaped.
+
+Every formatted message is re-parsed and compared with the original
+message tree before it is accepted; a value whose canonical layout
+would not re-parse to the same tree keeps the next-line dedent form
+(`key =` followed by indented lines) or its original block. Sources
+with parse errors are refused with the parser diagnostics
+(`cst::diagnostics`) instead of being rewritten. Formatting is
+idempotent and the CST round-trip contract (`parse -> print -> parse`)
+holds over the whole vendored corpus (`tests/fmt.rs`: 77 error-free
+files format, 91 with parse errors are refused with their
+diagnostics).
+
 ## Performance
 
 Criterion benches cover the hot paths: `benches/fluent.rs` (parse — small

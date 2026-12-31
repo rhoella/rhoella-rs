@@ -6,6 +6,7 @@
     "Amharic-Latin/BGN",
     "Arabic-Latin",
     "Arabic-Latin/BGN",
+    "Armenian-Latin/BGN",
     "Azerbaijani-Latin/BGN",
     "Belarusian-Latin/BGN",
     "Bengali-Arabic",
@@ -43,6 +44,7 @@
     "Ethiopic-Latin/Aethiopica_Geminate",
     "Ethiopic-Latin/BetaMetsehaf_Geminate",
     "Ethiopic-Latin/Beta_Metsehaf",
+    "Ethiopic-Latin/ES3842",
     "Ethiopic-Latin/IES_JES_1964",
     "Ethiopic-Latin/IES_JES_1964_Geminate",
     "Ethiopic-Latin/Lambdin",
@@ -78,11 +80,13 @@
     "Gurmukhi-Tamil",
     "Gurmukhi-Telugu",
     "Han-Latin",
+    "Han-Spacedhan",
     "Hangul-Latin",
     "Hebrew-Latin",
     "Hebrew-Latin/BGN",
     "Hiragana-Katakana",
     "Hiragana-Latin",
+    "IPA-XSampa",
     "InterIndic-Arabic",
     "InterIndic-Bengali",
     "InterIndic-Devanagari",
@@ -195,14 +199,19 @@
     "Ukrainian-Latin/BGN",
     "Uzbek-Latin/BGN",
     "am-Ethi-t-d0-morse",
+    "am-fonipa-t-am",
     "am-t-es-fonipa",
     "am-t-it",
+    "ar-t-und-fonipa",
     "az-t-d0-lower",
     "az-t-d0-title",
     "az-t-d0-upper",
+    "blt-fonipa-t-blt",
     "ch-fonipa-t-ch",
     "chr-fonipa-t-chr",
+    "chr-t-und-fonipa",
     "cs-fonipa-t-cs",
+    "cy-fonipa-t-cy",
     "dsb-fonipa-t-dsb",
     "el-t-d0-lower",
     "el-t-d0-title",
@@ -210,10 +219,14 @@
     "eo-fonipa-t-eo",
     "es-419-fonipa-t-es-fonipa",
     "es-fonipa-t-es",
+    "fa-fonipa-t-fa",
+    "fa-t-und-fonipa",
     "ha-NE-t-ha",
     "hy-arevmda-fonipa-t-hy-arevmda",
     "hy-fonipa-t-hy",
     "ia-fonipa-t-ia",
+    "ja-t-cs-fonipa",
+    "ja-t-es-fonipa",
     "ja-t-it",
     "ja-t-pl-fonipa",
     "ja-t-ro-fonipa",
@@ -232,6 +245,8 @@
     "my-fonipa-t-my",
     "my-t-my-d0-zawgyi",
     "my-t-my-s0-zawgyi",
+    "nl-t-d0-title",
+    "nv-fonipa-t-nv",
     "pl-fonipa-t-pl",
     "rm-fonipa-sursilv-t-rm-sursilv",
     "ro-fonipa-t-ro",
@@ -239,6 +254,7 @@
     "ru-t-zh-latn-pinyin",
     "sat-fonipa-t-sat-olck",
     "si-Latn-t-si",
+    "si-fonipa-t-si",
     "sk-fonipa-t-sk",
     "ta-fonipa-t-ta",
     "tlh-fonipa-t-tlh",
@@ -250,9 +266,11 @@
     "und-Latn-t-und-hani-m0-prprname",
     "und-Latn-t-und-hant",
     "und-Latn-t-und-jpan",
+    "und-pinyin-t-d0-npinyin",
     "und-t-d0-accents",
     "und-t-d0-hwidth",
     "und-t-d0-publish",
+    "und-t-und-latn-d0-ascii",
     "ur-t-und-beng",
     "ur-t-und-deva",
     "ur-t-und-gujr",
@@ -262,6 +280,8 @@
     "ur-t-und-orya",
     "ur-t-und-taml",
     "ur-t-und-telu",
+    "uz-Latn-t-uz-cyrl",
+    "vec-fonipa-t-vec",
     "xh-fonipa-t-xh",
     "yo-BJ-t-yo",
     "zh-t-es-fonipa",
@@ -398,6 +418,14 @@
       }
     },
     {
+      "id": "Any-Title",
+      "want": {
+        "transform": "Title",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
       "id": "Halfwidth-Fullwidth",
       "want": {
         "transform": "Halfwidth-Fullwidth",
@@ -410,7 +438,7 @@
       "want": {
         "transform": "Title",
         "direction": "forward",
-        "supported": false
+        "supported": true
       }
     },
     {
@@ -1013,6 +1041,96 @@
       "id": "Upper",
       "text": "straße",
       "want": "STRASSE"
+    },
+    {
+      "id": "nl-t-d0-title",
+      "text": "ijsselmeer en ijsland",
+      "want": "IJsselmeer En IJsland"
+    },
+    {
+      "id": "nl-t-d0-title",
+      "text": "het IJsselmeer",
+      "want": "Het IJsselmeer"
+    },
+    {
+      "id": "Armenian-Latin/BGN",
+      "text": "ԵՎ",
+      "want": "YEV"
+    },
+    {
+      "id": "Armenian-Latin/BGN",
+      "text": "Եվ",
+      "want": "Yev"
+    },
+    {
+      "id": "Armenian-Latin/BGN",
+      "text": "և",
+      "want": "yev"
+    },
+    {
+      "id": "Armenian-Latin/BGN",
+      "text": "Հայաստան",
+      "want": "Hayastan"
+    },
+    {
+      "id": "Ethiopic-Latin/ES3842",
+      "text": "ኢትዮጵያ",
+      "want": "ityopya"
+    },
+    {
+      "id": "Ethiopic-Latin/ES3842",
+      "text": "፨ ፠ ፧",
+      "want": "# + ?"
+    },
+    {
+      "id": "Han-Spacedhan",
+      "text": "中国。",
+      "want": "中 国."
+    },
+    {
+      "id": "IPA-XSampa",
+      "text": "φ ꞎ",
+      "want": "p\\ K`"
+    },
+    {
+      "id": "am-fonipa-t-am",
+      "text": "ሁለቱም",
+      "want": "hu.lə.tu.mɨ"
+    },
+    {
+      "id": "am-fonipa-t-am",
+      "text": "ሁሉም",
+      "want": "hu.lu.mɨ"
+    },
+    {
+      "id": "cy-fonipa-t-cy",
+      "text": "i",
+      "want": "ˈiː"
+    },
+    {
+      "id": "cy-fonipa-t-cy",
+      "text": "a",
+      "want": "ˈɑː"
+    },
+    {
+      "id": "cy-fonipa-t-cy",
+      "text": "yn",
+      "want": "ˈɨn"
+    },
+    {
+      "id": "und-pinyin-t-d0-npinyin",
+      "text": "zhōng guó",
+      "want": "zhong1 guo2"
+    },
+    {
+      "id": "und-t-und-latn-d0-ascii",
+      "text": "ＴＥＳＴ",
+      "want": "TEST"
+    },
+    {
+      "id": "und-t-und-latn-d0-ascii",
+      "text": "﹨ ﹩",
+      "want": "\\ $"
     }
   ],
   "errors": [
@@ -1025,11 +1143,11 @@
       "error": "UnsupportedTransformError"
     },
     {
-      "id": "Armenian-Latin/BGN",
+      "id": "Latin-Bopomofo",
       "error": "UnsupportedTransformError"
     },
     {
-      "id": "Ethiopic-Latin/ES3842",
+      "id": "am-t-ch",
       "error": "UnsupportedTransformError"
     }
   ]

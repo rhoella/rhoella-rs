@@ -730,6 +730,14 @@
       "wasm": null
     },
     {
+      "id": "migrate_icu_mf1",
+      "ruby": "Migrate.icu_mf1",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
       "id": "minimize_locale",
       "ruby": "minimize_locale",
       "rust": "minimize_locale",
@@ -1431,6 +1439,22 @@
       "rust": "word_boundaries",
       "ts": "wordBoundaries",
       "python": "word_boundaries",
+      "wasm": null
+    },
+    {
+      "id": "xliff_export",
+      "ruby": "Xliff.export",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "xliff_import",
+      "ruby": "Xliff.import",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {

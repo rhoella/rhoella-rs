@@ -4,6 +4,22 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.28](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.28) — 2027-01-01
+
+`RUNTIME-CONTRACT.md` transforms section updated for rhoella/rhoella#470: UnicodeSet string elements (`{abc}`), `Any-Title`/`Title` (ICU TitlecaseTransliterator semantics), `\xHH` escapes, quoted backslashes and the width inverse — **285 of 380 transforms supported** (was 265; the remaining 95 are chains to transforms absent from CLDR's `common/transforms`); the transforms oracle is 137 cases / 20 lookups / 285-id list (sha256 `ae3d728e…`). `surfaces.json` unchanged (182).
+
+## [v0.1.27](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.27) — 2027-01-01
+
+`surfaces.json` gains the `xliff_export` and `xliff_import` rows (rhoella/rhoella#464, the Ruby-only `Rhoella::Xliff.export` / `.import` XLIFF 2.2 + `pgs:1.0` round-trip; 182 surfaces). `RUNTIME-CONTRACT.md` unchanged.
+
+## [v0.1.26](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.26) — 2027-01-01
+
+`surfaces.json` gains the `migrate_icu_mf1` row (rhoella/rhoella#465, the Ruby-only `Rhoella::Migrate.icu_mf1` ICU MessageFormat 1 → MF2/Fluent converter; 180 surfaces). `RUNTIME-CONTRACT.md` unchanged.
+
+## [v0.1.25](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.25) — 2027-01-01
+
+`RUNTIME-CONTRACT.md` segmentation section updated for the Unicode 18.0.0 UAX #29/#14 rule revisions (rhoella/rhoella-cldr#177, rhoella/rhoella#475): the GB9c ruling is closed — the CLDR 49.1 grapheme rule 9.3 carries the Unicode 18 final `\p{InCB=Linker} \p{InCB=Extend}* × \p{InCB=Consonant}` text (rhoella-cldr 0.2.54), the UCD 18.0.0 grapheme break tests pass 853/853 with 0 ruled, and the Node `Intl.Segmenter` gate carries the `icu-gb9c-revision` ruling for the 3 cases where ICU 78.3 (Unicode 17) still applies the pre-revision rule. The 281-case oracle is unchanged (sha256 `6a5623…`). `surfaces.json` unchanged.
+
 ## [v0.1.24](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.24) — 2026-12-31
 
 `surfaces.json` regenerated with all four legs wired: the five segmentation rows (`grapheme_boundaries`, `word_boundaries`, `sentence_boundaries`, `line_break_opportunities`, `segment`) and the seven transforms/unit-conversion rows (`transforms`, `transform_lookup`, `transliterate`, `convert_unit`, `convert_unit_to_parts`, `convert_unit_to_preferred`, `unit_quantity`) now carry their Rust, TypeScript and Python export names beside the Ruby column (rhoella/rhoella#442, #445) — 179 surfaces, all four main legs filled for the 12 new rows.

@@ -58,16 +58,21 @@ data):
   853/853 with no rulings; Node `Intl.Segmenter` (ICU 78.3, Unicode 17)
   differs on the three pre-revision cases (094D 0915, 094D 0301 0915,
   094D 200D 0915) by design.
-- **transforms** (rhoella/rhoella#445) — `transforms` (the 380-record
-  catalogue with the `supported` flag), `transform_lookup` (CLDR ids,
-  BCP 47 aliases, backward aliases, script short names, predefined
-  operations) and `transliterate` (the TR35 rule engine over
-  `transforms.json`, 265 of 380 transforms supported — the common
+- **transforms** (rhoella/rhoella#445, #470) — `transforms` (the
+  380-record catalogue with the `supported` flag), `transform_lookup`
+  (CLDR ids, BCP 47 aliases, backward aliases, script short names,
+  predefined operations) and `transliterate` (the TR35 rule engine over
+  `transforms.json`, **285 of 380 transforms supported** — the common
   script transforms across Cyrillic, Greek, Georgian, Hiragana,
   Katakana, Han, Hangul, Devanagari, Arabic and Hebrew, the Indic and
-  Ethiopic Latin transforms, the ICU width builtins and the
-  predefined NFC/NFD/NFKC/NFKD/Lower/Upper/Null/Remove operations);
-  `cargo test --test transforms` (the 119-case oracle + lookups).
+  Ethiopic Latin transforms, the FONIPA and BGN variants, the ICU width
+  builtins and the predefined NFC/NFD/NFKC/NFKD/Lower/Upper/Title/Null/
+  Remove operations; the 95 unsupported ones chain to transforms the
+  package does not carry). The rule engine evaluates UnicodeSet string
+  elements (`{abc}`), `Any-Title` (ICU TitlecaseTransliterator), `\xHH`
+  escapes, quoted backslashes and the Fullwidth-Halfwidth ↔
+  Halfwidth-Fullwidth special inverse; `cargo test --test transforms`
+  (the 137-case oracle, 20 lookups, the 285-id supported list).
 - **unit conversion** (rhoella/rhoella#445) — `convert_unit`,
   `convert_unit_to_parts` (mixed-unit chains), `convert_unit_to_preferred`
   (the territory unit preferences with the `geq` thresholds) and

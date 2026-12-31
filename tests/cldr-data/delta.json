@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "from": "v0.2.53",
-  "to": "0.2.54",
+  "from": "v0.2.54",
+  "to": "0.2.55",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
-    "added": [],
+    "added": [
+      "break-dfa.json"
+    ],
     "removed": [],
-    "changed": [
-      "segmentation-rules.json"
-    ]
+    "changed": []
   }
 }

@@ -35,3 +35,16 @@ only-continuation =
     line b
 
 trailing-space = ends here   
+
+selector-cycle-self =
+    { selector-cycle-self ->
+       *[key] Value
+    }
+
+selector-cycle-indirect-a =
+    { selector-cycle-indirect-b ->
+        [x] X
+       *[y] Y
+    }
+
+selector-cycle-indirect-b = { selector-cycle-indirect-a }

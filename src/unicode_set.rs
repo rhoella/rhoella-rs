@@ -171,6 +171,14 @@ fn json_str_map(value: Option<&Value>) -> Option<&serde_json::Map<String, Value>
     value.and_then(Value::as_object)
 }
 
+/// UAX #44 loose matching: case, `_`, `-` and spaces are ignored.
+fn loose_name(s: &str) -> String {
+    s.chars()
+        .filter(|c| *c != '_' && *c != '-' && *c != ' ')
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
 impl<'a> Properties<'a> {
     pub(crate) fn new(artifact: &'a Value) -> Result<Properties<'a>, FluentError> {
         let props = artifact
@@ -211,6 +219,83 @@ impl<'a> Properties<'a> {
             .and_then(Value::as_str)
             .map(str::to_string)
             .unwrap_or_else(|| value.to_string())
+    }
+
+    /// Resolves an ICU-style class expression (`[:Hiragana:]`,
+    /// `[:LineBreak = Complex_Context:]`, `[:lb=HH:]`) with the UAX #44
+    /// loose matching the Unicode break-DFA symbol definitions use:
+    /// case, `_`, `-` and spaces are ignored on property and value names
+    /// (`LineBreak` → `Line_Break`, `Complex_Context` → `SA`).
+    pub(crate) fn build_loose(&self, text: &str) -> Result<ClassSet, FluentError> {
+        let (name, value) = match text.split_once('=') {
+            Some((name, value)) => (name.trim(), Some(value.trim())),
+            None => (text.trim(), None),
+        };
+        let lname = loose_name(name);
+        let prop = self
+            .prop_aliases
+            .and_then(|aliases| aliases.iter().find(|(key, _)| loose_name(key) == lname))
+            .and_then(|(_, value)| value.as_str())
+            .map(str::to_string)
+            .or_else(|| {
+                self.props
+                    .keys()
+                    .find(|key| loose_name(key) == lname)
+                    .cloned()
+            })
+            .unwrap_or_else(|| name.to_string());
+        if let Some(table) = self.props.get(&prop) {
+            let Some(value) = value else {
+                if table.get("True").is_some() {
+                    return self.from_table(&prop, "True");
+                }
+                return Err(cldr_error(format!("property {name:?} needs a value")));
+            };
+            let canon = self.value_alias_loose(&prop, value).ok_or_else(|| {
+                cldr_error(format!("unknown value {value:?} for property {prop}"))
+            })?;
+            return self.from_table(&prop, &canon);
+        }
+        if value.is_none() {
+            for table_name in ["General_Category", "Script"] {
+                if let Some(table) = self.props.get(table_name) {
+                    if let Some(canon) = self.value_alias_loose(table_name, name) {
+                        if table.get(&canon).is_some() {
+                            return self.from_table(table_name, &canon);
+                        }
+                    }
+                }
+            }
+        }
+        Err(cldr_error(format!("unknown Unicode property {name:?}")))
+    }
+
+    /// The canonical value name for `value` under `prop`, exact first
+    /// then through the value-alias table under UAX #44 loose matching.
+    fn value_alias_loose(&self, prop: &str, value: &str) -> Option<String> {
+        let table = self.props.get(prop)?;
+        if table.get(value).is_some() {
+            return Some(value.to_string());
+        }
+        let lvalue = loose_name(value);
+        if let Some(aliases) = self
+            .value_aliases
+            .and_then(|aliases| aliases.get(prop))
+            .and_then(Value::as_object)
+        {
+            if let Some((_, canon)) = aliases.iter().find(|(key, _)| loose_name(key) == lvalue) {
+                if let Some(canon) = canon.as_str() {
+                    if table.get(canon).is_some() {
+                        return Some(canon.to_string());
+                    }
+                }
+            }
+        }
+        table
+            .as_object()?
+            .keys()
+            .find(|key| loose_name(key) == lvalue)
+            .cloned()
     }
 
     pub(crate) fn build(&self, text: &str) -> Result<ClassSet, FluentError> {

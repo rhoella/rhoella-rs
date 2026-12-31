@@ -244,6 +244,21 @@
     "vars": {},
     "expected": "See Qux Attribute."
   },
+  "selector-cycle-self": {
+    "message": "selector-cycle-self",
+    "vars": {},
+    "expected": "Value"
+  },
+  "selector-cycle-indirect-a": {
+    "message": "selector-cycle-indirect-a",
+    "vars": {},
+    "expected": "Y"
+  },
+  "selector-cycle-indirect-b": {
+    "message": "selector-cycle-indirect-b",
+    "vars": {},
+    "expected": "Y"
+  },
   "cldr-clause": {
     "message": "clause",
     "vars": {

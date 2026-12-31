@@ -119,6 +119,12 @@ struct Context {
     /// Compiled segmentation rulesets (rhoella/rhoella#442), keyed by
     /// (break kind, resolved locale override key) — None for the root chain.
     segmentation: HashMap<(String, Option<String>), std::sync::Arc<crate::segmentation::Ruleset>>,
+    /// Compiled break-DFA matchers (rhoella/rhoella-cldr#179), keyed by
+    /// (break kind, resolved locale override key): the fast path over
+    /// break-dfa.json; `Some(None)` caches "the rule engine answers"
+    /// (no expressible DFA tailoring — the ja word rules).
+    segmentation_dfa:
+        HashMap<(String, Option<String>), Option<std::sync::Arc<crate::break_dfa::BreakDfa>>>,
     /// The transform catalogue index (the records and alias maps built
     /// from transforms.json + unicode-properties.json, rhoella/rhoella#445).
     transforms_index: Option<std::sync::Arc<crate::transforms::Index>>,
@@ -163,6 +169,7 @@ impl Context {
         self.plural_rules.clear();
         self.list_patterns.clear();
         self.segmentation.clear();
+        self.segmentation_dfa.clear();
         self.transforms_index = None;
         self.transforms_compiled.clear();
         self.compose = None;
@@ -1850,11 +1857,90 @@ fn segmentation_ruleset(
     Ok(built)
 }
 
+/// The compiled break-DFA matcher for a break kind and locale
+/// (rhoella/rhoella-cldr#179): the fast path over the sealed
+/// break-dfa.json tables (rhoella-cldr 0.2.55), compiled once per
+/// Context under (kind, resolved locale override key). `Ok(None)` when
+/// the package carries no break-dfa.json or the locale configuration
+/// has no expressible DFA tailoring — the rule engine answers; the
+/// compiled matcher itself answers `None` for a text on which the two
+/// paths differ (the CLDR LB12a BA-before-GL rule text), and the
+/// caller falls back to the rule engine.
+fn segmentation_dfa(
+    kind: &'static str,
+    locale: Option<&str>,
+) -> Result<Option<std::sync::Arc<crate::break_dfa::BreakDfa>>, FluentError> {
+    let mut state = state();
+    let has_dfa = manifest(&mut state)?
+        .artifacts
+        .contains_key("break-dfa.json");
+    if !has_dfa {
+        return Ok(None);
+    }
+    let locale_key = {
+        let artifact = ensure_artifact(&mut state, "segmentation-rules.json")?;
+        crate::segmentation::locale_key(artifact, locale)
+    };
+    let cache_key = (kind.to_string(), locale_key.clone());
+    if let Some(cached) = state.context.segmentation_dfa.get(&cache_key) {
+        return Ok(cached.clone());
+    }
+    ensure_artifact(&mut state, "break-dfa.json")?;
+    ensure_artifact(&mut state, "unicode-properties.json")?;
+    let built = {
+        let dfa = state
+            .data
+            .artifacts
+            .get("break-dfa.json")
+            .expect("loaded above");
+        let props = state
+            .data
+            .artifacts
+            .get("unicode-properties.json")
+            .expect("loaded above");
+        crate::break_dfa::BreakDfa::new(kind, locale_key.as_deref(), dfa, props)?
+            .map(std::sync::Arc::new)
+    };
+    state
+        .context
+        .segmentation_dfa
+        .insert(cache_key, built.clone());
+    Ok(built)
+}
+
+/// The boundary offsets through the break-DFA fast path when it can
+/// answer (the artifact present, an expressible locale tailoring, the
+/// text clear of the LB12a guard); `None` when the rule engine must.
+fn segmentation_dfa_boundaries(
+    kind: &'static str,
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Option<Vec<usize>>, FluentError> {
+    let Some(dfa) = segmentation_dfa(kind, locale)? else {
+        return Ok(None);
+    };
+    Ok(dfa.boundaries(text))
+}
+
+fn segmentation_boundaries_inner(
+    kind: &'static str,
+    text: &str,
+    locale: Option<&str>,
+) -> Result<Vec<usize>, FluentError> {
+    if let Some(bounds) = segmentation_dfa_boundaries(kind, text, locale)? {
+        return Ok(bounds);
+    }
+    let ruleset = segmentation_ruleset(kind, locale)?;
+    Ok(ruleset.boundaries(text))
+}
+
 /// The segmentation boundary offsets (Unicode code point indices) of text
 /// for a break kind — `grapheme`, `word`, `sentence` or `line` (with the
 /// reference's kind aliases) — evaluated from the sealed CLDR rule chains
 /// (segmentation-rules.json) over the Unicode property tables
-/// (unicode-properties.json). `locale` selects a baked locale rule
+/// (unicode-properties.json), through the break-DFA fast path
+/// (break-dfa.json) when the package carries it and the output is
+/// identical to the rule engine's. `locale` selects a baked locale rule
 /// override through the subtag ladder; None evaluates the root chain.
 pub fn segmentation_boundaries(
     kind: &str,
@@ -1862,8 +1948,7 @@ pub fn segmentation_boundaries(
     locale: Option<&str>,
 ) -> Result<Vec<usize>, FluentError> {
     let kind = crate::segmentation::canonical_kind(kind)?;
-    let ruleset = segmentation_ruleset(kind, locale)?;
-    Ok(ruleset.boundaries(text))
+    segmentation_boundaries_inner(kind, text, locale)
 }
 
 /// The substrings of text between consecutive boundary offsets for a
@@ -1874,8 +1959,17 @@ pub fn segmentation_segments(
     locale: Option<&str>,
 ) -> Result<Vec<String>, FluentError> {
     let kind = crate::segmentation::canonical_kind(kind)?;
-    let ruleset = segmentation_ruleset(kind, locale)?;
-    Ok(ruleset.segments(text))
+    let bounds = segmentation_boundaries_inner(kind, text, locale)?;
+    let chars: Vec<char> = text.chars().collect();
+    let mut start = 0usize;
+    let mut out = Vec::new();
+    for bound in bounds {
+        if bound > start {
+            out.push(chars[start..bound].iter().collect());
+            start = bound;
+        }
+    }
+    Ok(out)
 }
 
 /// The unit's grammatical gender (rhoella/rhoella#250): the per-unit

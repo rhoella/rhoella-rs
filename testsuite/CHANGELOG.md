@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.29](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.29) — 2027-01-01
+
+The core semantics vectors gain the selector-cycle cases (rhoella/rhoella#480, the fuzz find in rhoella-rs#145): `selector-cycle-self` → `Value`, `selector-cycle-indirect-a`/`b` → `Y` — a message reference inside a select selector or call argument that reaches itself on the stack falls back to `{id}` (never unbounded recursion). `core.json` now 119 vectors; `resources/core.ftl` carries the three messages. `RUNTIME-CONTRACT.md` and `surfaces.json` unchanged.
+
 ## [v0.1.28](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.28) — 2027-01-01
 
 `RUNTIME-CONTRACT.md` transforms section updated for rhoella/rhoella#470: UnicodeSet string elements (`{abc}`), `Any-Title`/`Title` (ICU TitlecaseTransliterator semantics), `\xHH` escapes, quoted backslashes and the width inverse — **285 of 380 transforms supported** (was 265; the remaining 95 are chains to transforms absent from CLDR's `common/transforms`); the transforms oracle is 137 cases / 20 lookups / 285-id list (sha256 `ae3d728e…`). `surfaces.json` unchanged (182).

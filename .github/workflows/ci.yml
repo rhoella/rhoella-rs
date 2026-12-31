@@ -146,3 +146,25 @@ jobs:
         run: cargo install cargo-deny --locked
       - name: cargo deny check
         run: cargo deny check
+
+  # Editor support (rhoella/rhoella-rs#443): the tree-sitter grammars
+  # under editors/tree-sitter/ — the committed parser must be the
+  # grammar.js output (it is regenerated and diffed), and the corpus
+  # tests run — and the VS Code extension (editors/vscode) packages
+  # into a .vsix. The VSIX attached to releases is built by
+  # cli-binaries.yml.
+  editors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Tree-sitter grammars — regenerate (no drift)
+        run: |
+          npx --yes tree-sitter-cli@0.27.3 generate editors/tree-sitter/tree-sitter-fluent/grammar.js
+          npx --yes tree-sitter-cli@0.27.3 generate editors/tree-sitter/tree-sitter-mf2/grammar.js
+          git diff --exit-code -- editors/tree-sitter
+      - name: Tree-sitter grammars — corpus tests
+        run: |
+          npx --yes tree-sitter-cli@0.27.3 test -p editors/tree-sitter/tree-sitter-fluent
+          npx --yes tree-sitter-cli@0.27.3 test -p editors/tree-sitter/tree-sitter-mf2
+      - name: VS Code extension — package the VSIX
+        run: bash editors/vscode/package-vsix.sh

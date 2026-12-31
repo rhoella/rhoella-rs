@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Fluent",
+  "scopeName": "source.fluent",
+  "fileTypes": ["ftl"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#attribute" },
+    { "include": "#term-definition" },
+    { "include": "#message-definition" },
+    { "include": "#placeable" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        { "match": "^###.*$", "name": "comment.line" },
+        { "match": "^##.*$", "name": "comment.line" },
+        { "match": "^#.*$", "name": "comment.line" }
+      ]
+    },
+    "attribute": {
+      "match": "^(\\s+)(\\.)([A-Za-z_][A-Za-z0-9_-]*)(\\s*)(=)",
+      "captures": {
+        "2": { "name": "punctuation" },
+        "3": { "name": "entity.name.attribute" },
+        "5": { "name": "punctuation" }
+      }
+    },
+    "term-definition": {
+      "match": "^(-)([A-Za-z][A-Za-z0-9_-]*)(\\s*)(=)",
+      "captures": {
+        "1": { "name": "punctuation" },
+        "2": { "name": "entity.name.entity" },
+        "4": { "name": "punctuation" }
+      }
+    },
+    "message-definition": {
+      "match": "^([A-Za-z_][A-Za-z0-9_-]*)(\\s*)(=)",
+      "captures": {
+        "1": { "name": "entity.name.constant" },
+        "3": { "name": "punctuation" }
+      }
+    },
+    "placeable": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation" } },
+      "endCaptures": { "0": { "name": "punctuation" } },
+      "patterns": [
+        { "include": "#string" },
+        { "include": "#placeable" },
+        { "include": "#select" },
+        { "include": "#variable-reference" },
+        { "include": "#term-name" },
+        { "include": "#attribute-accessor" },
+        { "include": "#number" },
+        { "include": "#function-call" },
+        { "include": "#named-argument" },
+        { "include": "#punctuation" },
+        { "include": "#message-name" }
+      ]
+    },
+    "select": {
+      "begin": "->",
+      "end": "(?=\\})",
+      "beginCaptures": { "0": { "name": "punctuation" } },
+      "patterns": [
+        { "include": "#variant-key" },
+        { "include": "#placeable" },
+        { "match": "[^{}\\n]+", "name": "text" }
+      ]
+    },
+    "variant-key": {
+      "match": "^(\\s*)(\\*)?(\\s*)(\\[)(\\s*)([^\\]\\n]*?)(\\s*)(\\])",
+      "captures": {
+        "2": { "name": "punctuation.indicator" },
+        "4": { "name": "punctuation" },
+        "6": { "name": "entity.name.constant" },
+        "8": { "name": "punctuation" }
+      }
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double",
+      "beginCaptures": { "0": { "name": "string.quoted.double" } },
+      "endCaptures": { "0": { "name": "string.quoted.double" } },
+      "patterns": [
+        { "match": "\\\\([\"\\\\]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{6})", "name": "string.escape" },
+        { "match": "[^\"\\\\]+", "name": "string.quoted.double" }
+      ]
+    },
+    "variable-reference": {
+      "match": "\\$([A-Za-z_][A-Za-z0-9_-]*)",
+      "name": "entity.name.variable"
+    },
+    "term-name": {
+      "match": "(-)([A-Za-z][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "punctuation" },
+        "2": { "name": "entity.name.entity" }
+      }
+    },
+    "attribute-accessor": {
+      "match": "(\\.)([A-Za-z_][A-Za-z0-9_-]*)",
+      "captures": {
+        "1": { "name": "punctuation" },
+        "2": { "name": "entity.name.attribute" }
+      }
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "([A-Z]+)\\s*(?=\\()",
+          "captures": { "1": { "name": "entity.name.builtin" } }
+        },
+        {
+          "match": "([A-Za-z_][A-Za-z0-9_-]*)\\s*(?=\\()",
+          "captures": { "1": { "name": "entity.name.constant" } }
+        }
+      ]
+    },
+    "named-argument": {
+      "match": "([A-Za-z_][A-Za-z0-9_-]*)\\s*(?=:)",
+      "captures": { "1": { "name": "entity.name.constant" } }
+    },
+    "number": {
+      "patterns": [
+        { "match": "-?[0-9]+\\.[0-9]+", "name": "number.float" },
+        { "match": "-?[0-9]+", "name": "number.integer" }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        { "match": "[\\[\\]()]", "name": "punctuation" },
+        { "match": "[,:]", "name": "punctuation" },
+        { "match": "\\*", "name": "punctuation.indicator" }
+      ]
+    },
+    "message-name": {
+      "match": "[A-Za-z_][A-Za-z0-9_-]*",
+      "name": "entity.name.constant"
+    }
+  }
+}

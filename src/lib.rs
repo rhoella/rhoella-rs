@@ -4145,6 +4145,7 @@ mod sha256;
 
 pub mod cst;
 pub mod fmt;
+pub mod lsp;
 pub mod mf2;
 mod punctuation;
 

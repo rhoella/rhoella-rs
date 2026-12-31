@@ -1,0 +1,100 @@
+==================
+Comments and messages
+==================
+
+# A message comment
+## A group comment
+### A resource comment
+
+hello = Hello, world!
+
+---
+
+(source_file
+  (comment)
+  (group_comment)
+  (resource_comment)
+  (message
+    (identifier)
+    (pattern
+      (text))))
+
+==================
+Message with attributes
+==================
+
+welcome = Welcome, { $user }!
+    .label = Your name
+    .tooltip = Enter your name
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (placeable
+        (variable_reference
+          (identifier)))
+      (text))
+    (attribute
+      (identifier)
+      (pattern
+        (text)))
+    (attribute
+      (identifier)
+      (pattern
+        (text)))))
+
+==================
+Term with attributes
+==================
+
+-brand = Acme
+    .gender = neuter
+
+---
+
+(source_file
+  (term
+    (term_id)
+    (pattern
+      (text))
+    (attribute
+      (identifier)
+      (pattern
+        (text)))))
+
+==================
+Multiline value
+==================
+
+multiline = First line
+    Second line
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (text)
+      (continuation
+        (text)))))
+
+==================
+Message whose value starts on the next line
+==================
+
+spread =
+    Value on its own line
+
+---
+
+(source_file
+  (message
+    (identifier)
+    (pattern
+      (continuation
+        (text)))))

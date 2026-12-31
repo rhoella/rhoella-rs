@@ -1,0 +1,4 @@
+.vscode/**
+*.vsix
+dist/**
+package-vsix.sh

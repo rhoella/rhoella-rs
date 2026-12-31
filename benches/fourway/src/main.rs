@@ -476,7 +476,48 @@ fn icu4x_rows() -> Vec<Value> {
     rows
 }
 
+/// The primitive gate (rhoella-rs#143): rhoella's CLDR primitives
+/// against ICU4X's formatters on the four primitive rows of the board.
+/// The bars are generous multiples of the post-fix ratios (see
+/// docs/benchmarks.md) so runner noise cannot fail the job, while a
+/// regression toward the 0.3.78 numbers (plural 9.9x, number 7.4x,
+/// list 81x, collation 44x on the main run) trips them.
+/// `--check-primitives` fails the run when rhoella / ICU4X exceeds a
+/// bar.
+const PRIMITIVE_BARS: [(&str, &str, f64); 4] = [
+    ("icu4x_plural_category", "plural category", 8.0),
+    ("icu4x_number_format", "number format", 4.0),
+    ("icu4x_list_format", "list format", 10.0),
+    ("icu4x_collation_compare", "collation compare", 8.0),
+];
+
+fn primitive_gate(rows: &[Value]) -> bool {
+    eprintln!(
+        "primitive gate — rhoella / ICU4X ratio on the four primitive rows (fail above the bar):"
+    );
+    let mut ok = true;
+    for (row_id, label, bar) in PRIMITIVE_BARS {
+        let Some(row) = rows.iter().find(|r| r["row"] == row_id) else {
+            eprintln!("  FAIL {label:<18} row {row_id} missing");
+            ok = false;
+            continue;
+        };
+        let rhoella = row["results"]["rhoella"]["ns"].as_f64().unwrap_or(f64::NAN);
+        let icu4x = row["results"]["icu4x"]["ns"].as_f64().unwrap_or(f64::NAN);
+        let ratio = rhoella / icu4x;
+        let state = if ratio <= bar { "ok  " } else { "FAIL" };
+        eprintln!(
+            "  {state} {label:<18} rhoella {rhoella:>9.1} ns  icu4x {icu4x:>8.1} ns  ratio {ratio:>6.2}x  bar {bar:.1}x"
+        );
+        if ratio > bar {
+            ok = false;
+        }
+    }
+    ok
+}
+
 fn main() {
+    let check_primitives = std::env::args().any(|arg| arg == "--check-primitives");
     rhoella::load_cldr_data(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../tests/cldr-data"
@@ -492,4 +533,8 @@ fn main() {
         "rows": rows,
     });
     println!("{}", serde_json::to_string_pretty(&document).expect("json"));
+    if check_primitives && !primitive_gate(&rows) {
+        eprintln!("primitive gate FAILED — rhoella exceeded a bar on a primitive row");
+        std::process::exit(1);
+    }
 }

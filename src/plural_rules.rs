@@ -145,13 +145,17 @@ fn compiled_rules(
     plural_type: &str,
 ) -> Result<Option<Arc<CompiledRules>>, crate::FluentError> {
     {
+        // The host override table is almost always empty: skip the
+        // hashed lookup until an entry exists (rhoella-rs#143).
         let overrides = rule_overrides().read().unwrap();
-        if let Some(table) = overrides.get(language) {
-            let compiled = table
-                .iter()
-                .map(|(key, rule)| (key.clone(), compile_rule(rule)))
-                .collect();
-            return Ok(Some(Arc::new(compiled)));
+        if !overrides.is_empty() {
+            if let Some(table) = overrides.get(language) {
+                let compiled = table
+                    .iter()
+                    .map(|(key, rule)| (key.clone(), compile_rule(rule)))
+                    .collect();
+                return Ok(Some(Arc::new(compiled)));
+            }
         }
     }
     cldr::compiled_plural_rules(language, plural_type)

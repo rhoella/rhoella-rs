@@ -11,9 +11,10 @@ they are never hand-typed.
 | harness | engines | what it answers | how it runs |
 |---|---|---|---|
 | `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
-| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0 | the four-way board: the same rows across the Rust and JS ecosystems, plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) | `ruby tools/fourway.rb` in the `fourway` job of `.github/workflows/bench.yml` |
+| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0 | the four-way board: the same rows across the Rust and JS ecosystems, plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) — the four ICU4X rows are gated (`--check-primitives`, see "The primitive gate") | `ruby tools/fourway.rb --check-primitives` in the `fourway` job of `.github/workflows/bench.yml` |
 | `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process**; a borderline row is re-measured with more batches before it can fail (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
 | `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
+| `examples/prims.rs` | rhoella only | a local probe of the four primitive-gate calls (min-of-rounds thread CPU time per call) | `cargo run --release --example prims` |
 | `benches/fluent.rs`, `benches/cldr.rs` (criterion) | rhoella only | the internal hot paths (parse, format, seal verification, per-surface lookups) | the `bench` job |
 
 All engines go through their message-level bundle API on the same
@@ -151,6 +152,33 @@ too: `cargo run --profile bench --example paired -- --check` (exits 1
 when a row is slower than fluent-rs beyond the tolerance; `--tolerance`
 and `--rounds` override the defaults).
 
+## The primitive gate (rhoella-rs#143)
+
+The four-way board's ICU4X rows compare rhoella's CLDR primitives —
+`plural_category`, the Fluent `NUMBER` builtin, `cldr_data::list` and
+`collation_compare` — with ICU4X's formatters on the same inputs. On
+the 0.3.78 main run (artifact 52954844704) the rhoella / ICU4X ratios
+were plural category 9.9× (109 ns vs 11 ns), number format 7.4×
+(480 ns vs 65 ns), list format 80× (3.08 µs vs 38 ns) and collation
+compare 44× (9.4 µs vs 215 ns). `ruby tools/fourway.rb
+--check-primitives` runs the Rust runner with the gate: it prints each
+row's ratio and fails the job when rhoella / ICU4X exceeds the row's
+bar. The bars are deliberate multiples of the post-fix ratios so
+shared-runner noise cannot fail the job while a regression toward the
+0.3.78 numbers trips them.
+
+| row | 0.3.78 ratio | bar | what changed |
+|---|---:|---:|---|
+| plural category | 9.9× | 8× | the compiled rule tree is cached per language in the Context layer (one Fx-hashed lookup; no per-call `(String, String)` key allocation); the override table is probed without hashing while empty |
+| number format | 7.4× | 4× | optionless fast path (no per-option map hashing — one pass over the options otherwise); the static en-US `NumberData` built once (OnceLock) instead of eleven Strings per call; digits/exponent rounding without the scaled-`Dec` clone or digit-string round trip; grouping and digit mapping in place; pre-sized output buffer; no `value.clone()` |
+| list format | 80× | 10× | the five resolved pattern slots cached per requested locale in the Context layer (one Fx-hashed lookup, no manifest scan or locale-key resolution per call); `format_pair` substitutes in one pass into a pre-sized String (the sequential-replace quirk for a `{1}` inside the first item stays on the slow path) |
+| collation compare | 44× | 8× | the comparator cached per requested locale (no manifest key scan / subtag ladder per call); one-buffer canonical decomposition (no per-codepoint Vec); combining-class fast path below U+0300; Fx-hashed collation maps; contractions carry their parsed sequence (no hex re-parse per attempt); allocation-free element comparison on both the root and tailored paths; a `compare_str` entry point for the string surfaces |
+
+The per-requested-locale Context caches are bounded (at most 512
+locale spellings, keys up to 64 bytes; longer or further spellings
+take the uncached path), and every cache clears with the data source
+like the rest of the Context layer.
+
 ## What the CI gate enforces
 
 `.github/workflows/bench.yml` runs on every push to `main` and every
@@ -177,12 +205,14 @@ the workflow:
    (x86_64)") and uploads it as the `bench-refresh-<event>` artifact;
    the main-push run's artifact is the source for updating
    `rhoella.github.io/src/lib/benchmarks.ts`.
-4. **Four-way board** (`fourway` job): runs `ruby tools/fourway.rb`
-   (Rust runner via `cargo`, Node runner via `node`; `npm ci --prefix
-   benches/fourway/js` installs `@fluent/bundle` and
-   `intl-messageformat`), fails on an identical-output mismatch, and
+4. **Four-way board** (`fourway` job): runs `ruby tools/fourway.rb
+   --check-primitives` (Rust runner via `cargo`, Node runner via `node`;
+   `npm ci --prefix benches/fourway/js` installs `@fluent/bundle` and
+   `intl-messageformat`), fails on an identical-output mismatch, gates
+   the four ICU4X primitive rows against their ratio bars (above), and
    uploads `fourway-board.json` / `fourway-board.md` and writes the board
-   to the job summary. Timings are recorded, never gated on noise.
+   to the job summary. The Fluent rows' timings are recorded, never
+   gated on noise.
 
 The test job additionally runs `tests/alloc_profile.rs`, whose
 assertions keep rhoella ≤ fluent-rs on allocation counts.

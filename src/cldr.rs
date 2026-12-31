@@ -99,10 +99,20 @@ struct Context {
     /// Per-locale tailored comparators (rhoella#38), keyed by the
     /// resolved locale ("root" for the untailored comparator).
     tailored: HashMap<String, std::sync::Arc<crate::collation::Collation>>,
-    /// Compiled plural-rule trees (rhoella-rs#101), keyed by
-    /// (language, plural table). None caches "the package has no table
-    /// for this language".
-    plural_rules: HashMap<(String, String), Option<std::sync::Arc<crate::plural_rules::CompiledRules>>>,
+    /// The comparator for each REQUESTED locale spelling (rhoella-rs#143):
+    /// collation_for's subtag-ladder resolution and the manifest key
+    /// scan are paid once per spelling, not per compare call.
+    collation_by_locale: crate::FxHashMap<String, std::sync::Arc<crate::collation::Collation>>,
+    /// Compiled plural-rule trees (rhoella-rs#101), keyed by language
+    /// in CLDR evaluation order with each rule compiled; per language
+    /// the cardinal and ordinal slots. None caches "the package has no
+    /// table for this language" (rhoella-rs#143: one map lookup per
+    /// call, no per-call key allocation).
+    plural_rules: crate::FxHashMap<String, PluralSlots>,
+    /// Compiled list patterns per requested locale (rhoella-rs#143):
+    /// nine slots — the three conjunctions (and/or/unit) × the three
+    /// styles (standard/short/narrow). None caches "fall back to ", "".
+    list_patterns: crate::FxHashMap<String, ListSlots>,
     /// Compiled segmentation rulesets (rhoella/rhoella#442), keyed by
     /// (break kind, resolved locale override key) — None for the root chain.
     segmentation: HashMap<(String, Option<String>), std::sync::Arc<crate::segmentation::Ruleset>>,
@@ -118,6 +128,27 @@ struct Context {
     compose: Option<std::sync::Arc<crate::norm::ComposeTable>>,
 }
 
+/// The cap on the per-requested-locale Context caches (rhoella-rs#143):
+/// a host may pass arbitrary locale spellings; the cache keeps the
+/// common handful of spellings and stops growing beyond this (the
+/// uncached slow path still answers). Keys longer than
+/// `MAX_CACHE_KEY_LEN` bytes are never cached.
+const MAX_LOCALE_CACHE_KEYS: usize = 512;
+const MAX_CACHE_KEY_LEN: usize = 64;
+
+/// The compiled plural rules of one language: index 0 = cardinal,
+/// 1 = ordinal. Outer None = not computed yet; Some(None) = the
+/// package carries no table for the language.
+#[derive(Default)]
+struct PluralSlots([Option<Option<std::sync::Arc<crate::plural_rules::CompiledRules>>>; 2]);
+
+/// The compiled list patterns of one requested locale: the three
+/// conjunctions (`LIST_TYPES` order) × the three styles
+/// (`LIST_STYLES` order). Outer None = not computed yet;
+/// Some(None) = no patterns (the bare ", " join).
+#[derive(Default)]
+struct ListSlots([Option<Option<std::sync::Arc<ListPatterns>>>; 9]);
+
 impl Context {
     /// Drops every compiled value: nothing compiled from the previous
     /// source may serve a read against the new one.
@@ -125,7 +156,9 @@ impl Context {
         self.groups.clear();
         self.collation = None;
         self.tailored.clear();
+        self.collation_by_locale.clear();
         self.plural_rules.clear();
+        self.list_patterns.clear();
         self.segmentation.clear();
         self.transforms_index = None;
         self.transforms_compiled.clear();
@@ -435,14 +468,28 @@ fn plural_rules_in(
 /// into a condition tree and kept in the Context layer — the category
 /// lookup walks the tree instead of re-parsing rule strings per call.
 /// None: the package has no table for the language (cached too).
+/// rhoella-rs#143: one Fx-hashed lookup on the language, no per-call
+/// key allocation; an unknown plural_type keeps the old behaviour
+/// (no table → None, uncached).
 pub(crate) fn compiled_plural_rules(
     language: &str,
     plural_type: &str,
 ) -> Result<Option<std::sync::Arc<crate::plural_rules::CompiledRules>>, FluentError> {
+    let slot = match plural_type {
+        "cardinal" => Some(0usize),
+        "ordinal" => Some(1usize),
+        _ => None,
+    };
     let mut state = state();
-    let key = (language.to_string(), plural_type.to_string());
-    if let Some(cached) = state.context.plural_rules.get(&key) {
-        return Ok(cached.clone());
+    if let Some(index) = slot {
+        if let Some(cached) = state
+            .context
+            .plural_rules
+            .get(language)
+            .and_then(|slots| slots.0[index].as_ref())
+        {
+            return Ok(cached.clone());
+        }
     }
     let rules = plural_rules_in(&mut state, language, plural_type)?;
     let compiled = rules.map(|rules| {
@@ -455,10 +502,19 @@ pub(crate) fn compiled_plural_rules(
                 .collect::<crate::plural_rules::CompiledRules>(),
         )
     });
-    state
-        .context
-        .plural_rules
-        .insert(key, compiled.clone());
+    if let Some(index) = slot {
+        let cacheable = language.len() <= MAX_CACHE_KEY_LEN
+            && (state.context.plural_rules.contains_key(language)
+                || state.context.plural_rules.len() < MAX_LOCALE_CACHE_KEYS);
+        if cacheable {
+            let slots = state
+                .context
+                .plural_rules
+                .entry(language.to_string())
+                .or_default();
+            slots.0[index] = Some(compiled.clone());
+        }
+    }
     Ok(compiled)
 }
 
@@ -2464,10 +2520,123 @@ pub fn number_patterns(locale: &str) -> Result<Option<Value>, FluentError> {
 }
 
 
+/// The compiled list patterns for one (locale, conjunction, style)
+/// combination (rhoella-rs#143): the five pattern slots the composition
+/// reads, each resolved through the CLDR fallback chain once:
+///   start       = types["start"]            | "{0}, {1}"
+///   middle_join = types["middle"]           | "{0}, {1}"   (>2 items)
+///   middle_pair = types["middle"] | start   | "{0}, {1}"   (2-item tail)
+///   end         = types["end"] | middle     | "{0}, {1}"
+///   two         = types["2"] | start        | "{0}, {1}"
+struct ListPatterns {
+    start: String,
+    middle_join: String,
+    middle_pair: String,
+    end: String,
+    two: String,
+}
+
+impl ListPatterns {
+    /// The pattern slots out of one list-type table (the style variant
+    /// first, the base type when the style variant is absent).
+    fn from_types(
+        types: &Value,
+        list_type: &str,
+        base_type: &str,
+        style: &str,
+    ) -> Option<ListPatterns> {
+        let patterns = types
+            .get(list_type)
+            .or_else(|| {
+                if style == "standard" {
+                    None
+                } else {
+                    types.get(base_type)
+                }
+            })
+            .and_then(Value::as_object)?;
+        let slot = |level: &str| patterns.get(level).and_then(Value::as_str);
+        let start = slot("start");
+        let middle = slot("middle");
+        let end = slot("end");
+        let two = slot("2");
+        const FALLBACK: &str = "{0}, {1}";
+        Some(ListPatterns {
+            start: start.unwrap_or(FALLBACK).to_string(),
+            middle_join: middle.unwrap_or(FALLBACK).to_string(),
+            middle_pair: middle.or(start).unwrap_or(FALLBACK).to_string(),
+            end: end.or(middle).unwrap_or(FALLBACK).to_string(),
+            two: two.or(start).unwrap_or(FALLBACK).to_string(),
+        })
+    }
+
+    fn for_level(&self, level: &str) -> &str {
+        match level {
+            "2" => &self.two,
+            "start" => &self.start,
+            "middle" => &self.middle_pair,
+            _ => &self.end,
+        }
+    }
+}
+
+/// The index into `Context::list_patterns`' nine slots for a
+/// conjunction and style already validated against the tables.
+fn list_slot(conj: &str, style: &str) -> usize {
+    let conj_index = LIST_TYPES
+        .iter()
+        .position(|(name, _)| *name == conj)
+        .expect("validated conjunction");
+    let style_index = LIST_STYLES
+        .iter()
+        .position(|name| *name == style)
+        .expect("validated style");
+    conj_index * LIST_STYLES.len() + style_index
+}
+
+/// Resolves the locale's list patterns out of the sealed artifact (the
+/// caller holds the state lock; the subtag ladder through `resolve`).
+fn list_patterns_in(
+    state: &mut State,
+    locale: &str,
+    base_type: &str,
+    style: &str,
+) -> Result<Option<std::sync::Arc<ListPatterns>>, FluentError> {
+    // The width variants refine the conjunction's base type (en
+    // standard-short: "{0}, & {1}"); a locale that lacks the variant
+    // falls to the base type, then to the bare ", " join.
+    let list_type = if style == "standard" {
+        base_type.to_string()
+    } else {
+        format!("{base_type}-{style}")
+    };
+    ensure_artifact(state, "list-patterns.json")?;
+    let artifact = state
+        .data
+        .artifacts
+        .get("list-patterns.json")
+        .expect("list-patterns.json loaded above");
+    let Some(locales) = artifact.get("locales").and_then(Value::as_object) else {
+        return Ok(None);
+    };
+    let keys: Vec<String> = locales.keys().cloned().collect();
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(None);
+    };
+    let Some(types) = locales.get(&key).and_then(|table| table.get("types")) else {
+        return Ok(None);
+    };
+    Ok(ListPatterns::from_types(types, &list_type, base_type, style)
+        .map(std::sync::Arc::new))
+}
+
 /// Join already-localized items with the locale's listPattern
 /// (start/middle/end/"2" composition). Locales or types the package
 /// lacks fall back to the bare ", " join — the same fallback law as
-/// plurals.
+/// plurals. The compiled patterns are cached per requested locale in
+/// the Context layer (rhoella-rs#143): a repeat call is one Fx-hashed
+/// lookup and the composition — no artifact read, manifest scan or
+/// locale-key resolution per call.
 pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
     if !LIST_STYLES.contains(&style) {
         return Err(cldr_error(format!(
@@ -2477,59 +2646,46 @@ pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<Str
     let Some(base_type) = LIST_TYPES
         .iter()
         .find(|(name, _)| *name == conj)
-        .map(|(_, kind)| kind)
+        .map(|(_, kind)| *kind)
     else {
         return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
     };
-    // The width variants refine the conjunction's base type (en
-    // standard-short: "{0}, & {1}"); a locale that lacks the variant
-    // falls to the base type, then to the bare ", " join.
-    let list_type = if style == "standard" {
-        base_type.to_string()
-    } else {
-        format!("{base_type}-{style}")
+    let slot = list_slot(conj, style);
+    let patterns = {
+        let mut guard = state();
+        if let Some(cached) = guard
+            .context
+            .list_patterns
+            .get(locale)
+            .and_then(|slots| slots.0[slot].as_ref())
+        {
+            cached.clone()
+        } else {
+            let computed = list_patterns_in(&mut guard, locale, base_type, style)?;
+            let cacheable = locale.len() <= MAX_CACHE_KEY_LEN
+                && (guard.context.list_patterns.contains_key(locale)
+                    || guard.context.list_patterns.len() < MAX_LOCALE_CACHE_KEYS);
+            if cacheable {
+                let slots = guard
+                    .context
+                    .list_patterns
+                    .entry(locale.to_string())
+                    .or_default();
+                slots.0[slot] = Some(computed.clone());
+            }
+            computed
+        }
     };
-    // One lock, borrowed lookup: the list-patterns artifact is read in
-    // place — the Fluent LIST builtin formats through here on every
-    // call, and cloning the whole locales table (twice) per call was
-    // the cost (rhoella-rs#124).
-    let mut guard = state();
-    ensure_artifact(&mut guard, "list-patterns.json")?;
-    let artifact = guard
-        .data
-        .artifacts
-        .get("list-patterns.json")
-        .expect("list-patterns.json loaded above");
-    let Some(locales) = artifact.get("locales").and_then(Value::as_object) else {
-        return Ok(items.join(", "));
-    };
-    let keys: Vec<String> = locales.keys().cloned().collect();
-    let Some(key) = resolve(locale, &keys) else {
-        return Ok(items.join(", "));
-    };
-    let patterns = locales
-        .get(&key)
-        .and_then(|table| table.get("types"))
-        .and_then(|types| {
-            types.get(&list_type).or_else(|| {
-                if style == "standard" {
-                    None
-                } else {
-                    types.get(base_type)
-                }
-            })
-        })
-        .and_then(Value::as_object);
     let Some(patterns) = patterns else {
         return Ok(items.join(", "));
     };
-    Ok(compose_list(items, patterns))
+    Ok(compose_list(items, &patterns))
 }
 
 /// ListPattern composition (CLDR): two items use the "2" pair
 /// (falling back to start); more items nest end, then middle, with
 /// start at the head.
-fn compose_list(items: &[&str], patterns: &serde_json::Map<String, Value>) -> String {
+fn compose_list(items: &[&str], patterns: &ListPatterns) -> String {
     match items.len() {
         0 => String::new(),
         1 => items[0].to_string(),
@@ -2537,37 +2693,49 @@ fn compose_list(items: &[&str], patterns: &serde_json::Map<String, Value>) -> St
     }
 }
 
-fn build_list_level(
-    items: &[&str],
-    patterns: &serde_json::Map<String, Value>,
-    level: &str,
-) -> String {
+fn build_list_level(items: &[&str], patterns: &ListPatterns, level: &str) -> String {
     if items.len() == 2 {
-        return format_pair(items[0], items[1], &pattern_for(patterns, level, "start"));
+        return format_pair(items[0], items[1], patterns.for_level(level));
     }
     let head = build_list_level(
         &items[..items.len() - 1],
         patterns,
         if items.len() == 3 { "start" } else { "middle" },
     );
-    format_pair(
-        &head,
-        items[items.len() - 1],
-        &pattern_for(patterns, level, "middle"),
-    )
-}
-
-fn pattern_for(patterns: &serde_json::Map<String, Value>, level: &str, fallback: &str) -> String {
-    patterns
-        .get(level)
-        .and_then(|value| value.as_str())
-        .or_else(|| patterns.get(fallback).and_then(|value| value.as_str()))
-        .unwrap_or("{0}, {1}")
-        .to_string()
+    let join = match level {
+        "start" => &patterns.start,
+        "middle" => &patterns.middle_join,
+        _ => &patterns.end,
+    };
+    format_pair(&head, items[items.len() - 1], join)
 }
 
 fn format_pair(first: &str, second: &str, pattern: &str) -> String {
-    pattern.replace("{0}", first).replace("{1}", second)
+    // The common case: `first` carries no "{1}", so one pass over the
+    // pattern substitutes {0} and {1} exactly like the sequential
+    // replaces (a "{1}" inside `first` would be substituted by the
+    // second replace — that quirk stays on the slow path).
+    if first.contains("{1}") {
+        return pattern.replace("{0}", first).replace("{1}", second);
+    }
+    let mut out = String::with_capacity(pattern.len() + first.len() + second.len());
+    let mut rest = pattern;
+    while let Some(at) = rest.find('{') {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at..];
+        if tail.starts_with("{0}") {
+            out.push_str(first);
+            rest = &tail[3..];
+        } else if tail.starts_with("{1}") {
+            out.push_str(second);
+            rest = &tail[3..];
+        } else {
+            out.push('{');
+            rest = &tail[1..];
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 /// RBNF rendering through the baked rules: the surface names map to
@@ -2950,7 +3118,7 @@ pub fn collation_compare(
     locale: Option<&str>,
 ) -> Result<std::cmp::Ordering, FluentError> {
     let table = collation_for(locale)?;
-    Ok(table.compare(&collation_cps(a), &collation_cps(b)))
+    Ok(table.compare_str(a, b))
 }
 
 /// The UCA sort key bytes under the runtime options
@@ -2977,7 +3145,7 @@ pub fn collation_compare_with(
 ) -> Result<std::cmp::Ordering, FluentError> {
     let table = collation_for(locale)?;
     if options.is_default() {
-        return Ok(table.compare(&collation_cps(a), &collation_cps(b)));
+        return Ok(table.compare_str(a, b));
     }
     Ok(table.compare_options(&collation_cps(a), &collation_cps(b), options))
 }
@@ -3014,10 +3182,20 @@ pub fn collation_compare_cps(
 /// The comparator for a locale (rhoella#38): the root table plus the
 /// locale's baked tailoring, resolved through the subtag ladder
 /// (fallback = root). Loud only when a baked tailoring is corrupt (the
-/// seal check on the artifact text).
+/// seal check on the artifact text). rhoella-rs#143: the comparator
+/// for each REQUESTED locale spelling is cached in the Context layer —
+/// a repeat call is one Fx-hashed lookup, not the manifest key scan
+/// and subtag-ladder resolution per compare.
 fn collation_for(
     locale: Option<&str>,
 ) -> Result<std::sync::Arc<crate::collation::Collation>, FluentError> {
+    let requested = locale.unwrap_or("root");
+    {
+        let state = state();
+        if let Some(cached) = state.context.collation_by_locale.get(requested) {
+            return Ok(cached.clone());
+        }
+    }
     let key = match locale {
         Some(locale) => {
             let keys = artifact_locale_keys("collation")?;
@@ -3026,9 +3204,12 @@ fn collation_for(
         None => "root".to_string(),
     };
     {
-        let state = state();
-        if let Some(cached) = state.context.tailored.get(&key) {
-            return Ok(cached.clone());
+        let guard = state();
+        if let Some(cached) = guard.context.tailored.get(&key) {
+            let cached = cached.clone();
+            drop(guard);
+            cache_collation_by_locale(requested, &cached);
+            return Ok(cached);
         }
     }
     let root = collation_table()?;
@@ -3073,8 +3254,37 @@ fn collation_for(
             ))
         }
     };
-    state().context.tailored.insert(key, table.clone());
+    {
+        let mut guard = state();
+        guard.context.tailored.insert(key, table.clone());
+        if requested.len() <= MAX_CACHE_KEY_LEN
+            && (guard.context.collation_by_locale.contains_key(requested)
+                || guard.context.collation_by_locale.len() < MAX_LOCALE_CACHE_KEYS)
+        {
+            guard
+                .context
+                .collation_by_locale
+                .insert(requested.to_string(), table.clone());
+        }
+    }
     Ok(table)
+}
+
+/// Caches `table` under the requested locale spelling (bounded: see
+/// `MAX_LOCALE_CACHE_KEYS`).
+fn cache_collation_by_locale(requested: &str, table: &std::sync::Arc<crate::collation::Collation>) {
+    if requested.len() > MAX_CACHE_KEY_LEN {
+        return;
+    }
+    let mut guard = state();
+    if guard.context.collation_by_locale.contains_key(requested)
+        || guard.context.collation_by_locale.len() < MAX_LOCALE_CACHE_KEYS
+    {
+        guard
+            .context
+            .collation_by_locale
+            .insert(requested.to_string(), table.clone());
+    }
 }
 
 /// The display name for a code (language, script or territory) in a
@@ -4498,6 +4708,14 @@ mod global_state_tests {
             unit_name("length-kilometer", "en", "long").expect("unit name").as_deref(),
             Some("kilometers")
         );
+        assert_eq!(
+            collation_compare("a", "b", Some("en")).expect("collation"),
+            std::cmp::Ordering::Less
+        );
+        assert_eq!(
+            list(&["a", "b"], "en", "and", "standard").expect("list"),
+            "a and b"
+        );
         {
             let guard = state();
             assert!(!guard.data.artifacts.is_empty(), "loaded artifacts are Data");
@@ -4505,6 +4723,15 @@ mod global_state_tests {
             assert!(!guard.data.baked_trees.is_empty(), "baked JSON trees are Data");
             assert!(!guard.context.groups.is_empty(), "compiled groups are Context");
             assert!(!guard.context.plural_rules.is_empty(), "compiled plural rules are Context");
+            assert!(!guard.context.tailored.is_empty(), "compiled comparators are Context");
+            assert!(
+                !guard.context.collation_by_locale.is_empty(),
+                "the requested-locale comparator cache is Context"
+            );
+            assert!(
+                !guard.context.list_patterns.is_empty(),
+                "the compiled list patterns are Context"
+            );
         }
         set_data_dir(None);
         let guard = state();
@@ -4515,6 +4742,8 @@ mod global_state_tests {
         assert!(guard.context.groups.is_empty(), "the compiled groups are dropped");
         assert!(guard.context.collation.is_none());
         assert!(guard.context.tailored.is_empty());
+        assert!(guard.context.collation_by_locale.is_empty());
+        assert!(guard.context.list_patterns.is_empty());
         assert!(guard.context.plural_rules.is_empty(), "the compiled plural rules are dropped");
         drop(guard);
         // Re-attaching rebuilds both layers from scratch.

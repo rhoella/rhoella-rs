@@ -764,7 +764,10 @@ pub fn variable_hover(name: &str) -> String {
 pub fn function_hover(name: &str) -> String {
     let summary = match name {
         "NUMBER" => Some(
-            "Built-in: formats a number argument; the `locale` option selects the CLDR number symbols.",
+            "Built-in: formats a number argument with the Intl.NumberFormat option subset (`locale`, fraction/significant digits, `useGrouping`, `signDisplay`, `style` + `currency`/`unit`, `notation` + `compactDisplay`, `numberingSystem`).",
+        ),
+        "DATETIME" => Some(
+            "Built-in: formats an ISO-8601 date or date-time through the locale's CLDR date patterns (options: `locale`, `dateStyle`, `timeStyle`, component options, `hour12`/`hourCycle`, `timeZoneName`, `timeZone`).",
         ),
         "SPELLOUT" => Some("Built-in: spells a number out in words (`locale` selects the language)."),
         "ORDINAL" => Some("Built-in: formats a number as an ordinal (`locale` selects the language)."),

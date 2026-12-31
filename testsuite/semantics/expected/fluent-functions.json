@@ -1,0 +1,2102 @@
+{
+  "number": {
+    "number-default": {
+      "pattern": "{ NUMBER($n) }",
+      "vars": {
+        "n": 3
+      },
+      "expected": "3"
+    },
+    "number-grouping": {
+      "pattern": "{ NUMBER($n) }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,234.5"
+    },
+    "number-min-fraction": {
+      "pattern": "{ NUMBER($n, minimumFractionDigits: 2) }",
+      "vars": {
+        "n": 3
+      },
+      "expected": "3.00"
+    },
+    "number-max-fraction": {
+      "pattern": "{ NUMBER($n, maximumFractionDigits: 1) }",
+      "vars": {
+        "n": "3.14159"
+      },
+      "expected": "3.1"
+    },
+    "number-min-integer": {
+      "pattern": "{ NUMBER($n, minimumIntegerDigits: 4) }",
+      "vars": {
+        "n": 3
+      },
+      "expected": "0,003"
+    },
+    "number-no-grouping": {
+      "pattern": "{ NUMBER($n, useGrouping: \"false\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1234.5"
+    },
+    "number-negative": {
+      "pattern": "{ NUMBER($n) }",
+      "vars": {
+        "n": "-1234.5"
+      },
+      "expected": "-1,234.5"
+    },
+    "number-negative-zero": {
+      "pattern": "{ NUMBER($n) }",
+      "vars": {
+        "n": "-0"
+      },
+      "expected": "-0"
+    },
+    "number-round-half-up": {
+      "pattern": "{ NUMBER($n, maximumFractionDigits: 2) }",
+      "vars": {
+        "n": "0.995"
+      },
+      "expected": "1"
+    },
+    "number-round-down": {
+      "pattern": "{ NUMBER($n, maximumFractionDigits: 2) }",
+      "vars": {
+        "n": "0.994"
+      },
+      "expected": "0.99"
+    },
+    "number-non-numeric": {
+      "pattern": "{ NUMBER($n) }",
+      "vars": {
+        "n": "soon"
+      },
+      "expected": "NUMBER()"
+    },
+    "number-locale-de": {
+      "pattern": "{ NUMBER($n, locale: \"de\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1.234,5"
+    },
+    "number-locale-de-ch": {
+      "pattern": "{ NUMBER($n, locale: \"de-CH\") }",
+      "vars": {
+        "n": "1234567.25"
+      },
+      "expected": "1'234'567.25"
+    },
+    "number-locale-ja-negative": {
+      "pattern": "{ NUMBER($n, locale: \"ja\") }",
+      "vars": {
+        "n": "-1234.5"
+      },
+      "expected": "-1,234.5"
+    },
+    "number-locale-es-short-group": {
+      "pattern": "{ NUMBER($n, locale: \"es\", maximumFractionDigits: 0) }",
+      "vars": {
+        "n": "9999"
+      },
+      "expected": "9999"
+    },
+    "number-locale-es-group": {
+      "pattern": "{ NUMBER($n, locale: \"es\", maximumFractionDigits: 0) }",
+      "vars": {
+        "n": "10000"
+      },
+      "expected": "10.000"
+    },
+    "number-locale-fr-group": {
+      "pattern": "{ NUMBER($n, locale: \"fr\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1 234,5"
+    },
+    "number-locale-ar": {
+      "pattern": "{ NUMBER($n, locale: \"ar\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,234.5"
+    },
+    "number-locale-unknown": {
+      "pattern": "{ NUMBER($n, locale: \"xx\") }",
+      "vars": {
+        "n": 1
+      },
+      "error": "CldrError",
+      "error_message": "no baked number symbols for locale \"xx\" (package carries: en, ja, zh, zh-Hant, fr, de, es, ru, ar, ko, it, pt, sr-Cyrl-ME, sr-Latn-ME, en-001, en-150, en-AU, en-CA, en-GB, en-IE, en-IN, en-NZ, en-SG, en-US, en-ZA, pt-PT, nl-BE, it-CH, fr-BE, fr-CA, fr-CH, de-AT, de-CH, es-419, es-AR, es-CO, es-MX, es-US, fil, af, az, be, bg, bn, bo, bs, ca, cs, cy, da, el, eo, et, eu, fa, fi, ga, gl, gu, he, hi, hr, hu, hy, id, is, ka, kk, km, kn, lo, lt, lv, mk, mr, ms, mt, my, nb, nl, pl, ro, sk, sl, sq, sr, sv, sw, ta, th, tr, uk, ur, vi, xh, zu)"
+    },
+    "number-usage-always": {
+      "pattern": "{ NUMBER($n, useGrouping: \"always\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "1,234"
+    },
+    "number-usage-true": {
+      "pattern": "{ NUMBER($n, useGrouping: \"true\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "1,234"
+    },
+    "number-usage-never": {
+      "pattern": "{ NUMBER($n, useGrouping: \"never\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "1234"
+    },
+    "number-usage-min2-short": {
+      "pattern": "{ NUMBER($n, useGrouping: \"min2\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "1234"
+    },
+    "number-usage-min2-long": {
+      "pattern": "{ NUMBER($n, useGrouping: \"min2\") }",
+      "vars": {
+        "n": "12345"
+      },
+      "expected": "12,345"
+    },
+    "number-usage-invalid": {
+      "pattern": "{ NUMBER($n, useGrouping: \"sometimes\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "NUMBER()"
+    },
+    "number-sign-always-positive": {
+      "pattern": "{ NUMBER($n, signDisplay: \"always\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "+5"
+    },
+    "number-sign-always-negative": {
+      "pattern": "{ NUMBER($n, signDisplay: \"always\") }",
+      "vars": {
+        "n": -5
+      },
+      "expected": "-5"
+    },
+    "number-sign-always-zero": {
+      "pattern": "{ NUMBER($n, signDisplay: \"always\") }",
+      "vars": {
+        "n": 0
+      },
+      "expected": "+0"
+    },
+    "number-sign-never-negative": {
+      "pattern": "{ NUMBER($n, signDisplay: \"never\") }",
+      "vars": {
+        "n": -5
+      },
+      "expected": "5"
+    },
+    "number-sign-never-positive": {
+      "pattern": "{ NUMBER($n, signDisplay: \"never\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "5"
+    },
+    "number-sign-except-zero-zero": {
+      "pattern": "{ NUMBER($n, signDisplay: \"exceptZero\") }",
+      "vars": {
+        "n": 0
+      },
+      "expected": "0"
+    },
+    "number-sign-except-zero-negative-zero": {
+      "pattern": "{ NUMBER($n, signDisplay: \"exceptZero\") }",
+      "vars": {
+        "n": "-0"
+      },
+      "expected": "-0"
+    },
+    "number-sign-except-zero-positive": {
+      "pattern": "{ NUMBER($n, signDisplay: \"exceptZero\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "+5"
+    },
+    "number-sign-except-zero-negative": {
+      "pattern": "{ NUMBER($n, signDisplay: \"exceptZero\") }",
+      "vars": {
+        "n": -5
+      },
+      "expected": "-5"
+    },
+    "number-sign-always-arab": {
+      "pattern": "{ NUMBER($n, locale: \"ar\", numberingSystem: \"arab\", signDisplay: \"always\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "؜+٥"
+    },
+    "number-sign-invalid": {
+      "pattern": "{ NUMBER($n, signDisplay: \"bogus\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "NUMBER()"
+    },
+    "number-sig-max-3": {
+      "pattern": "{ NUMBER($n, maximumSignificantDigits: 3) }",
+      "vars": {
+        "n": "123456"
+      },
+      "expected": "123,000"
+    },
+    "number-sig-max-2-roundup": {
+      "pattern": "{ NUMBER($n, maximumSignificantDigits: 2) }",
+      "vars": {
+        "n": "999"
+      },
+      "expected": "1,000"
+    },
+    "number-sig-max-2-decimal": {
+      "pattern": "{ NUMBER($n, maximumSignificantDigits: 2) }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,200"
+    },
+    "number-sig-min-3": {
+      "pattern": "{ NUMBER($n, minimumSignificantDigits: 3) }",
+      "vars": {
+        "n": "1.5"
+      },
+      "expected": "1.50"
+    },
+    "number-sig-min-3-zero": {
+      "pattern": "{ NUMBER($n, minimumSignificantDigits: 3) }",
+      "vars": {
+        "n": "0"
+      },
+      "expected": "0.00"
+    },
+    "number-sig-max-2-small": {
+      "pattern": "{ NUMBER($n, maximumSignificantDigits: 2) }",
+      "vars": {
+        "n": "0.0012345"
+      },
+      "expected": "0.0012"
+    },
+    "number-sig-min-2-max-4": {
+      "pattern": "{ NUMBER($n, minimumSignificantDigits: 2, maximumSignificantDigits: 4) }",
+      "vars": {
+        "n": "1.23456"
+      },
+      "expected": "1.235"
+    },
+    "number-sig-min-2-max-4-short": {
+      "pattern": "{ NUMBER($n, minimumSignificantDigits: 2, maximumSignificantDigits: 4) }",
+      "vars": {
+        "n": "1.5"
+      },
+      "expected": "1.5"
+    },
+    "number-sig-invalid": {
+      "pattern": "{ NUMBER($n, maximumSignificantDigits: \"x\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "NUMBER()"
+    },
+    "number-digit-negative": {
+      "pattern": "{ NUMBER($n, maximumFractionDigits: -1) }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "NUMBER()"
+    },
+    "number-percent-half": {
+      "pattern": "{ NUMBER($n, style: \"percent\") }",
+      "vars": {
+        "n": "0.5"
+      },
+      "expected": "50%"
+    },
+    "number-percent-rounds": {
+      "pattern": "{ NUMBER($n, style: \"percent\") }",
+      "vars": {
+        "n": "0.1234"
+      },
+      "expected": "12%"
+    },
+    "number-percent-negative": {
+      "pattern": "{ NUMBER($n, style: \"percent\") }",
+      "vars": {
+        "n": "-0.25"
+      },
+      "expected": "-25%"
+    },
+    "number-percent-max-fraction": {
+      "pattern": "{ NUMBER($n, style: \"percent\", maximumFractionDigits: 1) }",
+      "vars": {
+        "n": "0.1268"
+      },
+      "expected": "12.7%"
+    },
+    "number-percent-min-fraction": {
+      "pattern": "{ NUMBER($n, style: \"percent\", minimumFractionDigits: 2) }",
+      "vars": {
+        "n": "0.5"
+      },
+      "expected": "50.00%"
+    },
+    "number-percent-de": {
+      "pattern": "{ NUMBER($n, style: \"percent\", locale: \"de\") }",
+      "vars": {
+        "n": "0.5"
+      },
+      "expected": "50 %"
+    },
+    "number-percent-fr": {
+      "pattern": "{ NUMBER($n, style: \"percent\", locale: \"fr\") }",
+      "vars": {
+        "n": "0.5"
+      },
+      "expected": "50 %"
+    },
+    "number-percent-sign-always": {
+      "pattern": "{ NUMBER($n, style: \"percent\", signDisplay: \"always\") }",
+      "vars": {
+        "n": "0.5"
+      },
+      "expected": "+50%"
+    },
+    "number-percent-significant": {
+      "pattern": "{ NUMBER($n, style: \"percent\", maximumSignificantDigits: 2) }",
+      "vars": {
+        "n": "0.1234"
+      },
+      "expected": "12%"
+    },
+    "number-currency-usd": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "$1,234.50"
+    },
+    "number-currency-usd-negative": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\") }",
+      "vars": {
+        "n": "-1234.5"
+      },
+      "expected": "-$1,234.50"
+    },
+    "number-currency-usd-zero": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\") }",
+      "vars": {
+        "n": 0
+      },
+      "expected": "$0.00"
+    },
+    "number-currency-usd-half-up": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\") }",
+      "vars": {
+        "n": "1.005"
+      },
+      "expected": "$1.01"
+    },
+    "number-currency-usd-min-fraction": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", minimumFractionDigits: 0) }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "$1,234.5"
+    },
+    "number-currency-jpy": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"JPY\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "¥1,235"
+    },
+    "number-currency-kwd": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"KWD\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "KWD1,234.500"
+    },
+    "number-currency-eur-de": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"EUR\", locale: \"de\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1.234,50 €"
+    },
+    "number-currency-eur-fr": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"EUR\", locale: \"fr\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1 234,50 €"
+    },
+    "number-currency-eur-ja": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"JPY\", locale: \"ja\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "￥1,234"
+    },
+    "number-currency-chf-de-ch-negative": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"CHF\", locale: \"de-CH\") }",
+      "vars": {
+        "n": "-1234.5"
+      },
+      "expected": "CHF-1'234.50"
+    },
+    "number-currency-usd-sign-always": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", signDisplay: \"always\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "+$5.00"
+    },
+    "number-currency-usd-sign-never": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", signDisplay: \"never\") }",
+      "vars": {
+        "n": -5
+      },
+      "expected": "$5.00"
+    },
+    "number-currency-narrow": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"CAD\", currencyDisplay: \"narrowSymbol\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "$5.00"
+    },
+    "number-currency-code": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", currencyDisplay: \"code\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "USD1,234.50"
+    },
+    "number-currency-name-plural": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", currencyDisplay: \"name\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,234.50 US dollars"
+    },
+    "number-currency-name-one": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", currencyDisplay: \"name\") }",
+      "vars": {
+        "n": "1.00"
+      },
+      "expected": "1.00 US dollars"
+    },
+    "number-currency-name-de": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"EUR\", currencyDisplay: \"name\", locale: \"de\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1.234,50 Euro"
+    },
+    "number-currency-name-negative": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"USD\", currencyDisplay: \"name\") }",
+      "vars": {
+        "n": "-1234.5"
+      },
+      "expected": "-1,234.50 US dollars"
+    },
+    "number-currency-missing": {
+      "pattern": "{ NUMBER($n, style: \"currency\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "NUMBER()"
+    },
+    "number-currency-bad-code": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"US\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "NUMBER()"
+    },
+    "number-currency-unknown": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"XYZ\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "XYZ5.00"
+    },
+    "number-currency-ignored-without-style": {
+      "pattern": "{ NUMBER($n, currency: \"USD\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,234.5"
+    },
+    "number-unit-short": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\") }",
+      "vars": {
+        "n": "12.5"
+      },
+      "expected": "12.5 km"
+    },
+    "number-unit-short-one": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "1 km"
+    },
+    "number-unit-long-plural": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\", unitDisplay: \"long\") }",
+      "vars": {
+        "n": 2
+      },
+      "expected": "2 kilometers"
+    },
+    "number-unit-long-one": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\", unitDisplay: \"long\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "1 kilometer"
+    },
+    "number-unit-narrow": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"megabyte\", unitDisplay: \"narrow\") }",
+      "vars": {
+        "n": 3
+      },
+      "expected": "3MB"
+    },
+    "number-unit-de-long": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\", unitDisplay: \"long\", locale: \"de\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "1 Kilometer"
+    },
+    "number-unit-de-long-two": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\", unitDisplay: \"long\", locale: \"de\") }",
+      "vars": {
+        "n": 2
+      },
+      "expected": "2 Kilometer"
+    },
+    "number-unit-compound-long": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer-per-hour\", unitDisplay: \"long\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "1 kilometer per hour"
+    },
+    "number-unit-compound-de-long": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer-per-hour\", unitDisplay: \"long\", locale: \"de\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "1 Kilometer pro Stunde"
+    },
+    "number-unit-compound-short": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer-per-hour\") }",
+      "vars": {
+        "n": "12.5"
+      },
+      "expected": "12.5 km/h"
+    },
+    "number-unit-squared": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"square-kilometer\", unitDisplay: \"long\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "5 square kilometers"
+    },
+    "number-unit-baked-id": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"length-meter\", unitDisplay: \"long\") }",
+      "vars": {
+        "n": 3
+      },
+      "expected": "3 meters"
+    },
+    "number-unit-negative": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilometer\", unitDisplay: \"long\") }",
+      "vars": {
+        "n": -3
+      },
+      "expected": "-3 kilometers"
+    },
+    "number-unit-missing": {
+      "pattern": "{ NUMBER($n, style: \"unit\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "NUMBER()"
+    },
+    "number-unit-bad-name": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"kilo meter!\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "NUMBER()"
+    },
+    "number-unit-unknown": {
+      "pattern": "{ NUMBER($n, style: \"unit\", unit: \"widget\") }",
+      "vars": {
+        "n": 5
+      },
+      "error": "CldrError",
+      "error_message": "no unit \"widget\" in the package (form \"short\", locale \"en-US\")"
+    },
+    "number-unit-ignored-without-style": {
+      "pattern": "{ NUMBER($n, unit: \"kilometer\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "5"
+    },
+    "number-sci-basic": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.234E3"
+    },
+    "number-sci-small": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\") }",
+      "vars": {
+        "n": "0.00123"
+      },
+      "expected": "1.23E-3"
+    },
+    "number-sci-zero": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\") }",
+      "vars": {
+        "n": 0
+      },
+      "expected": "0E0"
+    },
+    "number-sci-negative": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\") }",
+      "vars": {
+        "n": -1234
+      },
+      "expected": "-1.234E3"
+    },
+    "number-sci-rounds": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\") }",
+      "vars": {
+        "n": "1.23456"
+      },
+      "expected": "1.235E0"
+    },
+    "number-sci-max-fraction": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\", maximumFractionDigits: 2) }",
+      "vars": {
+        "n": 12345
+      },
+      "expected": "1.23E4"
+    },
+    "number-sci-de": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\", locale: \"de\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,235E3"
+    },
+    "number-sci-hi": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\", locale: \"hi\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.234E3"
+    },
+    "number-sci-lo": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\", locale: \"lo\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1,234E3"
+    },
+    "number-sci-carry": {
+      "pattern": "{ NUMBER($n, notation: \"scientific\", maximumFractionDigits: 2) }",
+      "vars": {
+        "n": "9.999"
+      },
+      "expected": "1E1"
+    },
+    "number-eng-basic": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.234E3"
+    },
+    "number-eng-two-digits": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\") }",
+      "vars": {
+        "n": 12345
+      },
+      "expected": "12.345E3"
+    },
+    "number-eng-millions": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\") }",
+      "vars": {
+        "n": 1234567
+      },
+      "expected": "1.235E6"
+    },
+    "number-eng-small": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\") }",
+      "vars": {
+        "n": "0.00123"
+      },
+      "expected": "1.23E-3"
+    },
+    "number-eng-zero": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\") }",
+      "vars": {
+        "n": 0
+      },
+      "expected": "0E0"
+    },
+    "number-eng-tens": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\") }",
+      "vars": {
+        "n": 12
+      },
+      "expected": "12E0"
+    },
+    "number-eng-carry": {
+      "pattern": "{ NUMBER($n, notation: \"engineering\", maximumFractionDigits: 1) }",
+      "vars": {
+        "n": "999.9"
+      },
+      "expected": "999.9E0"
+    },
+    "number-notation-invalid": {
+      "pattern": "{ NUMBER($n, notation: \"log\") }",
+      "vars": {
+        "n": 1
+      },
+      "expected": "NUMBER()"
+    },
+    "number-compact-k": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.2K"
+    },
+    "number-compact-k2": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 12345
+      },
+      "expected": "12K"
+    },
+    "number-compact-k3": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 123456
+      },
+      "expected": "120K"
+    },
+    "number-compact-thousand": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 1000
+      },
+      "expected": "1K"
+    },
+    "number-compact-below": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 999
+      },
+      "expected": "1K"
+    },
+    "number-compact-rounds-up": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": "999.5"
+      },
+      "expected": "1K"
+    },
+    "number-compact-million": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 1000000
+      },
+      "expected": "1M"
+    },
+    "number-compact-billion": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 1200000000
+      },
+      "expected": "1.2B"
+    },
+    "number-compact-one-half-k": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 1500
+      },
+      "expected": "1.5K"
+    },
+    "number-compact-decimal": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1.2K"
+    },
+    "number-compact-zero": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": 0
+      },
+      "expected": "0"
+    },
+    "number-compact-negative": {
+      "pattern": "{ NUMBER($n, notation: \"compact\") }",
+      "vars": {
+        "n": -1234
+      },
+      "expected": "-1.2K"
+    },
+    "number-compact-long": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.2 thousand"
+    },
+    "number-compact-long-million": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\") }",
+      "vars": {
+        "n": 1000000
+      },
+      "expected": "1 million"
+    },
+    "number-compact-invalid-display": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"medium\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "NUMBER()"
+    },
+    "number-compact-de-short-small": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"de\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.200"
+    },
+    "number-compact-de-short-million": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"de\") }",
+      "vars": {
+        "n": 1000000
+      },
+      "expected": "1 Mio."
+    },
+    "number-compact-de-short-million-half": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"de\") }",
+      "vars": {
+        "n": 1500000
+      },
+      "expected": "1,5 Mio."
+    },
+    "number-compact-de-long-million": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"de\") }",
+      "vars": {
+        "n": 1000000
+      },
+      "expected": "1 Million"
+    },
+    "number-compact-de-long-million-two": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"de\") }",
+      "vars": {
+        "n": 2000000
+      },
+      "expected": "2 Millionen"
+    },
+    "number-compact-fr-long-mille": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"fr\") }",
+      "vars": {
+        "n": 1000
+      },
+      "expected": "mille"
+    },
+    "number-compact-fr-long-millier": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"fr\") }",
+      "vars": {
+        "n": 1500
+      },
+      "expected": "1,5 millier"
+    },
+    "number-compact-fr-long-mille-plural": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"fr\") }",
+      "vars": {
+        "n": 2000
+      },
+      "expected": "2 mille"
+    },
+    "number-compact-fr-short": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"fr\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1,2 k"
+    },
+    "number-compact-ja": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"ja\") }",
+      "vars": {
+        "n": 12345
+      },
+      "expected": "1.2万"
+    },
+    "number-compact-ja-oku": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"ja\") }",
+      "vars": {
+        "n": 123456789
+      },
+      "expected": "1.2億"
+    },
+    "number-compact-ja-man": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"ja\") }",
+      "vars": {
+        "n": 10000
+      },
+      "expected": "1万"
+    },
+    "number-compact-ru-short": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"ru\") }",
+      "vars": {
+        "n": 1000
+      },
+      "expected": "1 тыс."
+    },
+    "number-compact-ru-short-two": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"ru\") }",
+      "vars": {
+        "n": 2000
+      },
+      "expected": "2 тыс."
+    },
+    "number-compact-ru-long-one": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"ru\") }",
+      "vars": {
+        "n": 1000
+      },
+      "expected": "1 тысяча"
+    },
+    "number-compact-ru-long-few": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"ru\") }",
+      "vars": {
+        "n": 2000
+      },
+      "expected": "2 тысячи"
+    },
+    "number-compact-ru-long-many": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", compactDisplay: \"long\", locale: \"ru\") }",
+      "vars": {
+        "n": 5000
+      },
+      "expected": "5 тысяч"
+    },
+    "number-compact-zh": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", locale: \"zh\") }",
+      "vars": {
+        "n": 12345
+      },
+      "expected": "1.2万"
+    },
+    "number-compact-max-fraction-zero": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", maximumFractionDigits: 0) }",
+      "vars": {
+        "n": 999999
+      },
+      "expected": "1M"
+    },
+    "number-compact-max-fraction-zero-small": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", maximumFractionDigits: 0) }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1K"
+    },
+    "number-compact-max-sig-3": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", maximumSignificantDigits: 3) }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.23K"
+    },
+    "number-compact-max-sig-3-k": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", maximumSignificantDigits: 3) }",
+      "vars": {
+        "n": 123456
+      },
+      "expected": "123K"
+    },
+    "number-compact-percent": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", style: \"percent\") }",
+      "vars": {
+        "n": "0.1234"
+      },
+      "expected": "12%"
+    },
+    "number-compact-currency": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", style: \"currency\", currency: \"USD\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "$1.2K"
+    },
+    "number-compact-unit": {
+      "pattern": "{ NUMBER($n, notation: \"compact\", style: \"unit\", unit: \"kilometer\") }",
+      "vars": {
+        "n": 1234
+      },
+      "expected": "1.2K km"
+    },
+    "number-ns-arab-ar": {
+      "pattern": "{ NUMBER($n, locale: \"ar\", numberingSystem: \"arab\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "١٬٢٣٤٫٥"
+    },
+    "number-ns-deva-hi": {
+      "pattern": "{ NUMBER($n, locale: \"hi\", numberingSystem: \"deva\") }",
+      "vars": {
+        "n": "1234567.5"
+      },
+      "expected": "१,२३४,५६७.५"
+    },
+    "number-ns-arabext-fa": {
+      "pattern": "{ NUMBER($n, locale: \"fa\", numberingSystem: \"arabext\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "۱٬۲۳۴٫۵"
+    },
+    "number-ns-arab-en": {
+      "pattern": "{ NUMBER($n, numberingSystem: \"arab\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "١,٢٣٤.٥"
+    },
+    "number-ns-latn-ar": {
+      "pattern": "{ NUMBER($n, locale: \"ar\", numberingSystem: \"latn\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "1,234.5"
+    },
+    "number-ns-hanidec-zh": {
+      "pattern": "{ NUMBER($n, locale: \"zh\", numberingSystem: \"hanidec\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "一,二三四"
+    },
+    "number-ns-algorithmic": {
+      "pattern": "{ NUMBER($n, numberingSystem: \"roman\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "NUMBER()"
+    },
+    "number-ns-unknown": {
+      "pattern": "{ NUMBER($n, numberingSystem: \"bogus\") }",
+      "vars": {
+        "n": "1234"
+      },
+      "expected": "NUMBER()"
+    },
+    "number-ns-currency": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"EGP\", locale: \"ar\", numberingSystem: \"arab\") }",
+      "vars": {
+        "n": "1234.5"
+      },
+      "expected": "‏١٬٢٣٤٫٥٠ ج.م.‏"
+    },
+    "number-unknown-option": {
+      "pattern": "{ NUMBER($n, bogus: \"x\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "5"
+    },
+    "number-style-invalid": {
+      "pattern": "{ NUMBER($n, style: \"money\") }",
+      "vars": {
+        "n": 5
+      },
+      "expected": "NUMBER()"
+    },
+    "number-combo-significant-over-fraction": {
+      "pattern": "{ NUMBER($n, maximumSignificantDigits: 3, maximumFractionDigits: 1) }",
+      "vars": {
+        "n": "123.456"
+      },
+      "expected": "123"
+    },
+    "number-combo-de-percent-currency": {
+      "pattern": "{ NUMBER($n, style: \"currency\", currency: \"EUR\", locale: \"de\", minimumFractionDigits: 0) }",
+      "vars": {
+        "n": "5"
+      },
+      "expected": "5 €"
+    }
+  },
+  "datetime": {
+    "datetime-date-only": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "12/30/2026"
+    },
+    "datetime-datetime-default": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "12/30/2026"
+    },
+    "datetime-date-ymd": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"numeric\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "1/5/2026"
+    },
+    "datetime-offset-negative": {
+      "pattern": "{ DATETIME($d, dateStyle: \"short\", timeStyle: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T23:30:00-05:00"
+      },
+      "expected": "12/31/26, 4:30 AM"
+    },
+    "datetime-offset-positive": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30T00:30:00+09:00"
+      },
+      "expected": "Dec 29, 2026"
+    },
+    "datetime-zulu": {
+      "pattern": "{ DATETIME($d, timeStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05Z"
+      },
+      "expected": "3:04:05 PM"
+    },
+    "datetime-fraction-ignored": {
+      "pattern": "{ DATETIME($d, timeStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.987"
+      },
+      "expected": "3:04:05 PM"
+    },
+    "datetime-offset-with-fraction": {
+      "pattern": "{ DATETIME($d, timeStyle: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.987+02:00"
+      },
+      "expected": "1:04:05 PM UTC"
+    },
+    "datetime-hour-minute-only": {
+      "pattern": "{ DATETIME($d, timeStyle: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04"
+      },
+      "expected": "3:04 PM"
+    },
+    "datetime-invalid-text": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "soon"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-invalid-month": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "2026-13-01"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-invalid-february": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "2026-02-30"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-invalid-hour": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "2026-12-30T25:00"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-invalid-space-separator": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "2026-12-30 15:04"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-invalid-slash-date": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": "12/30/2026"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-invalid-empty": {
+      "pattern": "{ DATETIME($d) }",
+      "vars": {
+        "d": ""
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-leap-day": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\") }",
+      "vars": {
+        "d": "2024-02-29"
+      },
+      "expected": "Feb 29, 2024"
+    },
+    "datetime-unknown-option": {
+      "pattern": "{ DATETIME($d, bogus: \"x\", dateStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "Dec 30, 2026"
+    },
+    "datetime-timezone-utc": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeZone: \"UTC\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "Dec 30, 2026"
+    },
+    "datetime-timezone-etc-utc": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeZone: \"Etc/UTC\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "Dec 30, 2026"
+    },
+    "datetime-timezone-unsupported": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", timeZone: \"Europe/Berlin\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-datestyle-full": {
+      "pattern": "{ DATETIME($d, dateStyle: \"full\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "Wednesday, December 30, 2026"
+    },
+    "datetime-datestyle-long": {
+      "pattern": "{ DATETIME($d, dateStyle: \"long\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "December 30, 2026"
+    },
+    "datetime-datestyle-medium": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "Dec 30, 2026"
+    },
+    "datetime-datestyle-short": {
+      "pattern": "{ DATETIME($d, dateStyle: \"short\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "12/30/26"
+    },
+    "datetime-timestyle-full": {
+      "pattern": "{ DATETIME($d, timeStyle: \"full\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04:05 PM Coordinated Universal Time"
+    },
+    "datetime-timestyle-long": {
+      "pattern": "{ DATETIME($d, timeStyle: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04:05 PM UTC"
+    },
+    "datetime-timestyle-medium": {
+      "pattern": "{ DATETIME($d, timeStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04:05 PM"
+    },
+    "datetime-timestyle-short": {
+      "pattern": "{ DATETIME($d, timeStyle: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM"
+    },
+    "datetime-styles-medium-short": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeStyle: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "Dec 30, 2026, 3:04 PM"
+    },
+    "datetime-styles-long-medium": {
+      "pattern": "{ DATETIME($d, dateStyle: \"long\", timeStyle: \"medium\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "December 30, 2026, 3:04:05 PM"
+    },
+    "datetime-styles-full-full": {
+      "pattern": "{ DATETIME($d, dateStyle: \"full\", timeStyle: \"full\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "Wednesday, December 30, 2026, 3:04:05 PM Coordinated Universal Time"
+    },
+    "datetime-styles-short-short": {
+      "pattern": "{ DATETIME($d, dateStyle: \"short\", timeStyle: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "12/30/26, 3:04 PM"
+    },
+    "datetime-datestyle-medium-de": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "30.12.2026"
+    },
+    "datetime-datestyle-full-de": {
+      "pattern": "{ DATETIME($d, dateStyle: \"full\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "Mittwoch, 30. Dezember 2026"
+    },
+    "datetime-timestyle-medium-de": {
+      "pattern": "{ DATETIME($d, timeStyle: \"medium\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04:05"
+    },
+    "datetime-styles-medium-short-de": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeStyle: \"short\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "30.12.2026, 15:04"
+    },
+    "datetime-styles-long-medium-de": {
+      "pattern": "{ DATETIME($d, dateStyle: \"long\", timeStyle: \"medium\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "30. Dezember 2026, 15:04:05"
+    },
+    "datetime-datestyle-medium-fr": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"fr\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "30 déc. 2026"
+    },
+    "datetime-datestyle-full-fr": {
+      "pattern": "{ DATETIME($d, dateStyle: \"full\", locale: \"fr\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "mercredi 30 décembre 2026"
+    },
+    "datetime-timestyle-medium-fr": {
+      "pattern": "{ DATETIME($d, timeStyle: \"medium\", locale: \"fr\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04:05"
+    },
+    "datetime-styles-medium-short-fr": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeStyle: \"short\", locale: \"fr\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "30 déc. 2026, 15:04"
+    },
+    "datetime-styles-long-medium-fr": {
+      "pattern": "{ DATETIME($d, dateStyle: \"long\", timeStyle: \"medium\", locale: \"fr\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "30 décembre 2026, 15:04:05"
+    },
+    "datetime-datestyle-medium-ja": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "2026/12/30"
+    },
+    "datetime-datestyle-full-ja": {
+      "pattern": "{ DATETIME($d, dateStyle: \"full\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "2026年12月30日水曜日"
+    },
+    "datetime-timestyle-medium-ja": {
+      "pattern": "{ DATETIME($d, timeStyle: \"medium\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04:05"
+    },
+    "datetime-styles-medium-short-ja": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeStyle: \"short\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "2026/12/30 15:04"
+    },
+    "datetime-styles-long-medium-ja": {
+      "pattern": "{ DATETIME($d, dateStyle: \"long\", timeStyle: \"medium\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "2026年12月30日 15:04:05"
+    },
+    "datetime-datestyle-medium-ar": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"ar\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "30‏/12‏/2026"
+    },
+    "datetime-datestyle-medium-ru": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"ru\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "30 дек. 2026 г."
+    },
+    "datetime-datestyle-medium-zh": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"zh\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "2026年12月30日"
+    },
+    "datetime-timestyle-full-zh": {
+      "pattern": "{ DATETIME($d, timeStyle: \"full\", locale: \"zh\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "协调世界时 15:04:05"
+    },
+    "datetime-timestyle-long-de": {
+      "pattern": "{ DATETIME($d, timeStyle: \"long\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04:05 UTC"
+    },
+    "datetime-timestyle-full-en": {
+      "pattern": "{ DATETIME($d, timeStyle: \"full\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04:05 PM Coordinated Universal Time"
+    },
+    "datetime-locale-unknown": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", locale: \"xx\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "error": "CldrError",
+      "error_message": "no baked calendar symbols for locale \"xx\" (package carries: en, ja, zh, zh-Hant, fr, de, es, ru, ar, ko, it, pt, sr-Cyrl-ME, sr-Latn-ME, en-001, en-150, en-AU, en-CA, en-GB, en-IE, en-IN, en-NZ, en-SG, en-US, en-ZA, pt-PT, nl-BE, it-CH, fr-BE, fr-CA, fr-CH, de-AT, de-CH, es-419, es-AR, es-CO, es-MX, es-US, fil, af, az, be, bg, bn, bo, bs, ca, cs, cy, da, el, eo, et, eu, fa, fi, ga, gl, gu, he, hi, hr, hu, hy, id, is, ka, kk, km, kn, lo, lt, lv, mk, mr, ms, mt, my, nb, nl, pl, ro, sk, sl, sq, sr, sv, sw, ta, th, tr, uk, ur, vi, xh, zu)"
+    },
+    "datetime-style-invalid": {
+      "pattern": "{ DATETIME($d, dateStyle: \"huge\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-style-with-component": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", year: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-style-with-timezone-name": {
+      "pattern": "{ DATETIME($d, timeStyle: \"short\", timeZoneName: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-ymd": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"numeric\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "1/5/2026"
+    },
+    "datetime-comp-ymd-de": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"numeric\", day: \"numeric\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "5.1.2026"
+    },
+    "datetime-comp-ymd-ja": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"numeric\", day: \"numeric\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "2026/1/5"
+    },
+    "datetime-comp-y2-md2": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"2-digit\", day: \"2-digit\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "01/05/2026"
+    },
+    "datetime-comp-y2digit": {
+      "pattern": "{ DATETIME($d, year: \"2-digit\", month: \"numeric\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "1/5/26"
+    },
+    "datetime-comp-md2": {
+      "pattern": "{ DATETIME($d, month: \"2-digit\", day: \"2-digit\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "01/05"
+    },
+    "datetime-comp-mlong-day": {
+      "pattern": "{ DATETIME($d, month: \"long\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "January 5"
+    },
+    "datetime-comp-mlong-day-de": {
+      "pattern": "{ DATETIME($d, month: \"long\", day: \"numeric\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "5. Januar"
+    },
+    "datetime-comp-mshort-day": {
+      "pattern": "{ DATETIME($d, month: \"short\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Jan 5"
+    },
+    "datetime-comp-mnarrow-day": {
+      "pattern": "{ DATETIME($d, month: \"narrow\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Jan 5"
+    },
+    "datetime-comp-ymmlong-d": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"long\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "January 5, 2026"
+    },
+    "datetime-comp-ymmlong-d-de": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"long\", day: \"numeric\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "5. Januar 2026"
+    },
+    "datetime-comp-ymmlong-d-ja": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"long\", day: \"numeric\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "2026年1月5日"
+    },
+    "datetime-comp-weekday-long-md": {
+      "pattern": "{ DATETIME($d, weekday: \"long\", month: \"short\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Monday, Jan 5"
+    },
+    "datetime-comp-weekday-short-ymd": {
+      "pattern": "{ DATETIME($d, weekday: \"short\", year: \"numeric\", month: \"numeric\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Mon, 1/5/2026"
+    },
+    "datetime-comp-weekday-narrow-ymd": {
+      "pattern": "{ DATETIME($d, weekday: \"narrow\", year: \"numeric\", month: \"numeric\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Mon, 1/5/2026"
+    },
+    "datetime-comp-weekday-long-ymmlongd": {
+      "pattern": "{ DATETIME($d, weekday: \"long\", year: \"numeric\", month: \"long\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Monday, January 5, 2026"
+    },
+    "datetime-comp-era-long": {
+      "pattern": "{ DATETIME($d, era: \"long\", year: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "2026 Anno Domini"
+    },
+    "datetime-comp-era-short": {
+      "pattern": "{ DATETIME($d, era: \"short\", year: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "2026 AD"
+    },
+    "datetime-comp-era-narrow": {
+      "pattern": "{ DATETIME($d, era: \"narrow\", year: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "2026 A"
+    },
+    "datetime-comp-era-ymd": {
+      "pattern": "{ DATETIME($d, era: \"short\", year: \"numeric\", month: \"short\", day: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05"
+      },
+      "expected": "Jan 5, 2026 AD"
+    },
+    "datetime-comp-hm": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM"
+    },
+    "datetime-comp-hm-morning": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30T05:04:05"
+      },
+      "expected": "5:04 AM"
+    },
+    "datetime-comp-hm-2digit": {
+      "pattern": "{ DATETIME($d, hour: \"2-digit\", minute: \"2-digit\") }",
+      "vars": {
+        "d": "2026-12-30T05:04:05"
+      },
+      "expected": "05:04 AM"
+    },
+    "datetime-comp-hms": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", second: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04:05 PM"
+    },
+    "datetime-comp-hms-2digit": {
+      "pattern": "{ DATETIME($d, hour: \"2-digit\", minute: \"2-digit\", second: \"2-digit\") }",
+      "vars": {
+        "d": "2026-12-30T05:04:05"
+      },
+      "expected": "05:04:05 AM"
+    },
+    "datetime-comp-hm-de": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T05:04:05"
+      },
+      "expected": "05:04"
+    },
+    "datetime-comp-hm-de-pm": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04"
+    },
+    "datetime-comp-hm-ja": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30T05:04:05"
+      },
+      "expected": "5:04"
+    },
+    "datetime-comp-hm-fr": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", locale: \"fr\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04"
+    },
+    "datetime-comp-hour-only": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3 PM"
+    },
+    "datetime-comp-hour-only-de": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15 Uhr"
+    },
+    "datetime-comp-second-only": {
+      "pattern": "{ DATETIME($d, second: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-minute-only": {
+      "pattern": "{ DATETIME($d, minute: \"numeric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-hour12-false": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hour12: \"false\") }",
+      "vars": {
+        "d": "2026-12-30T05:04:05"
+      },
+      "expected": "05:04"
+    },
+    "datetime-comp-hour12-true": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hour12: \"true\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM"
+    },
+    "datetime-comp-hour12-de": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hour12: \"true\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM"
+    },
+    "datetime-comp-hourcycle-h11": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hourCycle: \"h11\") }",
+      "vars": {
+        "d": "2026-12-30T00:04:05"
+      },
+      "expected": "0:04 AM"
+    },
+    "datetime-comp-hourcycle-h12": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hourCycle: \"h12\") }",
+      "vars": {
+        "d": "2026-12-30T00:04:05"
+      },
+      "expected": "12:04 AM"
+    },
+    "datetime-comp-hourcycle-h23": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hourCycle: \"h23\") }",
+      "vars": {
+        "d": "2026-12-30T00:04:05"
+      },
+      "expected": "00:04"
+    },
+    "datetime-comp-hourcycle-h24": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", hourCycle: \"h24\") }",
+      "vars": {
+        "d": "2026-12-30T00:04:05"
+      },
+      "expected": "24:04"
+    },
+    "datetime-comp-hourcycle-invalid": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", hourCycle: \"h99\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-hour12-invalid": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", hour12: \"maybe\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-frac-1": {
+      "pattern": "{ DATETIME($d, second: \"numeric\", fractionalSecondDigits: 1) }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.123"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-frac-2": {
+      "pattern": "{ DATETIME($d, second: \"numeric\", fractionalSecondDigits: 2) }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.123"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-frac-3": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", second: \"numeric\", fractionalSecondDigits: 3) }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.123"
+      },
+      "expected": "3:04:05.123 PM"
+    },
+    "datetime-comp-frac-de": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", second: \"numeric\", fractionalSecondDigits: 2, locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.123"
+      },
+      "expected": "15:04:05,12"
+    },
+    "datetime-comp-frac-without-second": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", fractionalSecondDigits: 2) }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.123"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-frac-invalid": {
+      "pattern": "{ DATETIME($d, second: \"numeric\", fractionalSecondDigits: 4) }",
+      "vars": {
+        "d": "2026-12-30T15:04:05.123"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-dayperiod-afternoon": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3 in the afternoon"
+    },
+    "datetime-comp-dayperiod-morning": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T09:04:05"
+      },
+      "expected": "9 in the morning"
+    },
+    "datetime-comp-dayperiod-short": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3 in the afternoon"
+    },
+    "datetime-comp-dayperiod-narrow": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"narrow\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3 in the afternoon"
+    },
+    "datetime-comp-dayperiod-noon": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T12:00:00"
+      },
+      "expected": "12 noon"
+    },
+    "datetime-comp-dayperiod-midnight": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T00:30:00"
+      },
+      "expected": "12 in the morning"
+    },
+    "datetime-comp-dayperiod-hm": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", dayPeriod: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 in the afternoon"
+    },
+    "datetime-comp-dayperiod-de": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", dayPeriod: \"long\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T09:04:05"
+      },
+      "expected": "09 Uhr"
+    },
+    "datetime-comp-dayperiod-without-hour": {
+      "pattern": "{ DATETIME($d, minute: \"numeric\", dayPeriod: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-tzname-short": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"short\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM UTC"
+    },
+    "datetime-tzname-long": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"long\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM Coordinated Universal Time"
+    },
+    "datetime-tzname-shortOffset": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"shortOffset\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM GMT+0"
+    },
+    "datetime-tzname-longOffset": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"longOffset\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM GMT+00:00"
+    },
+    "datetime-tzname-shortGeneric": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"shortGeneric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM GMT+0"
+    },
+    "datetime-tzname-longGeneric": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"longGeneric\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "3:04 PM GMT+00:00"
+    },
+    "datetime-tzname-long-de": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"long\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04 Koordinierte Weltzeit"
+    },
+    "datetime-tzname-short-ja": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"short\", locale: \"ja\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04 UTC"
+    },
+    "datetime-tzname-long-zh": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", minute: \"numeric\", timeZoneName: \"long\", locale: \"zh\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "15:04 协调世界时"
+    },
+    "datetime-tzname-invalid": {
+      "pattern": "{ DATETIME($d, hour: \"numeric\", timeZoneName: \"zone\") }",
+      "vars": {
+        "d": "2026-12-30T15:04:05"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-tzname-without-time": {
+      "pattern": "{ DATETIME($d, dateStyle: \"medium\", timeZoneName: \"short\") }",
+      "vars": {
+        "d": "2026-12-30"
+      },
+      "expected": "DATETIME()"
+    },
+    "datetime-comp-date-time": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"short\", day: \"numeric\", hour: \"numeric\", minute: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05T15:04:05"
+      },
+      "expected": "Jan 5, 2026, 3:04 PM"
+    },
+    "datetime-comp-date-time-de": {
+      "pattern": "{ DATETIME($d, year: \"numeric\", month: \"long\", day: \"numeric\", hour: \"numeric\", minute: \"2-digit\", locale: \"de\") }",
+      "vars": {
+        "d": "2026-01-05T15:04:05"
+      },
+      "expected": "5. Januar 2026, 15:04"
+    },
+    "datetime-comp-date-time-tz": {
+      "pattern": "{ DATETIME($d, month: \"short\", day: \"numeric\", hour: \"numeric\", minute: \"numeric\", timeZoneName: \"short\") }",
+      "vars": {
+        "d": "2026-01-05T15:04:05"
+      },
+      "expected": "Jan 5, 3:04 PM UTC"
+    },
+    "datetime-comp-date-time-frac": {
+      "pattern": "{ DATETIME($d, month: \"short\", day: \"numeric\", hour: \"numeric\", minute: \"numeric\", second: \"numeric\", fractionalSecondDigits: 2) }",
+      "vars": {
+        "d": "2026-01-05T15:04:05.123"
+      },
+      "expected": "Jan 5, 3:04:05.12 PM"
+    },
+    "datetime-comp-era-time": {
+      "pattern": "{ DATETIME($d, era: \"short\", year: \"numeric\", hour: \"numeric\", minute: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05T15:04:05"
+      },
+      "expected": "2026 AD, 3:04 PM"
+    },
+    "datetime-comp-unsupported": {
+      "pattern": "{ DATETIME($d, weekday: \"long\", hour: \"numeric\") }",
+      "vars": {
+        "d": "2026-01-05T15:04:05"
+      },
+      "expected": "Monday 3 PM"
+    }
+  }
+}

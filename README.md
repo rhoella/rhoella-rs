@@ -182,7 +182,21 @@ refreshes them through `tools/bench_refresh.rb` — it refuses unless the
 1-minute load average is under half the core count, runs
 `cargo bench --bench head2head --bench cold`, and prints the finished
 `BENCHMARKS` block for `rhoella.github.io/src/lib/benchmarks.ts`
-(rhoella-rs#114).
+(rhoella-rs#114). The bench gate also enforces the cross-engine bar
+(rhoella-rs#124): `tools/bench_refresh.rb --parse-only --baseline
+<pull-request|main> --check` fails the run when rhoella is slower than
+fluent-rs on any head-to-head row, and the main-push run uploads the
+refreshed `BENCHMARKS` block as the `bench-refresh-push` artifact.
+
+The four-way board (`benches/fourway/`, `benches/fourway/js/`,
+`tools/fourway.rb`; the `fourway` job in `bench.yml`) measures rhoella,
+fluent-rs, ICU4X 2.4's CLDR formatters (`icu` — ICU4X publishes no
+message-formatting runtime) and the JS engines (`@fluent/bundle` and
+FormatJS `intl-messageformat`) on the same sources; every row passes an
+identical-output precheck across the engines that render it before its
+timings are reported, and the board is uploaded as the `fourway-board`
+artifact. Methodology, expected differences and the gate list are in
+[`docs/benchmarks.md`](docs/benchmarks.md).
 
 The cross-engine comparison (same 16.4 KB junk corpus, same catalog,
 best of 3) lives in the rhoella gem's `bench/README.md`: rhoella-rs

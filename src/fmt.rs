@@ -494,12 +494,6 @@ fn render_tagged(
     }
 }
 
-fn push_chars(out: &mut String, chars: &[char]) {
-    for c in chars {
-        out.push(*c);
-    }
-}
-
 fn escape_literal(value: &str, out: &mut String) {
     for c in value.chars() {
         escape_char(c, out);

@@ -74,7 +74,7 @@ struct Data {
     /// Host-supplied artifact texts keyed by their manifest path.
     artifact_texts: HashMap<String, String>,
     manifest: Option<Manifest>,
-    artifacts: HashMap<String, Value>,
+    artifacts: HashMap<String, std::sync::Arc<Value>>,
     /// Baked annotation maps (rhoella/rhoella#440) read by reference via
     /// mmap, keyed by "<family>/<locale>" (non-wasm file packages only).
     #[cfg(not(target_arch = "wasm32"))]
@@ -106,6 +106,16 @@ struct Context {
     /// Compiled segmentation rulesets (rhoella/rhoella#442), keyed by
     /// (break kind, resolved locale override key) — None for the root chain.
     segmentation: HashMap<(String, Option<String>), std::sync::Arc<crate::segmentation::Ruleset>>,
+    /// The transform catalogue index (the records and alias maps built
+    /// from transforms.json + unicode-properties.json, rhoella/rhoella#445).
+    transforms_index: Option<std::sync::Arc<crate::transforms::Index>>,
+    /// Compiled transforms (rhoella/rhoella#445), keyed by (transform
+    /// id, direction): Ok(compiled) or the unsupported reason.
+    transforms_compiled:
+        HashMap<(String, String), Result<std::sync::Arc<crate::transforms::Compiled>, String>>,
+    /// The derived canonical composition table (NFC/NFKC,
+    /// rhoella/rhoella#445).
+    compose: Option<std::sync::Arc<crate::norm::ComposeTable>>,
 }
 
 impl Context {
@@ -117,6 +127,9 @@ impl Context {
         self.tailored.clear();
         self.plural_rules.clear();
         self.segmentation.clear();
+        self.transforms_index = None;
+        self.transforms_compiled.clear();
+        self.compose = None;
     }
 }
 
@@ -137,7 +150,7 @@ fn state() -> std::sync::MutexGuard<'static, State> {
         .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
-fn cldr_error(message: impl Into<String>) -> FluentError {
+pub(crate) fn cldr_error(message: impl Into<String>) -> FluentError {
     FluentError::Cldr(message.into())
 }
 
@@ -304,7 +317,7 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
             let parsed = tree.to_value().map_err(|error| {
                 cldr_error(format!("malformed baked artifact {path:?}: {error}"))
             })?;
-            state.data.artifacts.insert(path.to_string(), parsed);
+            state.data.artifacts.insert(path.to_string(), std::sync::Arc::new(parsed));
         }
     }
     if !state.data.artifacts.contains_key(path) {
@@ -321,9 +334,14 @@ fn ensure_artifact<'a>(state: &'a mut State, path: &str) -> Result<&'a Value, Fl
         let content = read_artifact_text(state, path, &entry)?;
         let parsed: Value = serde_json::from_str(&content)
             .map_err(|error| cldr_error(format!("malformed artifact {path:?}: {error}")))?;
-        state.data.artifacts.insert(path.to_string(), parsed);
+        state.data.artifacts.insert(path.to_string(), std::sync::Arc::new(parsed));
     }
-    Ok(state.data.artifacts.get(path).expect("artifact loaded above"))
+    Ok(state
+        .data
+        .artifacts
+        .get(path)
+        .expect("artifact loaded above")
+        .as_ref())
 }
 
 fn artifact_locale_keys(kind: &str) -> Result<Vec<String>, FluentError> {
@@ -4008,6 +4026,421 @@ pub fn rbnf_rulesets(locale: &str) -> Result<Value, FluentError> {
     table.insert("roles".to_string(), Value::Object(roles));
     table.insert("rulesets".to_string(), Value::Array(names));
     Ok(Value::Object(table))
+}
+
+// --- CLDR transforms (rhoella/rhoella#445) ---------------------------------
+
+/// The transform catalogue index (records, aliases, the Script value
+/// aliases), built once per data source and cached in the Context layer.
+fn transform_index(
+    state: &mut State,
+) -> Result<std::sync::Arc<crate::transforms::Index>, FluentError> {
+    ensure_artifact(state, "transforms.json")?;
+    ensure_artifact(state, "unicode-properties.json")?;
+    if let Some(index) = &state.context.transforms_index {
+        return Ok(index.clone());
+    }
+    let transforms = state
+        .data
+        .artifacts
+        .get("transforms.json")
+        .expect("loaded above")
+        .clone();
+    let properties = state
+        .data
+        .artifacts
+        .get("unicode-properties.json")
+        .expect("loaded above")
+        .clone();
+    let index = std::sync::Arc::new(crate::transforms::Index::new(&transforms, &properties)?);
+    state.context.transforms_index = Some(index.clone());
+    Ok(index)
+}
+
+/// The derived canonical composition table (NFC / NFKC), built once per
+/// data source and cached in the Context layer.
+fn compose_table(state: &mut State) -> std::sync::Arc<crate::norm::ComposeTable> {
+    if let Some(table) = &state.context.compose {
+        return table.clone();
+    }
+    let table = std::sync::Arc::new(crate::norm::ComposeTable::build());
+    state.context.compose = Some(table.clone());
+    table
+}
+
+struct CompileHostImpl<'a> {
+    state: &'a mut State,
+    index: std::sync::Arc<crate::transforms::Index>,
+    properties: std::sync::Arc<Value>,
+    stack: Vec<(String, String)>,
+}
+
+impl CompileHostImpl<'_> {
+    fn compiled_for(
+        &mut self,
+        id: &str,
+        direction: &str,
+    ) -> Result<std::sync::Arc<crate::transforms::Compiled>, String> {
+        let key = (id.to_string(), direction.to_string());
+        if self.stack.iter().any(|k| k == &key) {
+            return Err(format!("circular transform chain through {id}"));
+        }
+        if let Some(entry) = self.state.context.transforms_compiled.get(&key) {
+            return entry.clone();
+        }
+        let result = self.compile_uncached(id, direction, &key);
+        self.state
+            .context
+            .transforms_compiled
+            .insert(key, result.clone());
+        result
+    }
+
+    fn compile_uncached(
+        &mut self,
+        id: &str,
+        direction: &str,
+        key: &(String, String),
+    ) -> Result<std::sync::Arc<crate::transforms::Compiled>, String> {
+        let rule = self
+            .index
+            .rule_text(id)
+            .ok_or_else(|| format!("no transform {}", crate::transforms::inspect(id)))?
+            .to_string();
+        let properties = self.properties.clone();
+        self.stack.push(key.clone());
+        let result = crate::transforms::compile_transform(&rule, &properties, direction, self);
+        self.stack.pop();
+        result.map(std::sync::Arc::new)
+    }
+}
+
+impl crate::transforms::CompileHost for CompileHostImpl<'_> {
+    fn step_for(
+        &mut self,
+        name: &str,
+        inverse: bool,
+    ) -> Result<crate::transforms::InvokeTarget, String> {
+        if inverse {
+            if let Some(op) = crate::transforms::predef_op(name) {
+                return match op.special_inverse() {
+                    Some(inv) => Ok(crate::transforms::InvokeTarget::Predef(inv)),
+                    None => Err(format!("no inverse for {}", op.name())),
+                };
+            }
+            let swapped = crate::transforms::swap_id(name)
+                .ok_or_else(|| format!("no inverse for {name}"))?;
+            let entry = self.index.alias_lookup(&swapped).ok_or_else(|| {
+                format!("the inverse of {name} ({swapped}) is not in the package")
+            })?;
+            let compiled = self.compiled_for(&entry.transform, &entry.direction)?;
+            return Ok(crate::transforms::InvokeTarget::Compiled(compiled));
+        }
+        if let Some(op) = crate::transforms::predef_op(name) {
+            if op == crate::transforms::Predef::Title {
+                return Err("the Title transform is not implemented".to_string());
+            }
+            return Ok(crate::transforms::InvokeTarget::Predef(op));
+        }
+        let entry = self
+            .index
+            .alias_lookup(name)
+            .ok_or_else(|| format!("references {name}, which is not in the package"))?;
+        let compiled = self.compiled_for(&entry.transform, &entry.direction)?;
+        Ok(crate::transforms::InvokeTarget::Compiled(compiled))
+    }
+}
+
+struct RuntimeHost<'a> {
+    state: &'a mut State,
+    /// (index, transforms.json, unicode-properties.json) when a data
+    /// transform may run (None for the predefined-only path, which needs
+    /// no transform rules).
+    data: Option<(
+        std::sync::Arc<crate::transforms::Index>,
+        std::sync::Arc<Value>,
+        std::sync::Arc<Value>,
+    )>,
+    compose: std::sync::Arc<crate::norm::ComposeTable>,
+}
+
+impl crate::transforms::TransformHost for RuntimeHost<'_> {
+    fn apply_function(&mut self, name: &str, cps: Vec<u32>) -> Result<Vec<u32>, FluentError> {
+        if let Some(op) = crate::transforms::predef_op(name) {
+            if op == crate::transforms::Predef::Title {
+                return Err(crate::transforms::unsupported_transform(format!(
+                    "the {} transform is not implemented",
+                    op.name()
+                )));
+            }
+            let mut out = cps;
+            let len = out.len();
+            crate::transforms::apply_predef(op, &mut out, 0, len, self)?;
+            return Ok(out);
+        }
+        let Some((index, _transforms, properties)) = self.data.clone() else {
+            return Err(crate::transforms::unsupported_transform(format!(
+                "function transform {} is not in the package",
+                crate::transforms::inspect(name)
+            )));
+        };
+        let Some(entry) = index.alias_lookup(name) else {
+            return Err(crate::transforms::unsupported_transform(format!(
+                "function transform {} is not in the package",
+                crate::transforms::inspect(name)
+            )));
+        };
+        let compiled = {
+            let mut host = CompileHostImpl {
+                state: &mut *self.state,
+                index,
+                properties,
+                stack: Vec::new(),
+            };
+            host.compiled_for(&entry.transform, &entry.direction)
+                .map_err(crate::transforms::unsupported_transform)?
+        };
+        let mut out = cps;
+        compiled.apply(&mut out, self)?;
+        Ok(out)
+    }
+
+    fn compose_table(&self) -> &crate::norm::ComposeTable {
+        &self.compose
+    }
+}
+
+fn transform_data(
+    state: &mut State,
+) -> Result<
+    (
+        std::sync::Arc<Value>,
+        std::sync::Arc<Value>,
+    ),
+    FluentError,
+> {
+    let transforms = state
+        .data
+        .artifacts
+        .get("transforms.json")
+        .expect("loaded by transform_index")
+        .clone();
+    let properties = state
+        .data
+        .artifacts
+        .get("unicode-properties.json")
+        .expect("loaded by transform_index")
+        .clone();
+    Ok((transforms, properties))
+}
+
+/// The CLDR transform catalogue (rhoella/rhoella#445): one object per
+/// baked CLDR transform (380), sorted by id, carrying its metadata
+/// (`id`, `aliases`, `backward_aliases`, `source`, `target`,
+/// `direction`, `visibility`, `variant`, `draft`) and the `supported`
+/// flag (its rule text compiles in every declared direction and every
+/// transform it invokes is supported).
+pub fn transforms() -> Result<Value, FluentError> {
+    let mut guard = state();
+    let index = transform_index(&mut guard)?;
+    let (_, properties) = transform_data(&mut guard)?;
+    let mut host = CompileHostImpl {
+        state: &mut *guard,
+        index: index.clone(),
+        properties,
+        stack: Vec::new(),
+    };
+    let mut records: Vec<(String, Value)> = Vec::new();
+    for rec in index.records() {
+        let id = rec.get("id").and_then(Value::as_str).unwrap_or("");
+        let mut supported = host.compiled_for(id, "forward").is_ok();
+        if supported && rec.get("direction").and_then(Value::as_str) == Some("both") {
+            supported = host.compiled_for(id, "backward").is_ok();
+        }
+        let field = |key: &str| rec.get(key).cloned().unwrap_or(Value::Null);
+        records.push((
+            id.to_string(),
+            serde_json::json!({
+                "id": id,
+                "aliases": field("aliases"),
+                "backward_aliases": field("backward_aliases"),
+                "source": field("source"),
+                "target": field("target"),
+                "direction": field("direction"),
+                "visibility": field("visibility"),
+                "variant": field("variant"),
+                "draft": field("draft"),
+                "supported": supported,
+            }),
+        ));
+    }
+    records.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(Value::Array(records.into_iter().map(|(_, v)| v).collect()))
+}
+
+/// Resolve a transform id through the baked alias index (rhoella/rhoella#445):
+/// the CLDR ids, the BCP 47-style aliases, the backward aliases, the
+/// predefined operations (NFC, NFD, Lower, ... and Fullwidth-Halfwidth /
+/// Halfwidth-Fullwidth) and the CLDR script-name aliases (Hira-Latin):
+/// `{ "transform", "direction", "supported" }`, or None for an unknown id.
+pub fn transform_lookup(id: &str) -> Result<Option<Value>, FluentError> {
+    let key = id.trim();
+    if key.is_empty() {
+        return Ok(None);
+    }
+    if let Some(op) = crate::transforms::predef_op(key) {
+        return Ok(Some(serde_json::json!({
+            "transform": op.name(),
+            "direction": "forward",
+            "supported": op != crate::transforms::Predef::Title,
+        })));
+    }
+    let mut guard = state();
+    let index = transform_index(&mut guard)?;
+    let Some(entry) = index.alias_lookup(key) else {
+        return Ok(None);
+    };
+    let (_, properties) = transform_data(&mut guard)?;
+    let supported = {
+        let mut host = CompileHostImpl {
+            state: &mut *guard,
+            index: index.clone(),
+            properties,
+            stack: Vec::new(),
+        };
+        host.compiled_for(&entry.transform, &entry.direction).is_ok()
+    };
+    Ok(Some(serde_json::json!({
+        "transform": entry.transform,
+        "direction": entry.direction,
+        "supported": supported,
+    })))
+}
+
+/// Apply a CLDR transform (or a predefined operation) to text
+/// (rhoella/rhoella#445): the rule text evaluated over the sealed
+/// transforms.json rules and the unicode-properties.json tables.
+/// Unknown ids are an UnknownTransformError; a known transform outside
+/// the engine's scope an UnsupportedTransformError.
+pub fn transliterate(text: &str, id: &str) -> Result<String, FluentError> {
+    let key = id.trim();
+    let mut guard = state();
+    let compose = compose_table(&mut guard);
+    if let Some(op) = crate::transforms::predef_op(key) {
+        if op == crate::transforms::Predef::Title {
+            return Err(crate::transforms::unsupported_transform(format!(
+                "the {} transform is not implemented",
+                op.name()
+            )));
+        }
+        let mut host = RuntimeHost {
+            state: &mut *guard,
+            data: None,
+            compose,
+        };
+        let mut cps: Vec<u32> = text.chars().map(|c| c as u32).collect();
+        let len = cps.len();
+        crate::transforms::apply_predef(op, &mut cps, 0, len, &mut host)?;
+        return Ok(crate::transforms::cps_to_string(&cps));
+    }
+    let index = transform_index(&mut guard)?;
+    let Some(entry) = index.alias_lookup(key) else {
+        return Err(crate::transforms::unknown_transform(format!(
+            "unknown transform {}",
+            crate::transforms::inspect(id)
+        )));
+    };
+    let (transforms, properties) = transform_data(&mut guard)?;
+    let compiled = {
+        let mut host = CompileHostImpl {
+            state: &mut *guard,
+            index: index.clone(),
+            properties: properties.clone(),
+            stack: Vec::new(),
+        };
+        host.compiled_for(&entry.transform, &entry.direction)
+            .map_err(crate::transforms::unsupported_transform)?
+    };
+    let mut runtime = RuntimeHost {
+        state: &mut *guard,
+        data: Some((index, transforms, properties)),
+        compose,
+    };
+    compiled.apply_text(text, &mut runtime)
+}
+
+// --- CLDR unit conversion (rhoella/rhoella#445) ----------------------------
+
+fn unit_conversion_artifact(state: &mut State) -> Result<std::sync::Arc<Value>, FluentError> {
+    ensure_artifact(state, "unit-conversion.json")?;
+    Ok(state
+        .data
+        .artifacts
+        .get("unit-conversion.json")
+        .expect("loaded above")
+        .clone())
+}
+
+/// Convert a value between two CLDR unit ids (rhoella/rhoella#445);
+/// returns the decimal string.
+pub fn convert_unit(value: &str, from: &str, to: &str) -> Result<String, FluentError> {
+    let artifact = {
+        let mut guard = state();
+        unit_conversion_artifact(&mut guard)?
+    };
+    crate::unit_conversion::convert(&artifact, value, from, to)
+}
+
+/// Decompose a value into a chain of target units (rhoella/rhoella#445):
+/// each element of `to` is a unit id (an element carrying `-and-`
+/// splits into its chain). Returns `[{ "unit", "value" }]`: every part
+/// but the last is the truncated integer count, the last carries the
+/// remaining exact value.
+pub fn convert_unit_to_parts(
+    value: &str,
+    from: &str,
+    to: &[&str],
+) -> Result<Value, FluentError> {
+    let artifact = {
+        let mut guard = state();
+        unit_conversion_artifact(&mut guard)?
+    };
+    crate::unit_conversion::convert_to_parts(&artifact, value, from, to)
+}
+
+/// Convert a value to the locale's preferred unit for the input unit's
+/// quantity and the usage (rhoella/rhoella#445, TR35 unit preferences):
+/// returns `{ "unit": selected unit id, "parts": [{ "unit", "value" }] }`.
+/// With no preference record for the locale or quantity the base unit
+/// of the input measure is returned.
+pub fn convert_unit_to_preferred(
+    value: &str,
+    from: &str,
+    locale: &str,
+    usage: Option<&str>,
+) -> Result<Value, FluentError> {
+    let artifact = {
+        let mut guard = state();
+        unit_conversion_artifact(&mut guard)?
+    };
+    let usage = usage.unwrap_or("default");
+    let mut lookup = |category: &str, locale: &str, usage: &str| {
+        unit_preference(category, locale, usage)
+    };
+    crate::unit_conversion::convert_to_preferred(
+        &artifact, &mut lookup, value, from, locale, usage,
+    )
+}
+
+/// The quantity (CLDR unit category) of a unit id (rhoella/rhoella#445)
+/// — "length" for "kilometer", "speed" for "mile-per-hour" — or None
+/// for an unknown unit or a unit with no quantity.
+pub fn unit_quantity(unit: &str) -> Result<Option<String>, FluentError> {
+    let artifact = {
+        let mut guard = state();
+        unit_conversion_artifact(&mut guard)?
+    };
+    crate::unit_conversion::quantity(&artifact, unit)
 }
 
 #[cfg(test)]

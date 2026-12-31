@@ -1,0 +1,4666 @@
+{
+  "cldr_release": "49.1.0",
+  "cases": [
+    {
+      "kind": "convert",
+      "from": "acre",
+      "to": "square-meter",
+      "value": "1",
+      "want": "4046.8564224"
+    },
+    {
+      "kind": "convert",
+      "from": "acre",
+      "to": "square-meter",
+      "value": "2.5",
+      "want": "10117.141056"
+    },
+    {
+      "kind": "convert",
+      "from": "acre",
+      "to": "bu-jp",
+      "value": "3",
+      "want": "3672.522203328"
+    },
+    {
+      "kind": "convert",
+      "from": "ampere",
+      "to": "ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "ampere",
+      "to": "ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "arc-minute",
+      "to": "revolution",
+      "value": "1",
+      "want": "0.0000462962962962963"
+    },
+    {
+      "kind": "convert",
+      "from": "arc-minute",
+      "to": "revolution",
+      "value": "2.5",
+      "want": "0.000115740740740741"
+    },
+    {
+      "kind": "convert",
+      "from": "arc-minute",
+      "to": "arc-second",
+      "value": "3",
+      "want": "180"
+    },
+    {
+      "kind": "convert",
+      "from": "arc-second",
+      "to": "revolution",
+      "value": "1",
+      "want": "0.000000771604938271605"
+    },
+    {
+      "kind": "convert",
+      "from": "arc-second",
+      "to": "revolution",
+      "value": "2.5",
+      "want": "0.00000192901234567901"
+    },
+    {
+      "kind": "convert",
+      "from": "arc-second",
+      "to": "arc-minute",
+      "value": "3",
+      "want": "0.05"
+    },
+    {
+      "kind": "convert",
+      "from": "astronomical-unit",
+      "to": "meter",
+      "value": "1",
+      "want": "149597870700"
+    },
+    {
+      "kind": "convert",
+      "from": "astronomical-unit",
+      "to": "meter",
+      "value": "2.5",
+      "want": "373994676750"
+    },
+    {
+      "kind": "convert",
+      "from": "astronomical-unit",
+      "to": "chain",
+      "value": "3",
+      "want": "22309393745.5261"
+    },
+    {
+      "kind": "convert",
+      "from": "atmosphere",
+      "to": "kilogram-per-meter-square-second",
+      "value": "1",
+      "want": "101325"
+    },
+    {
+      "kind": "convert",
+      "from": "atmosphere",
+      "to": "kilogram-per-meter-square-second",
+      "value": "2.5",
+      "want": "253312.5"
+    },
+    {
+      "kind": "convert",
+      "from": "atmosphere",
+      "to": "bar",
+      "value": "3",
+      "want": "3.03975"
+    },
+    {
+      "kind": "convert",
+      "from": "bar",
+      "to": "kilogram-per-meter-square-second",
+      "value": "1",
+      "want": "100000"
+    },
+    {
+      "kind": "convert",
+      "from": "bar",
+      "to": "kilogram-per-meter-square-second",
+      "value": "2.5",
+      "want": "250000"
+    },
+    {
+      "kind": "convert",
+      "from": "bar",
+      "to": "atmosphere",
+      "value": "3",
+      "want": "2.96076980014804"
+    },
+    {
+      "kind": "convert",
+      "from": "barrel",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.158987294928"
+    },
+    {
+      "kind": "convert",
+      "from": "barrel",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.39746823732"
+    },
+    {
+      "kind": "convert",
+      "from": "barrel",
+      "to": "bushel",
+      "value": "3",
+      "want": "13.535030366161"
+    },
+    {
+      "kind": "convert",
+      "from": "becquerel",
+      "to": "per-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "becquerel",
+      "to": "per-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "bit",
+      "to": "bit",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "bit",
+      "to": "bit",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "bit",
+      "to": "byte",
+      "value": "3",
+      "want": "0.375"
+    },
+    {
+      "kind": "convert",
+      "from": "british-thermal-unit",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "1054.35026448889"
+    },
+    {
+      "kind": "convert",
+      "from": "british-thermal-unit",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "2635.87566122222"
+    },
+    {
+      "kind": "convert",
+      "from": "british-thermal-unit",
+      "to": "british-thermal-unit-it",
+      "value": "3",
+      "want": "2.99799369446833"
+    },
+    {
+      "kind": "convert",
+      "from": "british-thermal-unit-it",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "1055.05585262"
+    },
+    {
+      "kind": "convert",
+      "from": "british-thermal-unit-it",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "2637.63963155"
+    },
+    {
+      "kind": "convert",
+      "from": "british-thermal-unit-it",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "3.00200764818356"
+    },
+    {
+      "kind": "convert",
+      "from": "bu-jp",
+      "to": "square-meter",
+      "value": "1",
+      "want": "3.30578512396694"
+    },
+    {
+      "kind": "convert",
+      "from": "bu-jp",
+      "to": "square-meter",
+      "value": "2.5",
+      "want": "8.26446280991736"
+    },
+    {
+      "kind": "convert",
+      "from": "bu-jp",
+      "to": "acre",
+      "value": "3",
+      "want": "0.002450631882319"
+    },
+    {
+      "kind": "convert",
+      "from": "bushel",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.03523907016688"
+    },
+    {
+      "kind": "convert",
+      "from": "bushel",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0880976754172"
+    },
+    {
+      "kind": "convert",
+      "from": "bushel",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.664941249226964"
+    },
+    {
+      "kind": "convert",
+      "from": "byte",
+      "to": "bit",
+      "value": "1",
+      "want": "8"
+    },
+    {
+      "kind": "convert",
+      "from": "byte",
+      "to": "bit",
+      "value": "2.5",
+      "want": "20"
+    },
+    {
+      "kind": "convert",
+      "from": "byte",
+      "to": "bit",
+      "value": "3",
+      "want": "24"
+    },
+    {
+      "kind": "convert",
+      "from": "calorie",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "4.184"
+    },
+    {
+      "kind": "convert",
+      "from": "calorie",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "10.46"
+    },
+    {
+      "kind": "convert",
+      "from": "calorie",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "0.0119049621579834"
+    },
+    {
+      "kind": "convert",
+      "from": "calorie-it",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "4.1868"
+    },
+    {
+      "kind": "convert",
+      "from": "calorie-it",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "10.467"
+    },
+    {
+      "kind": "convert",
+      "from": "calorie-it",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "0.0119129291498673"
+    },
+    {
+      "kind": "convert",
+      "from": "candela",
+      "to": "candela",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "candela",
+      "to": "candela",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "carat",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.0002"
+    },
+    {
+      "kind": "convert",
+      "from": "carat",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.0005"
+    },
+    {
+      "kind": "convert",
+      "from": "carat",
+      "to": "dalton",
+      "value": "3",
+      "want": "361328507472400000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "kelvin",
+      "value": "1",
+      "want": "274.15"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "kelvin",
+      "value": "2.5",
+      "want": "275.65"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "fahrenheit",
+      "value": "3",
+      "want": "37.4"
+    },
+    {
+      "kind": "convert",
+      "from": "century",
+      "to": "year",
+      "value": "1",
+      "want": "100"
+    },
+    {
+      "kind": "convert",
+      "from": "century",
+      "to": "year",
+      "value": "2.5",
+      "want": "250"
+    },
+    {
+      "kind": "convert",
+      "from": "century",
+      "to": "decade",
+      "value": "3",
+      "want": "30"
+    },
+    {
+      "kind": "convert",
+      "from": "chain",
+      "to": "meter",
+      "value": "1",
+      "want": "20.1168"
+    },
+    {
+      "kind": "convert",
+      "from": "chain",
+      "to": "meter",
+      "value": "2.5",
+      "want": "50.292"
+    },
+    {
+      "kind": "convert",
+      "from": "chain",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.00000000040341750666375"
+    },
+    {
+      "kind": "convert",
+      "from": "cho",
+      "to": "square-meter",
+      "value": "1",
+      "want": "9917.35537190083"
+    },
+    {
+      "kind": "convert",
+      "from": "cho",
+      "to": "square-meter",
+      "value": "2.5",
+      "want": "24793.3884297521"
+    },
+    {
+      "kind": "convert",
+      "from": "cho",
+      "to": "acre",
+      "value": "3",
+      "want": "7.35189564695699"
+    },
+    {
+      "kind": "convert",
+      "from": "coulomb",
+      "to": "second-ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "coulomb",
+      "to": "second-ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "cup",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0002365882365"
+    },
+    {
+      "kind": "convert",
+      "from": "cup",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00059147059125"
+    },
+    {
+      "kind": "convert",
+      "from": "cup",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00446428571428571"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-imperial",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.000284130625"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-imperial",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0007103265625"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-imperial",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00536138359600382"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-jp",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0001"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-jp",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00025"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-jp",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00188694323112963"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-metric",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00025"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-metric",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000625"
+    },
+    {
+      "kind": "convert",
+      "from": "cup-metric",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00471735807782408"
+    },
+    {
+      "kind": "convert",
+      "from": "dalton",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.00000000000000000000000000166053878283"
+    },
+    {
+      "kind": "convert",
+      "from": "dalton",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.000000000000000000000000004151346957075"
+    },
+    {
+      "kind": "convert",
+      "from": "dalton",
+      "to": "carat",
+      "value": "3",
+      "want": "0.00000000000000000000002490808174245"
+    },
+    {
+      "kind": "convert",
+      "from": "day",
+      "to": "second",
+      "value": "1",
+      "want": "86400"
+    },
+    {
+      "kind": "convert",
+      "from": "day",
+      "to": "second",
+      "value": "2.5",
+      "want": "216000"
+    },
+    {
+      "kind": "convert",
+      "from": "day",
+      "to": "day-person",
+      "value": "3",
+      "want": "3"
+    },
+    {
+      "kind": "convert",
+      "from": "day-person",
+      "to": "second",
+      "value": "1",
+      "want": "86400"
+    },
+    {
+      "kind": "convert",
+      "from": "day-person",
+      "to": "second",
+      "value": "2.5",
+      "want": "216000"
+    },
+    {
+      "kind": "convert",
+      "from": "day-person",
+      "to": "day",
+      "value": "3",
+      "want": "3"
+    },
+    {
+      "kind": "convert",
+      "from": "decade",
+      "to": "year",
+      "value": "1",
+      "want": "10"
+    },
+    {
+      "kind": "convert",
+      "from": "decade",
+      "to": "year",
+      "value": "2.5",
+      "want": "25"
+    },
+    {
+      "kind": "convert",
+      "from": "decade",
+      "to": "century",
+      "value": "3",
+      "want": "0.3"
+    },
+    {
+      "kind": "convert",
+      "from": "degree",
+      "to": "revolution",
+      "value": "1",
+      "want": "0.00277777777777778"
+    },
+    {
+      "kind": "convert",
+      "from": "degree",
+      "to": "revolution",
+      "value": "2.5",
+      "want": "0.00694444444444444"
+    },
+    {
+      "kind": "convert",
+      "from": "degree",
+      "to": "arc-minute",
+      "value": "3",
+      "want": "180"
+    },
+    {
+      "kind": "convert",
+      "from": "dessert-spoon",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00000184834559765625"
+    },
+    {
+      "kind": "convert",
+      "from": "dessert-spoon",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00000462086399414063"
+    },
+    {
+      "kind": "convert",
+      "from": "dessert-spoon",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0000348772321428571"
+    },
+    {
+      "kind": "convert",
+      "from": "dessert-spoon-imperial",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0000022197705078125"
+    },
+    {
+      "kind": "convert",
+      "from": "dessert-spoon-imperial",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00000554942626953125"
+    },
+    {
+      "kind": "convert",
+      "from": "dessert-spoon-imperial",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0000418858093437798"
+    },
+    {
+      "kind": "convert",
+      "from": "dot",
+      "to": "pixel",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "dot",
+      "to": "pixel",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "dot",
+      "to": "pixel",
+      "value": "3",
+      "want": "3"
+    },
+    {
+      "kind": "convert",
+      "from": "dram",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0000036966911953125"
+    },
+    {
+      "kind": "convert",
+      "from": "dram",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00000924172798828125"
+    },
+    {
+      "kind": "convert",
+      "from": "dram",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0000697544642857143"
+    },
+    {
+      "kind": "convert",
+      "from": "drop",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0000000513429332682292"
+    },
+    {
+      "kind": "convert",
+      "from": "drop",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000000128357333170573"
+    },
+    {
+      "kind": "convert",
+      "from": "drop",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000000968812003968254"
+    },
+    {
+      "kind": "convert",
+      "from": "dunam",
+      "to": "square-meter",
+      "value": "1",
+      "want": "1000"
+    },
+    {
+      "kind": "convert",
+      "from": "dunam",
+      "to": "square-meter",
+      "value": "2.5",
+      "want": "2500"
+    },
+    {
+      "kind": "convert",
+      "from": "dunam",
+      "to": "acre",
+      "value": "3",
+      "want": "0.741316144401496"
+    },
+    {
+      "kind": "convert",
+      "from": "dyne",
+      "to": "kilogram-meter-per-square-second",
+      "value": "1",
+      "want": "0.00001"
+    },
+    {
+      "kind": "convert",
+      "from": "dyne",
+      "to": "kilogram-meter-per-square-second",
+      "value": "2.5",
+      "want": "0.000025"
+    },
+    {
+      "kind": "convert",
+      "from": "dyne",
+      "to": "kilogram-force",
+      "value": "3",
+      "want": "0.00000305914863893378"
+    },
+    {
+      "kind": "convert",
+      "from": "earth-mass",
+      "to": "kilogram",
+      "value": "1",
+      "want": "5972200000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "earth-mass",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "14930500000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "earth-mass",
+      "to": "carat",
+      "value": "3",
+      "want": "89583000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "earth-radius",
+      "to": "meter",
+      "value": "1",
+      "want": "6378100"
+    },
+    {
+      "kind": "convert",
+      "from": "earth-radius",
+      "to": "meter",
+      "value": "2.5",
+      "want": "15945250"
+    },
+    {
+      "kind": "convert",
+      "from": "earth-radius",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000127904895373621"
+    },
+    {
+      "kind": "convert",
+      "from": "electronvolt",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "0.0000000000000000001602177"
+    },
+    {
+      "kind": "convert",
+      "from": "electronvolt",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "0.00000000000000000040054425"
+    },
+    {
+      "kind": "convert",
+      "from": "electronvolt",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "0.000000000000000000000455876112700558"
+    },
+    {
+      "kind": "convert",
+      "from": "em",
+      "to": "em",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "em",
+      "to": "em",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "kelvin",
+      "value": "1",
+      "want": "255.927777777778"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "kelvin",
+      "value": "2.5",
+      "want": "256.761111111111"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "celsius",
+      "value": "3",
+      "want": "-16.1111111111111"
+    },
+    {
+      "kind": "convert",
+      "from": "farad",
+      "to": "pow4-second-square-ampere-per-kilogram-square-meter",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "farad",
+      "to": "pow4-second-square-ampere-per-kilogram-square-meter",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "fathom",
+      "to": "meter",
+      "value": "1",
+      "want": "1.8288"
+    },
+    {
+      "kind": "convert",
+      "from": "fathom",
+      "to": "meter",
+      "value": "2.5",
+      "want": "4.572"
+    },
+    {
+      "kind": "convert",
+      "from": "fathom",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000000366743187876136"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0000295735295625"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00007393382390625"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000558035714285714"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce-imperial",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0000284130625"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce-imperial",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00007103265625"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce-imperial",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000536138359600382"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce-metric",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00003"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce-metric",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000075"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce-metric",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000566082969338889"
+    },
+    {
+      "kind": "convert",
+      "from": "foodcalorie",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "4184"
+    },
+    {
+      "kind": "convert",
+      "from": "foodcalorie",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "10460"
+    },
+    {
+      "kind": "convert",
+      "from": "foodcalorie",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "11.9049621579834"
+    },
+    {
+      "kind": "convert",
+      "from": "foot",
+      "to": "meter",
+      "value": "1",
+      "want": "0.3048"
+    },
+    {
+      "kind": "convert",
+      "from": "foot",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.762"
+    },
+    {
+      "kind": "convert",
+      "from": "foot",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.00000000000611238646460227"
+    },
+    {
+      "kind": "convert",
+      "from": "fortnight",
+      "to": "second",
+      "value": "1",
+      "want": "1209600"
+    },
+    {
+      "kind": "convert",
+      "from": "fortnight",
+      "to": "second",
+      "value": "2.5",
+      "want": "3024000"
+    },
+    {
+      "kind": "convert",
+      "from": "fortnight",
+      "to": "day",
+      "value": "3",
+      "want": "42"
+    },
+    {
+      "kind": "convert",
+      "from": "fun",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.000375"
+    },
+    {
+      "kind": "convert",
+      "from": "fun",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.0009375"
+    },
+    {
+      "kind": "convert",
+      "from": "fun",
+      "to": "carat",
+      "value": "3",
+      "want": "5.625"
+    },
+    {
+      "kind": "convert",
+      "from": "furlong",
+      "to": "meter",
+      "value": "1",
+      "want": "201.168"
+    },
+    {
+      "kind": "convert",
+      "from": "furlong",
+      "to": "meter",
+      "value": "2.5",
+      "want": "502.92"
+    },
+    {
+      "kind": "convert",
+      "from": "furlong",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000040341750666375"
+    },
+    {
+      "kind": "convert",
+      "from": "g-force",
+      "to": "meter-per-square-second",
+      "value": "1",
+      "want": "9.80665"
+    },
+    {
+      "kind": "convert",
+      "from": "g-force",
+      "to": "meter-per-square-second",
+      "value": "2.5",
+      "want": "24.516625"
+    },
+    {
+      "kind": "convert",
+      "from": "gallon",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.003785411784"
+    },
+    {
+      "kind": "convert",
+      "from": "gallon",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00946352946"
+    },
+    {
+      "kind": "convert",
+      "from": "gallon",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0714285714285714"
+    },
+    {
+      "kind": "convert",
+      "from": "gallon-imperial",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00454609"
+    },
+    {
+      "kind": "convert",
+      "from": "gallon-imperial",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.011365225"
+    },
+    {
+      "kind": "convert",
+      "from": "gallon-imperial",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0857821375360611"
+    },
+    {
+      "kind": "convert",
+      "from": "gasoline-energy-density",
+      "to": "kilogram-per-meter-square-second",
+      "value": "1",
+      "want": "32054108489.033"
+    },
+    {
+      "kind": "convert",
+      "from": "gasoline-energy-density",
+      "to": "kilogram-per-meter-square-second",
+      "value": "2.5",
+      "want": "80135271222.5825"
+    },
+    {
+      "kind": "convert",
+      "from": "gasoline-energy-density",
+      "to": "atmosphere",
+      "value": "3",
+      "want": "949048.363849978"
+    },
+    {
+      "kind": "convert",
+      "from": "grain",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.00006479891"
+    },
+    {
+      "kind": "convert",
+      "from": "grain",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.000161997275"
+    },
+    {
+      "kind": "convert",
+      "from": "grain",
+      "to": "carat",
+      "value": "3",
+      "want": "0.97198365"
+    },
+    {
+      "kind": "convert",
+      "from": "gram",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.001"
+    },
+    {
+      "kind": "convert",
+      "from": "gram",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.0025"
+    },
+    {
+      "kind": "convert",
+      "from": "gram",
+      "to": "carat",
+      "value": "3",
+      "want": "15"
+    },
+    {
+      "kind": "convert",
+      "from": "gray",
+      "to": "square-meter-per-square-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "gray",
+      "to": "square-meter-per-square-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "gray",
+      "to": "sievert",
+      "value": "3",
+      "want": "3"
+    },
+    {
+      "kind": "convert",
+      "from": "hectare",
+      "to": "square-meter",
+      "value": "1",
+      "want": "10000"
+    },
+    {
+      "kind": "convert",
+      "from": "hectare",
+      "to": "square-meter",
+      "value": "2.5",
+      "want": "25000"
+    },
+    {
+      "kind": "convert",
+      "from": "hectare",
+      "to": "acre",
+      "value": "3",
+      "want": "7.41316144401496"
+    },
+    {
+      "kind": "convert",
+      "from": "henry",
+      "to": "kilogram-square-meter-per-square-second-square-ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "henry",
+      "to": "kilogram-square-meter-per-square-second-square-ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "hertz",
+      "to": "revolution-per-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "hertz",
+      "to": "revolution-per-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "horsepower",
+      "to": "kilogram-square-meter-per-cubic-second",
+      "value": "1",
+      "want": "745.69987158227"
+    },
+    {
+      "kind": "convert",
+      "from": "horsepower",
+      "to": "kilogram-square-meter-per-cubic-second",
+      "value": "2.5",
+      "want": "1864.24967895568"
+    },
+    {
+      "kind": "convert",
+      "from": "horsepower",
+      "to": "solar-luminosity",
+      "value": "3",
+      "want": "0.00000000000000000000000584404288073879"
+    },
+    {
+      "kind": "convert",
+      "from": "hour",
+      "to": "second",
+      "value": "1",
+      "want": "3600"
+    },
+    {
+      "kind": "convert",
+      "from": "hour",
+      "to": "second",
+      "value": "2.5",
+      "want": "9000"
+    },
+    {
+      "kind": "convert",
+      "from": "hour",
+      "to": "day",
+      "value": "3",
+      "want": "0.125"
+    },
+    {
+      "kind": "convert",
+      "from": "inch",
+      "to": "meter",
+      "value": "1",
+      "want": "0.0254"
+    },
+    {
+      "kind": "convert",
+      "from": "inch",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.0635"
+    },
+    {
+      "kind": "convert",
+      "from": "inch",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000000000000509365538716856"
+    },
+    {
+      "kind": "convert",
+      "from": "item",
+      "to": "item",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "item",
+      "to": "item",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "item",
+      "to": "mole",
+      "value": "3",
+      "want": "0.00000000000000000000000498161720152154"
+    },
+    {
+      "kind": "convert",
+      "from": "jigger",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00004436029434375"
+    },
+    {
+      "kind": "convert",
+      "from": "jigger",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000110900735859375"
+    },
+    {
+      "kind": "convert",
+      "from": "jigger",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000837053571428571"
+    },
+    {
+      "kind": "convert",
+      "from": "jo-jp",
+      "to": "meter",
+      "value": "1",
+      "want": "0.330578512396694"
+    },
+    {
+      "kind": "convert",
+      "from": "jo-jp",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.826446280991736"
+    },
+    {
+      "kind": "convert",
+      "from": "jo-jp",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.00000000000662934260059681"
+    },
+    {
+      "kind": "convert",
+      "from": "joule",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "joule",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "joule",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "0.00284535424425989"
+    },
+    {
+      "kind": "convert",
+      "from": "karat",
+      "to": "part",
+      "value": "1",
+      "want": "0.0416666666666667"
+    },
+    {
+      "kind": "convert",
+      "from": "karat",
+      "to": "part",
+      "value": "2.5",
+      "want": "0.104166666666667"
+    },
+    {
+      "kind": "convert",
+      "from": "karat",
+      "to": "part",
+      "value": "3",
+      "want": "0.125"
+    },
+    {
+      "kind": "convert",
+      "from": "katal",
+      "to": "item-per-second",
+      "value": "1",
+      "want": "602214076000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "katal",
+      "to": "item-per-second",
+      "value": "2.5",
+      "want": "1505535190000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "kelvin",
+      "to": "kelvin",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "kelvin",
+      "to": "kelvin",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "kelvin",
+      "to": "celsius",
+      "value": "3",
+      "want": "-270.15"
+    },
+    {
+      "kind": "convert",
+      "from": "ken",
+      "to": "meter",
+      "value": "1",
+      "want": "0.198347107438017"
+    },
+    {
+      "kind": "convert",
+      "from": "ken",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.495867768595041"
+    },
+    {
+      "kind": "convert",
+      "from": "ken",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.00000000000397760556035808"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram",
+      "to": "kilogram",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram",
+      "to": "carat",
+      "value": "3",
+      "want": "15000"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram-force",
+      "to": "kilogram-meter-per-square-second",
+      "value": "1",
+      "want": "9.80665"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram-force",
+      "to": "kilogram-meter-per-square-second",
+      "value": "2.5",
+      "want": "24.516625"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram-force",
+      "to": "dyne",
+      "value": "3",
+      "want": "2941995"
+    },
+    {
+      "kind": "convert",
+      "from": "knot",
+      "to": "meter-per-second",
+      "value": "1",
+      "want": "0.514444444444444"
+    },
+    {
+      "kind": "convert",
+      "from": "knot",
+      "to": "meter-per-second",
+      "value": "2.5",
+      "want": "1.28611111111111"
+    },
+    {
+      "kind": "convert",
+      "from": "knot",
+      "to": "beaufort",
+      "value": "3",
+      "want": "1.50488150902"
+    },
+    {
+      "kind": "convert",
+      "from": "koku",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.180390683696469"
+    },
+    {
+      "kind": "convert",
+      "from": "koku",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.450976709241172"
+    },
+    {
+      "kind": "convert",
+      "from": "koku",
+      "to": "barrel",
+      "value": "3",
+      "want": "3.40386979559898"
+    },
+    {
+      "kind": "convert",
+      "from": "kosaji",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.000005"
+    },
+    {
+      "kind": "convert",
+      "from": "kosaji",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0000125"
+    },
+    {
+      "kind": "convert",
+      "from": "kosaji",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0000943471615564816"
+    },
+    {
+      "kind": "convert",
+      "from": "light-speed",
+      "to": "meter-per-second",
+      "value": "1",
+      "want": "299792458"
+    },
+    {
+      "kind": "convert",
+      "from": "light-speed",
+      "to": "meter-per-second",
+      "value": "2.5",
+      "want": "749481145"
+    },
+    {
+      "kind": "convert",
+      "from": "light-speed",
+      "to": "beaufort",
+      "value": "3",
+      "want": "1049922.20342"
+    },
+    {
+      "kind": "convert",
+      "from": "light-year",
+      "to": "meter",
+      "value": "1",
+      "want": "9460730472580800"
+    },
+    {
+      "kind": "convert",
+      "from": "light-year",
+      "to": "meter",
+      "value": "2.5",
+      "want": "23651826181452000"
+    },
+    {
+      "kind": "convert",
+      "from": "light-year",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "189723.231252799"
+    },
+    {
+      "kind": "convert",
+      "from": "liter",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.001"
+    },
+    {
+      "kind": "convert",
+      "from": "liter",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0025"
+    },
+    {
+      "kind": "convert",
+      "from": "liter",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0188694323112963"
+    },
+    {
+      "kind": "convert",
+      "from": "lumen",
+      "to": "candela-square-meter-per-square-meter",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "lumen",
+      "to": "candela-square-meter-per-square-meter",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "lux",
+      "to": "candela-per-square-meter",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "lux",
+      "to": "candela-per-square-meter",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "meter",
+      "to": "meter",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "meter",
+      "to": "meter",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "meter",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000000200537613668053"
+    },
+    {
+      "kind": "convert",
+      "from": "mile",
+      "to": "meter",
+      "value": "1",
+      "want": "1609.344"
+    },
+    {
+      "kind": "convert",
+      "from": "mile",
+      "to": "meter",
+      "value": "2.5",
+      "want": "4023.36"
+    },
+    {
+      "kind": "convert",
+      "from": "mile",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000322734005331"
+    },
+    {
+      "kind": "convert",
+      "from": "mile-scandinavian",
+      "to": "meter",
+      "value": "1",
+      "want": "10000"
+    },
+    {
+      "kind": "convert",
+      "from": "mile-scandinavian",
+      "to": "meter",
+      "value": "2.5",
+      "want": "25000"
+    },
+    {
+      "kind": "convert",
+      "from": "mile-scandinavian",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000000200537613668053"
+    },
+    {
+      "kind": "convert",
+      "from": "minute",
+      "to": "second",
+      "value": "1",
+      "want": "60"
+    },
+    {
+      "kind": "convert",
+      "from": "minute",
+      "to": "second",
+      "value": "2.5",
+      "want": "150"
+    },
+    {
+      "kind": "convert",
+      "from": "minute",
+      "to": "day",
+      "value": "3",
+      "want": "0.00208333333333333"
+    },
+    {
+      "kind": "convert",
+      "from": "mole",
+      "to": "item",
+      "value": "1",
+      "want": "602214076000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "mole",
+      "to": "item",
+      "value": "2.5",
+      "want": "1505535190000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "mole",
+      "to": "item",
+      "value": "3",
+      "want": "1806642228000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "month",
+      "to": "year",
+      "value": "1",
+      "want": "0.0833333333333333"
+    },
+    {
+      "kind": "convert",
+      "from": "month",
+      "to": "year",
+      "value": "2.5",
+      "want": "0.208333333333333"
+    },
+    {
+      "kind": "convert",
+      "from": "month",
+      "to": "century",
+      "value": "3",
+      "want": "0.0025"
+    },
+    {
+      "kind": "convert",
+      "from": "month-person",
+      "to": "year",
+      "value": "1",
+      "want": "0.0833333333333333"
+    },
+    {
+      "kind": "convert",
+      "from": "month-person",
+      "to": "year",
+      "value": "2.5",
+      "want": "0.208333333333333"
+    },
+    {
+      "kind": "convert",
+      "from": "month-person",
+      "to": "century",
+      "value": "3",
+      "want": "0.0025"
+    },
+    {
+      "kind": "convert",
+      "from": "nautical-mile",
+      "to": "meter",
+      "value": "1",
+      "want": "1852"
+    },
+    {
+      "kind": "convert",
+      "from": "nautical-mile",
+      "to": "meter",
+      "value": "2.5",
+      "want": "4630"
+    },
+    {
+      "kind": "convert",
+      "from": "nautical-mile",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000371395660513235"
+    },
+    {
+      "kind": "convert",
+      "from": "newton",
+      "to": "kilogram-meter-per-square-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "newton",
+      "to": "kilogram-meter-per-square-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "newton",
+      "to": "dyne",
+      "value": "3",
+      "want": "300000"
+    },
+    {
+      "kind": "convert",
+      "from": "night",
+      "to": "night",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "night",
+      "to": "night",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "ofglucose",
+      "to": "item-per-kilogram",
+      "value": "1",
+      "want": "3342742283480350000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "ofglucose",
+      "to": "item-per-kilogram",
+      "value": "2.5",
+      "want": "8356855708700860000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "ofhg",
+      "to": "kilogram-per-square-meter-square-second",
+      "value": "1",
+      "want": "133322.387415"
+    },
+    {
+      "kind": "convert",
+      "from": "ofhg",
+      "to": "kilogram-per-square-meter-square-second",
+      "value": "2.5",
+      "want": "333305.9685375"
+    },
+    {
+      "kind": "convert",
+      "from": "ohm",
+      "to": "kilogram-square-meter-per-cubic-second-square-ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "ohm",
+      "to": "kilogram-square-meter-per-cubic-second-square-ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "osaji",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.000015"
+    },
+    {
+      "kind": "convert",
+      "from": "osaji",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0000375"
+    },
+    {
+      "kind": "convert",
+      "from": "osaji",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000283041484669445"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.028349523125"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.0708738078125"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce",
+      "to": "carat",
+      "value": "3",
+      "want": "425.242846875"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce-troy",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.03110348"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce-troy",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "0.0777587"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce-troy",
+      "to": "carat",
+      "value": "3",
+      "want": "466.5522"
+    },
+    {
+      "kind": "convert",
+      "from": "parsec",
+      "to": "meter",
+      "value": "1",
+      "want": "30856775814913700"
+    },
+    {
+      "kind": "convert",
+      "from": "parsec",
+      "to": "meter",
+      "value": "2.5",
+      "want": "77141939537284200"
+    },
+    {
+      "kind": "convert",
+      "from": "parsec",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "618794.418741289"
+    },
+    {
+      "kind": "convert",
+      "from": "part",
+      "to": "part",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "part",
+      "to": "part",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "part",
+      "to": "karat",
+      "value": "3",
+      "want": "72"
+    },
+    {
+      "kind": "convert",
+      "from": "pascal",
+      "to": "kilogram-per-meter-square-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "pascal",
+      "to": "kilogram-per-meter-square-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "pascal",
+      "to": "atmosphere",
+      "value": "3",
+      "want": "0.0000296076980014804"
+    },
+    {
+      "kind": "convert",
+      "from": "percent",
+      "to": "part",
+      "value": "1",
+      "want": "0.01"
+    },
+    {
+      "kind": "convert",
+      "from": "percent",
+      "to": "part",
+      "value": "2.5",
+      "want": "0.025"
+    },
+    {
+      "kind": "convert",
+      "from": "percent",
+      "to": "karat",
+      "value": "3",
+      "want": "0.72"
+    },
+    {
+      "kind": "convert",
+      "from": "permille",
+      "to": "part",
+      "value": "1",
+      "want": "0.001"
+    },
+    {
+      "kind": "convert",
+      "from": "permille",
+      "to": "part",
+      "value": "2.5",
+      "want": "0.0025"
+    },
+    {
+      "kind": "convert",
+      "from": "permille",
+      "to": "karat",
+      "value": "3",
+      "want": "0.072"
+    },
+    {
+      "kind": "convert",
+      "from": "permyriad",
+      "to": "part",
+      "value": "1",
+      "want": "0.0001"
+    },
+    {
+      "kind": "convert",
+      "from": "permyriad",
+      "to": "part",
+      "value": "2.5",
+      "want": "0.00025"
+    },
+    {
+      "kind": "convert",
+      "from": "permyriad",
+      "to": "karat",
+      "value": "3",
+      "want": "0.0072"
+    },
+    {
+      "kind": "convert",
+      "from": "pinch",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.000000231043199707031"
+    },
+    {
+      "kind": "convert",
+      "from": "pinch",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000000577607999267578"
+    },
+    {
+      "kind": "convert",
+      "from": "pinch",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00000435965401785714"
+    },
+    {
+      "kind": "convert",
+      "from": "pint",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.000473176473"
+    },
+    {
+      "kind": "convert",
+      "from": "pint",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0011829411825"
+    },
+    {
+      "kind": "convert",
+      "from": "pint",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00892857142857143"
+    },
+    {
+      "kind": "convert",
+      "from": "pint-imperial",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00056826125"
+    },
+    {
+      "kind": "convert",
+      "from": "pint-imperial",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.001420653125"
+    },
+    {
+      "kind": "convert",
+      "from": "pint-imperial",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0107227671920076"
+    },
+    {
+      "kind": "convert",
+      "from": "pint-metric",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0005"
+    },
+    {
+      "kind": "convert",
+      "from": "pint-metric",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00125"
+    },
+    {
+      "kind": "convert",
+      "from": "pint-metric",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.00943471615564816"
+    },
+    {
+      "kind": "convert",
+      "from": "pixel",
+      "to": "pixel",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "pixel",
+      "to": "pixel",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "pixel",
+      "to": "dot",
+      "value": "3",
+      "want": "3"
+    },
+    {
+      "kind": "convert",
+      "from": "point",
+      "to": "meter",
+      "value": "1",
+      "want": "0.000352777777777778"
+    },
+    {
+      "kind": "convert",
+      "from": "point",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.000881944444444444"
+    },
+    {
+      "kind": "convert",
+      "from": "point",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.00000000000000707452137106744"
+    },
+    {
+      "kind": "convert",
+      "from": "pound",
+      "to": "kilogram",
+      "value": "1",
+      "want": "0.45359237"
+    },
+    {
+      "kind": "convert",
+      "from": "pound",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "1.133980925"
+    },
+    {
+      "kind": "convert",
+      "from": "pound",
+      "to": "carat",
+      "value": "3",
+      "want": "6803.88555"
+    },
+    {
+      "kind": "convert",
+      "from": "pound-force",
+      "to": "kilogram-meter-per-square-second",
+      "value": "1",
+      "want": "4.4482216152605"
+    },
+    {
+      "kind": "convert",
+      "from": "pound-force",
+      "to": "kilogram-meter-per-square-second",
+      "value": "2.5",
+      "want": "11.1205540381513"
+    },
+    {
+      "kind": "convert",
+      "from": "pound-force",
+      "to": "dyne",
+      "value": "3",
+      "want": "1334466.48457815"
+    },
+    {
+      "kind": "convert",
+      "from": "poundal",
+      "to": "kilogram-meter-per-square-second",
+      "value": "1",
+      "want": "0.138254954376"
+    },
+    {
+      "kind": "convert",
+      "from": "poundal",
+      "to": "kilogram-meter-per-square-second",
+      "value": "2.5",
+      "want": "0.34563738594"
+    },
+    {
+      "kind": "convert",
+      "from": "poundal",
+      "to": "dyne",
+      "value": "3",
+      "want": "41476.4863128"
+    },
+    {
+      "kind": "convert",
+      "from": "quart",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.000946352946"
+    },
+    {
+      "kind": "convert",
+      "from": "quart",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.002365882365"
+    },
+    {
+      "kind": "convert",
+      "from": "quart",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0178571428571429"
+    },
+    {
+      "kind": "convert",
+      "from": "quart-imperial",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0011365225"
+    },
+    {
+      "kind": "convert",
+      "from": "quart-imperial",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00284130625"
+    },
+    {
+      "kind": "convert",
+      "from": "quart-imperial",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0214455343840153"
+    },
+    {
+      "kind": "convert",
+      "from": "quarter",
+      "to": "year",
+      "value": "1",
+      "want": "0.25"
+    },
+    {
+      "kind": "convert",
+      "from": "quarter",
+      "to": "year",
+      "value": "2.5",
+      "want": "0.625"
+    },
+    {
+      "kind": "convert",
+      "from": "quarter",
+      "to": "century",
+      "value": "3",
+      "want": "0.0075"
+    },
+    {
+      "kind": "convert",
+      "from": "radian",
+      "to": "revolution",
+      "value": "1",
+      "want": "0.159154943091895"
+    },
+    {
+      "kind": "convert",
+      "from": "radian",
+      "to": "revolution",
+      "value": "2.5",
+      "want": "0.397887357729738"
+    },
+    {
+      "kind": "convert",
+      "from": "radian",
+      "to": "arc-minute",
+      "value": "3",
+      "want": "10313.2403123548"
+    },
+    {
+      "kind": "convert",
+      "from": "rankine",
+      "to": "kelvin",
+      "value": "1",
+      "want": "0.555555555555556"
+    },
+    {
+      "kind": "convert",
+      "from": "rankine",
+      "to": "kelvin",
+      "value": "2.5",
+      "want": "1.38888888888889"
+    },
+    {
+      "kind": "convert",
+      "from": "rankine",
+      "to": "celsius",
+      "value": "3",
+      "want": "-271.483333333333"
+    },
+    {
+      "kind": "convert",
+      "from": "revolution",
+      "to": "revolution",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "revolution",
+      "to": "revolution",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "revolution",
+      "to": "arc-minute",
+      "value": "3",
+      "want": "64800"
+    },
+    {
+      "kind": "convert",
+      "from": "ri-jp",
+      "to": "meter",
+      "value": "1",
+      "want": "428.429752066116"
+    },
+    {
+      "kind": "convert",
+      "from": "ri-jp",
+      "to": "meter",
+      "value": "2.5",
+      "want": "1071.07438016529"
+    },
+    {
+      "kind": "convert",
+      "from": "ri-jp",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.00000000859162801037346"
+    },
+    {
+      "kind": "convert",
+      "from": "rin",
+      "to": "meter",
+      "value": "1",
+      "want": "0.0000330578512396694"
+    },
+    {
+      "kind": "convert",
+      "from": "rin",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.0000826446280991736"
+    },
+    {
+      "kind": "convert",
+      "from": "rin",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000000000000000662934260059681"
+    },
+    {
+      "kind": "convert",
+      "from": "rod",
+      "to": "meter",
+      "value": "1",
+      "want": "5.0292"
+    },
+    {
+      "kind": "convert",
+      "from": "rod",
+      "to": "meter",
+      "value": "2.5",
+      "want": "12.573"
+    },
+    {
+      "kind": "convert",
+      "from": "rod",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000000000100854376665937"
+    },
+    {
+      "kind": "convert",
+      "from": "sai",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00000180390683696469"
+    },
+    {
+      "kind": "convert",
+      "from": "sai",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.00000450976709241172"
+    },
+    {
+      "kind": "convert",
+      "from": "sai",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0000340386979559898"
+    },
+    {
+      "kind": "convert",
+      "from": "se-jp",
+      "to": "square-meter",
+      "value": "1",
+      "want": "99.1735537190083"
+    },
+    {
+      "kind": "convert",
+      "from": "se-jp",
+      "to": "square-meter",
+      "value": "2.5",
+      "want": "247.933884297521"
+    },
+    {
+      "kind": "convert",
+      "from": "se-jp",
+      "to": "acre",
+      "value": "3",
+      "want": "0.0735189564695699"
+    },
+    {
+      "kind": "convert",
+      "from": "second",
+      "to": "second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "second",
+      "to": "second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "second",
+      "to": "day",
+      "value": "3",
+      "want": "0.0000347222222222222"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0000180390683696469"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0000450976709241172"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000340386979559898"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku-cloth",
+      "to": "meter",
+      "value": "1",
+      "want": "0.0413223140495868"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku-cloth",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.103305785123967"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku-cloth",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000000000000828667825074601"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku-length",
+      "to": "meter",
+      "value": "1",
+      "want": "0.0330578512396694"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku-length",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.0826446280991736"
+    },
+    {
+      "kind": "convert",
+      "from": "shaku-length",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.000000000000662934260059681"
+    },
+    {
+      "kind": "convert",
+      "from": "siemens",
+      "to": "cubic-second-square-ampere-per-kilogram-square-meter",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "siemens",
+      "to": "cubic-second-square-ampere-per-kilogram-square-meter",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "sievert",
+      "to": "square-meter-per-square-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "sievert",
+      "to": "square-meter-per-square-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "sievert",
+      "to": "gray",
+      "value": "3",
+      "want": "3"
+    },
+    {
+      "kind": "convert",
+      "from": "slug",
+      "to": "kilogram",
+      "value": "1",
+      "want": "14.5939029372064"
+    },
+    {
+      "kind": "convert",
+      "from": "slug",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "36.4847573430159"
+    },
+    {
+      "kind": "convert",
+      "from": "slug",
+      "to": "carat",
+      "value": "3",
+      "want": "218908.544058095"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-luminosity",
+      "to": "kilogram-square-meter-per-cubic-second",
+      "value": "1",
+      "want": "382800000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-luminosity",
+      "to": "kilogram-square-meter-per-cubic-second",
+      "value": "2.5",
+      "want": "957000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-luminosity",
+      "to": "horsepower",
+      "value": "3",
+      "want": "1540029767690930000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-mass",
+      "to": "kilogram",
+      "value": "1",
+      "want": "1988470000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-mass",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "4971175000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-mass",
+      "to": "carat",
+      "value": "3",
+      "want": "29827050000000000000000000000000000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-radius",
+      "to": "meter",
+      "value": "1",
+      "want": "695700000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-radius",
+      "to": "meter",
+      "value": "2.5",
+      "want": "1739250000"
+    },
+    {
+      "kind": "convert",
+      "from": "solar-radius",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0139514017828865"
+    },
+    {
+      "kind": "convert",
+      "from": "steradian",
+      "to": "square-revolution",
+      "value": "1",
+      "want": "0.0253302959105844"
+    },
+    {
+      "kind": "convert",
+      "from": "steradian",
+      "to": "square-revolution",
+      "value": "2.5",
+      "want": "0.0633257397764611"
+    },
+    {
+      "kind": "convert",
+      "from": "stone",
+      "to": "kilogram",
+      "value": "1",
+      "want": "6.35029318"
+    },
+    {
+      "kind": "convert",
+      "from": "stone",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "15.87573295"
+    },
+    {
+      "kind": "convert",
+      "from": "stone",
+      "to": "carat",
+      "value": "3",
+      "want": "95254.3977"
+    },
+    {
+      "kind": "convert",
+      "from": "sun",
+      "to": "meter",
+      "value": "1",
+      "want": "0.00330578512396694"
+    },
+    {
+      "kind": "convert",
+      "from": "sun",
+      "to": "meter",
+      "value": "2.5",
+      "want": "0.00826446280991736"
+    },
+    {
+      "kind": "convert",
+      "from": "sun",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000000000662934260059681"
+    },
+    {
+      "kind": "convert",
+      "from": "tablespoon",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00001478676478125"
+    },
+    {
+      "kind": "convert",
+      "from": "tablespoon",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000036966911953125"
+    },
+    {
+      "kind": "convert",
+      "from": "tablespoon",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.000279017857142857"
+    },
+    {
+      "kind": "convert",
+      "from": "teaspoon",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.00000492892159375"
+    },
+    {
+      "kind": "convert",
+      "from": "teaspoon",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.000012322303984375"
+    },
+    {
+      "kind": "convert",
+      "from": "teaspoon",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.0000930059523809524"
+    },
+    {
+      "kind": "convert",
+      "from": "tesla",
+      "to": "kilogram-per-square-second-ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "tesla",
+      "to": "kilogram-per-square-second-ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "therm-us",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "1",
+      "want": "105480400"
+    },
+    {
+      "kind": "convert",
+      "from": "therm-us",
+      "to": "kilogram-square-meter-per-square-second",
+      "value": "2.5",
+      "want": "263701000"
+    },
+    {
+      "kind": "convert",
+      "from": "therm-us",
+      "to": "british-thermal-unit",
+      "value": "3",
+      "want": "300129.103826231"
+    },
+    {
+      "kind": "convert",
+      "from": "to-jp",
+      "to": "cubic-meter",
+      "value": "1",
+      "want": "0.0180390683696469"
+    },
+    {
+      "kind": "convert",
+      "from": "to-jp",
+      "to": "cubic-meter",
+      "value": "2.5",
+      "want": "0.0450976709241172"
+    },
+    {
+      "kind": "convert",
+      "from": "to-jp",
+      "to": "barrel",
+      "value": "3",
+      "want": "0.340386979559898"
+    },
+    {
+      "kind": "convert",
+      "from": "ton",
+      "to": "kilogram",
+      "value": "1",
+      "want": "907.18474"
+    },
+    {
+      "kind": "convert",
+      "from": "ton",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "2267.96185"
+    },
+    {
+      "kind": "convert",
+      "from": "ton",
+      "to": "carat",
+      "value": "3",
+      "want": "13607771.1"
+    },
+    {
+      "kind": "convert",
+      "from": "tonne",
+      "to": "kilogram",
+      "value": "1",
+      "want": "1000"
+    },
+    {
+      "kind": "convert",
+      "from": "tonne",
+      "to": "kilogram",
+      "value": "2.5",
+      "want": "2500"
+    },
+    {
+      "kind": "convert",
+      "from": "tonne",
+      "to": "carat",
+      "value": "3",
+      "want": "15000000"
+    },
+    {
+      "kind": "convert",
+      "from": "volt",
+      "to": "kilogram-square-meter-per-cubic-second-ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "volt",
+      "to": "kilogram-square-meter-per-cubic-second-ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "watt",
+      "to": "kilogram-square-meter-per-cubic-second",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "watt",
+      "to": "kilogram-square-meter-per-cubic-second",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "watt",
+      "to": "horsepower",
+      "value": "3",
+      "want": "0.00402306626878508"
+    },
+    {
+      "kind": "convert",
+      "from": "weber",
+      "to": "kilogram-square-meter-per-square-second-ampere",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "weber",
+      "to": "kilogram-square-meter-per-square-second-ampere",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "week",
+      "to": "second",
+      "value": "1",
+      "want": "604800"
+    },
+    {
+      "kind": "convert",
+      "from": "week",
+      "to": "second",
+      "value": "2.5",
+      "want": "1512000"
+    },
+    {
+      "kind": "convert",
+      "from": "week",
+      "to": "day",
+      "value": "3",
+      "want": "21"
+    },
+    {
+      "kind": "convert",
+      "from": "week-person",
+      "to": "second",
+      "value": "1",
+      "want": "604800"
+    },
+    {
+      "kind": "convert",
+      "from": "week-person",
+      "to": "second",
+      "value": "2.5",
+      "want": "1512000"
+    },
+    {
+      "kind": "convert",
+      "from": "week-person",
+      "to": "day",
+      "value": "3",
+      "want": "21"
+    },
+    {
+      "kind": "convert",
+      "from": "yard",
+      "to": "meter",
+      "value": "1",
+      "want": "0.9144"
+    },
+    {
+      "kind": "convert",
+      "from": "yard",
+      "to": "meter",
+      "value": "2.5",
+      "want": "2.286"
+    },
+    {
+      "kind": "convert",
+      "from": "yard",
+      "to": "astronomical-unit",
+      "value": "3",
+      "want": "0.0000000000183371593938068"
+    },
+    {
+      "kind": "convert",
+      "from": "year",
+      "to": "year",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "year",
+      "to": "year",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "year",
+      "to": "century",
+      "value": "3",
+      "want": "0.03"
+    },
+    {
+      "kind": "convert",
+      "from": "year-person",
+      "to": "year",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "year-person",
+      "to": "year",
+      "value": "2.5",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "year-person",
+      "to": "century",
+      "value": "3",
+      "want": "0.03"
+    },
+    {
+      "kind": "convert",
+      "from": "kilometer",
+      "to": "meter",
+      "value": "3.5",
+      "want": "3500"
+    },
+    {
+      "kind": "convert",
+      "from": "millisecond",
+      "to": "second",
+      "value": "2500",
+      "want": "2.5"
+    },
+    {
+      "kind": "convert",
+      "from": "megabyte",
+      "to": "byte",
+      "value": "1",
+      "want": "1000000"
+    },
+    {
+      "kind": "convert",
+      "from": "gibibyte",
+      "to": "byte",
+      "value": "1",
+      "want": "1073741824"
+    },
+    {
+      "kind": "convert",
+      "from": "kilogram",
+      "to": "gram",
+      "value": "1.5",
+      "want": "1500"
+    },
+    {
+      "kind": "convert",
+      "from": "milligram",
+      "to": "gram",
+      "value": "1500",
+      "want": "1.5"
+    },
+    {
+      "kind": "convert",
+      "from": "kilometer-per-hour",
+      "to": "meter-per-second",
+      "value": "36",
+      "want": "10"
+    },
+    {
+      "kind": "convert",
+      "from": "mile-per-hour",
+      "to": "kilometer-per-hour",
+      "value": "60",
+      "want": "96.56064"
+    },
+    {
+      "kind": "convert",
+      "from": "knot",
+      "to": "kilometer-per-hour",
+      "value": "10",
+      "want": "18.52"
+    },
+    {
+      "kind": "convert",
+      "from": "pound-force-per-square-inch",
+      "to": "pascal",
+      "value": "1",
+      "want": "6894.75729316836"
+    },
+    {
+      "kind": "convert",
+      "from": "kilowatt-hour",
+      "to": "joule",
+      "value": "1",
+      "want": "3600000"
+    },
+    {
+      "kind": "convert",
+      "from": "square-foot",
+      "to": "square-meter",
+      "value": "100",
+      "want": "9.290304"
+    },
+    {
+      "kind": "convert",
+      "from": "cubic-inch",
+      "to": "liter",
+      "value": "100",
+      "want": "1.6387064"
+    },
+    {
+      "kind": "convert",
+      "from": "degree",
+      "to": "radian",
+      "value": "180",
+      "want": "3.14159265358979"
+    },
+    {
+      "kind": "convert",
+      "from": "acre",
+      "to": "square-meter",
+      "value": "1",
+      "want": "4046.8564224"
+    },
+    {
+      "kind": "convert",
+      "from": "hectare",
+      "to": "square-meter",
+      "value": "2",
+      "want": "20000"
+    },
+    {
+      "kind": "convert",
+      "from": "liter-per-100-kilometer",
+      "to": "cubic-meter-per-meter",
+      "value": "5",
+      "want": "0.00000005"
+    },
+    {
+      "kind": "convert",
+      "from": "quart",
+      "to": "liter",
+      "value": "2",
+      "want": "1.892705892"
+    },
+    {
+      "kind": "convert",
+      "from": "fluid-ounce",
+      "to": "milliliter",
+      "value": "8",
+      "want": "236.5882365"
+    },
+    {
+      "kind": "convert",
+      "from": "teaspoon",
+      "to": "milliliter",
+      "value": "3",
+      "want": "14.78676478125"
+    },
+    {
+      "kind": "convert",
+      "from": "horsepower",
+      "to": "watt",
+      "value": "100",
+      "want": "74569.987158227"
+    },
+    {
+      "kind": "convert",
+      "from": "bar",
+      "to": "pascal",
+      "value": "1.013",
+      "want": "101300"
+    },
+    {
+      "kind": "convert",
+      "from": "atmosphere",
+      "to": "pascal",
+      "value": "1",
+      "want": "101325"
+    },
+    {
+      "kind": "convert",
+      "from": "light-year",
+      "to": "meter",
+      "value": "1",
+      "want": "9460730472580800"
+    },
+    {
+      "kind": "convert",
+      "from": "parsec",
+      "to": "meter",
+      "value": "1",
+      "want": "30856775814913700"
+    },
+    {
+      "kind": "convert",
+      "from": "astronomical-unit",
+      "to": "kilometer",
+      "value": "1",
+      "want": "149597870.7"
+    },
+    {
+      "kind": "convert",
+      "from": "tonne",
+      "to": "kilogram",
+      "value": "2",
+      "want": "2000"
+    },
+    {
+      "kind": "convert",
+      "from": "stone",
+      "to": "kilogram",
+      "value": "10",
+      "want": "63.5029318"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce",
+      "to": "gram",
+      "value": "16",
+      "want": "453.59237"
+    },
+    {
+      "kind": "convert",
+      "from": "ounce-troy",
+      "to": "gram",
+      "value": "1",
+      "want": "31.10348"
+    },
+    {
+      "kind": "convert",
+      "from": "carat",
+      "to": "gram",
+      "value": "5",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "byte",
+      "to": "bit",
+      "value": "1",
+      "want": "8"
+    },
+    {
+      "kind": "convert",
+      "from": "kibibyte",
+      "to": "byte",
+      "value": "1",
+      "want": "1024"
+    },
+    {
+      "kind": "convert",
+      "from": "inch-ofhg",
+      "to": "pascal",
+      "value": "30",
+      "want": "101591.65921023"
+    },
+    {
+      "kind": "convert",
+      "from": "millimeter-ofhg",
+      "to": "pascal",
+      "value": "760",
+      "want": "101325.0144354"
+    },
+    {
+      "kind": "convert",
+      "from": "meter-per-second-squared",
+      "to": "meter-per-square-second",
+      "value": "9.8",
+      "want": "9.8"
+    },
+    {
+      "kind": "convert",
+      "from": "inch-hg",
+      "to": "inch-ofhg",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "metric-ton",
+      "to": "tonne",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "part-per-million",
+      "to": "part-per-1e6",
+      "value": "5",
+      "want": "5"
+    },
+    {
+      "kind": "convert",
+      "from": "portion",
+      "to": "part",
+      "value": "2",
+      "want": "2"
+    },
+    {
+      "kind": "convert",
+      "from": "million",
+      "to": "1e6",
+      "value": "1",
+      "want": "1"
+    },
+    {
+      "kind": "convert",
+      "from": "pound-foot",
+      "to": "newton-meter",
+      "value": "1",
+      "want": "1.3558179483314"
+    },
+    {
+      "kind": "convert",
+      "from": "pound-per-square-inch",
+      "to": "pascal",
+      "value": "14.7",
+      "want": "101352.932209575"
+    },
+    {
+      "kind": "convert",
+      "from": "knot",
+      "to": "meter-per-second",
+      "value": "10",
+      "want": "5.14444444444444"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "fahrenheit",
+      "value": "0",
+      "want": "32"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "fahrenheit",
+      "value": "32",
+      "want": "89.6"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "fahrenheit",
+      "value": "100",
+      "want": "212"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "fahrenheit",
+      "value": "-40",
+      "want": "-40"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "celsius",
+      "value": "32",
+      "want": "0"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "celsius",
+      "value": "212",
+      "want": "100"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "celsius",
+      "value": "-40",
+      "want": "-40"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "celsius",
+      "value": "98.6",
+      "want": "37"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "kelvin",
+      "value": "0",
+      "want": "273.15"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "kelvin",
+      "value": "-273.15",
+      "want": "0"
+    },
+    {
+      "kind": "convert",
+      "from": "kelvin",
+      "to": "celsius",
+      "value": "300",
+      "want": "26.85"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "kelvin",
+      "value": "32",
+      "want": "273.15"
+    },
+    {
+      "kind": "convert",
+      "from": "kelvin",
+      "to": "fahrenheit",
+      "value": "273.15",
+      "want": "32"
+    },
+    {
+      "kind": "convert",
+      "from": "fahrenheit",
+      "to": "celsius",
+      "value": "32.0001",
+      "want": "0.0000555555555555556"
+    },
+    {
+      "kind": "convert",
+      "from": "celsius",
+      "to": "fahrenheit",
+      "value": "36.6",
+      "want": "97.88"
+    },
+    {
+      "kind": "convert",
+      "from": "beaufort",
+      "to": "meter-per-second",
+      "value": "0",
+      "want": "0"
+    },
+    {
+      "kind": "convert",
+      "from": "beaufort",
+      "to": "meter-per-second",
+      "value": "5",
+      "want": "9.34676414595"
+    },
+    {
+      "kind": "convert",
+      "from": "beaufort",
+      "to": "meter-per-second",
+      "value": "10",
+      "want": "26.436641239"
+    },
+    {
+      "kind": "convert",
+      "from": "beaufort",
+      "to": "meter-per-second",
+      "value": "12",
+      "want": "34.7518674031"
+    },
+    {
+      "kind": "convert",
+      "from": "meter-per-second",
+      "to": "beaufort",
+      "value": "0",
+      "want": "0"
+    },
+    {
+      "kind": "convert",
+      "from": "meter-per-second",
+      "to": "beaufort",
+      "value": "10",
+      "want": "5.23033069211"
+    },
+    {
+      "kind": "convert",
+      "from": "meter-per-second",
+      "to": "beaufort",
+      "value": "33.5",
+      "want": "11.7100572879"
+    },
+    {
+      "kind": "convert",
+      "from": "kilometer-per-hour",
+      "to": "beaufort",
+      "value": "50",
+      "want": "6.51089688603"
+    },
+    {
+      "kind": "parts",
+      "from": "meter",
+      "to": "foot-and-inch",
+      "value": "1.88",
+      "want": [
+        {
+          "unit": "foot",
+          "value": "6"
+        },
+        {
+          "unit": "inch",
+          "value": "2.01574803149606"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "meter",
+      "to": "foot-and-inch",
+      "value": "1",
+      "want": [
+        {
+          "unit": "foot",
+          "value": "3"
+        },
+        {
+          "unit": "inch",
+          "value": "3.37007874015748"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "meter",
+      "to": "foot-and-inch",
+      "value": "0.5",
+      "want": [
+        {
+          "unit": "foot",
+          "value": "1"
+        },
+        {
+          "unit": "inch",
+          "value": "7.68503937007874"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "meter",
+      "to": "foot-and-inch",
+      "value": "2.54",
+      "want": [
+        {
+          "unit": "foot",
+          "value": "8"
+        },
+        {
+          "unit": "inch",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "foot",
+      "to": "foot-and-inch",
+      "value": "-5.5",
+      "want": [
+        {
+          "unit": "foot",
+          "value": "-5"
+        },
+        {
+          "unit": "inch",
+          "value": "-6"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "foot",
+      "to": "inch",
+      "value": "5",
+      "want": [
+        {
+          "unit": "inch",
+          "value": "60"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "second",
+      "to": "minute-and-second",
+      "value": "90",
+      "want": [
+        {
+          "unit": "minute",
+          "value": "1"
+        },
+        {
+          "unit": "second",
+          "value": "30"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "second",
+      "to": "minute-and-second",
+      "value": "3661",
+      "want": [
+        {
+          "unit": "minute",
+          "value": "61"
+        },
+        {
+          "unit": "second",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "second",
+      "to": "minute-and-second",
+      "value": "30",
+      "want": [
+        {
+          "unit": "minute",
+          "value": "0"
+        },
+        {
+          "unit": "second",
+          "value": "30"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "kilogram",
+      "to": "pound-and-ounce",
+      "value": "1.5",
+      "want": [
+        {
+          "unit": "pound",
+          "value": "3"
+        },
+        {
+          "unit": "ounce",
+          "value": "4.91094292437062"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "kilogram",
+      "to": "pound-and-ounce",
+      "value": "0.3",
+      "want": [
+        {
+          "unit": "pound",
+          "value": "0"
+        },
+        {
+          "unit": "ounce",
+          "value": "10.5821885848741"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "degree",
+      "to": "degree-and-arc-minute",
+      "value": "10",
+      "want": [
+        {
+          "unit": "degree",
+          "value": "10"
+        },
+        {
+          "unit": "arc-minute",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "meter",
+      "to": [
+        "foot",
+        "inch"
+      ],
+      "value": "1.88",
+      "want": [
+        {
+          "unit": "foot",
+          "value": "6"
+        },
+        {
+          "unit": "inch",
+          "value": "2.01574803149606"
+        }
+      ]
+    },
+    {
+      "kind": "parts",
+      "from": "second",
+      "to": [
+        "hour",
+        "minute",
+        "second"
+      ],
+      "value": "3661",
+      "want": [
+        {
+          "unit": "hour",
+          "value": "1"
+        },
+        {
+          "unit": "minute",
+          "value": "1"
+        },
+        {
+          "unit": "second",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "mile",
+        "parts": [
+          {
+            "unit": "mile",
+            "value": "3.10685596118667"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "0.5",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "foot",
+        "parts": [
+          {
+            "unit": "foot",
+            "value": "1640.41994750656"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "fr",
+      "usage": "default",
+      "want": {
+        "unit": "kilometer",
+        "parts": [
+          {
+            "unit": "kilometer",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "de",
+      "usage": "default",
+      "want": {
+        "unit": "kilometer",
+        "parts": [
+          {
+            "unit": "kilometer",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "ja",
+      "usage": "default",
+      "want": {
+        "unit": "kilometer",
+        "parts": [
+          {
+            "unit": "kilometer",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "zh-Hant",
+      "usage": "default",
+      "want": {
+        "unit": "kilometer",
+        "parts": [
+          {
+            "unit": "kilometer",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "ar",
+      "usage": "default",
+      "want": {
+        "unit": "kilometer",
+        "parts": [
+          {
+            "unit": "kilometer",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "en-001",
+      "usage": "default",
+      "want": {
+        "unit": "kilometer",
+        "parts": [
+          {
+            "unit": "kilometer",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "en-GB",
+      "usage": "default",
+      "want": {
+        "unit": "mile",
+        "parts": [
+          {
+            "unit": "mile",
+            "value": "3.10685596118667"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "5",
+      "locale": "xx",
+      "usage": "default",
+      "want": {
+        "unit": "meter",
+        "parts": [
+          {
+            "unit": "meter",
+            "value": "5000"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter",
+      "value": "1.88",
+      "locale": "en-US",
+      "usage": "person-height",
+      "want": {
+        "unit": "foot-and-inch",
+        "parts": [
+          {
+            "unit": "foot",
+            "value": "6"
+          },
+          {
+            "unit": "inch",
+            "value": "2.01574803149606"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter",
+      "value": "0.5",
+      "locale": "en-US",
+      "usage": "person-height",
+      "want": {
+        "unit": "inch",
+        "parts": [
+          {
+            "unit": "inch",
+            "value": "19.6850393700787"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter",
+      "value": "1.88",
+      "locale": "en-US",
+      "usage": "road",
+      "want": {
+        "unit": "foot",
+        "parts": [
+          {
+            "unit": "foot",
+            "value": "6.16797900262467"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "mile",
+      "value": "3",
+      "locale": "en-US",
+      "usage": "road",
+      "want": {
+        "unit": "mile",
+        "parts": [
+          {
+            "unit": "mile",
+            "value": "3"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter",
+      "value": "100",
+      "locale": "en-US",
+      "usage": "road",
+      "want": {
+        "unit": "foot",
+        "parts": [
+          {
+            "unit": "foot",
+            "value": "328.083989501312"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter",
+      "value": "1.88",
+      "locale": "fr",
+      "usage": "person-height",
+      "want": {
+        "unit": "meter-and-centimeter",
+        "parts": [
+          {
+            "unit": "meter",
+            "value": "1"
+          },
+          {
+            "unit": "centimeter",
+            "value": "88"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilogram",
+      "value": "0.3",
+      "locale": "en-US",
+      "usage": "person",
+      "want": {
+        "unit": "pound-and-ounce",
+        "parts": [
+          {
+            "unit": "pound",
+            "value": "0"
+          },
+          {
+            "unit": "ounce",
+            "value": "10.5821885848741"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilogram",
+      "value": "70",
+      "locale": "en-US",
+      "usage": "person",
+      "want": {
+        "unit": "pound",
+        "parts": [
+          {
+            "unit": "pound",
+            "value": "154.323583529414"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilogram",
+      "value": "70",
+      "locale": "en-GB",
+      "usage": "person",
+      "want": {
+        "unit": "stone-and-pound",
+        "parts": [
+          {
+            "unit": "stone",
+            "value": "11"
+          },
+          {
+            "unit": "pound",
+            "value": "0.323583529414307"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "celsius",
+      "value": "20",
+      "locale": "en-US",
+      "usage": "weather",
+      "want": {
+        "unit": "fahrenheit",
+        "parts": [
+          {
+            "unit": "fahrenheit",
+            "value": "68"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "celsius",
+      "value": "20",
+      "locale": "de",
+      "usage": "default",
+      "want": {
+        "unit": "celsius",
+        "parts": [
+          {
+            "unit": "celsius",
+            "value": "20"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "celsius",
+      "value": "20",
+      "locale": "fr",
+      "usage": "default",
+      "want": {
+        "unit": "celsius",
+        "parts": [
+          {
+            "unit": "celsius",
+            "value": "20"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "liter",
+      "value": "1",
+      "locale": "en-US",
+      "usage": "fluid",
+      "want": {
+        "unit": "quart",
+        "parts": [
+          {
+            "unit": "quart",
+            "value": "1.05668820943259"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "hectare",
+      "value": "2",
+      "locale": "en-US",
+      "usage": "land",
+      "want": {
+        "unit": "acre",
+        "parts": [
+          {
+            "unit": "acre",
+            "value": "4.94210762934331"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "second",
+      "value": "50",
+      "locale": "en-US",
+      "usage": "media",
+      "want": {
+        "unit": "second",
+        "parts": [
+          {
+            "unit": "second",
+            "value": "50"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "second",
+      "value": "50",
+      "locale": "en-US",
+      "usage": "music-track",
+      "want": {
+        "unit": "second",
+        "parts": [
+          {
+            "unit": "second",
+            "value": "50"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter-per-second",
+      "value": "10",
+      "locale": "en-US",
+      "usage": "wind",
+      "want": {
+        "unit": "mile-per-hour",
+        "parts": [
+          {
+            "unit": "mile-per-hour",
+            "value": "22.369362920544"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter-per-second",
+      "value": "10",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "mile-per-hour",
+        "parts": [
+          {
+            "unit": "mile-per-hour",
+            "value": "22.369362920544"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "joule",
+      "value": "1000",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "kilowatt-hour",
+        "parts": [
+          {
+            "unit": "kilowatt-hour",
+            "value": "0.000277777777777778"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "watt",
+      "value": "5000",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "kilowatt",
+        "parts": [
+          {
+            "unit": "kilowatt",
+            "value": "5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "meter-per-second-squared",
+      "value": "2.5",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "meter-per-square-second",
+        "parts": [
+          {
+            "unit": "meter-per-square-second",
+            "value": "2.5"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "preferred",
+      "from": "kilometer",
+      "value": "-5",
+      "locale": "en-US",
+      "usage": "default",
+      "want": {
+        "unit": "mile",
+        "parts": [
+          {
+            "unit": "mile",
+            "value": "-3.10685596118667"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "quantity",
+      "unit": "meter",
+      "want": "length"
+    },
+    {
+      "kind": "quantity",
+      "unit": "kilometer",
+      "want": "length"
+    },
+    {
+      "kind": "quantity",
+      "unit": "mile",
+      "want": "length"
+    },
+    {
+      "kind": "quantity",
+      "unit": "foot",
+      "want": "length"
+    },
+    {
+      "kind": "quantity",
+      "unit": "inch",
+      "want": "length"
+    },
+    {
+      "kind": "quantity",
+      "unit": "square-meter",
+      "want": "area"
+    },
+    {
+      "kind": "quantity",
+      "unit": "square-foot",
+      "want": "area"
+    },
+    {
+      "kind": "quantity",
+      "unit": "cubic-meter",
+      "want": "volume"
+    },
+    {
+      "kind": "quantity",
+      "unit": "liter",
+      "want": "volume"
+    },
+    {
+      "kind": "quantity",
+      "unit": "gram",
+      "want": "mass"
+    },
+    {
+      "kind": "quantity",
+      "unit": "kilogram",
+      "want": "mass"
+    },
+    {
+      "kind": "quantity",
+      "unit": "pound",
+      "want": "mass"
+    },
+    {
+      "kind": "quantity",
+      "unit": "second",
+      "want": "duration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "millisecond",
+      "want": "duration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "minute",
+      "want": "duration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "hour",
+      "want": "duration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "day",
+      "want": "duration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "year",
+      "want": "year-duration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "kelvin",
+      "want": "temperature"
+    },
+    {
+      "kind": "quantity",
+      "unit": "celsius",
+      "want": "temperature"
+    },
+    {
+      "kind": "quantity",
+      "unit": "fahrenheit",
+      "want": "temperature"
+    },
+    {
+      "kind": "quantity",
+      "unit": "ampere",
+      "want": "electric-current"
+    },
+    {
+      "kind": "quantity",
+      "unit": "volt",
+      "want": "voltage"
+    },
+    {
+      "kind": "quantity",
+      "unit": "watt",
+      "want": "power"
+    },
+    {
+      "kind": "quantity",
+      "unit": "kilowatt-hour",
+      "want": "energy"
+    },
+    {
+      "kind": "quantity",
+      "unit": "pascal",
+      "want": "pressure"
+    },
+    {
+      "kind": "quantity",
+      "unit": "bar",
+      "want": "pressure"
+    },
+    {
+      "kind": "quantity",
+      "unit": "meter-per-second",
+      "want": "speed"
+    },
+    {
+      "kind": "quantity",
+      "unit": "kilometer-per-hour",
+      "want": "speed"
+    },
+    {
+      "kind": "quantity",
+      "unit": "mile-per-hour",
+      "want": "speed"
+    },
+    {
+      "kind": "quantity",
+      "unit": "acre",
+      "want": "area"
+    },
+    {
+      "kind": "quantity",
+      "unit": "hectare",
+      "want": "area"
+    },
+    {
+      "kind": "quantity",
+      "unit": "byte",
+      "want": "digital"
+    },
+    {
+      "kind": "quantity",
+      "unit": "bit",
+      "want": "digital"
+    },
+    {
+      "kind": "quantity",
+      "unit": "meter-per-second-squared",
+      "want": "acceleration"
+    },
+    {
+      "kind": "quantity",
+      "unit": "mile-per-gallon",
+      "want": null
+    },
+    {
+      "kind": "quantity",
+      "unit": "mile-per-gallon-imperial",
+      "want": null
+    },
+    {
+      "kind": "quantity",
+      "unit": "liter-per-100-kilometer",
+      "want": "area"
+    },
+    {
+      "kind": "quantity",
+      "unit": "foot-and-inch",
+      "want": "length"
+    },
+    {
+      "kind": "quantity",
+      "unit": "nope",
+      "want": null
+    }
+  ],
+  "errors": [
+    {
+      "call": "convert",
+      "args": [
+        "1",
+        "meter",
+        "second"
+      ],
+      "error": "IncompatibleUnitsError"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "1",
+        "nope",
+        "meter"
+      ],
+      "error": "UnknownUnitError"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "1",
+        "meter",
+        "nope"
+      ],
+      "error": "UnknownUnitError"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "10",
+        "beaufort",
+        "meter-per-second"
+      ],
+      "error": "Error"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "10",
+        "meter-per-second",
+        "beaufort"
+      ],
+      "error": "Error"
+    },
+    {
+      "call": "parts",
+      "args": [
+        "1",
+        "meter",
+        [
+          "foot",
+          "second"
+        ]
+      ],
+      "error": "IncompatibleUnitsError"
+    },
+    {
+      "call": "preferred",
+      "args": [
+        "1",
+        "nope",
+        "en-US"
+      ],
+      "error": "UnknownUnitError"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "1",
+        "foot-and-inch",
+        "meter"
+      ],
+      "error": "ArgumentError"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "1",
+        "meter",
+        "foot-and-inch"
+      ],
+      "error": "ArgumentError"
+    },
+    {
+      "call": "parts",
+      "args": [
+        "1",
+        "foot-and-inch",
+        "meter"
+      ],
+      "error": "ArgumentError"
+    },
+    {
+      "call": "convert",
+      "args": [
+        "abc",
+        "meter",
+        "foot"
+      ],
+      "error": "ArgumentError"
+    }
+  ]
+}

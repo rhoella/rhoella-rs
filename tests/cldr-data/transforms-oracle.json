@@ -1,0 +1,1036 @@
+{
+  "cldr_release": "49.1.0",
+  "unicode_version": "18.0.0",
+  "supported": [
+    "Amharic-Amharic/Geminate",
+    "Amharic-Latin/BGN",
+    "Arabic-Latin",
+    "Arabic-Latin/BGN",
+    "Azerbaijani-Latin/BGN",
+    "Belarusian-Latin/BGN",
+    "Bengali-Arabic",
+    "Bengali-Devanagari",
+    "Bengali-Gujarati",
+    "Bengali-Gurmukhi",
+    "Bengali-InterIndic",
+    "Bengali-Kannada",
+    "Bengali-Latin",
+    "Bengali-Malayalam",
+    "Bengali-Oriya",
+    "Bengali-Tamil",
+    "Bengali-Telugu",
+    "Bulgarian-Latin/BGN",
+    "Burmese-Latin",
+    "Cyrillic-Latin",
+    "Devanagari-Arabic",
+    "Devanagari-Bengali",
+    "Devanagari-Gujarati",
+    "Devanagari-Gurmukhi",
+    "Devanagari-InterIndic",
+    "Devanagari-Kannada",
+    "Devanagari-Latin",
+    "Devanagari-Malayalam",
+    "Devanagari-Oriya",
+    "Devanagari-Tamil",
+    "Devanagari-Telugu",
+    "Ethiopic-Braille/Amharic",
+    "Ethiopic-Cyrillic/Gutgarts",
+    "Ethiopic-Ethiopic/Gurage",
+    "Ethiopic-Latin",
+    "Ethiopic-Latin/ALALOC",
+    "Ethiopic-Latin/ALALOC_Geminate",
+    "Ethiopic-Latin/Aethiopica",
+    "Ethiopic-Latin/Aethiopica_Geminate",
+    "Ethiopic-Latin/BetaMetsehaf_Geminate",
+    "Ethiopic-Latin/Beta_Metsehaf",
+    "Ethiopic-Latin/IES_JES_1964",
+    "Ethiopic-Latin/IES_JES_1964_Geminate",
+    "Ethiopic-Latin/Lambdin",
+    "Ethiopic-Latin/SERA",
+    "Ethiopic-Latin/Tekie_Alibekit",
+    "Ethiopic-Latin/Xaleget",
+    "Geez-Musnad",
+    "Georgian-Latin",
+    "Georgian-Latin/BGN",
+    "Greek-Latin",
+    "Greek-Latin/BGN",
+    "Greek-Latin/UNGEGN",
+    "Gujarati-Arabic",
+    "Gujarati-Bengali",
+    "Gujarati-Devanagari",
+    "Gujarati-Gurmukhi",
+    "Gujarati-InterIndic",
+    "Gujarati-Kannada",
+    "Gujarati-Latin",
+    "Gujarati-Malayalam",
+    "Gujarati-Oriya",
+    "Gujarati-Tamil",
+    "Gujarati-Telugu",
+    "Gurmukhi-Arabic",
+    "Gurmukhi-Bengali",
+    "Gurmukhi-Devanagari",
+    "Gurmukhi-Gujarati",
+    "Gurmukhi-InterIndic",
+    "Gurmukhi-Kannada",
+    "Gurmukhi-Latin",
+    "Gurmukhi-Malayalam",
+    "Gurmukhi-Oriya",
+    "Gurmukhi-Tamil",
+    "Gurmukhi-Telugu",
+    "Han-Latin",
+    "Hangul-Latin",
+    "Hebrew-Latin",
+    "Hebrew-Latin/BGN",
+    "Hiragana-Katakana",
+    "Hiragana-Latin",
+    "InterIndic-Arabic",
+    "InterIndic-Bengali",
+    "InterIndic-Devanagari",
+    "InterIndic-Gujarati",
+    "InterIndic-Gurmukhi",
+    "InterIndic-Kannada",
+    "InterIndic-Latin",
+    "InterIndic-Malayalam",
+    "InterIndic-Oriya",
+    "InterIndic-Tamil",
+    "InterIndic-Telugu",
+    "InterIndic-ur",
+    "Jamo-Latin",
+    "Kannada-Arabic",
+    "Kannada-Bengali",
+    "Kannada-Devanagari",
+    "Kannada-Gujarati",
+    "Kannada-Gurmukhi",
+    "Kannada-InterIndic",
+    "Kannada-Latin",
+    "Kannada-Malayalam",
+    "Kannada-Oriya",
+    "Kannada-Tamil",
+    "Kannada-Telugu",
+    "Katakana-Latin/BGN",
+    "Kazakh-Latin/BGN",
+    "Khmer-Latin/UNGEGN",
+    "Kirghiz-Latin/BGN",
+    "Korean-Latin/BGN",
+    "Lao-Latin/BGN",
+    "Latin-Armenian",
+    "Latin-Bengali",
+    "Latin-CanadianAboriginal",
+    "Latin-ConjoiningJamo",
+    "Latin-Devanagari",
+    "Latin-Ethiopic/Williamson",
+    "Latin-Gujarati",
+    "Latin-Gurmukhi",
+    "Latin-Hangul",
+    "Latin-InterIndic",
+    "Latin-Jamo",
+    "Latin-Kannada",
+    "Latin-Katakana",
+    "Latin-Malayalam",
+    "Latin-Oriya",
+    "Latin-Russian/BGN",
+    "Latin-Tamil",
+    "Latin-Telugu",
+    "Latin-Thaana",
+    "Latin-Thai",
+    "Macedonian-Latin/BGN",
+    "Malayalam-Arabic",
+    "Malayalam-Bengali",
+    "Malayalam-Devanagari",
+    "Malayalam-Gujarati",
+    "Malayalam-Gurmukhi",
+    "Malayalam-InterIndic",
+    "Malayalam-Kannada",
+    "Malayalam-Latin",
+    "Malayalam-Oriya",
+    "Malayalam-Tamil",
+    "Malayalam-Telugu",
+    "Maldivian-Latin/BGN",
+    "Mongolian-Latin/BGN",
+    "Oriya-Arabic",
+    "Oriya-Bengali",
+    "Oriya-Devanagari",
+    "Oriya-Gujarati",
+    "Oriya-Gurmukhi",
+    "Oriya-InterIndic",
+    "Oriya-Kannada",
+    "Oriya-Latin",
+    "Oriya-Malayalam",
+    "Oriya-Tamil",
+    "Oriya-Telugu",
+    "Pashto-Latin/BGN",
+    "Persian-Latin/BGN",
+    "Pinyin-NumericPinyin",
+    "Russian-Latin/BGN",
+    "Serbian-Latin/BGN",
+    "Simplified-Traditional",
+    "Sinhala-Latin/UNGEGN",
+    "Syriac-Latin",
+    "Tamil-Arabic",
+    "Tamil-Bengali",
+    "Tamil-Devanagari",
+    "Tamil-Gujarati",
+    "Tamil-Gurmukhi",
+    "Tamil-InterIndic",
+    "Tamil-Kannada",
+    "Tamil-Latin",
+    "Tamil-Malayalam",
+    "Tamil-Oriya",
+    "Tamil-Telugu",
+    "Telugu-Arabic",
+    "Telugu-Bengali",
+    "Telugu-Devanagari",
+    "Telugu-Gujarati",
+    "Telugu-Gurmukhi",
+    "Telugu-InterIndic",
+    "Telugu-Kannada",
+    "Telugu-Latin",
+    "Telugu-Malayalam",
+    "Telugu-Oriya",
+    "Telugu-Tamil",
+    "Thai-ThaiLogical",
+    "Thai-ThaiSemi",
+    "ThaiLogical-Latin",
+    "Turkmen-Latin/BGN",
+    "Ukrainian-Latin/BGN",
+    "Uzbek-Latin/BGN",
+    "am-Ethi-t-d0-morse",
+    "am-t-es-fonipa",
+    "am-t-it",
+    "az-t-d0-lower",
+    "az-t-d0-title",
+    "az-t-d0-upper",
+    "ch-fonipa-t-ch",
+    "chr-fonipa-t-chr",
+    "cs-fonipa-t-cs",
+    "dsb-fonipa-t-dsb",
+    "el-t-d0-lower",
+    "el-t-d0-title",
+    "el-t-d0-upper",
+    "eo-fonipa-t-eo",
+    "es-419-fonipa-t-es-fonipa",
+    "es-fonipa-t-es",
+    "ha-NE-t-ha",
+    "hy-arevmda-fonipa-t-hy-arevmda",
+    "hy-fonipa-t-hy",
+    "ia-fonipa-t-ia",
+    "ja-t-it",
+    "ja-t-pl-fonipa",
+    "ja-t-ro-fonipa",
+    "ja-t-ru",
+    "ja-t-sk-fonipa",
+    "ka-Latn-t-ka-m0-bgn-1981",
+    "kk-fonipa-t-kk",
+    "ko-t-cs-fonipa",
+    "ko-t-ja-latn",
+    "ky-fonipa-t-ky",
+    "la-fonipa-t-la",
+    "lt-t-d0-lower",
+    "lt-t-d0-title",
+    "lt-t-d0-upper",
+    "mn-Latn-t-mn-m0-mns",
+    "my-fonipa-t-my",
+    "my-t-my-d0-zawgyi",
+    "my-t-my-s0-zawgyi",
+    "pl-fonipa-t-pl",
+    "rm-fonipa-sursilv-t-rm-sursilv",
+    "ro-fonipa-t-ro",
+    "ru-t-ja-latn",
+    "ru-t-zh-latn-pinyin",
+    "sat-fonipa-t-sat-olck",
+    "si-Latn-t-si",
+    "sk-fonipa-t-sk",
+    "ta-fonipa-t-ta",
+    "tlh-fonipa-t-tlh",
+    "tr-t-d0-lower",
+    "tr-t-d0-title",
+    "tr-t-d0-upper",
+    "ug-Latin",
+    "ug-fonipa-t-ug",
+    "und-Latn-t-und-hani-m0-prprname",
+    "und-Latn-t-und-hant",
+    "und-Latn-t-und-jpan",
+    "und-t-d0-accents",
+    "und-t-d0-hwidth",
+    "und-t-d0-publish",
+    "ur-t-und-beng",
+    "ur-t-und-deva",
+    "ur-t-und-gujr",
+    "ur-t-und-guru",
+    "ur-t-und-knda",
+    "ur-t-und-mlym",
+    "ur-t-und-orya",
+    "ur-t-und-taml",
+    "ur-t-und-telu",
+    "xh-fonipa-t-xh",
+    "yo-BJ-t-yo",
+    "zh-t-es-fonipa",
+    "zh-t-ru",
+    "zu-fonipa-t-zu"
+  ],
+  "lookups": [
+    {
+      "id": "Cyrillic-Latin",
+      "want": {
+        "transform": "Cyrillic-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Latin-Cyrillic",
+      "want": {
+        "transform": "Cyrillic-Latin",
+        "direction": "backward",
+        "supported": true
+      }
+    },
+    {
+      "id": "und-Latn-t-und-cyrl",
+      "want": {
+        "transform": "Cyrillic-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "und-Cyrl-t-und-latn",
+      "want": {
+        "transform": "Cyrillic-Latin",
+        "direction": "backward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Hiragana-Latin",
+      "want": {
+        "transform": "Hiragana-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Hira-Latin",
+      "want": {
+        "transform": "Hiragana-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Katakana-Latin",
+      "want": {
+        "transform": "Latin-Katakana",
+        "direction": "backward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Kana-Latin",
+      "want": {
+        "transform": "Latin-Katakana",
+        "direction": "backward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Latin-Katakana",
+      "want": {
+        "transform": "Latin-Katakana",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Han-Latin",
+      "want": {
+        "transform": "Han-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Hani-Latn",
+      "want": {
+        "transform": "Han-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Greek-Latin/UNGEGN",
+      "want": {
+        "transform": "Greek-Latin/UNGEGN",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "und-Latn-t-und-hani",
+      "want": {
+        "transform": "Han-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "cyrillic-latin",
+      "want": {
+        "transform": "Cyrillic-Latin",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "NFD",
+      "want": {
+        "transform": "NFD",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Any-Lower",
+      "want": {
+        "transform": "Lower",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Halfwidth-Fullwidth",
+      "want": {
+        "transform": "Halfwidth-Fullwidth",
+        "direction": "forward",
+        "supported": true
+      }
+    },
+    {
+      "id": "Title",
+      "want": {
+        "transform": "Title",
+        "direction": "forward",
+        "supported": false
+      }
+    },
+    {
+      "id": "Nope-Unknown",
+      "want": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Привет мир",
+      "want": "Privet mir"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Москва",
+      "want": "Moskva"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Щука, Юла, Яблоко",
+      "want": "Ŝuka, Ûla, Âbloko"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Ёжик",
+      "want": "Ëžik"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "съезд",
+      "want": "sʺezd"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Привет world 123",
+      "want": "Privet world 123"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "ЧАЙ",
+      "want": "ČAJ"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "ь ъ ы э ю я",
+      "want": "ʹ ʺ y é û â"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Бородино, 1812",
+      "want": "Borodino, 1812"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Privet mir",
+      "want": "Privet mir"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Moskva",
+      "want": "Moskva"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Shchuka, Yula, Yabloko",
+      "want": "Shchuka, Yula, Yabloko"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Yozhik",
+      "want": "Yozhik"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "s'ezd",
+      "want": "s'ezd"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "Privet world 123",
+      "want": "Privet world 123"
+    },
+    {
+      "id": "Cyrillic-Latin",
+      "text": "CHAY",
+      "want": "CHAY"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Ελλάδα",
+      "want": "Elláda"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Βιολογία-Φυσιολογία",
+      "want": "Biología-Physiología"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Αθήνα",
+      "want": "Athḗna"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Θεός",
+      "want": "Theós"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Ρόδος",
+      "want": "Ródos"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Άγγελος",
+      "want": "Ángelos"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω",
+      "want": "a b g d e z ē th i k l m n x o p r s t y ph ch ps ō"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ",
+      "want": "ABGDEZĒTHIKLMN'XOPRSTYPHCHPSŌ"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Ψυχή",
+      "want": "Psychḗ"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Φιλοσοφία",
+      "want": "Philosophía"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Elláda",
+      "want": "Elláda"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Biología",
+      "want": "Biología"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Athína",
+      "want": "Athína"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Theós",
+      "want": "Theós"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "Ródos",
+      "want": "Ródos"
+    },
+    {
+      "id": "Greek-Latin",
+      "text": "abgdezhqiklmnxoprstufcyw",
+      "want": "abgdezhqiklmnxoprstufcyw"
+    },
+    {
+      "id": "Greek-Latin/UNGEGN",
+      "text": "Ελλάδα",
+      "want": "Elláda"
+    },
+    {
+      "id": "Greek-Latin/UNGEGN",
+      "text": "Αθήνα",
+      "want": "Athí̱na"
+    },
+    {
+      "id": "Greek-Latin/UNGEGN",
+      "text": "Κρήτη",
+      "want": "Krí̱ti̱"
+    },
+    {
+      "id": "Georgian-Latin",
+      "text": "საქართველო",
+      "want": "sakartvelo"
+    },
+    {
+      "id": "Georgian-Latin",
+      "text": "თბილისი",
+      "want": "tbilisi"
+    },
+    {
+      "id": "Georgian-Latin",
+      "text": "ქართული ენა",
+      "want": "kartuli ena"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "こんにちは",
+      "want": "kon'nichiha"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "ありがとうございます",
+      "want": "arigatougozaimasu"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "とうきょう",
+      "want": "toukyou"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "がっこう",
+      "want": "gakkou"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "きょう",
+      "want": "kyou"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "ちょっと",
+      "want": "chotto"
+    },
+    {
+      "id": "Hiragana-Latin",
+      "text": "しんぶん",
+      "want": "shinbun"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "コンニチハ",
+      "want": "コンニチハ"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "トウキョウ",
+      "want": "トウキョウ"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "ガッコウ",
+      "want": "ガッコウ"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "コーヒー",
+      "want": "コーヒー"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "konnichiwa",
+      "want": "コッニチワ"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "arigatou",
+      "want": "アリガトウ"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "toukyou",
+      "want": "トウキョウ"
+    },
+    {
+      "id": "Latin-Katakana",
+      "text": "gakkou",
+      "want": "ガッコウ"
+    },
+    {
+      "id": "Han-Latin",
+      "text": "中国文化",
+      "want": "zhōng guó wén huà"
+    },
+    {
+      "id": "Han-Latin",
+      "text": "北京",
+      "want": "běi jīng"
+    },
+    {
+      "id": "Han-Latin",
+      "text": "上海",
+      "want": "shàng hǎi"
+    },
+    {
+      "id": "Han-Latin",
+      "text": "重庆大学",
+      "want": "chóng qìng dà xué"
+    },
+    {
+      "id": "Han-Latin",
+      "text": "你好世界",
+      "want": "nǐ hǎo shì jiè"
+    },
+    {
+      "id": "Han-Latin",
+      "text": "长城",
+      "want": "zhǎng chéng"
+    },
+    {
+      "id": "Hangul-Latin",
+      "text": "안녕하세요",
+      "want": "annyeonghaseyo"
+    },
+    {
+      "id": "Hangul-Latin",
+      "text": "서울",
+      "want": "seoul"
+    },
+    {
+      "id": "Hangul-Latin",
+      "text": "한국어",
+      "want": "hangug-eo"
+    },
+    {
+      "id": "Hangul-Latin",
+      "text": "감사합니다",
+      "want": "gamsahabnida"
+    },
+    {
+      "id": "Arabic-Latin",
+      "text": "مرحبا",
+      "want": "mrḥbạ"
+    },
+    {
+      "id": "Arabic-Latin",
+      "text": "السلام عليكم",
+      "want": "ạlslạm ʿlykm"
+    },
+    {
+      "id": "Arabic-Latin",
+      "text": "القاهرة",
+      "want": "ạlqạhrẗ"
+    },
+    {
+      "id": "Arabic-Latin",
+      "text": "العربية",
+      "want": "ạlʿrbyẗ"
+    },
+    {
+      "id": "Hebrew-Latin",
+      "text": "שלום",
+      "want": "şlwm"
+    },
+    {
+      "id": "Hebrew-Latin",
+      "text": "ירושלים",
+      "want": "yrwşlym"
+    },
+    {
+      "id": "Hebrew-Latin",
+      "text": "עברית",
+      "want": "ʻbryţ"
+    },
+    {
+      "id": "Hebrew-Latin",
+      "text": "תל אביב",
+      "want": "ţl ʼbyb"
+    },
+    {
+      "id": "Devanagari-Latin",
+      "text": "नमस्ते",
+      "want": "namastē"
+    },
+    {
+      "id": "Devanagari-Latin",
+      "text": "भारत",
+      "want": "bhārata"
+    },
+    {
+      "id": "Devanagari-Latin",
+      "text": "हिन्दी",
+      "want": "hindī"
+    },
+    {
+      "id": "Devanagari-Latin",
+      "text": "दिल्ली",
+      "want": "dillī"
+    },
+    {
+      "id": "Russian-Latin/BGN",
+      "text": "Москва",
+      "want": "Moskva"
+    },
+    {
+      "id": "Russian-Latin/BGN",
+      "text": "Санкт-Петербург",
+      "want": "Sankt-Peterburg"
+    },
+    {
+      "id": "Russian-Latin/BGN",
+      "text": "Привет мир",
+      "want": "Privet mir"
+    },
+    {
+      "id": "Russian-Latin/BGN",
+      "text": "Ёлка",
+      "want": "Yëlka"
+    },
+    {
+      "id": "Ukrainian-Latin/BGN",
+      "text": "Київ",
+      "want": "Kyyiv"
+    },
+    {
+      "id": "Ukrainian-Latin/BGN",
+      "text": "Україна",
+      "want": "Ukrayina"
+    },
+    {
+      "id": "Ukrainian-Latin/BGN",
+      "text": "Львів",
+      "want": "Lʹviv"
+    },
+    {
+      "id": "Ukrainian-Latin/BGN",
+      "text": "Привіт",
+      "want": "Pryvit"
+    },
+    {
+      "id": "Serbian-Latin/BGN",
+      "text": "Београд",
+      "want": "Beograd"
+    },
+    {
+      "id": "Serbian-Latin/BGN",
+      "text": "Србија",
+      "want": "Srbija"
+    },
+    {
+      "id": "Serbian-Latin/BGN",
+      "text": "Љубав",
+      "want": "Ljubav"
+    },
+    {
+      "id": "Bulgarian-Latin/BGN",
+      "text": "София",
+      "want": "Sofiya"
+    },
+    {
+      "id": "Bulgarian-Latin/BGN",
+      "text": "България",
+      "want": "Bŭlgariya"
+    },
+    {
+      "id": "Bulgarian-Latin/BGN",
+      "text": "Здравей",
+      "want": "Zdraveĭ"
+    },
+    {
+      "id": "Macedonian-Latin/BGN",
+      "text": "Скопје",
+      "want": "Skopje"
+    },
+    {
+      "id": "Macedonian-Latin/BGN",
+      "text": "Македонија",
+      "want": "Makedonija"
+    },
+    {
+      "id": "Macedonian-Latin/BGN",
+      "text": "Здраво",
+      "want": "Zdravo"
+    },
+    {
+      "id": "Belarusian-Latin/BGN",
+      "text": "Мінск",
+      "want": "Minsk"
+    },
+    {
+      "id": "Belarusian-Latin/BGN",
+      "text": "Беларусь",
+      "want": "Byelarusʹ"
+    },
+    {
+      "id": "Belarusian-Latin/BGN",
+      "text": "Прывітанне",
+      "want": "Pryvitannye"
+    },
+    {
+      "id": "Kazakh-Latin/BGN",
+      "text": "Алматы",
+      "want": "Almaty"
+    },
+    {
+      "id": "Kazakh-Latin/BGN",
+      "text": "Қазақстан",
+      "want": "Qazaqstan"
+    },
+    {
+      "id": "Amharic-Latin/BGN",
+      "text": "ኢትዮጵያ",
+      "want": "ītiyop’iya"
+    },
+    {
+      "id": "Amharic-Latin/BGN",
+      "text": "አዲስ አበባ",
+      "want": "ādīsi ābeba"
+    },
+    {
+      "id": "Latin-Armenian",
+      "text": "Erevan",
+      "want": "Երևան"
+    },
+    {
+      "id": "Latin-Armenian",
+      "text": "Hayastan",
+      "want": "Հայաստան"
+    },
+    {
+      "id": "Fullwidth-Halfwidth",
+      "text": "ＡＢＣａｂｃ１２３",
+      "want": "ABCabc123"
+    },
+    {
+      "id": "Fullwidth-Halfwidth",
+      "text": "　日本　",
+      "want": " 日本 "
+    },
+    {
+      "id": "Fullwidth-Halfwidth",
+      "text": "アイウエオ",
+      "want": "ｱｲｳｴｵ"
+    },
+    {
+      "id": "Fullwidth-Halfwidth",
+      "text": "ガギグゲゴ",
+      "want": "ｶﾞｷﾞｸﾞｹﾞｺﾞ"
+    },
+    {
+      "id": "Fullwidth-Halfwidth",
+      "text": "「引用」",
+      "want": "｢引用｣"
+    },
+    {
+      "id": "Halfwidth-Fullwidth",
+      "text": "ABCabc123",
+      "want": "ＡＢＣａｂｃ１２３"
+    },
+    {
+      "id": "Halfwidth-Fullwidth",
+      "text": " 日本 ",
+      "want": "　日本　"
+    },
+    {
+      "id": "Halfwidth-Fullwidth",
+      "text": "ｱｲｳｴｵ",
+      "want": "アイウエオ"
+    },
+    {
+      "id": "Halfwidth-Fullwidth",
+      "text": "ｶﾞｷﾞｸﾞｹﾞｺﾞ",
+      "want": "ガギグゲゴ"
+    },
+    {
+      "id": "Halfwidth-Fullwidth",
+      "text": "｢引用｣",
+      "want": "「引用」"
+    },
+    {
+      "id": "NFC",
+      "text": "é",
+      "want": "é"
+    },
+    {
+      "id": "NFC",
+      "text": "ạ̈b",
+      "want": "ạ̈b"
+    },
+    {
+      "id": "NFD",
+      "text": "é",
+      "want": "é"
+    },
+    {
+      "id": "NFD",
+      "text": "ǆ",
+      "want": "ǆ"
+    },
+    {
+      "id": "Lower",
+      "text": "Hello World",
+      "want": "hello world"
+    },
+    {
+      "id": "Lower",
+      "text": "ÄÖÜ",
+      "want": "äöü"
+    },
+    {
+      "id": "Upper",
+      "text": "hello world",
+      "want": "HELLO WORLD"
+    },
+    {
+      "id": "Upper",
+      "text": "straße",
+      "want": "STRASSE"
+    }
+  ],
+  "errors": [
+    {
+      "id": "No-Such-Transform",
+      "error": "UnknownTransformError"
+    },
+    {
+      "id": "Thai-Latin",
+      "error": "UnsupportedTransformError"
+    },
+    {
+      "id": "Armenian-Latin/BGN",
+      "error": "UnsupportedTransformError"
+    },
+    {
+      "id": "Ethiopic-Latin/ES3842",
+      "error": "UnsupportedTransformError"
+    }
+  ]
+}

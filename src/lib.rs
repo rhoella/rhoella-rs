@@ -137,6 +137,20 @@ pub enum FluentError {
     /// specification's data model (rhoella/rhoella#405); the payload is
     /// the error's hyphenated type and the detail ("duplicate-declaration: …").
     DataModel(String),
+    /// A transform id no alias names (rhoella/rhoella#445).
+    UnknownTransform(String),
+    /// A known CLDR transform outside the engine's scope (rhoella/rhoella#445).
+    UnsupportedTransform(String),
+    /// An unknown CLDR unit id (rhoella/rhoella#445).
+    UnknownUnit(String),
+    /// A unit conversion between incompatible dimensions (rhoella/rhoella#445).
+    IncompatibleUnits(String),
+    /// A unit-conversion domain error (the Beaufort negative-force/speed
+    /// limits, rhoella/rhoella#445).
+    UnitConversion(String),
+    /// An invalid argument (a mixed unit id used as the source/target of
+    /// a single value, a non-decimal number, rhoella/rhoella#445).
+    Argument(String),
 }
 
 impl std::fmt::Display for FluentError {
@@ -150,6 +164,12 @@ impl std::fmt::Display for FluentError {
             FluentError::UnsupportedRule(m) => write!(f, "UnsupportedRuleError: {m}"),
             FluentError::Punctuation(m) => write!(f, "PunctuationError: {m}"),
             FluentError::DataModel(m) => write!(f, "DataModelError: {m}"),
+            FluentError::UnknownTransform(m) => write!(f, "UnknownTransformError: {m}"),
+            FluentError::UnsupportedTransform(m) => write!(f, "UnsupportedTransformError: {m}"),
+            FluentError::UnknownUnit(m) => write!(f, "UnknownUnitError: {m}"),
+            FluentError::IncompatibleUnits(m) => write!(f, "IncompatibleUnitsError: {m}"),
+            FluentError::UnitConversion(m) => write!(f, "UnitConversionError: {m}"),
+            FluentError::Argument(m) => write!(f, "ArgumentError: {m}"),
         }
     }
 }
@@ -169,6 +189,12 @@ impl FluentError {
             FluentError::UnsupportedRule(_) => "UnsupportedRuleError",
             FluentError::Punctuation(_) => "PunctuationError",
             FluentError::DataModel(_) => "DataModelError",
+            FluentError::UnknownTransform(_) => "UnknownTransformError",
+            FluentError::UnsupportedTransform(_) => "UnsupportedTransformError",
+            FluentError::UnknownUnit(_) => "UnknownUnitError",
+            FluentError::IncompatibleUnits(_) => "IncompatibleUnitsError",
+            FluentError::UnitConversion(_) => "UnitConversionError",
+            FluentError::Argument(_) => "ArgumentError",
         }
     }
 }
@@ -4337,9 +4363,15 @@ mod annotation_map;
 mod json_tree;
 mod fluent_functions;
 mod nfd;
+mod nfd_table;
+mod norm;
+mod norm_table;
 mod plural_rules;
 mod rbnf;
 mod segmentation;
+mod transforms;
+mod unicode_set;
+mod unit_conversion;
 mod sha256;
 
 pub mod cst;
@@ -4961,6 +4993,73 @@ pub fn segment(
     locale: Option<&str>,
 ) -> Result<Vec<String>, FluentError> {
     cldr::segmentation_segments(kind, text, locale)
+}
+
+/// The CLDR transform catalogue (rhoella/rhoella#445): one object per
+/// baked CLDR transform (380), sorted by id, carrying its metadata
+/// (`id`, `aliases`, `backward_aliases`, `source`, `target`,
+/// `direction`, `visibility`, `variant`, `draft`) and the `supported`
+/// flag (its rule text compiles in every declared direction and every
+/// transform it invokes is supported).
+pub fn transforms() -> Result<serde_json::Value, FluentError> {
+    cldr::transforms()
+}
+
+/// Resolve a transform id through the baked alias index
+/// (rhoella/rhoella#445) — CLDR ids, BCP 47-style aliases, backward
+/// aliases, script short names, case-insensitively, the predefined
+/// operations — to `{ "transform", "direction", "supported" }`, or None
+/// for an unknown id.
+pub fn transform_lookup(id: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::transform_lookup(id)
+}
+
+/// Apply a CLDR transform (or a predefined operation) to text
+/// (rhoella/rhoella#445): the sealed rule text over the sealed Unicode
+/// property tables. An unknown id is an UnknownTransformError; a known
+/// transform outside the engine's scope an UnsupportedTransformError.
+pub fn transliterate(text: &str, id: &str) -> Result<String, FluentError> {
+    cldr::transliterate(text, id)
+}
+
+/// Convert a value between two CLDR unit ids (rhoella/rhoella#445);
+/// returns the decimal string.
+pub fn convert_unit(value: &str, from: &str, to: &str) -> Result<String, FluentError> {
+    cldr::convert_unit(value, from, to)
+}
+
+/// Decompose a value into a chain of target units (rhoella/rhoella#445):
+/// each element of `to` is a unit id (an element carrying `-and-`
+/// splits into its chain). Returns `[{ "unit", "value" }]`: every part
+/// but the last is the truncated integer count, the last carries the
+/// remaining exact value.
+pub fn convert_unit_to_parts(
+    value: &str,
+    from: &str,
+    to: &[&str],
+) -> Result<serde_json::Value, FluentError> {
+    cldr::convert_unit_to_parts(value, from, to)
+}
+
+/// Convert a value to the locale's preferred unit for the input unit's
+/// quantity and the usage (rhoella/rhoella#445, TR35 unit preferences):
+/// `{ "unit": selected unit id, "parts": [{ "unit", "value" }] }`.
+/// With no preference record for the locale or quantity the base unit
+/// of the input measure is returned.
+pub fn convert_unit_to_preferred(
+    value: &str,
+    from: &str,
+    locale: &str,
+    usage: Option<&str>,
+) -> Result<serde_json::Value, FluentError> {
+    cldr::convert_unit_to_preferred(value, from, locale, usage)
+}
+
+/// The quantity (CLDR unit category) of a unit id (rhoella/rhoella#445)
+/// — "length" for "kilometer", "speed" for "mile-per-hour" — or None
+/// for an unknown unit or a unit with no quantity.
+pub fn unit_quantity(unit: &str) -> Result<Option<String>, FluentError> {
+    cldr::unit_quantity(unit)
 }
 
 /// The unit's grammatical gender (rhoella/rhoella#250).

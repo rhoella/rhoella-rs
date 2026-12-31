@@ -7,10 +7,7 @@
 //! Ruby reference's baked ones (`Collation::NFD_DECOMPOSITIONS` and
 //! `Collation::CANONICAL_COMBINING_CLASSES`, generated from Unicode's
 //! normalization data); `tools/gen_nfd_table.rb` writes them.
-#[path = "nfd_table.rs"]
-mod nfd_table;
-
-use nfd_table as table;
+use crate::nfd_table as table;
 
 /// The full canonical decomposition of `cp` (Hangul syllables are
 /// algorithmic and not listed). `None` when `cp` decomposes to itself.
@@ -53,7 +50,7 @@ pub(crate) fn decompose_into(cp: u32, out: &mut Vec<u32>) {
 
 /// UAX #15 D109 canonical ordering: a stable insertion sort of each run
 /// of non-starters by combining class.
-fn canonical_order(cps: &mut [u32]) {
+pub(crate) fn canonical_order(cps: &mut [u32]) {
     let mut i = 1;
     while i < cps.len() {
         let class = combining_class(cps[i]);

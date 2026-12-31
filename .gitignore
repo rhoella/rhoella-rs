@@ -7,3 +7,4 @@ editors/vscode/dist/
 benches/fourway/js/node_modules/
 benches/fourway/target/
 !benches/fourway/Cargo.lock
+!benches/icu4x/Cargo.lock

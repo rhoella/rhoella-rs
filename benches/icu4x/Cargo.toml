@@ -1,0 +1,14 @@
+[package]
+name = "icu4x-diff"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "ICU4X differential harness for rhoella-rs (rhoella-rs#126): rhoella vs ICU4X on plural categories, collation order, date skeleton output shape and display names"
+
+[workspace]
+
+[dependencies]
+rhoella = { path = "../..", version = "0.3" }
+icu = { version = "2.4", features = ["unstable"] }
+serde_json = "1"
+writeable = "0.6"

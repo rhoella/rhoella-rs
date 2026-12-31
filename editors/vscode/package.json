@@ -5,6 +5,16 @@
   "version": "0.1.0",
   "publisher": "rhoella",
   "license": "BSD-2-Clause",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rhoella/rhoella-rs.git",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://www.rhoella.org",
+  "bugs": {
+    "url": "https://github.com/rhoella/rhoella-rs/issues"
+  },
   "engines": {
     "vscode": "^1.82.0"
   },

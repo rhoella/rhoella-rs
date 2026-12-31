@@ -3109,6 +3109,27 @@ fn unit_entry(unit: &str, locale: &str, form: &str) -> Result<Option<Value>, Flu
     }
 }
 
+/// The baked unit ids for a locale and form (the keys of `forms[form]`
+/// in units/<locale>.json, sorted) — the Fluent NUMBER `unit:` resolver
+/// (rhoella/rhoella#441) matches an Intl-style core unit id against
+/// them. Empty for a locale the package lacks; loud for an unknown form.
+pub(crate) fn unit_ids(locale: &str, form: &str) -> Result<Vec<String>, FluentError> {
+    let form = unit_form(form)?;
+    let keys = unit_locales()?;
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(Vec::new());
+    };
+    let artifact = load_artifact(&format!("units/{key}.json"))?;
+    let mut ids: Vec<String> = artifact
+        .get("forms")
+        .and_then(|forms| forms.get(form))
+        .and_then(Value::as_object)
+        .map(|table| table.keys().cloned().collect())
+        .unwrap_or_default();
+    ids.sort();
+    Ok(ids)
+}
+
 /// A count is a NUMBER (a numeric string — the plural category derives
 /// through the package's rules for the locale) or a CATEGORY name a
 /// host that already knows it passes directly.

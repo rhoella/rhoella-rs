@@ -311,7 +311,10 @@ fn present_state() {
     let mut names: Vec<&String> = registry.keys().collect();
     names.sort();
     let names: Vec<&str> = names.iter().map(|name| name.as_str()).collect();
-    assert_eq!(names, vec!["LIST", "NUMBER", "ORDINAL", "SPELLOUT"]);
+    assert_eq!(
+        names,
+        vec!["DATETIME", "LIST", "NUMBER", "ORDINAL", "SPELLOUT"]
+    );
 
     let mut bundle = Bundle::new();
     bundle

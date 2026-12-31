@@ -14,7 +14,7 @@ suites.
 rhoella carries the CLDR code — the sealed-package loader (lazy,
 checksum-verified against the manifest sha256 seals), the RBNF
 evaluator, the package-fed plural rules, the SPELLOUT/ORDINAL/LIST/
-NUMBER default registry and the engine API:
+NUMBER/DATETIME default registry and the engine API:
 
     use rhoella::{spellout, ordinal, list, plural_category, calendar_symbols};
 
@@ -24,9 +24,20 @@ NUMBER default registry and the engine API:
     plural_category("1", "en-US", "cardinal"); // one
     calendar_symbols("en")?;                   // months / days / dayPeriods
 
-The same four functions are registered in every Bundle's default
-registry, so `{ SPELLOUT($n) }` renders inside messages directly; a
-Bundle's registry is the only source of function behavior.
+The same five functions are registered in every Bundle's default
+registry, so `{ SPELLOUT($n) }` and `{ DATETIME($d, dateStyle: "medium") }`
+render inside messages directly; a Bundle's registry is the only
+source of function behavior. `NUMBER` carries the Intl.NumberFormat
+option subset Fluent specifies (locale symbols, fraction and
+significant digits, `useGrouping`, `signDisplay`, `style` percent /
+currency / unit with `currencyDisplay` / `unitDisplay`, `notation`
+scientific / engineering / compact with `compactDisplay`,
+`numberingSystem`); `DATETIME` renders ISO-8601 input through the
+sealed date patterns, availableFormats skeletons and calendar symbols
+(`dateStyle`/`timeStyle`, component options, hour cycles, fractional
+seconds, day periods, the UTC zone names). Both replay
+`testsuite/semantics/expected/fluent-functions.json` (`cargo test
+--test fluent_functions`).
 
 The DATA is not bundled: it lives in the optional
 [rhoella-cldr](https://github.com/rhoella/rhoella-cldr) package. Attach

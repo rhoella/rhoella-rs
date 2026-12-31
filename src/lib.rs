@@ -705,6 +705,7 @@ pub fn default_functions() -> &'static FunctionMap {
         map.insert("SPELLOUT".into(), std::sync::Arc::new(spellout_function));
         map.insert("ORDINAL".into(), std::sync::Arc::new(ordinal_function));
         map.insert("LIST".into(), std::sync::Arc::new(list_function));
+        map.insert("DATETIME".into(), std::sync::Arc::new(datetime_function));
         map
     })
 }
@@ -892,189 +893,35 @@ impl Bundle {
     }
 }
 
-/// Renders an option lookup the way Ruby's `digits(opts[key]) || d`
-/// does — 0 is truthy there, so only a missing/non-integer option
-/// falls back.
-fn option_digits(named: &HashMap<String, String>, key: &str) -> Option<i64> {
-    named.get(key).and_then(|text| {
-        let trimmed = text.trim();
-        let body = trimmed.strip_prefix('-').unwrap_or(trimmed);
-        if !body.is_empty() && body.bytes().all(|b| b.is_ascii_digit()) {
-            trimmed.parse().ok()
-        } else {
-            None
-        }
-    })
-}
-
-/// NUMBER: fluent NUMBER semantics for the default en-US locale —
-/// group separators every three integer digits, half-up rounding to
-/// `maximumFractionDigits` (default 3, the Intl default), zero-padded
-/// to `minimumFractionDigits` (default 0) and `minimumIntegerDigits`
-/// (default 1). `useGrouping: false` disables the separators; unknown
-/// options are ignored. The value is decimal-string math — no Float
-/// precision artifacts (i128 arithmetic, exact).
+/// NUMBER: the Fluent `NUMBER()` builtin (rhoella/rhoella#441) — the
+/// Intl.NumberFormat option subset Fluent carries (fraction/significant
+/// digits, minimumIntegerDigits, useGrouping, signDisplay, style
+/// decimal/percent/currency/unit with currencyDisplay/unitDisplay,
+/// notation standard/scientific/engineering/compact with
+/// compactDisplay, numberingSystem, locale) over the sealed CLDR data.
+/// The engine lives in `fluent_functions`; a non-numeric value or a
+/// bad option value is a FunctionError (the `NUMBER()` fallback), an
+/// unknown locale or unit is a loud CldrError, and without a locale
+/// (or another data-driven option) the package is never touched.
 pub fn number_function(
     positional: &[String],
     named: &HashMap<String, String>,
 ) -> Result<String, FluentError> {
-    let value = positional.first().map(String::as_str).unwrap_or("");
-    let trimmed = value.trim();
-    let (sign_part, rest) = match trimmed.strip_prefix('-') {
-        Some(body) => ("-", body),
-        None => ("", trimmed),
-    };
-    let (int_part, frac_part) = match rest.split_once('.') {
-        Some((int_part, frac_part))
-            if !int_part.is_empty()
-                && int_part.bytes().all(|b| b.is_ascii_digit())
-                && frac_part.bytes().all(|b| b.is_ascii_digit()) =>
-        {
-            (int_part, frac_part)
-        }
-        _ if !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_digit()) => (rest, ""),
-        _ => {
-            return Err(FluentError::Function(format!(
-                "NUMBER expects a number, got {value:?}"
-            )))
-        }
-    };
-    // The localized sign/decimal/group set (rhoella-cldr#1): resolved
-    // only when a locale option is present; without it the package is
-    // never touched (the en-US defaults, byte-identical output).
-    let symbols = match named.get("locale") {
-        Some(locale) => {
-            let record = cldr::number_symbols(locale)?;
-            if record.is_none() {
-                let carries = cldr::locales()?.join(", ");
-                return Err(FluentError::Cldr(format!(
-                    "no baked number symbols for locale {locale:?} (package carries: {carries})"
-                )));
-            }
-            record
-        }
-        None => None,
-    };
-    let symbol_set = |name: &str| -> String {
-        symbols
-            .as_ref()
-            .and_then(|record| record.get("symbols"))
-            .and_then(|set| set.get(name))
-            .and_then(serde_json::Value::as_str)
-            .unwrap_or_else(|| match name {
-                "decimal" => ".",
-                "group" => ",",
-                "minusSign" => "-",
-                _ => "",
-            })
-            .to_string()
-    };
-    let width = match symbols.as_ref() {
-        Some(record) => {
-            let pattern = record
-                .get("decimal_pattern")
-                .and_then(serde_json::Value::as_str)
-                .unwrap_or("#,##0.###");
-            pattern
-                .split('.')
-                .next()
-                .unwrap_or("")
-                .rsplit(',')
-                .next()
-                .unwrap_or("")
-                .len()
-                .max(1)
-        }
-        None => 3,
-    };
-    let min_group_digits = symbols
-        .as_ref()
-        .and_then(|record| record.get("minimum_grouping_digits"))
-        .and_then(serde_json::Value::as_str)
-        .and_then(|value| value.parse::<usize>().ok())
-        .unwrap_or(1);
-    let sign: String = if sign_part == "-" && symbols.is_some() {
-        symbol_set("minusSign")
-    } else {
-        sign_part.to_string()
-    };
-    let decimal = symbol_set("decimal");
-    let group = symbol_set("group");
-    let max_digits = option_digits(named, "maximumFractionDigits").unwrap_or(3);
-    let min_digits = option_digits(named, "minimumFractionDigits").unwrap_or(0);
-    let mut max_frac = max_digits.max(0) as usize;
-    let min_frac = min_digits.max(0) as usize;
-    if max_frac < min_frac {
-        max_frac = min_frac;
-    }
-
-    // Round the magnitude half-up at max_frac fraction digits: keep
-    // int+frac padded to exactly int.len + max_frac digits, look at
-    // the first dropped digit.
-    let padded_frac = format!("{frac_part:0<width$}", width = max_frac);
-    let all = format!("{int_part}{padded_frac}");
-    let keep = int_part.len() + max_frac;
-    let dropped = all.as_bytes().get(keep).map(|b| b - b'0');
-    let kept = all[..keep.min(all.len())].trim_start_matches('0');
-    let mut scaled: i128 = if kept.is_empty() {
-        0
-    } else {
-        kept.parse().unwrap_or(0)
-    };
-    if dropped.is_some_and(|digit| digit >= 5) {
-        scaled += 1;
-    }
-    let scale = 10i128.pow(max_frac as u32);
-    let mut frac_str = if max_frac > 0 {
-        format!("{:0>width$}", (scaled % scale) as u64, width = max_frac)
-    } else {
-        String::new()
-    };
-    let mut int_str = (scaled / scale).to_string();
-
-    frac_str = frac_str.trim_end_matches('0').to_string();
-    if frac_str.len() < min_frac {
-        frac_str = format!("{frac_str:0<width$}", width = min_frac);
-    }
-    let min_int = option_digits(named, "minimumIntegerDigits")
-        .unwrap_or(1)
-        .max(0) as usize;
-    int_str = format!("{int_str:0>width$}", width = min_int);
-    // The reference compares with Ruby casecmp (ASCII): grouped unless
-    // useGrouping reads "false" in ASCII case.
-    let grouping_off = named
-        .get("useGrouping")
-        .is_some_and(|value| value.eq_ignore_ascii_case("false"));
-    if !grouping_off {
-        int_str = group_digits(&int_str, width, &group, min_group_digits);
-    }
-    Ok(format!(
-        "{sign}{int_str}{}",
-        if frac_str.is_empty() {
-            String::new()
-        } else {
-            format!("{decimal}{frac_str}")
-        }
-    ))
+    crate::fluent_functions::number_function(positional, named)
 }
 
-/// Insert the group separator every `width` digits from the right
-/// when the integer part carries at least `width + min_group` digits
-/// (CLDR minimumGroupingDigits: a min2 locale keeps 4-digit integers
-/// ungrouped).
-fn group_digits(digits: &str, width: usize, separator: &str, min_group: usize) -> String {
-    if digits.len() < width + min_group {
-        return digits.to_string();
-    }
-    let bytes = digits.as_bytes();
-    let mut grouped = String::with_capacity(digits.len() + digits.len() / width);
-    for (i, byte) in bytes.iter().enumerate() {
-        if i > 0 && (bytes.len() - i) % width == 0 {
-            grouped.push_str(separator);
-        }
-        grouped.push(*byte as char);
-    }
-    grouped
+/// DATETIME: the Fluent `DATETIME()` builtin (rhoella/rhoella#441) —
+/// ISO-8601 date/date-time input over the sealed CLDR date patterns,
+/// availableFormats skeletons and calendar symbols (`dateStyle` /
+/// `timeStyle`, component options, hour cycles, fractional seconds,
+/// day periods, the UTC zone names). Private: the registry entry is
+/// the public surface, not a free function (any surface beyond the
+/// parity matrix fails `tests/surface_parity.rs`).
+fn datetime_function(
+    positional: &[String],
+    named: &HashMap<String, String>,
+) -> Result<String, FluentError> {
+    crate::fluent_functions::datetime_function(positional, named)
 }
 
 /// SPELLOUT: RBNF-backed number spelling over the sealed CLDR
@@ -4488,6 +4335,7 @@ mod baked;
 mod annotation_map;
 #[cfg(not(target_arch = "wasm32"))]
 mod json_tree;
+mod fluent_functions;
 mod nfd;
 mod plural_rules;
 mod rbnf;

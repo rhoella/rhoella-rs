@@ -6,20 +6,41 @@ name: release
 # registers this repo, workflow filename and (blank) environment as
 # its trusted publisher. Versions are bumped by maintainers before
 # dispatching.
+#
+# Also gates the publish on the supply-chain check (`cargo deny check`)
+# and attaches a CycloneDX SBOM to the version's GitHub Release
+# (rhoella/rhoella-rs#127). Both run before the irreversible publish.
 
 on:
   workflow_dispatch:
 
 permissions:
   id-token: write
+  contents: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
         id: auth
-      - run: cargo publish
+      - name: Supply-chain gate
+        run: |
+          cargo install cargo-deny --locked
+          cargo deny check
+      - name: SBOM — CycloneDX attached to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cargo install cargo-cyclonedx --locked
+          cargo cyclonedx --format json
+          version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json, sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
+          ls -la rhoella.cdx.json
+          gh release upload "v${version}" rhoella.cdx.json --clobber
+      - name: Publish to crates.io
+        run: cargo publish
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

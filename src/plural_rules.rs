@@ -18,7 +18,7 @@
 //! Override rules (host configuration, rare) compile on the fly.
 
 use std::collections::HashMap;
-use std::sync::{Arc, OnceLock, RwLock};
+use std::sync::{OnceLock, RwLock};
 
 use crate::cldr;
 
@@ -118,48 +118,47 @@ pub fn category(
     plural_type: &str,
 ) -> Result<String, crate::FluentError> {
     let language = language_of(locale);
-    let rules = compiled_rules(language, plural_type)?;
-    let Some(rules) = rules else {
-        return Ok("other".into());
-    };
+    // The host override table (rare, explicit configuration): compile
+    // the override rules on the fly. The lock is still taken on every
+    // call — the host may change the table between calls — and the
+    // hashed lookup runs only once an entry exists.
+    {
+        let overrides = rule_overrides().read().unwrap();
+        if !overrides.is_empty() {
+            if let Some(table) = overrides.get(language) {
+                let compiled: CompiledRules = table
+                    .iter()
+                    .map(|(key, rule)| (key.clone(), compile_rule(rule)))
+                    .collect();
+                return Ok(evaluate(&compiled, number));
+            }
+        }
+    }
+    // The package rules: evaluated through the Context lock, so the
+    // cached Arc is borrowed, never cloned (rhoella-rs#143).
+    cldr::with_compiled_plural_rules(language, plural_type, |rules| match rules {
+        None => "other".to_string(),
+        Some(rules) => evaluate(rules, number),
+    })
+}
+
+/// Evaluates a compiled rule table for one number: the first matching
+/// rule in CLDR canonical order wins, "other" otherwise (also for a
+/// number the operand parser rejects).
+fn evaluate(rules: &CompiledRules, number: &str) -> String {
     let Some(operands) = operands_for(number) else {
-        return Ok("other".into());
+        return "other".into();
     };
     for (key, condition) in rules.iter() {
         if condition_matches(condition, &operands) {
-            return Ok(key.clone());
+            return key.clone();
         }
     }
-    Ok("other".into())
+    "other".into()
 }
 
 /// A locale's rules in CLDR evaluation order with each rule compiled.
 pub(crate) type CompiledRules = Vec<(String, Condition)>;
-
-/// The compiled rules for a language and CLDR table: the Context
-/// layer's cache for the package rules (rhoella-rs#101); an override
-/// table for the language — host configuration — compiles on the fly.
-/// None: the package carries no table for the language.
-fn compiled_rules(
-    language: &str,
-    plural_type: &str,
-) -> Result<Option<Arc<CompiledRules>>, crate::FluentError> {
-    {
-        // The host override table is almost always empty: skip the
-        // hashed lookup until an entry exists (rhoella-rs#143).
-        let overrides = rule_overrides().read().unwrap();
-        if !overrides.is_empty() {
-            if let Some(table) = overrides.get(language) {
-                let compiled = table
-                    .iter()
-                    .map(|(key, rule)| (key.clone(), compile_rule(rule)))
-                    .collect();
-                return Ok(Some(Arc::new(compiled)));
-            }
-        }
-    }
-    cldr::compiled_plural_rules(language, plural_type)
-}
 
 /// A compiled rule: the `or` of `and` lists of relations.
 #[derive(Clone, Debug, PartialEq)]

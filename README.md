@@ -305,7 +305,7 @@ rhoella/rhoella-rs#127):
 | supply chain | `deny` | a RUSTSEC advisory (the dev-only `unsafe-libyaml` advisory is the one recorded exception), a license outside `deny.toml`'s allowlist, a wildcard dependency, or an unknown registry/source |
 | surface parity | `test` + leg suites | a public surface missing from `testsuite/surfaces.json`'s column for a leg, or a surface the matrix claims the leg no longer exports |
 | ICU4X differential (`bench.yml`) | `icu4x` | an undocumented difference from ICU4X 2.4 on plural categories, collation order, date skeleton shape or display names (`--check`; every difference must match a documented cause in `docs/icu4x-differential.md`) |
-| ICU4X primitive ratios (`bench.yml`) | `fourway` | rhoella / ICU4X above the row's bar on plural category (8×), number format (4×), list format (10×) or collation compare (8×) — `ruby tools/fourway.rb --check-primitives` (rhoella-rs#143) |
+| ICU4X primitive ratios (`bench.yml`) | `fourway` | rhoella / ICU4X above the row's bar on plural category (13×), number format (4×), list format (4×) or collation compare (5×) — `ruby tools/fourway.rb --check-primitives` (rhoella-rs#143) |
 
 The surface-parity matrix (`testsuite/surfaces.json`, shipped in the
 rhoella-testsuite snapshot) records every public surface per leg

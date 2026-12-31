@@ -163,16 +163,19 @@ were plural category 9.9× (109 ns vs 11 ns), number format 7.4×
 compare 44× (9.4 µs vs 215 ns). `ruby tools/fourway.rb
 --check-primitives` runs the Rust runner with the gate: it prints each
 row's ratio and fails the job when rhoella / ICU4X exceeds the row's
-bar. The bars are deliberate multiples of the post-fix ratios so
-shared-runner noise cannot fail the job while a regression toward the
-0.3.78 numbers trips them.
+bar. The bars are deliberate multiples of the post-fix ratios measured on
+the gate's first run (plural 9.65×, number 2.54×, list 2.32×,
+collation 2.95×) so shared-runner noise cannot fail the job while a
+regression toward the 0.3.78 numbers trips them; the plural bar is the
+widest because ICU4X's own plural lookup ranges 5.6–11 ns across runner
+generations while rhoella's String-returning call stays ~50–60 ns.
 
 | row | 0.3.78 ratio | bar | what changed |
 |---|---:|---:|---|
-| plural category | 9.9× | 8× | the compiled rule tree is cached per language in the Context layer (one Fx-hashed lookup; no per-call `(String, String)` key allocation); the override table is probed without hashing while empty |
+| plural category | 9.9× | 13× | the compiled rule tree is cached per language in the Context layer (one Fx-hashed lookup; no per-call `(String, String)` key allocation); the override table is probed without hashing while empty |
 | number format | 7.4× | 4× | optionless fast path (no per-option map hashing — one pass over the options otherwise); the static en-US `NumberData` built once (OnceLock) instead of eleven Strings per call; digits/exponent rounding without the scaled-`Dec` clone or digit-string round trip; grouping and digit mapping in place; pre-sized output buffer; no `value.clone()` |
-| list format | 80× | 10× | the five resolved pattern slots cached per requested locale in the Context layer (one Fx-hashed lookup, no manifest scan or locale-key resolution per call); `format_pair` substitutes in one pass into a pre-sized String (the sequential-replace quirk for a `{1}` inside the first item stays on the slow path) |
-| collation compare | 44× | 8× | the comparator cached per requested locale (no manifest key scan / subtag ladder per call); one-buffer canonical decomposition (no per-codepoint Vec); combining-class fast path below U+0300; Fx-hashed collation maps; contractions carry their parsed sequence (no hex re-parse per attempt); allocation-free element comparison on both the root and tailored paths; a `compare_str` entry point for the string surfaces |
+| list format | 80× | 4× | the five resolved pattern slots cached per requested locale in the Context layer (one Fx-hashed lookup, no manifest scan or locale-key resolution per call); `format_pair` substitutes in one pass into a pre-sized String (the sequential-replace quirk for a `{1}` inside the first item stays on the slow path) |
+| collation compare | 44× | 5× | the comparator cached per requested locale (no manifest key scan / subtag ladder per call); one-buffer canonical decomposition (no per-codepoint Vec); combining-class fast path below U+0300; Fx-hashed collation maps; contractions carry their parsed sequence (no hex re-parse per attempt); allocation-free element comparison on both the root and tailored paths; a `compare_str` entry point for the string surfaces |
 
 The per-requested-locale Context caches are bounded (at most 512
 locale spellings, keys up to 64 bytes; longer or further spellings

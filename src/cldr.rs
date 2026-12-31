@@ -463,18 +463,19 @@ fn plural_rules_in(
     }))
 }
 
-/// The compiled plural rules for a language and CLDR table
-/// (rhoella-rs#101): each rule text of the package is parsed once
-/// into a condition tree and kept in the Context layer — the category
-/// lookup walks the tree instead of re-parsing rule strings per call.
-/// None: the package has no table for the language (cached too).
-/// rhoella-rs#143: one Fx-hashed lookup on the language, no per-call
-/// key allocation; an unknown plural_type keeps the old behaviour
-/// (no table → None, uncached).
-pub(crate) fn compiled_plural_rules(
+/// Runs `f` over the compiled plural rules for a language and CLDR
+/// table under the Context lock (rhoella-rs#101, #143): each rule text
+/// of the package is parsed once into a condition tree kept in the
+/// Context layer, and the category lookup needs no Arc clone out of
+/// the cache — one Fx-hashed lookup on the language, no per-call key
+/// allocation. `None`: the package has no table for the language
+/// (cached too); an unknown `plural_type` keeps the old behaviour (no
+/// table → None, uncached).
+pub(crate) fn with_compiled_plural_rules<R>(
     language: &str,
     plural_type: &str,
-) -> Result<Option<std::sync::Arc<crate::plural_rules::CompiledRules>>, FluentError> {
+    f: impl FnOnce(Option<&crate::plural_rules::CompiledRules>) -> R,
+) -> Result<R, FluentError> {
     let slot = match plural_type {
         "cardinal" => Some(0usize),
         "ordinal" => Some(1usize),
@@ -488,7 +489,7 @@ pub(crate) fn compiled_plural_rules(
             .get(language)
             .and_then(|slots| slots.0[index].as_ref())
         {
-            return Ok(cached.clone());
+            return Ok(f(cached.as_deref()));
         }
     }
     let rules = plural_rules_in(&mut state, language, plural_type)?;
@@ -515,7 +516,7 @@ pub(crate) fn compiled_plural_rules(
             slots.0[index] = Some(compiled.clone());
         }
     }
-    Ok(compiled)
+    Ok(f(compiled.as_deref()))
 }
 
 /// The plural category for a range (rhoella/rhoella#187): the TR35

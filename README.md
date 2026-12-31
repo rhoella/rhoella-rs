@@ -39,6 +39,35 @@ seconds, day periods, the UTC zone names). Both replay
 `testsuite/semantics/expected/fluent-functions.json` (`cargo test
 --test fluent_functions`).
 
+The CLDR locale surfaces follow (one shared pattern: the Ruby reference
+generates a byte-exact oracle the crate replays against the sealed
+data):
+
+- **segmentation** (rhoella/rhoella#442) — `grapheme_boundaries`,
+  `word_boundaries`, `sentence_boundaries`, `line_break_opportunities`
+  (Unicode code point offsets) and `segment`: UAX #29 / UAX #14 over
+  the sealed CLDR rule chains (`segmentation-rules.json`) and UCD
+  18.0.0 property tables (`unicode-properties.json`), with the baked
+  locale overrides (el, en-US-POSIX, ja, zh, zh-Hant);
+  `cargo test --test segmentation` (the 281-case oracle).
+- **transforms** (rhoella/rhoella#445) — `transforms` (the 380-record
+  catalogue with the `supported` flag), `transform_lookup` (CLDR ids,
+  BCP 47 aliases, backward aliases, script short names, predefined
+  operations) and `transliterate` (the TR35 rule engine over
+  `transforms.json`, 265 of 380 transforms supported — the common
+  script transforms across Cyrillic, Greek, Georgian, Hiragana,
+  Katakana, Han, Hangul, Devanagari, Arabic and Hebrew, the Indic and
+  Ethiopic Latin transforms, the ICU width builtins and the
+  predefined NFC/NFD/NFKC/NFKD/Lower/Upper/Null/Remove operations);
+  `cargo test --test transforms` (the 119-case oracle + lookups).
+- **unit conversion** (rhoella/rhoella#445) — `convert_unit`,
+  `convert_unit_to_parts` (mixed-unit chains), `convert_unit_to_preferred`
+  (the territory unit preferences with the `geq` thresholds) and
+  `unit_quantity`: exact rational arithmetic over the sealed
+  `unit-conversion.json` factors, offsets and prefixes, the Beaufort
+  special scale, and the deprecated unit/usage aliases;
+  `cargo test --test unit_conversion` (the 600-case oracle).
+
 The DATA is not bundled: it lives in the optional
 [rhoella-cldr](https://github.com/rhoella/rhoella-cldr) package. Attach
 it in one of two ways (checked in this order):

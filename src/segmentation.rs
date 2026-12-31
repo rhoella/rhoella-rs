@@ -1226,22 +1226,6 @@ impl Ruleset {
         out
     }
 
-    /// The substrings between consecutive boundary offsets.
-    pub(crate) fn segments(&self, text: &str) -> Vec<String> {
-        let chars: Vec<char> = text.chars().collect();
-        if chars.is_empty() {
-            return Vec::new();
-        }
-        let mut bounds = self.boundaries(text);
-        if bounds.first() != Some(&0) {
-            bounds.insert(0, 0);
-        }
-        bounds
-            .windows(2)
-            .map(|pair| chars[pair[0]..pair[1]].iter().collect())
-            .collect()
-    }
-
     /// The attachment map of the ignore rule: position i is attached when
     /// it is an ignore character whose previous raw character matches the
     /// capture class (`[^SEP]`) — the pair rule `(¬SEP) × IGN` holds at the

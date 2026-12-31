@@ -45,14 +45,25 @@ The CLDR locale surfaces follow (one shared pattern: the Ruby reference
 generates a byte-exact oracle the crate replays against the sealed
 data):
 
-- **segmentation** (rhoella/rhoella#442) — `grapheme_boundaries`,
+- **segmentation** (rhoella/rhoella#442, #179) — `grapheme_boundaries`,
   `word_boundaries`, `sentence_boundaries`, `line_break_opportunities`
   (Unicode code point offsets) and `segment`: UAX #29 / UAX #14 over
   the sealed CLDR rule chains (`segmentation-rules.json`) and UCD
   18.0.0 property tables (`unicode-properties.json`), with the baked
-  locale overrides (el, en-US-POSIX, ja, zh, zh-Hant);
-  `cargo test --test segmentation` (the 281-case oracle). The fixture is
-  rhoella-cldr 0.2.54: grapheme rule 9.3 carries the Unicode 18.0.0
+  locale overrides (el, en-US-POSIX, ja, zh, zh-Hant), behind an
+  optional **break-DFA fast path** over the sealed `break-dfa.json`
+  tables (L2/26-135 / PRI #555, Unicode 18.0.0; rhoella-cldr 0.2.55):
+  the rule interpreter stays the reference and the fallback, the DFA
+  answers when the package carries the tables and the output is
+  identical — the `ja` word override (rules 13.3/13.4) and line texts
+  with `BA` before `GL` (the CLDR 49.1 LB12a text) take the rule engine
+  (see `docs/segmentation.md`). `cargo test --test segmentation` (the
+  281-case oracle); the `src/break_dfa.rs` unit tests replay the UCD
+  18.0.0 default break tests against the DFA (grapheme 853/853, word
+  1,944/1,944, sentence 512/512, line 19,346/19,346) and a rule-vs-DFA
+  differential; the DFA is 3.7× (grapheme) to 9.6× (line) faster than
+  the rule engine in a release build (7.6× aggregate). The fixture is
+  rhoella-cldr 0.2.55: grapheme rule 9.3 carries the Unicode 18.0.0
   GB9c revision (`InCB=Linker InCB=Extend* × InCB=Consonant`) as a
   recorded override, so the UCD 18.0.0 grapheme break tests pass
   853/853 with no rulings; Node `Intl.Segmenter` (ICU 78.3, Unicode 17)

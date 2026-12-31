@@ -4377,6 +4377,7 @@ mod baked;
 mod annotation_map;
 #[cfg(not(target_arch = "wasm32"))]
 mod json_tree;
+mod break_dfa;
 mod fluent_functions;
 mod nfd;
 mod nfd_table;

@@ -22,7 +22,7 @@ limits the run and `--locales a,b` overrides the locale list.
 
 | | version | data |
 |---|---|---|
-| rhoella | the crate under test (this repository) | the sealed CLDR **49.1.0** package (`tests/cldr-data`, rhoella-cldr 0.2.54), root collation UCA 16.0.0 |
+| rhoella | the crate under test (this repository) | the sealed CLDR **49.1.0** package (`tests/cldr-data`, rhoella-cldr 0.2.55), root collation UCA 16.0.0 |
 | ICU4X | `icu` 2.4.0 (`icu_collator` 2.4.1, `icu_datetime` 2.4.0, `icu_plurals` 2.4.0, `icu_experimental` 0.7.0), compiled data | CLDR **49.0.0**, Unicode 18.0.0 (the data crates' `[package.metadata.sources]`) |
 
 The one-dot CLDR difference (49.0.0 vs 49.1.0) is the source of most

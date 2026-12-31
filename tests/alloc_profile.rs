@@ -51,6 +51,7 @@ greeting = Hello, { $who }!
 farewell = Goodbye, { $who }.
 signed-off = Version { $version } signed off.
 .term = A term
+-term = A term
 uses-term = { -term } in text
 uses-term-param = { -term(param: "x") } in text
 pick = { $count ->

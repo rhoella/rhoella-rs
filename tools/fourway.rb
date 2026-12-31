@@ -32,13 +32,16 @@ OptionParser.new do |opts|
   opts.on("--check-primitives", "fail when rhoella / ICU4X exceeds a bar on a primitive row (rhoella-rs#143)") { options[:check_primitives] = true }
 end.parse!
 
-ENGINES = %w[rhoella fluent-rs icu4x fluent-js intl-messageformat].freeze
+ENGINES = %w[rhoella fluent-rs icu4x fluent-js intl-messageformat formatjs-icu formatjs-intl messageformat].freeze
 ENGINE_LABELS = {
   "rhoella" => "rhoella",
   "fluent-rs" => "fluent-rs",
   "icu4x" => "ICU4X",
   "fluent-js" => "fluent.js",
   "intl-messageformat" => "intl-messageformat",
+  "formatjs-icu" => "FormatJS ICU (Rust)",
+  "formatjs-intl" => "FormatJS Intl (Rust)",
+  "messageformat" => "messageformat 4 (MF2)",
 }.freeze
 
 def run_rust(options)

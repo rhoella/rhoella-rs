@@ -1,10 +1,12 @@
 //! The four-way benchmark board (rhoella-rs#124): the same sources and
 //! the same questions through rhoella, fluent-rs, ICU4X's CLDR
 //! formatters, fluent.js (`@fluent/bundle`) and intl-messageformat
-//! (FormatJS). This binary measures the Rust-side engines and prints
-//! one JSON document; the JS legs are measured by `js/fourway.mjs` and
-//! the two documents are merged, cross-checked for identical outputs
-//! and rendered by `tools/fourway.rb`.
+//! (FormatJS), plus the newer rivals (rhoella-rs#146): FormatJS's Rust
+//! formatters (`formatjs_icu_messageformat`, `formatjs_intl`) and the JS
+//! `messageformat` 4.x MF2 polyfill. This binary measures the Rust-side
+//! engines and prints one JSON document; the JS legs are measured by
+//! `js/fourway.mjs` and the two documents are merged, cross-checked for
+//! identical outputs and rendered by `tools/fourway.rb`.
 //!
 //! Methodology:
 //! - Every row is rendered by every engine that supports it BEFORE
@@ -28,9 +30,12 @@
 
 use std::collections::HashMap;
 use std::hint::black_box;
+use std::sync::Arc;
 use std::time::Instant;
 
 use fluent::{FluentArgs, FluentBundle, FluentResource, FluentValue};
+use formatjs_icu_messageformat::{IcuMessageFormat, Value as FormatJsValue, Values as FormatJsValues};
+use formatjs_intl::{Intl, IntlCache, MessageCatalog, MessageDescriptorRef};
 use icu::collator::options::CollatorOptions;
 use icu::collator::Collator;
 use icu::decimal::input::Decimal;
@@ -331,6 +336,266 @@ fn ordering_name(ordering: std::cmp::Ordering) -> &'static str {
     }
 }
 
+fn formatjs_rows() -> Vec<Value> {
+    // FormatJS's Rust formatters (rhoella-rs#146): `formatjs_icu_messageformat`
+    // (the message-level Rust port of intl-messageformat; ICU MessageFormat 1)
+    // and `formatjs_intl` (the catalog/bundle-level runtime on top of it:
+    // MessageCatalog + Intl + IntlCache). ICU MF1 has no terms and no message
+    // references, so both engines run the MF1 equivalents of the shared corpus
+    // (the same convention intl-messageformat follows on the JS side) and only
+    // join the rows whose messages exist in both syntaxes.
+    const GREETING: &str = "Hello, {who}!";
+    const PICK: &str = "{count, plural, one {One item} other {{count} items}}";
+    const ANNEX: &str = "The annex of 0.";
+
+    fn corpus(messages: usize) -> Vec<(String, String)> {
+        if messages == 8 {
+            vec![
+                ("greeting".to_string(), GREETING.to_string()),
+                ("farewell".to_string(), "Goodbye, {who}.".to_string()),
+                (
+                    "signed-off".to_string(),
+                    "Version {version} signed off.".to_string(),
+                ),
+                ("term".to_string(), "A term".to_string()),
+                ("uses-term".to_string(), "A term in text".to_string()),
+                ("uses-term-param".to_string(), "x in text".to_string()),
+                ("pick".to_string(), PICK.to_string()),
+                (
+                    "items".to_string(),
+                    "You have {count, plural, one {# item} other {# items}}.".to_string(),
+                ),
+            ]
+        } else {
+            (0..messages)
+                .map(|i| {
+                    if i == 1 {
+                        ("msg0a".to_string(), ANNEX.to_string())
+                    } else {
+                        (
+                            format!("msg{i}"),
+                            format!("Message {i} with plain text and {i}."),
+                        )
+                    }
+                })
+                .collect()
+        }
+    }
+
+    fn values() -> FormatJsValues<String> {
+        FormatJsValues::from([
+            ("who".to_owned(), FormatJsValue::from("rhoella")),
+            ("version".to_owned(), FormatJsValue::from("1.5")),
+            ("count".to_owned(), FormatJsValue::from(7_i64)),
+        ])
+    }
+
+    fn intl(corpus: &[(String, String)]) -> Intl {
+        let mut catalog = MessageCatalog::new();
+        let messages: HashMap<String, String> = corpus.iter().cloned().collect();
+        catalog.insert("en", messages).expect("catalog inserts");
+        Intl::try_new(["en-US"], "en", Arc::new(catalog), Arc::new(IntlCache::new()))
+            .expect("intl context")
+    }
+
+    fn intl_format(intl: &Intl, id: &str, source: &str, values: &FormatJsValues<String>) -> String {
+        intl.format_message_to_string_ref(MessageDescriptorRef::new(id, source), values)
+            .expect("formatjs_intl formats")
+    }
+
+    let small = corpus(8);
+    let large = corpus(LARGE_MESSAGES);
+    let vals = values();
+    let greeting_ico = IcuMessageFormat::try_new(GREETING).expect("formatjs parses");
+    let pick_ico = IcuMessageFormat::try_new(PICK).expect("formatjs parses");
+    let annex_ico = IcuMessageFormat::try_new(ANNEX).expect("formatjs parses");
+    let small_intl = intl(&small);
+    let large_intl = intl(&large);
+    let cold_corpus = vec![("greeting".to_string(), GREETING.to_string())];
+    let cold_intl = intl(&cold_corpus);
+
+    let greeting_out = greeting_ico
+        .format_to_string("en-US", &vals)
+        .expect("formatjs formats");
+    let pick_out = pick_ico
+        .format_to_string("en-US", &vals)
+        .expect("formatjs formats");
+    let annex_out = annex_ico
+        .format_to_string("en-US", &vals)
+        .expect("formatjs formats");
+    let greeting_intl_out = intl_format(&small_intl, "greeting", GREETING, &vals);
+    let pick_intl_out = intl_format(&small_intl, "pick", PICK, &vals);
+    let annex_intl_out = intl_format(&large_intl, "msg0a", ANNEX, &vals);
+    let cold_intl_out = intl_format(&cold_intl, "greeting", GREETING, &vals);
+
+    let mut rows = Vec::new();
+
+    // parse → bundle: formatjs_icu_messageformat parses one message per
+    // IcuMessageFormat::try_new (as intl-messageformat parses per formatter
+    // construction); formatjs_intl's bundle build is MessageCatalog::insert +
+    // Intl::try_new, and because the IntlCache compiles each message on its
+    // first format the closure formats every message once.
+    rows.push(measure_row(
+        "parse_bundle_small",
+        "parse → bundle — 8 messages (282 B)",
+        300,
+        15,
+        vec![
+            (
+                "formatjs-icu",
+                greeting_out.clone(),
+                Box::new(|| {
+                    for (_, source) in &small {
+                        black_box(
+                            IcuMessageFormat::try_new(black_box(source.as_str()))
+                                .expect("formatjs parses"),
+                        );
+                    }
+                }),
+            ),
+            (
+                "formatjs-intl",
+                greeting_intl_out.clone(),
+                Box::new(|| {
+                    let ctx = intl(&small);
+                    let v = values();
+                    for (id, source) in &small {
+                        black_box(intl_format(&ctx, id, source, &v));
+                    }
+                }),
+            ),
+        ],
+    ));
+
+    rows.push(measure_row(
+        "parse_bundle_large",
+        "parse → bundle — 200 messages (15.9 KB)",
+        30,
+        12,
+        vec![
+            (
+                "formatjs-icu",
+                annex_out.clone(),
+                Box::new(|| {
+                    for (_, source) in &large {
+                        black_box(
+                            IcuMessageFormat::try_new(black_box(source.as_str()))
+                                .expect("formatjs parses"),
+                        );
+                    }
+                }),
+            ),
+            (
+                "formatjs-intl",
+                annex_intl_out.clone(),
+                Box::new(|| {
+                    let ctx = intl(&large);
+                    let v = values();
+                    for (id, source) in &large {
+                        black_box(intl_format(&ctx, id, source, &v));
+                    }
+                }),
+            ),
+        ],
+    ));
+
+    rows.push(measure_row(
+        "format_variables",
+        "format — variables: Hello, { $who }!",
+        10_000,
+        15,
+        vec![
+            (
+                "formatjs-icu",
+                greeting_out.clone(),
+                Box::new(|| {
+                    black_box(
+                        greeting_ico
+                            .format_to_string(black_box("en-US"), black_box(&vals))
+                            .expect("formatjs formats"),
+                    );
+                }),
+            ),
+            (
+                "formatjs-intl",
+                greeting_intl_out.clone(),
+                Box::new(|| {
+                    black_box(intl_format(
+                        black_box(&small_intl),
+                        black_box("greeting"),
+                        black_box(GREETING),
+                        black_box(&vals),
+                    ));
+                }),
+            ),
+        ],
+    ));
+
+    rows.push(measure_row(
+        "format_select",
+        "format — plural select",
+        10_000,
+        15,
+        vec![
+            (
+                "formatjs-icu",
+                pick_out.clone(),
+                Box::new(|| {
+                    black_box(
+                        pick_ico
+                            .format_to_string(black_box("en-US"), black_box(&vals))
+                            .expect("formatjs formats"),
+                    );
+                }),
+            ),
+            (
+                "formatjs-intl",
+                pick_intl_out.clone(),
+                Box::new(|| {
+                    black_box(intl_format(
+                        black_box(&small_intl),
+                        black_box("pick"),
+                        black_box(PICK),
+                        black_box(&vals),
+                    ));
+                }),
+            ),
+        ],
+    ));
+
+    rows.push(measure_row(
+        "cold_start",
+        "cold start — parse the file + format one message",
+        300,
+        15,
+        vec![
+            (
+                "formatjs-icu",
+                greeting_out.clone(),
+                Box::new(|| {
+                    let message =
+                        IcuMessageFormat::try_new(black_box(GREETING)).expect("formatjs parses");
+                    black_box(
+                        message
+                            .format_to_string("en-US", &values())
+                            .expect("formatjs formats"),
+                    );
+                }),
+            ),
+            (
+                "formatjs-intl",
+                cold_intl_out.clone(),
+                Box::new(|| {
+                    let ctx = intl(&cold_corpus);
+                    black_box(intl_format(&ctx, "greeting", GREETING, &values()));
+                }),
+            ),
+        ],
+    ));
+
+    rows
+}
+
 fn icu4x_rows() -> Vec<Value> {
     let mut rows = Vec::new();
 
@@ -530,10 +795,11 @@ fn main() {
     let large = large_source(LARGE_MESSAGES);
     eprintln!("fourway: CLDR fixture loaded");
     let mut rows = fluent_rows(&large);
+    rows.extend(formatjs_rows());
     rows.extend(icu4x_rows());
     let document = json!({
         "runner": "rust",
-        "engines": ["rhoella", "fluent-rs", "icu4x"],
+        "engines": ["rhoella", "fluent-rs", "icu4x", "formatjs-icu", "formatjs-intl"],
         "rows": rows,
     });
     println!("{}", serde_json::to_string_pretty(&document).expect("json"));

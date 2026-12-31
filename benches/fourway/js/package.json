@@ -6,6 +6,7 @@
   "description": "The JS legs of the four-way benchmark board (rhoella-rs#124): @fluent/bundle and intl-messageformat",
   "dependencies": {
     "@fluent/bundle": "0.19.1",
-    "intl-messageformat": "13.1.0"
+    "intl-messageformat": "13.1.0",
+    "messageformat": "4.1.0"
   }
 }

@@ -1,0 +1,121 @@
+name: cli-binaries
+
+# Per-platform rhoella CLI binaries attached to a GitHub Release
+# (rhoella/rhoella-rs#125): linux x64/arm64 (gnu + musl), macOS
+# x64/arm64, Windows x64/arm64. Each target ships a tar.gz with its
+# .sha256 beside it; a final job writes the combined SHA256SUMS. Runs
+# when a Release is published (gh release create vX.Y.Z ...) and can be
+# re-dispatched for an existing tag — uploads use --clobber, so a
+# re-run replaces the assets idempotently.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the binaries to (e.g. v0.3.76)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-latest, build: cargo }
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-latest, build: cross }
+          - { target: aarch64-unknown-linux-gnu, os: ubuntu-latest, build: cross }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-latest, build: cross }
+          - { target: x86_64-apple-darwin, os: macos-latest, build: cargo }
+          - { target: aarch64-apple-darwin, os: macos-latest, build: cargo }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, build: cargo }
+          - { target: aarch64-pc-windows-msvc, os: windows-latest, build: cargo }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ env.TAG }}
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - name: Install cross
+        if: matrix.build == 'cross'
+        run: cargo install cross --locked
+      - name: Build the binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.build }}" = "cross" ]; then
+            cross build --release --locked --bin rhoella --target "${{ matrix.target }}"
+          else
+            cargo build --release --locked --bin rhoella --target "${{ matrix.target }}"
+          fi
+      - name: Smoke the binary (native arch)
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="${{ matrix.target }}"
+          exe="rhoella"
+          case "$target" in *-pc-windows-msvc) exe="rhoella.exe" ;; esac
+          bin="target/${target}/release/${exe}"
+          host_arch="$(rustc -vV | sed -n 's/^host: //p' | cut -d- -f1)"
+          if [ "$host_arch" = "${target%%-*}" ]; then
+            "$bin" version
+            printf 'a=one\n' | "$bin" fmt --stdin | grep -q '^a = one$'
+          else
+            echo "::notice::foreign-arch binary ($target on $host_arch): smoke skipped"
+          fi
+      - name: Package and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="${{ matrix.target }}"
+          version="${TAG#v}"
+          name="rhoella-${version}-${target}"
+          exe="rhoella"
+          case "$target" in *-pc-windows-msvc) exe="rhoella.exe" ;; esac
+          mkdir -p "dist/${name}"
+          cp "target/${target}/release/${exe}" "dist/${name}/${exe}"
+          cp README.md "dist/${name}/README.md"
+          tar -czf "dist/${name}.tar.gz" -C dist "${name}"
+          if command -v sha256sum > /dev/null 2>&1; then
+            (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+          else
+            (cd dist && shasum -a 256 "${name}.tar.gz" > "${name}.tar.gz.sha256")
+          fi
+          cat "dist/${name}.tar.gz.sha256"
+      - name: Attach to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="rhoella-${TAG#v}-${{ matrix.target }}"
+          gh release upload "$TAG" "dist/${name}.tar.gz" "dist/${name}.tar.gz.sha256" --clobber
+
+  checksums:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Combined SHA256SUMS
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh release download "$TAG" --pattern 'rhoella-*.tar.gz' --dir dist --clobber
+          (cd dist && sha256sum rhoella-*.tar.gz | sort -k2 > SHA256SUMS)
+          cat dist/SHA256SUMS
+          gh release upload "$TAG" dist/SHA256SUMS --clobber

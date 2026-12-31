@@ -46,13 +46,28 @@ jobs:
           cargo install cargo-cyclonedx --locked
           cargo cyclonedx --format json
           mv rhoella.cdx.json "${RUNNER_TEMP}/rhoella.cdx.json"
+      # Publish when the version is not on crates.io yet; a re-run for an
+      # already-published version (e.g. to complete the attestation or the
+      # SBOM upload after a later step failed) skips the upload and still
+      # packages, attests and attaches. cargo publish deletes the
+      # target/package/*.crate it uploaded, so the attested crate is the
+      # freshly packaged one (cargo package is deterministic over the
+      # tagged tree).
       - name: Publish to crates.io
-        run: cargo publish
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-      # The .crate that cargo publish uploaded stays at target/package/;
-      # copy the SBOM back beside it (after the publish, so the clean-tree
-      # rule is not disturbed) and attest both.
+        run: |
+          set -euo pipefail
+          version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json, sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
+          if curl -fsS -A "rhoella-release-workflow" https://index.crates.io/rh/oe/rhoella | grep -q "\"vers\":\"${version}\""; then
+            echo "rhoella ${version} is already on crates.io — skipping cargo publish"
+          else
+            cargo publish --locked
+          fi
+          cargo package --locked --no-verify
+          ls -la target/package/rhoella-*.crate
+      # Copy the SBOM back beside the crate (after the publish, so the
+      # clean-tree rule is not disturbed) and attest both.
       - name: Stage the attested subjects
         run: |
           set -euo pipefail

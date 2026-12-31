@@ -4,3 +4,6 @@ mutants.out*/
 editors/vscode/node_modules/
 editors/vscode/dist/
 *.vsix
+benches/fourway/js/node_modules/
+benches/fourway/target/
+!benches/fourway/Cargo.lock

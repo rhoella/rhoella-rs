@@ -54,6 +54,61 @@
 
 use std::collections::HashMap;
 
+/// The id index's hasher: the Fx multiply-rotate construction (the
+/// rustc FxHasher shape), with a length-mixing tail. The id map is
+/// looked up on every format call, and std's keyed SipHash cost
+/// dominated the `format variables` row against fluent-rs
+/// (rhoella-rs#124). Keys are message and term ids the host supplied
+/// in its own resources — there is no untrusted-key DoS surface.
+#[derive(Default, Clone, Copy)]
+struct FxHasher {
+    hash: u64,
+}
+
+impl FxHasher {
+    const SEED: u64 = 0x51_7c_c1_b7_27_22_0a_95;
+
+    #[inline]
+    fn add(&mut self, word: u64) {
+        self.hash = (self.hash.rotate_left(5) ^ word).wrapping_mul(Self::SEED);
+    }
+}
+
+impl std::hash::Hasher for FxHasher {
+    #[inline]
+    fn write(&mut self, bytes: &[u8]) {
+        let mut chunks = bytes.chunks_exact(8);
+        for chunk in chunks.by_ref() {
+            self.add(u64::from_le_bytes(
+                chunk.try_into().expect("an 8-byte chunk"),
+            ));
+        }
+        let rest = chunks.remainder();
+        if !rest.is_empty() {
+            let mut word: u64 = 0;
+            for (i, &byte) in rest.iter().enumerate() {
+                word |= (byte as u64) << (8 * i);
+            }
+            self.add(word);
+        }
+        // Hash for str writes the bytes then 0xff; the id bytes are
+        // already clustered, and the final word carries the tail.
+    }
+
+    #[inline]
+    fn write_u8(&mut self, i: u8) {
+        self.add(i as u64);
+    }
+
+    #[inline]
+    fn finish(&self) -> u64 {
+        self.hash
+    }
+}
+
+/// id → message ordinal. The hasher is internal (private field).
+type IdMap = HashMap<String, u32, std::hash::BuildHasherDefault<FxHasher>>;
+
 #[derive(Debug, Clone)]
 pub enum FluentError {
     Parse(String),
@@ -213,16 +268,16 @@ enum SpanElement {
     MessageAttr(u32, u32, u32, u32),
     TermRef {
         id: (u32, u32),
-        args: Option<SpanCallArgs>,
+        args: Option<Box<SpanCallArgs>>,
     },
     TermAttr {
         id: (u32, u32),
         attr: (u32, u32),
-        args: Option<SpanCallArgs>,
+        args: Option<Box<SpanCallArgs>>,
     },
     FuncRef {
         name: (u32, u32),
-        args: SpanCallArgs,
+        args: Box<SpanCallArgs>,
     },
     Select {
         selector: Box<SpanElement>,
@@ -296,7 +351,7 @@ struct MatMessage {
 struct Indexed {
     resources: Vec<Resource>,
     /// id → ordinal into `ordinals` (the first definition wins).
-    index: HashMap<String, u32>,
+    index: IdMap,
     /// ordinal → (resource index, message index).
     ordinals: Vec<(u32, u32)>,
     /// ordinal → its materialized patterns, built on first use.
@@ -314,6 +369,7 @@ impl Indexed {
     /// reference closure: every message, term and argument expression a
     /// format of that message can reach is materialized before the
     /// formatter takes its immutable borrow.
+    #[inline]
     fn ensure_materialized(&self, ordinal: u32) {
         if self.materialized.borrow()[ordinal as usize].is_some() {
             return;
@@ -444,6 +500,7 @@ fn linear_materialize(
 }
 
 impl<'a> MessagesView<'a> {
+    #[inline]
     fn by_ordinal(&self, ordinal: u32) -> Option<&'a MatMessage> {
         match self {
             MessagesView::Indexed { cache, .. } => {
@@ -453,6 +510,7 @@ impl<'a> MessagesView<'a> {
         }
     }
 
+    #[inline]
     fn pattern(&self, id: &str) -> Option<&'a [Element]> {
         match self {
             MessagesView::Owned(map) => map.get(id).and_then(|m| m.pattern.as_deref()),
@@ -472,6 +530,7 @@ impl<'a> MessagesView<'a> {
         }
     }
 
+    #[inline]
     fn attribute(&self, id: &str, attr: &str) -> Option<&'a [Element]> {
         match self {
             MessagesView::Owned(map) => map
@@ -1200,6 +1259,7 @@ impl OpenBlock {
 /// The reference's blank set — Ruby String#strip's whitespace: NUL,
 /// tab, LF, VT, FF, CR, space. Pure ASCII, so byte iteration is
 /// equivalent (any other byte, including UTF-8 payload, is non-blank).
+#[inline]
 fn is_blank_bytes(bytes: &[u8]) -> bool {
     bytes
         .iter()
@@ -1240,6 +1300,7 @@ struct Scanned {
     in_string: bool,
 }
 
+#[inline]
 fn scan_line(bytes: &[u8], start: usize, in_string: bool) -> Scanned {
     let mut i = 0usize;
     while i < bytes.len() && (bytes[i] == b' ' || bytes[i] == b'\t') {
@@ -1287,6 +1348,7 @@ fn scan_line(bytes: &[u8], start: usize, in_string: bool) -> Scanned {
 
 /// A section head's own metrics: its leading space/tab run and whether
 /// the head is blank (the value's first line — the bytes after `= `).
+#[inline]
 fn head_metrics(bytes: &[u8]) -> (usize, bool) {
     let mut i = 0usize;
     while i < bytes.len() && (bytes[i] == b' ' || bytes[i] == b'\t') {
@@ -1298,6 +1360,7 @@ fn head_metrics(bytes: &[u8]) -> (usize, bool) {
 /// The end of the line's non-blank prefix — the reference's trailing
 /// strip, which only attribute heads undergo (their value ends at the
 /// stripped end).
+#[inline]
 fn stripped_end(bytes: &[u8], start: usize, end: usize) -> usize {
     let mut e = end;
     while e > start && is_blank_bytes(&bytes[e - 1..e]) {
@@ -1306,6 +1369,7 @@ fn stripped_end(bytes: &[u8], start: usize, end: usize) -> usize {
     e
 }
 
+#[inline]
 fn skip_placeable_spaces(raw: &[u8], mut pos: usize) -> usize {
     while pos < raw.len() && (raw[pos] == b' ' || raw[pos] == b'\t' || raw[pos] == b'\n') {
         pos += 1;
@@ -1425,6 +1489,7 @@ fn is_uppercase(name: &str) -> bool {
 }
 
 /// Range form of `is_uppercase` (no copy).
+#[inline]
 fn is_uppercase_range(raw: &[u8], name: (u32, u32)) -> bool {
     let bytes = &raw[name.0 as usize..name.1 as usize];
     !bytes.is_empty()
@@ -1434,6 +1499,7 @@ fn is_uppercase_range(raw: &[u8], name: (u32, u32)) -> bool {
             .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || *b == b'_' || *b == b'-')
 }
 
+#[inline]
 fn expect(raw: &[u8], pos: &mut usize, ch: u8) -> PResult<()> {
     if *pos >= raw.len() || raw[*pos] != ch {
         return Err(Fail::Expected(ch, *pos));
@@ -1444,6 +1510,7 @@ fn expect(raw: &[u8], pos: &mut usize, ch: u8) -> PResult<()> {
 
 /// Two-byte lookahead that is nil-safe at end of input (mirrors
 /// Ruby's `@raw[@pos, 2] == "->"`).
+#[inline]
 fn at(raw: &[u8], pos: usize, text: &[u8]) -> bool {
     raw.get(pos..pos + text.len()) == Some(text)
 }
@@ -1570,6 +1637,7 @@ fn push_units(run: &mut String, carry: &mut Option<u32>, units: &[u32]) {
 /// placeable opener — or, inside a select variant, the next arm key
 /// or closing brace after intervening whitespace (the same boundary
 /// the stop-arm lookahead probes for).
+#[inline]
 fn text_run_end(raw: &[u8], start: usize, stop_arm: bool) -> usize {
     let mut end = start;
     while end < raw.len() {
@@ -1599,6 +1667,7 @@ fn text_run_end(raw: &[u8], start: usize, stop_arm: bool) -> usize {
     end
 }
 
+#[inline]
 fn utf8_len(byte: u8) -> usize {
     match byte {
         0x00..=0x7F => 1,
@@ -2018,6 +2087,7 @@ enum SpanPiece {
 /// buffer (a String), every boundary lands on an ASCII delimiter or
 /// a whole UTF-8 window, and materialization slices the String — so
 /// a slice cannot be invalid or panic.
+#[inline]
 fn push_text_span(
     start: usize,
     end: usize,
@@ -2041,6 +2111,7 @@ fn push_text_span(
 /// Settles a pending lone surrogate: it renders U+FFFD into the
 /// decoded piece it belongs to. (A carry only exists immediately
 /// after a literal's units, so the pending part is that Decoded.)
+#[inline]
 fn settle_carry(
     pending: &mut Option<SpanRunPart>,
     parts: &mut Vec<SpanRunPart>,
@@ -2158,6 +2229,7 @@ fn push_decoded_str(
 /// parts in order. A run of one part — the common case — emits straight
 /// from `pending` without touching the `parts` buffer (the allocation
 /// diet, rhoella-rs#113).
+#[inline]
 fn flush_run_span(
     pending: &mut Option<SpanRunPart>,
     parts: &mut Vec<SpanRunPart>,
@@ -2335,7 +2407,7 @@ fn parse_reference_span(
     let callee = |raw: &[u8]| raw[name.0 as usize] == b'-';
     if callee(raw) {
         let args = if has_call {
-            Some(parse_call_arguments_span(raw, pos)?)
+            Some(Box::new(parse_call_arguments_span(raw, pos)?))
         } else {
             None
         };
@@ -2368,7 +2440,7 @@ fn parse_reference_span(
         if !has_call {
             return Err(Fail::FuncRequiresArgs);
         }
-        let args = parse_call_arguments_span(raw, pos)?;
+        let args = Box::new(parse_call_arguments_span(raw, pos)?);
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
@@ -2451,12 +2523,42 @@ fn scan_named_span(raw: &[u8], start: usize) -> Option<((u32, u32), usize)> {
     None
 }
 
+/// A plain ASCII string literal (no escape, every byte < 0x80): the
+/// decoded string is the slice itself. Returns the offset after the
+/// closing quote, or None when the literal needs the unit decoder.
+fn plain_ascii_literal_end(raw: &[u8], start: usize) -> Option<usize> {
+    if raw.get(start) != Some(&b'"') {
+        return None;
+    }
+    let mut i = start + 1;
+    while i < raw.len() {
+        let b = raw[i];
+        if b == b'"' {
+            return Some(i + 1);
+        }
+        if b >= 0x80 || b == b'\\' {
+            return None;
+        }
+        i += 1;
+    }
+    None
+}
+
 /// Argument values (span mirror of parse_arg_expression): literals,
 /// variables, message references, member references and nested
 /// function calls.
 fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
+        if let Some(end) = plain_ascii_literal_end(raw, *pos) {
+            let text = &raw[*pos + 1..end - 1];
+            *pos = skip_placeable_spaces(raw, end);
+            return Ok(SpanElement::Str(
+                std::str::from_utf8(text)
+                    .expect("an ASCII literal")
+                    .to_string(),
+            ));
+        }
         let mut units = Vec::new();
         parse_string_literal(raw, pos, true, &mut units)?;
         return Ok(SpanElement::Str(decode_units(&units)));
@@ -2481,7 +2583,7 @@ fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement
             && *pos < raw.len()
             && raw[*pos] == b'('
         {
-            let args = parse_call_arguments_span(raw, pos)?;
+            let args = Box::new(parse_call_arguments_span(raw, pos)?);
             return Ok(SpanElement::FuncRef { name, args });
         }
         if *pos < raw.len() && raw[*pos] == b'.' {
@@ -2495,6 +2597,7 @@ fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement
 }
 
 /// Identifier as a byte range (mirror of ident, no copy).
+#[inline]
 fn ident_span(raw: &[u8], pos: &mut usize) -> PResult<(u32, u32)> {
     let start = *pos;
     if start < raw.len() && (raw[start].is_ascii_alphabetic() || raw[start] == b'-') {
@@ -2802,6 +2905,9 @@ struct Machine<'s, 'e> {
     /// interior is decided by the NEXT non-blank line — the reference
     /// rescans forward per blank, which is quadratic on blank runs.
     pending_blank: bool,
+    /// The attribute-section scratch: a closed block's `attrs` vector
+    /// returns here for the next block to reuse (rhoella-rs#124).
+    attr_scratch: Vec<((u32, u32), Section)>,
 }
 
 impl<'s, 'e> Machine<'s, 'e> {
@@ -2929,7 +3035,7 @@ impl<'s, 'e> Machine<'s, 'e> {
                                 indent as u32,
                                 blank,
                             ),
-                            attrs: Vec::new(),
+                            attrs: std::mem::take(&mut self.attr_scratch),
                             current: None,
                             open,
                             in_string,
@@ -3014,7 +3120,10 @@ impl<'s, 'e> Machine<'s, 'e> {
             return;
         };
         let OpenBlock {
-            id, value, attrs, ..
+            id,
+            value,
+            mut attrs,
+            ..
         } = block;
         let (id_start, id_end) = (id.0 as usize, id.1 as usize);
         let value_pattern = match self.parse_section(&value) {
@@ -3022,6 +3131,8 @@ impl<'s, 'e> Machine<'s, 'e> {
             None => {
                 let desc = format!("broken value on {}", &self.src[id_start..id_end]);
                 self.errors.push(BundleError::parser(desc));
+                attrs.clear();
+                self.attr_scratch = attrs;
                 return;
             }
         };
@@ -3054,6 +3165,8 @@ impl<'s, 'e> Machine<'s, 'e> {
             let desc = format!("no attribute value on {}", &self.src[id_start..id_end]);
             self.errors.push(BundleError::parser(desc));
         }
+        attrs.clear();
+        self.attr_scratch = attrs;
         self.messages.push(SpanMessage {
             id,
             value: value_pattern,
@@ -3168,6 +3281,7 @@ fn parse_pattern_public(raw: &[u8]) -> PResult<Vec<Element>> {
 /// `-?[A-Za-z][A-Za-z0-9_-]*`, one optional space or tab after `=`.
 /// Returns the id's byte range (within the line) and the head of the
 /// pattern (its offset within the line).
+#[inline]
 fn id_line(line: &str) -> Option<((u32, u32), usize)> {
     let bytes = line.as_bytes();
     let mut i = 0;
@@ -3200,6 +3314,7 @@ fn id_line(line: &str) -> Option<((u32, u32), usize)> {
 /// `.attr = value` — matched against the stripped line; only indented
 /// lines may open an attribute section. Returns the attribute name's
 /// byte range (within the stripped line) and the value head's offset.
+#[inline]
 fn attr_line(stripped: &str) -> Option<((u32, u32), usize)> {
     let bytes = stripped.as_bytes();
     if bytes.first() != Some(&b'.') {
@@ -3242,13 +3357,21 @@ fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
     } else {
         source
     };
+    // Capacity hints: the resource text absorbs the joined multi-line
+    // sections appended beside the source (a small headroom for small
+    // files avoids the growth realloc); the message vector starts at a
+    // line-count estimate (capped so a large file's guess stays
+    // bounded). rhoella-rs#124.
+    let mut text = String::with_capacity(src.len() + src.len().min(128));
+    text.push_str(src);
     Machine {
         src,
-        text: src.to_string(),
-        messages: Vec::new(),
+        text,
+        messages: Vec::with_capacity((src.len() / 36 + 1).min(1024)),
         errors,
         block: None,
         pending_blank: false,
+        attr_scratch: Vec::new(),
     }
     .run()
 }
@@ -3340,12 +3463,26 @@ impl Bundle {
     /// fold indexes every message id (first definition wins; a duplicate
     /// id records an error) and materializes nothing — a format call
     /// materializes the reference closure it touches (rhoella-rs#103).
+    #[inline]
     fn indexed(&self) -> std::cell::Ref<'_, Indexed> {
+        // The common case — an already-folded store — is one read
+        // borrow (rhoella-rs#124): the fold below only runs once.
+        let borrowed = self.store.borrow();
+        if matches!(&*borrowed, Store::Indexed(_)) {
+            return std::cell::Ref::map(borrowed, |store| match store {
+                Store::Indexed(indexed) => &**indexed,
+                Store::Linear(_) => unreachable!("checked above"),
+            });
+        }
+        drop(borrowed);
         {
             let mut store = self.store.borrow_mut();
             if let Store::Linear(resources) = &mut *store {
                 let count: usize = resources.iter().map(|r| r.messages.len()).sum();
-                let mut index = HashMap::with_capacity(count);
+                let mut index: IdMap = IdMap::with_capacity_and_hasher(
+                    count,
+                    std::hash::BuildHasherDefault::default(),
+                );
                 let mut ordinals: Vec<(u32, u32)> = Vec::with_capacity(count);
                 let mut errors = self.errors.borrow_mut();
                 for (resource_index, resource) in resources.iter().enumerate() {
@@ -3381,6 +3518,7 @@ impl Bundle {
         })
     }
 
+    #[inline]
     pub fn format(
         &self,
         id: &str,
@@ -3395,6 +3533,7 @@ impl Bundle {
     /// host case allocates nothing for its arguments (rhoella-rs#103;
     /// the fluent-rs FluentArgs shape). The same semantics as
     /// `format(id, &HashMap<String, String>, attribute)`.
+    #[inline]
     pub fn format_with_args(
         &self,
         id: &str,
@@ -3404,6 +3543,7 @@ impl Bundle {
         self.format_with_vars(id, VarSource::Slice(args), attribute)
     }
 
+    #[inline]
     fn format_with_vars(
         &self,
         id: &str,
@@ -3445,6 +3585,7 @@ impl Bundle {
         self.format_vars_into(id, VarSource::Slice(args), attribute, out)
     }
 
+    #[inline]
     fn format_vars_into(
         &self,
         id: &str,
@@ -3464,18 +3605,16 @@ impl Bundle {
                         "unknown message {id:?}"
                     )));
                 };
-                let mut cache: Vec<(u32, u32, MatMessage)> = Vec::new();
-                linear_materialize(resources, resource, message_index, &mut cache);
-                let found = cache
-                    .iter()
-                    .find(|(r, m, _)| *r == resource && *m == message_index)
-                    .map(|(_, _, mat)| mat)
-                    .expect("materialized above");
-                let messages = MessagesView::Linear {
+                return self.format_linear(
                     resources,
-                    cache: &cache,
-                };
-                return self.format_found(id, vars, attribute, out, before, messages, found);
+                    resource,
+                    message_index,
+                    id,
+                    vars,
+                    attribute,
+                    out,
+                    before,
+                );
             }
         }
         let store = self.indexed();
@@ -3484,8 +3623,12 @@ impl Bundle {
             .get(id)
             .copied()
             .ok_or_else(|| FluentError::Resolution(format!("unknown message {id:?}")))?;
-        store.ensure_materialized(ordinal);
-        let cache = store.materialized.borrow();
+        let mut cache = store.materialized.borrow();
+        if cache[ordinal as usize].is_none() {
+            drop(cache);
+            store.ensure_materialized(ordinal);
+            cache = store.materialized.borrow();
+        }
         let messages = MessagesView::Indexed {
             index: &store,
             cache: &cache,
@@ -3494,6 +3637,69 @@ impl Bundle {
         self.format_found(id, vars, attribute, out, before, messages, message)
     }
 
+    /// The first format on an unindexed bundle: materialize only the
+    /// transitive reference closure of the format target. A leaf
+    /// message (the common case, no references) materializes into a
+    /// one-slot stack cache — no cache vector allocation
+    /// (rhoella-rs#124).
+    #[allow(clippy::too_many_arguments)]
+    fn format_linear<'a>(
+        &self,
+        resources: &'a [Resource],
+        resource: u32,
+        message_index: u32,
+        id: &str,
+        vars: VarSource<'_>,
+        attribute: Option<&str>,
+        out: &mut String,
+        before: usize,
+    ) -> Result<Option<usize>, FluentError> {
+        let resource_ref = &resources[resource as usize];
+        let span = &resource_ref.messages[message_index as usize];
+        let text = resource_ref.text.as_str();
+        let mut referenced = Vec::new();
+        if let Some(pattern) = &span.value {
+            collect_span_references(text, pattern, &mut referenced);
+        }
+        for (_, pattern) in &span.attrs {
+            collect_span_references(text, pattern, &mut referenced);
+        }
+        if referenced.is_empty() {
+            let pattern = span
+                .value
+                .as_ref()
+                .map(|pattern| materialize_pattern(text, pattern));
+            let attributes = span
+                .attrs
+                .iter()
+                .map(|(name, pattern)| {
+                    let slice = &text[name.0 as usize..name.1 as usize];
+                    (slice.to_string(), materialize_pattern(text, pattern))
+                })
+                .collect();
+            let single = [(resource, message_index, MatMessage { pattern, attributes })];
+            let found = &single[0].2;
+            let messages = MessagesView::Linear {
+                resources,
+                cache: &single,
+            };
+            return self.format_found(id, vars, attribute, out, before, messages, found);
+        }
+        let mut cache: Vec<(u32, u32, MatMessage)> = Vec::new();
+        linear_materialize(resources, resource, message_index, &mut cache);
+        let found = cache
+            .iter()
+            .find(|(r, m, _)| *r == resource && *m == message_index)
+            .map(|(_, _, mat)| mat)
+            .expect("materialized above");
+        let messages = MessagesView::Linear {
+            resources,
+            cache: &cache,
+        };
+        self.format_found(id, vars, attribute, out, before, messages, found)
+    }
+
+    #[inline]
     fn format_found<'a>(
         &self,
         id: &str,
@@ -3532,18 +3738,13 @@ impl Bundle {
             Some(_) => None,
             None => Some((id, None)),
         };
-        let mut scope = Scope {
-            root,
-            stack: Vec::new(),
-        };
+        let mut scope = Scope::new(root);
         let budget = Budget::new();
         let formatter = Formatter {
             messages,
             vars,
-            local: Vec::new(),
-            term_scope: false,
             budget: &budget,
-            functions: self.functions(),
+            functions: self.functions.as_deref(),
             locale: self.locale(),
             use_isolating: self.use_isolating,
             transform: self.transform.clone(),
@@ -3591,19 +3792,14 @@ pub fn format_with_options(
     let formatter = Formatter {
         messages: MessagesView::Owned(messages),
         vars: VarSource::Map(vars),
-        local: Vec::new(),
-        term_scope: false,
         budget: &budget,
-        functions: default_functions(),
+        functions: Some(default_functions()),
         locale,
         use_isolating,
         transform: None,
     };
     let mut out = String::new();
-    let mut scope = Scope {
-        root: None,
-        stack: Vec::new(),
-    };
+    let mut scope = Scope::new(None);
     formatter.format_pattern(&elements, &mut scope, &mut out)?;
     Ok(out)
 }
@@ -3623,6 +3819,7 @@ impl Budget {
         }
     }
 
+    #[inline]
     fn spend(&self) -> Result<(), FluentError> {
         let spent = self.spent.get() + 1;
         self.spent.set(spent);
@@ -3636,27 +3833,103 @@ impl Budget {
 /// The reference-resolution cycle scope: the entry frame (`root` —
 /// `(id, attribute)`, `None` for a direct attribute format) plus the
 /// frames pushed by nested references, so cycle keys never allocate.
+/// A term scope's parameter frame: `Bound` carries the rendered call
+/// arguments; `Empty` is a term scope without bindings — variables
+/// resolve to nothing there (externals are not inherited into term
+/// resolution).
+enum TermFrame<'s> {
+    Empty,
+    Bound(Locals<'s>),
+}
+
 struct Scope<'s> {
     root: Option<(&'s str, Option<&'s str>)>,
-    stack: Vec<(&'s str, Option<&'s str>)>,
+    /// The first two pushed frames sit inline (a term reference pushes
+    /// one, a nested message reference two): a leaf format and a plain
+    /// term format never allocate the stack (rhoella-rs#124). Deeper
+    /// chains spill to `spill`.
+    inline: [(&'s str, Option<&'s str>); 2],
+    inline_len: usize,
+    spill: Vec<(&'s str, Option<&'s str>)>,
+    /// The active term frame; enclosing terms' frames sit in `outer`
+    /// (empty unless terms nest). The formatter reads variable
+    /// bindings from here, so a term format needs no nested Formatter
+    /// (rhoella-rs#124).
+    term: Option<TermFrame<'s>>,
+    outer: Vec<TermFrame<'s>>,
 }
 
 impl<'s> Scope<'s> {
+    #[inline]
+    fn new(root: Option<(&'s str, Option<&'s str>)>) -> Self {
+        Scope {
+            root,
+            inline: [("", None); 2],
+            inline_len: 0,
+            spill: Vec::new(),
+            term: None,
+            outer: Vec::new(),
+        }
+    }
+
+    #[inline]
+    fn enter_term(&mut self, locals: Option<Locals<'s>>) {
+        let frame = match locals {
+            Some(locals) => TermFrame::Bound(locals),
+            None => TermFrame::Empty,
+        };
+        if let Some(previous) = self.term.replace(frame) {
+            self.outer.push(previous);
+        }
+    }
+
+    #[inline]
+    fn leave_term(&mut self) {
+        self.term = self.outer.pop();
+    }
+
+    #[inline]
+    fn locals(&self) -> Option<&Locals<'s>> {
+        match &self.term {
+            Some(TermFrame::Bound(locals)) => Some(locals),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    fn in_term(&self) -> bool {
+        self.term.is_some()
+    }
+
+    #[inline]
     fn on_stack(&self, id: &str, attr: Option<&str>) -> bool {
         if self.root == Some((id, attr)) {
             return true;
         }
-        self.stack
-            .iter()
-            .any(|&(key, slot)| key == id && slot == attr)
+        let pushed = &self.inline[..self.inline_len];
+        if pushed.iter().any(|&(key, slot)| key == id && slot == attr) {
+            return true;
+        }
+        self.spill.iter().any(|&(key, slot)| key == id && slot == attr)
     }
 
+    #[inline]
     fn push(&mut self, frame: (&'s str, Option<&'s str>)) {
-        self.stack.push(frame);
+        if self.inline_len < self.inline.len() {
+            self.inline[self.inline_len] = frame;
+            self.inline_len += 1;
+        } else {
+            self.spill.push(frame);
+        }
     }
 
+    #[inline]
     fn pop(&mut self) {
-        self.stack.pop();
+        if self.spill.is_empty() {
+            self.inline_len -= 1;
+        } else {
+            self.spill.pop();
+        }
     }
 }
 
@@ -3691,6 +3964,7 @@ enum VarSource<'v> {
 }
 
 impl<'v> VarSource<'v> {
+    #[inline]
     fn get(&self, name: &str) -> Option<&'v str> {
         match self {
             VarSource::Map(map) => map.get(name).map(String::as_str),
@@ -3702,20 +3976,76 @@ impl<'v> VarSource<'v> {
     }
 }
 
+/// A term parameter's rendered value: literals borrow the parsed
+/// element's text (no allocation for `{ -term(param: "x") }`), computed
+/// values own the rendered string.
+enum Bound<'s> {
+    Borrowed(&'s str),
+    Owned(String),
+}
+
+impl<'s> Bound<'s> {
+    #[inline]
+    fn as_str(&self) -> &str {
+        match self {
+            Bound::Borrowed(text) => text,
+            Bound::Owned(text) => text.as_str(),
+        }
+    }
+}
+
+/// Term parameter bindings in call order: the first binding sits inline
+/// in the Formatter (a term call carries zero or one in practice), so
+/// binding a term parameter allocates nothing (rhoella-rs#124).
+/// Further bindings spill.
+struct Locals<'v> {
+    inline: Option<(&'v str, Bound<'v>)>,
+    spill: Vec<(&'v str, Bound<'v>)>,
+}
+
+impl<'v> Locals<'v> {
+    #[inline]
+    fn new() -> Self {
+        Locals {
+            inline: None,
+            spill: Vec::new(),
+        }
+    }
+
+    #[inline]
+    fn push(&mut self, name: &'v str, value: Bound<'v>) {
+        if self.inline.is_none() {
+            self.inline = Some((name, value));
+        } else {
+            self.spill.push((name, value));
+        }
+    }
+
+    /// The first binding of `name` (call order — the reference's
+    /// first-match semantics on duplicate parameter names).
+    #[inline]
+    fn get(&self, name: &str) -> Option<&str> {
+        if let Some((key, value)) = &self.inline {
+            if *key == name {
+                return Some(value.as_str());
+            }
+        }
+        self.spill
+            .iter()
+            .find(|(key, _)| *key == name)
+            .map(|(_, value)| value.as_str())
+    }
+}
+
 struct Formatter<'a, 'v> {
     messages: MessagesView<'a>,
-    /// The outer variable bag — ignored inside a term scope.
+    /// The outer variable bag — ignored inside a term scope (the
+    /// scope's term frame supplies the bindings).
     vars: VarSource<'v>,
-    /// Term parameter bindings in call order.
-    local: Vec<(&'v str, String)>,
-    /// A term scope resolves variables from `local` only: term
-    /// parameters bind WITHOUT the outer variables (upstream
-    /// semantics — externals are not inherited into term resolution).
-    term_scope: bool,
     budget: &'a Budget,
     /// The bundle's function registry (the ONLY source of function
     /// behavior).
-    functions: &'a FunctionMap,
+    functions: Option<&'a FunctionMap>,
     /// The bundle locale: the CLDR plural category source for the
     /// numeric SELECT arm.
     locale: &'a str,
@@ -3729,14 +4059,16 @@ struct Formatter<'a, 'v> {
 
 impl<'a, 'v> Formatter<'a, 'v> {
     /// The value for variable `name`, or None when missing (a missing
-    /// variable renders as its own literal {$name}).
-    fn var_lookup(&self, name: &str) -> Option<&str> {
-        for (key, value) in &self.local {
-            if *key == name {
-                return Some(value.as_str());
-            }
+    /// variable renders as its own literal {$name}). Inside a term the
+    /// scope's term frame is the only source: term parameters bind
+    /// WITHOUT the outer variables (upstream semantics — externals are
+    /// not inherited into term resolution).
+    #[inline]
+    fn var_lookup<'b>(&'b self, scope: &'b Scope<'_>, name: &str) -> Option<&'b str> {
+        if let Some(locals) = scope.locals() {
+            return locals.get(name);
         }
-        if self.term_scope {
+        if scope.in_term() {
             return None;
         }
         self.vars.get(name)
@@ -3753,6 +4085,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         out.push('}');
     }
 
+    #[inline]
     fn format_pattern<'s>(
         &self,
         elements: &'s [Element],
@@ -3776,14 +4109,14 @@ impl<'a, 'v> Formatter<'a, 'v> {
             let start = out.len();
             match element {
                 Element::Text(text) => {
-                    if let Some(transform) = self.transform.clone() {
+                    if let Some(transform) = self.transform.as_deref() {
                         out.push_str(&transform(text));
                     } else {
                         out.push_str(text);
                     }
                 }
                 Element::TextTagged { text, spans } => {
-                    if let Some(transform) = self.transform.clone() {
+                    if let Some(transform) = self.transform.as_deref() {
                         let mut pos = 0;
                         for (start, length, literal) in spans {
                             if *start > pos {
@@ -3808,7 +4141,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
                 Element::Str(text) => out.push_str(text),
                 Element::Var(name) => {
                     self.budget.spend()?;
-                    match self.var_lookup(name) {
+                    match self.var_lookup(scope, name) {
                         Some(value) => out.push_str(value),
                         None => {
                             out.push_str("{$");
@@ -3921,21 +4254,28 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         }
-        let local = self.render_named_args(args, scope)?;
-        scope.push((id, None));
-        let transform = self.transform.clone();
-        let resolved = Formatter {
-            messages: self.messages,
-            vars: self.vars,
-            local,
-            term_scope: true,
-            budget: self.budget,
-            functions: self.functions,
-            locale: self.locale,
-            use_isolating: self.use_isolating,
-            transform: transform,
+        // A term whose pattern is one plain text run (the common
+        // glossary term) formats directly: a single element cannot
+        // reference anything (no cycle), never isolates, and with no
+        // transform and no call arguments no frame is needed
+        // (rhoella-rs#124).
+        if args.is_none() && self.transform.is_none() {
+            if let [Element::Text(text)] = pattern {
+                out.push_str(text);
+                return Ok(());
+            }
         }
-        .format_pattern(pattern, scope, out);
+        // The call arguments render in the caller's scope and bind in
+        // a term frame on the scope (rhoella-rs#124: no nested
+        // Formatter, and literal arguments bind by slice).
+        let locals = match args {
+            Some(_) => Some(self.render_named_args(args, scope)?),
+            None => None,
+        };
+        scope.push((id, None));
+        scope.enter_term(locals);
+        let resolved = self.format_pattern(pattern, scope, out);
+        scope.leave_term();
         scope.pop();
         resolved
     }
@@ -3963,21 +4303,14 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
-        let local = self.render_named_args(args, scope)?;
+        let locals = match args {
+            Some(_) => Some(self.render_named_args(args, scope)?),
+            None => None,
+        };
         scope.push((id, Some(attr)));
-        let transform = self.transform.clone();
-        let resolved = Formatter {
-            messages: self.messages,
-            vars: self.vars,
-            local,
-            term_scope: true,
-            budget: self.budget,
-            functions: self.functions,
-            locale: self.locale,
-            use_isolating: self.use_isolating,
-            transform: transform,
-        }
-        .format_pattern(elements, scope, out);
+        scope.enter_term(locals);
+        let resolved = self.format_pattern(elements, scope, out);
+        scope.leave_term();
         scope.pop();
         resolved
     }
@@ -3988,17 +4321,30 @@ impl<'a, 'v> Formatter<'a, 'v> {
         &self,
         args: Option<&'s CallArgs>,
         scope: &mut Scope<'s>,
-    ) -> Result<Vec<(&'s str, String)>, FluentError>
+    ) -> Result<Locals<'s>, FluentError>
     where
         'a: 's,
         'v: 's,
     {
-        let mut local: Vec<(&'s str, String)> = Vec::new();
+        let mut local = Locals::new();
         if let Some(args) = args {
             for (name, element) in &args.named {
-                let mut rendered = String::new();
-                self.render_arg(element, scope, &mut rendered)?;
-                local.push((name.as_str(), rendered));
+                // A string literal (never transformed) and a plain text
+                // run (when the bundle carries no transform) render as
+                // themselves: bind the parsed slice, not a new String
+                // (rhoella-rs#124).
+                let value = match element {
+                    Element::Str(text) => Bound::Borrowed(text.as_str()),
+                    Element::Text(text) if self.transform.is_none() => {
+                        Bound::Borrowed(text.as_str())
+                    }
+                    other => {
+                        let mut rendered = String::new();
+                        self.render_arg(other, scope, &mut rendered)?;
+                        Bound::Owned(rendered)
+                    }
+                };
+                local.push(name.as_str(), value);
             }
         }
         Ok(local)
@@ -4021,7 +4367,11 @@ impl<'a, 'v> Formatter<'a, 'v> {
         'a: 's,
         'v: 's,
     {
-        let Some(callable) = self.functions.get(name) else {
+        let functions = match self.functions {
+            Some(functions) => functions,
+            None => default_functions(),
+        };
+        let Some(callable) = functions.get(name) else {
             out.push('{');
             out.push_str(name);
             out.push_str("()}");
@@ -4091,7 +4441,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         match element {
             Element::Var(name) => {
                 self.budget.spend()?;
-                match self.var_lookup(name) {
+                match self.var_lookup(scope, name) {
                     Some(value) => out.push_str(value),
                     None => {
                         out.push_str("{$");

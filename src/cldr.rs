@@ -2371,12 +2371,6 @@ pub fn number_patterns(locale: &str) -> Result<Option<Value>, FluentError> {
         .cloned())
 }
 
-fn list_locale_keys() -> Result<Vec<String>, FluentError> {
-    Ok(list_patterns()?
-        .as_object()
-        .map(|object| object.keys().cloned().collect())
-        .unwrap_or_default())
-}
 
 /// Join already-localized items with the locale's listPattern
 /// (start/middle/end/"2" composition). Locales or types the package
@@ -2403,29 +2397,41 @@ pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<Str
     } else {
         format!("{base_type}-{style}")
     };
-    let keys = list_locale_keys()?;
-    let patterns = resolve(locale, &keys).and_then(|key| {
-        list_patterns().ok().and_then(|patterns| {
-            patterns.get(&key).and_then(|locale_table| {
-                locale_table.get("types").and_then(|types| {
-                    types
-                        .get(&list_type)
-                        .or_else(|| {
-                            if style == "standard" {
-                                None
-                            } else {
-                                types.get(base_type)
-                            }
-                        })
-                        .and_then(|table| table.as_object().cloned())
-                })
+    // One lock, borrowed lookup: the list-patterns artifact is read in
+    // place — the Fluent LIST builtin formats through here on every
+    // call, and cloning the whole locales table (twice) per call was
+    // the cost (rhoella-rs#124).
+    let mut guard = state();
+    ensure_artifact(&mut guard, "list-patterns.json")?;
+    let artifact = guard
+        .data
+        .artifacts
+        .get("list-patterns.json")
+        .expect("list-patterns.json loaded above");
+    let Some(locales) = artifact.get("locales").and_then(Value::as_object) else {
+        return Ok(items.join(", "));
+    };
+    let keys: Vec<String> = locales.keys().cloned().collect();
+    let Some(key) = resolve(locale, &keys) else {
+        return Ok(items.join(", "));
+    };
+    let patterns = locales
+        .get(&key)
+        .and_then(|table| table.get("types"))
+        .and_then(|types| {
+            types.get(&list_type).or_else(|| {
+                if style == "standard" {
+                    None
+                } else {
+                    types.get(base_type)
+                }
             })
         })
-    });
+        .and_then(Value::as_object);
     let Some(patterns) = patterns else {
         return Ok(items.join(", "));
     };
-    Ok(compose_list(items, &patterns))
+    Ok(compose_list(items, patterns))
 }
 
 /// ListPattern composition (CLDR): two items use the "2" pair

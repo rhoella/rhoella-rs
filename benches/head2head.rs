@@ -4,9 +4,12 @@
 //! The corpus is the `benches/fluent.rs` one (without its `escaped` line:
 //! text has no escape sequences, so that line is junk in both engines): a
 //! small message file with variables, a plural select, an attribute and a
-//! term, the same file at 200 messages, and a "cold" bundle build plus
-//! one format — the work a process does before its first string comes
-//! out. Both engines go through their message-level bundle API
+//! term (`-term = A term` — the term rows measure real term resolution in
+//! both engines; before rhoella-rs#124 the line was missing, so they
+//! measured the missing-term fallback), the same file at 200 messages,
+//! and a "cold" bundle build plus one format — the work a process does
+//! before its first string comes out. The corpus is kept identical in
+//! benches/cold.rs, tests/alloc_profile.rs and benches/fourway/. Both engines go through their message-level bundle API
 //! (`rhoella::Bundle` / `FluentBundle`), en-US, isolation marks off, with
 //! the same arguments; `main` refuses to measure unless both produce the
 //! same strings for every message. The method page publishes the numbers
@@ -22,6 +25,7 @@ greeting = Hello, { $who }!
 farewell = Goodbye, { $who }.
 signed-off = Version { $version } signed off.
 .term = A term
+-term = A term
 uses-term = { -term } in text
 uses-term-param = { -term(param: "x") } in text
 pick = { $count ->

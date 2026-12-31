@@ -17,6 +17,12 @@
 #
 # The load gate reads the 1-minute load average and refuses when it is
 # above half the core count (--max-load overrides the threshold).
+# --baseline NAME reads the estimates of a named criterion baseline
+# (`--save-baseline NAME` in bench.yml) instead of the default `new`.
+# The cross-engine gate (rhoella <= fluent-rs on every head-to-head
+# row) is the paired measurement in examples/paired.rs, run by
+# bench.yml — criterion measures the engines in separate runs, which
+# flips ties when the runner drifts.
 
 require "etc"
 require "date"
@@ -25,7 +31,8 @@ require "optparse"
 
 ROOT = File.expand_path("..", __dir__)
 
-options = { quick: false, parse_only: false, force: false, max_load: nil, host: nil, out: nil }
+options = { quick: false, parse_only: false, force: false, max_load: nil, host: nil, out: nil,
+            baseline: "new" }
 OptionParser.new do |opts|
   opts.banner = "Usage: ruby tools/bench_refresh.rb [options]"
   opts.on("--quick", "shortened criterion flags (the CI-gate args)") { options[:quick] = true }
@@ -34,6 +41,7 @@ OptionParser.new do |opts|
   opts.on("--max-load LOAD", Float, "1-minute load threshold (default: cores / 2)") { |v| options[:max_load] = v }
   opts.on("--host LABEL", "host label for the block (default: OS + CPU)") { |v| options[:host] = v }
   opts.on("--out FILE", "write the block to FILE as well as stdout") { |v| options[:out] = v }
+  opts.on("--baseline NAME", "read the criterion baseline NAME (default: new)") { |v| options[:baseline] = v }
 end.parse!
 
 def load_average
@@ -70,7 +78,7 @@ end
 # fluent-rs dir]. The dirs are the criterion benchmark-group directories
 # under target/criterion (criterion maps "/" in bench ids to "_").
 ROWS = [
-  ["parse → bundle", "8 messages (255 B)", "head2head_parse/rhoella_bundle_small", "head2head_parse/fluent-rs_bundle_small", nil],
+  ["parse → bundle", "8 messages (282 B)", "head2head_parse/rhoella_bundle_small", "head2head_parse/fluent-rs_bundle_small", nil],
   ["parse → bundle", "200 messages (15.9 KB)", "head2head_parse/rhoella_bundle_large-200-messages", "head2head_parse/fluent-rs_bundle_large-200-messages", nil],
   ["format", "variables — Hello, { $who }!", "head2head_format/rhoella_variables", "head2head_format/fluent-rs_variables", nil],
   ["format", "plural select — { $count -> [one] … *[other] … }", "head2head_format/rhoella_select", "head2head_format/fluent-rs_select",
@@ -80,8 +88,8 @@ ROWS = [
   ["cold start", "parse the file + format one message", "head2head_cold/rhoella", "head2head_cold/fluent-rs", nil],
 ].freeze
 
-def median_ns(dir, started)
-  path = File.join(ROOT, "target/criterion", dir, "new/estimates.json")
+def median_ns(dir, started, baseline)
+  path = File.join(ROOT, "target/criterion", dir, baseline, "estimates.json")
   abort "missing #{path} — run the bench without --parse-only first" unless File.file?(path)
   if started && File.mtime(path) < started - 1
     abort "#{path} is older than this run — the bench did not write it"
@@ -124,8 +132,8 @@ end
 load_after = load_average
 
 rows = ROWS.map do |group, bench, rhoella_dir, fluent_dir, note|
-  rhoella_ns = median_ns(rhoella_dir, started)
-  fluent_ns = median_ns(fluent_dir, started)
+  rhoella_ns = median_ns(rhoella_dir, started, options[:baseline])
+  fluent_ns = median_ns(fluent_dir, started, options[:baseline])
   ratio = rhoella_ns / fluent_ns
   [group, bench, rhoella_ns, fluent_ns, ratio, note]
 end

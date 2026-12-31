@@ -1,0 +1,173 @@
+# Benchmarks — methodology and gates
+
+This page documents how rhoella-rs's benchmark numbers are produced, what
+the bench gate enforces, and how the four-way board is measured
+(rhoella-rs#124). The numbers published on the site's benchmarks page
+(`rhoella.github.io/src/lib/benchmarks.ts`) come from the CI gate run —
+they are never hand-typed.
+
+## The harnesses
+
+| harness | engines | what it answers | how it runs |
+|---|---|---|---|
+| `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
+| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0 | the four-way board: the same rows across the Rust and JS ecosystems, plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) | `ruby tools/fourway.rb` in the `fourway` job of `.github/workflows/bench.yml` |
+| `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process** (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
+| `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
+| `benches/fluent.rs`, `benches/cldr.rs` (criterion) | rhoella only | the internal hot paths (parse, format, seal verification, per-surface lookups) | the `bench` job |
+
+All engines go through their message-level bundle API on the same
+sources (en-US, isolation marks off, the same arguments) and format the
+same message ids. The small corpus — shared verbatim by
+`benches/head2head.rs`, `benches/cold.rs`, `tests/alloc_profile.rs` and
+`benches/fourway/` — is 8 entries (six messages, the term `-term` and
+the attribute `.term`, 282 B): `greeting` (`Hello, { $who }!`),
+`farewell`, `signed-off` (with the `.term` attribute), `-term = A term`,
+`uses-term` (`{ -term } in text`), `uses-term-param`
+(`{ -term(param: "x") } in text`) and `pick` (a plural select over
+`$count`); the large corpus repeats the two-message shape 200 times
+(15.9 KB). Before rhoella-rs#124 the corpus lacked the `-term`
+definition, so the term rows measured the missing-term fallback; the
+definition was added so they measure real term resolution in every
+engine.
+
+## The identical-output precheck
+
+No timing is reported unless the engines agree on the rendered strings:
+
+- `benches/head2head.rs` (`engines_agree_on_the_corpus`) formats every
+  message of the corpus through rhoella (both the owned-map and the
+  borrowing `format_with_args` entry points) and fluent-rs and asserts
+  equality, and the borrowing and owning entry points agree with each
+  other, before any measurement runs.
+- `tools/fourway.rb` merges the Rust runner's and the Node runner's JSON
+  documents, compares every engine's recorded output per row, and exits
+  non-zero (failing the `fourway` job) when two engines that render the
+  same row disagree, or when a row has fewer than two engines.
+
+## Expected differences between the four engines
+
+The four engines do not implement the same thing; the board records the
+comparison honestly:
+
+- **fluent-rs / fluent.js** implement Fluent 1.0 message formatting and
+  cover every Fluent row (parse → bundle, variables, plural select,
+  terms, term with an argument, cold start) on the identical `.ftl`
+  source.
+- **ICU4X** publishes no message-formatting runtime on crates.io: `icu`
+  2.4.0 has no message formatter module and `icu_experimental` 0.7.0
+  carries display names, units, duration, measure, person names,
+  relative time, dimension and transliteration — no MF2 or Fluent
+  formatter. The ICU4X leg therefore compares the CLDR formatting
+  primitives rhoella exposes against the same ICU4X components on the
+  same inputs:
+  - `icu4x_plural_category` — `rhoella::plural_category("1", "en",
+    "cardinal")` against `icu::plurals::PluralRules::category_for(1)`.
+    rhoella takes the decimal string a Fluent selector carries (it parses
+    the operand itself); ICU4X takes `PluralOperands` (an integer here).
+  - `icu4x_number_format` — the Fluent `NUMBER` builtin
+    (`rhoella::number_function`) against
+    `icu::decimal::DecimalFormatter::format_to_string` on the same
+    decimal (`1234567.89`, en-US).
+  - `icu4x_list_format` — `rhoella::cldr_data::list` against
+    `icu::list::ListFormatter` (Wide, And) on `a, b, c` (en).
+  - `icu4x_collation_compare` — `rhoella::cldr_data::collation_compare`
+    against `icu::collator::Collator::compare` on `résumé` vs `resume`
+    (en). Sort-key bytes differ by design between engines; the order
+    (`less` / `equal` / `greater`) is the comparable contract.
+  The ICU4X data is ICU4X 2.4's compiled CLDR data; rhoella reads the
+  sealed CLDR 49.1.0 package (`tests/cldr-data`). Where the two CLDR
+  releases disagree on an output, the precheck fails the row rather than
+  reporting a number — the current rows agree.
+- **intl-messageformat** implements ICU MessageFormat 1, not Fluent:
+  only the rows expressible in both syntaxes are compared
+  (`Hello, {who}!` for variables, `{count, plural, one {One item}
+  other {{count} items}}` for the plural select, and the cold start =
+  construct the formatter + format one message). Terms have no MF1
+  equivalent, so those rows show `—`.
+
+## Measurement method
+
+- **Criterion rows** (`head2head`, `cold`, `fluent`, `cldr`): criterion
+  defaults on the CI runner (100 samples, 3 s warm-up, 5 s measurement,
+  median estimate). GitHub-hosted runner absolute times swing ±30–50%;
+  the ratios hold. Criterion measures each engine in its own benchmark
+  run, so runner drift between runs can flip ties on the 30–70 ns rows
+  — the cross-engine gate therefore uses the paired measurement below,
+  while the criterion numbers stay the published ones.
+- **Four-way rows**: a min-of-rounds batch loop — every round runs one
+  batch of iterations per engine in a rotating order, the fastest batch
+  per engine is the estimate. This is robust on a loaded host, where a
+  mean over a starved runner swings; the batch sizes are fixed in the
+  harness (`benches/fourway/src/main.rs`, `benches/fourway/js/fourway.mjs`).
+- **Paired cross-engine gate** (`examples/paired.rs`): the same seven
+  rows, every round running one batch per engine back to back
+  (alternating which engine goes first; the fastest batch per engine
+  is its estimate). The clock is **thread CPU time**
+  (`clock_gettime(CLOCK_THREAD_CPUTIME_ID)`), so a preempted runner
+  adds no wait time to a batch and drift hits both engines alike. The
+  gate fails when `rhoella / fluent-rs` exceeds the tie band,
+  `--tolerance` (default **1.02** = 2%, the noise band on the 30–70 ns
+  rows); the exact ratio of every row is printed. The same
+  identical-output precheck runs first.
+- **Allocation profile** (`tests/alloc_profile.rs`): a counting global
+  allocator around the bundle build and the cold start, averaged over
+  200 iterations; the test asserts rhoella's allocation count is ≤
+  fluent-rs's on the 8-message bundle, the 200-message bundle and the
+  cold start.
+
+## The quiet-host protocol (local refreshes)
+
+`tools/bench_refresh.rb` refreshes the site's `BENCHMARKS` block from a
+quiet host:
+
+```sh
+ruby tools/bench_refresh.rb            # load gate + full criterion run (defaults)
+ruby tools/bench_refresh.rb --quick    # shortened flags (--warm-up-time 1 --measurement-time 3 --sample-size 20)
+ruby tools/bench_refresh.rb --parse-only --host "label" --out bench-refresh.ts
+```
+
+- The **load gate** reads the 1-minute load average and refuses when it
+  is above half the core count (`--max-load` or `--force` overrides).
+- `--baseline NAME` reads a named criterion baseline
+  (`--save-baseline NAME` in `bench.yml`); the default is `new`.
+- `--out FILE` writes the finished `BENCHMARKS` block (the same shape as
+  the site file's `export const BENCHMARKS = { … }`).
+
+The **cross-engine gate** is the paired measurement, runnable locally
+too: `cargo run --profile bench --example paired -- --check` (exits 1
+when a row is slower than fluent-rs beyond the tolerance; `--tolerance`
+and `--rounds` override the defaults).
+
+## What the CI gate enforces
+
+`.github/workflows/bench.yml` runs on every push to `main` and every
+pull request touching `src/`, `benches/`, `Cargo.toml`, `Cargo.lock` or
+the workflow:
+
+1. **Regression gate** (`critcmp main pull-request`): a benchmark slower
+   than the main baseline by more than +25% fails the run; 10–25% is
+   reported in the PR comment without failing (runner noise makes
+   tighter gates false-positive).
+2. **Cross-engine gate** (`cargo run --profile bench --example paired --
+   --check`): rhoella must be ≤ fluent-rs on every head-to-head row —
+   parse → bundle (8 and 200 messages), format variables / plural
+   select / term / term with an argument, cold start — measured paired
+   and interleaved in one process (thread CPU time, fastest of nine
+   batches per engine). A row slower than fluent-rs beyond the 1.02×
+   tie band fails the run with the row, both times and the ratio
+   printed; the identical-output precheck runs before any number.
+3. **BENCHMARKS refresh**: the job writes `bench-refresh.ts` (the block
+   the site publishes, host "GitHub Actions ubuntu-latest runner
+   (x86_64)") and uploads it as the `bench-refresh-<event>` artifact;
+   the main-push run's artifact is the source for updating
+   `rhoella.github.io/src/lib/benchmarks.ts`.
+4. **Four-way board** (`fourway` job): runs `ruby tools/fourway.rb`
+   (Rust runner via `cargo`, Node runner via `node`; `npm ci --prefix
+   benches/fourway/js` installs `@fluent/bundle` and
+   `intl-messageformat`), fails on an identical-output mismatch, and
+   uploads `fourway-board.json` / `fourway-board.md` and writes the board
+   to the job summary. Timings are recorded, never gated on noise.
+
+The test job additionally runs `tests/alloc_profile.rs`, whose
+assertions keep rhoella ≤ fluent-rs on allocation counts.

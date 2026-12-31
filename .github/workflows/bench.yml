@@ -47,6 +47,25 @@ jobs:
           else
             cargo bench --bench fluent --bench cldr --bench head2head --bench cold -- --save-baseline main
           fi
+      - name: Cross-engine gate (paired rhoella vs fluent-rs measurement)
+        run: cargo run --profile bench --quiet --example paired -- --check
+      - name: Refresh the BENCHMARKS block from this run
+        env:
+          BASELINE: ${{ github.event_name == 'pull_request' && 'pull-request' || 'main' }}
+        run: |
+          ruby tools/bench_refresh.rb --parse-only --baseline "$BASELINE" \
+            --host "GitHub Actions ubuntu-latest runner (x86_64)" --out bench-refresh.ts
+          {
+            echo '## Criterion medians (this run)'
+            echo '```'
+            cat bench-refresh.ts
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the BENCHMARKS block
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bench-refresh-${{ github.event_name }}
+          path: bench-refresh.ts
       - name: Compare against the main baseline
         if: github.event_name == 'pull_request'
         run: |
@@ -83,3 +102,35 @@ jobs:
           The gate fails beyond +25% against the main baseline (runner noise makes tighter gates false-positive); 10-25% is a watch.
           COMMENT_EOF
           gh pr comment "${{ github.event.pull_request.number }}" --body-file bench-comment.md
+
+  # The four-way board (rhoella-rs#124): rhoella, fluent-rs, ICU4X's
+  # CLDR formatters and the JS engines (@fluent/bundle, FormatJS
+  # intl-messageformat) on the same sources — the identical-output
+  # precheck gates the run (a row whose engines disagree fails); the
+  # timings are recorded in the artifact, never gated on noise.
+  fourway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+        with:
+          workspaces: benches/fourway -> target
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install the JS engines
+        run: npm ci --prefix benches/fourway/js
+      - name: Run the four-way board
+        run: |
+          set -o pipefail
+          ruby tools/fourway.rb --out fourway-board.json | tee fourway-board.md
+      - name: Add the board to the job summary
+        run: cat fourway-board.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the board
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fourway-board
+          path: |
+            fourway-board.json
+            fourway-board.md

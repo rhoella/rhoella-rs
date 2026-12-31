@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "from": "v0.2.51",
-  "to": "0.2.52",
+  "from": "v0.2.53",
+  "to": "0.2.54",
   "locales": {
     "added": [],
     "removed": []
@@ -10,7 +10,7 @@
     "added": [],
     "removed": [],
     "changed": [
-      "unicode-properties.json"
+      "segmentation-rules.json"
     ]
   }
 }

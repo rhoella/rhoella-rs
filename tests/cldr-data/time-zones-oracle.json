@@ -2112,7 +2112,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -2750,7 +2752,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}時間",
         "region_format_daylight": "{0}夏時間",
@@ -3388,7 +3392,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}时间",
         "region_format_daylight": "{0}夏令时间",
@@ -4026,7 +4032,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}時間",
         "region_format_daylight": "{0} (+1)",
@@ -4664,7 +4672,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "UTC{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "heure : {0}",
         "region_format_daylight": "{0} (heure d’été)",
@@ -5302,7 +5312,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} (Ortszeit)",
         "region_format_daylight": "{0} (Sommerzeit)",
@@ -5940,7 +5952,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de {0}",
         "region_format_daylight": "horario de verano de {0}",
@@ -6578,7 +6592,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0}, летнее время",
@@ -7216,7 +7232,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "غرينتش{0}",
+        "gmt_format_alt_utc": "التوقيت العالمي {0}",
         "gmt_unknown_format": "غرينتش+?",
+        "gmt_unknown_format_alt_utc": "التوقيت العالمي+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "توقيت {0}",
         "region_format_daylight": "توقيت {0} الصيفي",
@@ -7854,7 +7872,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} 시간",
         "region_format_daylight": "{0} 하계 표준시",
@@ -8492,7 +8512,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Ora {0}",
         "region_format_daylight": "Ora legale: {0}",
@@ -9130,7 +9152,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "{0} GMT",
+        "gmt_format_alt_utc": "{0} UTC",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Horário {0}",
         "region_format_daylight": "Horário de Verão: {0}",
@@ -9768,7 +9792,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0}, летње време",
@@ -10406,7 +10432,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0}, letnje vreme",
@@ -11044,7 +11072,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -11682,7 +11712,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -12320,7 +12352,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -12958,7 +12992,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -13596,7 +13632,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -14234,7 +14272,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -14872,7 +14912,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -15510,7 +15552,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -16148,7 +16192,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -16786,7 +16832,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -17424,7 +17472,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -18062,7 +18112,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "{0} GMT",
+        "gmt_format_alt_utc": "{0} UTC",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Hora de {0}",
         "region_format_daylight": "Hora padrão de {0}",
@@ -18700,7 +18752,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "tijd in {0}",
         "region_format_daylight": "zomertijd in {0}",
@@ -19338,7 +19392,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Ora {0}",
         "region_format_daylight": "Ora legale: {0}",
@@ -19976,7 +20032,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "UTC{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "heure : {0}",
         "region_format_daylight": "{0} (heure d’été)",
@@ -20614,7 +20672,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "UTC{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "heure : {0}",
         "region_format_daylight": "{0} (heure avancée)",
@@ -21252,7 +21312,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "UTC{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "heure : {0}",
         "region_format_daylight": "{0} (heure d’été)",
@@ -21890,7 +21952,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} (Ortszeit)",
         "region_format_daylight": "{0} (Sommerzeit)",
@@ -22528,7 +22592,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} (Ortszeit)",
         "region_format_daylight": "{0} (Sommerzeit)",
@@ -23166,7 +23232,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de {0}",
         "region_format_daylight": "hora de verano de {0}",
@@ -23804,7 +23872,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de {0}",
         "region_format_daylight": "hora de verano de {0}",
@@ -24442,7 +24512,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de {0}",
         "region_format_daylight": "hora de verano de {0}",
@@ -25080,7 +25152,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de {0}",
         "region_format_daylight": "hora de verano de {0}",
@@ -25718,7 +25792,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de {0}",
         "region_format_daylight": "hora de verano de {0}",
@@ -26356,7 +26432,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Oras sa {0}",
         "region_format_daylight": "Daylight Time ng {0}",
@@ -26994,7 +27072,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}-tyd",
         "region_format_daylight": "{0}-dagligtyd",
@@ -27632,7 +27712,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Vaxtı",
         "region_format_daylight": "{0} Yay Vaxtı",
@@ -28270,7 +28352,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Час: {0}",
         "region_format_daylight": "Летні час: {0}",
@@ -28908,7 +28992,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "Гринуич{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "Гринуич+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0} – лятно часово време",
@@ -29546,7 +29632,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT {0}",
+        "gmt_format_alt_utc": "ইউটিসি{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} সময়",
         "region_format_daylight": "{0} দিবালোক সময়",
@@ -30184,7 +30272,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0} (+1)",
@@ -30822,7 +30912,9 @@
       "want": {
         "hour_format": "+HH:mm; -HH:mm",
         "gmt_format": "GMT {0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0}, ljetno vrijeme",
@@ -31460,7 +31552,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Hora de: {0}",
         "region_format_daylight": "Hora d’estiu, {0}",
@@ -32098,7 +32192,9 @@
       "want": {
         "hour_format": "+H:mm;-H:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "časové pásmo {0}",
         "region_format_daylight": "{0} (+1)",
@@ -32736,7 +32832,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Amser {0}",
         "region_format_daylight": "Amser Haf {0}",
@@ -33374,7 +33472,9 @@
       "want": {
         "hour_format": "+HH.mm;-HH.mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}-tid",
         "region_format_daylight": "{0}-sommertid",
@@ -34012,7 +34112,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Ώρα ({0})",
         "region_format_daylight": "Θερινή ώρα ({0})",
@@ -34650,7 +34752,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "UTC{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "UTC+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "tempo: {0}",
         "region_format_daylight": "{0} (somera tempo)",
@@ -35288,7 +35392,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "GMT {0}",
+        "gmt_format_alt_utc": "UTC {0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "({0})",
         "region_format_daylight": "{0} (+1)",
@@ -35926,7 +36032,9 @@
       "want": {
         "hour_format": "+HH:mm;–HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} aldeko ordua",
         "region_format_daylight": "{0} (udako ordua)",
@@ -36564,7 +36672,9 @@
       "want": {
         "hour_format": "‎+HH:mm;‎−HH:mm",
         "gmt_format": "{0} گرینویچ",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+؟",
+        "gmt_unknown_format_alt_utc": "UTC+؟",
         "dual_offset_format": "{0}/{1}",
         "region_format": "وقت {0}",
         "region_format_daylight": "وقت تابستانی {0}",
@@ -37202,7 +37312,9 @@
       "want": {
         "hour_format": "+H.mm;-H.mm",
         "gmt_format": "UTC{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "aikavyöhyke: {0}",
         "region_format_daylight": "{0} (kesäaika)",
@@ -37840,7 +37952,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "MAG{0}",
+        "gmt_format_alt_utc": "AUL{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "AUL+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0} (+1)",
@@ -38478,7 +38592,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "hora de: {0}",
         "region_format_daylight": "hora de verán de: {0}",
@@ -39116,7 +39232,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} સમય",
         "region_format_daylight": "{0} દિવસ સમય",
@@ -39754,7 +39872,9 @@
       "want": {
         "hour_format": "‎+HH:mm;-HH:mm‎",
         "gmt_format": "GMT{0}‎",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "שעון {0}",
         "region_format_daylight": "שעון {0} (קיץ)",
@@ -40392,7 +40512,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} समय",
         "region_format_daylight": "{0} डेलाइट समय",
@@ -41030,7 +41152,9 @@
       "want": {
         "hour_format": "+HH:mm; -HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0}, ljetno vrijeme",
@@ -41668,7 +41792,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} idő",
         "region_format_daylight": "{0} nyári idő",
@@ -42306,7 +42432,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0} (+1)",
@@ -42944,7 +43072,9 @@
       "want": {
         "hour_format": "+HH.mm;-HH.mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Waktu {0}",
         "region_format_daylight": "Waktu Musim Panas {0}",
@@ -43582,7 +43712,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0} (sumartími)",
@@ -44220,7 +44352,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "დრო: {0}",
         "region_format_daylight": "{0} ზაფხულის დრო",
@@ -44858,7 +44992,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} уақыты",
         "region_format_daylight": "{0} жазғы уақыты",
@@ -45496,7 +45632,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "ម៉ោង​សកល {0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "ម៉ោង​នៅ​ {0}",
         "region_format_daylight": "ម៉ោង​ពេល​ថ្ងៃ​នៅ​ {0}",
@@ -46134,7 +46272,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} ಸಮಯ",
         "region_format_daylight": "{0} ದಿನದ ಸಮಯ",
@@ -46772,7 +46912,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "ເວລາ {0}",
         "region_format_daylight": "ເວລາກາງເວັນ {0}",
@@ -47410,7 +47552,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Laikas: {0}",
         "region_format_daylight": "Vasaros laikas: {0}",
@@ -48048,7 +48192,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Laika josla: {0}",
         "region_format_daylight": "{0}: vasaras laiks",
@@ -48686,7 +48832,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Време во {0}",
         "region_format_daylight": "{0} (+1)",
@@ -49324,7 +49472,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "[GMT]{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} वेळ",
         "region_format_daylight": "{0} सूर्यप्रकाश वेळ",
@@ -49962,7 +50112,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Waktu {0}",
         "region_format_daylight": "Waktu Siang {0}",
@@ -50600,7 +50752,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Ħin ta’ {0}",
         "region_format_daylight": "{0} (+1)",
@@ -51238,7 +51392,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} အချိန်",
         "region_format_daylight": "{0} နွေရာသီ စံတော်ချိန်",
@@ -51876,7 +52032,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "tidssone for {0}",
         "region_format_daylight": "sommertid – {0}",
@@ -52514,7 +52672,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "tijd in {0}",
         "region_format_daylight": "zomertijd in {0}",
@@ -53152,7 +53312,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "czas: {0}",
         "region_format_daylight": "{0} (czas letni)",
@@ -53790,7 +53952,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Ora din {0}",
         "region_format_daylight": "Ora de vară din {0}",
@@ -54428,7 +54592,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "časové pásmo {0}",
         "region_format_daylight": "{0} (+1)",
@@ -55066,7 +55232,9 @@
       "want": {
         "hour_format": "+HH.mm;-HH.mm",
         "gmt_format": "GMT {0}",
+        "gmt_format_alt_utc": "UTC {0}",
         "gmt_unknown_format": "GMT +?",
+        "gmt_unknown_format_alt_utc": "UTC +?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} (lokalni čas)",
         "region_format_daylight": "{0} (poletni čas)",
@@ -55704,7 +55872,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Ora: {0}",
         "region_format_daylight": "Ora verore: {0}",
@@ -56342,7 +56512,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}",
         "region_format_daylight": "{0}, летње време",
@@ -56980,7 +57152,9 @@
       "want": {
         "hour_format": "+HH:mm;−HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0}tid",
         "region_format_daylight": "{0} (sommartid)",
@@ -57618,7 +57792,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT {0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Saa za {0}",
         "region_format_daylight": "Saa za Mchana za {0}",
@@ -58256,7 +58432,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} நேரம்",
         "region_format_daylight": "{0} பகலொளி நேரம்",
@@ -58894,7 +59072,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "เวลา{0}",
         "region_format_daylight": "เวลาออมแสง{0}",
@@ -59532,7 +59712,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Saati",
         "region_format_daylight": "{0} Yaz Saati",
@@ -60170,7 +60352,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "час: {0}",
         "region_format_daylight": "час: {0}, літній",
@@ -60808,7 +60992,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT {0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} وقت",
         "region_format_daylight": "{0} ڈے لائٹ ٹائم",
@@ -61446,7 +61632,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Giờ {0}",
         "region_format_daylight": "Giờ mùa hè {0}",
@@ -62084,7 +62272,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "{0} Time",
         "region_format_daylight": "{0} Daylight Time",
@@ -62722,7 +62912,9 @@
       "want": {
         "hour_format": "+HH:mm;-HH:mm",
         "gmt_format": "GMT{0}",
+        "gmt_format_alt_utc": "UTC{0}",
         "gmt_unknown_format": "GMT+?",
+        "gmt_unknown_format_alt_utc": "UTC+?",
         "dual_offset_format": "{0}/{1}",
         "region_format": "Isikhathi sase-{0}",
         "region_format_daylight": "{0} Isikhathi sasemini",

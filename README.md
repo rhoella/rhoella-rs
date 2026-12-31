@@ -49,7 +49,13 @@ data):
   the sealed CLDR rule chains (`segmentation-rules.json`) and UCD
   18.0.0 property tables (`unicode-properties.json`), with the baked
   locale overrides (el, en-US-POSIX, ja, zh, zh-Hant);
-  `cargo test --test segmentation` (the 281-case oracle).
+  `cargo test --test segmentation` (the 281-case oracle). The fixture is
+  rhoella-cldr 0.2.54: grapheme rule 9.3 carries the Unicode 18.0.0
+  GB9c revision (`InCB=Linker InCB=Extend* × InCB=Consonant`) as a
+  recorded override, so the UCD 18.0.0 grapheme break tests pass
+  853/853 with no rulings; Node `Intl.Segmenter` (ICU 78.3, Unicode 17)
+  differs on the three pre-revision cases (094D 0915, 094D 0301 0915,
+  094D 200D 0915) by design.
 - **transforms** (rhoella/rhoella#445) — `transforms` (the 380-record
   catalogue with the `supported` flag), `transform_lookup` (CLDR ids,
   BCP 47 aliases, backward aliases, script short names, predefined

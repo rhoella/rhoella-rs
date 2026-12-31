@@ -103,11 +103,14 @@ struct Context {
     /// collation_for's subtag-ladder resolution and the manifest key
     /// scan are paid once per spelling, not per compare call.
     collation_by_locale: crate::FxHashMap<String, std::sync::Arc<crate::collation::Collation>>,
-    /// Compiled plural-rule trees (rhoella-rs#101), keyed by language
-    /// in CLDR evaluation order with each rule compiled; per language
-    /// the cardinal and ordinal slots. None caches "the package has no
-    /// table for this language" (rhoella-rs#143: one map lookup per
-    /// call, no per-call key allocation).
+    /// Compiled plural-rule trees (rhoella-rs#101), keyed by the
+    /// REQUESTED locale spelling (rhoella/rhoella#462: the full locale
+    /// resolves through the CLDR subtag ladder — pt-PT's own table
+    /// wins over pt — and the resolution is paid once per spelling,
+    /// not per call, like `list_patterns`/`collation_by_locale`); per
+    /// requested locale the cardinal and ordinal slots. None caches
+    /// "the package has no table for this locale" (rhoella-rs#143:
+    /// one map lookup per call, no per-call key allocation).
     plural_rules: crate::FxHashMap<String, PluralSlots>,
     /// Compiled list patterns per requested locale (rhoella-rs#143):
     /// nine slots — the three conjunctions (and/or/unit) × the three
@@ -463,16 +466,19 @@ fn plural_rules_in(
     }))
 }
 
-/// Runs `f` over the compiled plural rules for a language and CLDR
-/// table under the Context lock (rhoella-rs#101, #143): each rule text
-/// of the package is parsed once into a condition tree kept in the
-/// Context layer, and the category lookup needs no Arc clone out of
-/// the cache — one Fx-hashed lookup on the language, no per-call key
-/// allocation. `None`: the package has no table for the language
-/// (cached too); an unknown `plural_type` keeps the old behaviour (no
-/// table → None, uncached).
+/// Runs `f` over the compiled plural rules for a locale and CLDR table
+/// under the Context lock (rhoella-rs#101, #143; rhoella/rhoella#462):
+/// each rule text of the package is parsed once into a condition tree
+/// kept in the Context layer — the requested locale resolves through
+/// the CLDR subtag ladder against `plural-rules.json`'s locale keys
+/// (the full locale first: pt-PT's own table beats pt), cached per
+/// requested spelling, and the category lookup needs no Arc clone out
+/// of the cache — one Fx-hashed lookup on the locale, no per-call key
+/// allocation once cached. `None`: the package has no table for the
+/// locale (cached too); an unknown `plural_type` keeps the old
+/// behaviour (no table → None, uncached).
 pub(crate) fn with_compiled_plural_rules<R>(
-    language: &str,
+    locale: &str,
     plural_type: &str,
     f: impl FnOnce(Option<&crate::plural_rules::CompiledRules>) -> R,
 ) -> Result<R, FluentError> {
@@ -486,37 +492,57 @@ pub(crate) fn with_compiled_plural_rules<R>(
         if let Some(cached) = state
             .context
             .plural_rules
-            .get(language)
+            .get(locale)
             .and_then(|slots| slots.0[index].as_ref())
         {
             return Ok(f(cached.as_deref()));
         }
     }
-    let rules = plural_rules_in(&mut state, language, plural_type)?;
-    let compiled = rules.map(|rules| {
-        std::sync::Arc::new(
-            rules
-                .into_iter()
-                .map(|(category, rule)| {
-                    (category, crate::plural_rules::compile_rule(&rule))
-                })
-                .collect::<crate::plural_rules::CompiledRules>(),
-        )
-    });
+    let compiled = {
+        let artifact = ensure_artifact(&mut state, "plural-rules.json")?;
+        compiled_plural_table(artifact, locale, plural_type)
+    };
     if let Some(index) = slot {
-        let cacheable = language.len() <= MAX_CACHE_KEY_LEN
-            && (state.context.plural_rules.contains_key(language)
+        let cacheable = locale.len() <= MAX_CACHE_KEY_LEN
+            && (state.context.plural_rules.contains_key(locale)
                 || state.context.plural_rules.len() < MAX_LOCALE_CACHE_KEYS);
         if cacheable {
             let slots = state
                 .context
                 .plural_rules
-                .entry(language.to_string())
+                .entry(locale.to_string())
                 .or_default();
             slots.0[index] = Some(compiled.clone());
         }
     }
     Ok(f(compiled.as_deref()))
+}
+
+/// The compiled plural-rule table for one locale: the artifact's
+/// `plural_type` table resolved through the CLDR subtag ladder, each
+/// rule text compiled into its condition tree, in the artifact's
+/// (CLDR canonical) evaluation order. None when the locale resolves
+/// to no table of that type.
+fn compiled_plural_table(
+    artifact: &Value,
+    locale: &str,
+    plural_type: &str,
+) -> Option<std::sync::Arc<crate::plural_rules::CompiledRules>> {
+    let table = artifact.get(plural_type)?.as_object()?;
+    let keys: Vec<String> = table.keys().cloned().collect();
+    let key = resolve(locale, &keys)?;
+    let rules = table.get(&key)?.as_object()?;
+    Some(std::sync::Arc::new(
+        rules
+            .iter()
+            .map(|(category, rule)| {
+                (
+                    category.clone(),
+                    crate::plural_rules::compile_rule(rule.as_str().expect("rule text")),
+                )
+            })
+            .collect::<crate::plural_rules::CompiledRules>(),
+    ))
 }
 
 /// The plural category for a range (rhoella/rhoella#187): the TR35

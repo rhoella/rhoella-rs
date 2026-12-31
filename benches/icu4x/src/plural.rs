@@ -52,36 +52,22 @@ pub fn category_name(category: PluralCategory) -> &'static str {
     }
 }
 
-/// Classify a plural difference into a documented cause. The order
-/// matters: a locale-level cause explains every difference of that
-/// locale, before the operand-level causes are considered.
-fn cause(locale: &str, number: &str, ours: &str, theirs: &str) -> Option<&'static str> {
+/// Classify a plural difference into a documented cause. `None` for an
+/// undocumented difference (which fails `--check`).
+///
+/// The three rhoella findings of rhoella/rhoella#455 are fixed
+/// (rhoella/rhoella#462): the signed `n`, the continuous rational
+/// range match and the language-collapsed locale lookup no longer
+/// differ from ICU4X. The only remaining cause is ICU4X-side.
+fn cause(locale: &str, _number: &str, ours: &str, theirs: &str) -> Option<&'static str> {
     if ours == theirs {
         return None;
-    }
-    // rhoella's plural lookup collapses the locale to its language
-    // subtag (rhoella/rhoella#455 finding 3): pt-PT resolves to pt,
-    // while ICU4X resolves pt-PT's own table.
-    if locale == "pt-PT" {
-        return Some("plural-locale-collapse");
     }
     // ICU4X 2.4 resolves the script-qualified sr-Latn / sr-Latn-ME to
     // the root "other" table; rhoella resolves the Serbian table via
     // the subtag ladder (sr and sr-Cyrl-ME agree in ICU4X).
     if (locale == "sr-Latn" || locale == "sr-Latn-ME") && theirs == "other" {
         return Some("icu4x-sr-latn-lookup");
-    }
-    // rhoella keeps the sign in n; ICU4X uses |n|
-    // (rhoella/rhoella#455 finding 1).
-    if number.starts_with('-') {
-        return Some("plural-signed-n");
-    }
-    // rhoella matches a..b ranges continuously over rationals
-    // (rhoella/rhoella#455 finding 2): a decimal operand falls inside
-    // an integer range (e.g. ar 3.5 in n % 100 = 3..10) where TR35 /
-    // ICU4X require an integer in the range.
-    if number.contains('.') {
-        return Some("plural-rational-range");
     }
     None
 }

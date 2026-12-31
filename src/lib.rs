@@ -3743,8 +3743,6 @@ impl Bundle {
         let formatter = Formatter {
             messages,
             vars,
-            local: Locals::new(),
-            term_scope: std::cell::Cell::new(false),
             budget: &budget,
             functions: self.functions.as_deref(),
             locale: self.locale(),
@@ -3794,8 +3792,6 @@ pub fn format_with_options(
     let formatter = Formatter {
         messages: MessagesView::Owned(messages),
         vars: VarSource::Map(vars),
-        local: Locals::new(),
-        term_scope: std::cell::Cell::new(false),
         budget: &budget,
         functions: Some(default_functions()),
         locale,
@@ -3837,6 +3833,15 @@ impl Budget {
 /// The reference-resolution cycle scope: the entry frame (`root` —
 /// `(id, attribute)`, `None` for a direct attribute format) plus the
 /// frames pushed by nested references, so cycle keys never allocate.
+/// A term scope's parameter frame: `Bound` carries the rendered call
+/// arguments; `Empty` is a term scope without bindings — variables
+/// resolve to nothing there (externals are not inherited into term
+/// resolution).
+enum TermFrame<'s> {
+    Empty,
+    Bound(Locals<'s>),
+}
+
 struct Scope<'s> {
     root: Option<(&'s str, Option<&'s str>)>,
     /// The first two pushed frames sit inline (a term reference pushes
@@ -3846,6 +3851,12 @@ struct Scope<'s> {
     inline: [(&'s str, Option<&'s str>); 2],
     inline_len: usize,
     spill: Vec<(&'s str, Option<&'s str>)>,
+    /// The active term frame; enclosing terms' frames sit in `outer`
+    /// (empty unless terms nest). The formatter reads variable
+    /// bindings from here, so a term format needs no nested Formatter
+    /// (rhoella-rs#124).
+    term: Option<TermFrame<'s>>,
+    outer: Vec<TermFrame<'s>>,
 }
 
 impl<'s> Scope<'s> {
@@ -3856,7 +3867,38 @@ impl<'s> Scope<'s> {
             inline: [("", None); 2],
             inline_len: 0,
             spill: Vec::new(),
+            term: None,
+            outer: Vec::new(),
         }
+    }
+
+    #[inline]
+    fn enter_term(&mut self, locals: Option<Locals<'s>>) {
+        let frame = match locals {
+            Some(locals) => TermFrame::Bound(locals),
+            None => TermFrame::Empty,
+        };
+        if let Some(previous) = self.term.replace(frame) {
+            self.outer.push(previous);
+        }
+    }
+
+    #[inline]
+    fn leave_term(&mut self) {
+        self.term = self.outer.pop();
+    }
+
+    #[inline]
+    fn locals(&self) -> Option<&Locals<'s>> {
+        match &self.term {
+            Some(TermFrame::Bound(locals)) => Some(locals),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    fn in_term(&self) -> bool {
+        self.term.is_some()
     }
 
     #[inline]
@@ -3934,13 +3976,31 @@ impl<'v> VarSource<'v> {
     }
 }
 
+/// A term parameter's rendered value: literals borrow the parsed
+/// element's text (no allocation for `{ -term(param: "x") }`), computed
+/// values own the rendered string.
+enum Bound<'s> {
+    Borrowed(&'s str),
+    Owned(String),
+}
+
+impl<'s> Bound<'s> {
+    #[inline]
+    fn as_str(&self) -> &str {
+        match self {
+            Bound::Borrowed(text) => text,
+            Bound::Owned(text) => text.as_str(),
+        }
+    }
+}
+
 /// Term parameter bindings in call order: the first binding sits inline
 /// in the Formatter (a term call carries zero or one in practice), so
-/// binding a term parameter allocates no vector (rhoella-rs#124).
+/// binding a term parameter allocates nothing (rhoella-rs#124).
 /// Further bindings spill.
 struct Locals<'v> {
-    inline: Option<(&'v str, String)>,
-    spill: Vec<(&'v str, String)>,
+    inline: Option<(&'v str, Bound<'v>)>,
+    spill: Vec<(&'v str, Bound<'v>)>,
 }
 
 impl<'v> Locals<'v> {
@@ -3953,12 +4013,7 @@ impl<'v> Locals<'v> {
     }
 
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.inline.is_none() && self.spill.is_empty()
-    }
-
-    #[inline]
-    fn push(&mut self, name: &'v str, value: String) {
+    fn push(&mut self, name: &'v str, value: Bound<'v>) {
         if self.inline.is_none() {
             self.inline = Some((name, value));
         } else {
@@ -3984,17 +4039,9 @@ impl<'v> Locals<'v> {
 
 struct Formatter<'a, 'v> {
     messages: MessagesView<'a>,
-    /// The outer variable bag — ignored inside a term scope.
+    /// The outer variable bag — ignored inside a term scope (the
+    /// scope's term frame supplies the bindings).
     vars: VarSource<'v>,
-    /// Term parameter bindings in call order.
-    local: Locals<'v>,
-    /// A term scope resolves variables from `local` only: term
-    /// parameters bind WITHOUT the outer variables (upstream
-    /// semantics — externals are not inherited into term resolution).
-    /// A Cell so a no-argument term inside an unbound scope can flip
-    /// it in place instead of building a nested Formatter
-    /// (rhoella-rs#124).
-    term_scope: std::cell::Cell<bool>,
     budget: &'a Budget,
     /// The bundle's function registry (the ONLY source of function
     /// behavior).
@@ -4012,13 +4059,16 @@ struct Formatter<'a, 'v> {
 
 impl<'a, 'v> Formatter<'a, 'v> {
     /// The value for variable `name`, or None when missing (a missing
-    /// variable renders as its own literal {$name}).
+    /// variable renders as its own literal {$name}). Inside a term the
+    /// scope's term frame is the only source: term parameters bind
+    /// WITHOUT the outer variables (upstream semantics — externals are
+    /// not inherited into term resolution).
     #[inline]
-    fn var_lookup(&self, name: &str) -> Option<&str> {
-        if let Some(value) = self.local.get(name) {
-            return Some(value);
+    fn var_lookup<'b>(&'b self, scope: &'b Scope<'_>, name: &str) -> Option<&'b str> {
+        if let Some(locals) = scope.locals() {
+            return locals.get(name);
         }
-        if self.term_scope.get() {
+        if scope.in_term() {
             return None;
         }
         self.vars.get(name)
@@ -4091,7 +4141,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
                 Element::Str(text) => out.push_str(text),
                 Element::Var(name) => {
                     self.budget.spend()?;
-                    match self.var_lookup(name) {
+                    match self.var_lookup(scope, name) {
                         Some(value) => out.push_str(value),
                         None => {
                             out.push_str("{$");
@@ -4204,34 +4254,17 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         }
-        // A term without call arguments inside an unbound scope only
-        // needs `term_scope` set: flip it in place rather than build a
-        // nested Formatter (rhoella-rs#124). The argumented path
-        // renders its arguments in the caller's scope before pushing
-        // the term frame (the original order).
-        if args.is_none() && self.local.is_empty() {
-            scope.push((id, None));
-            let previous = self.term_scope.replace(true);
-            let resolved = self.format_pattern(pattern, scope, out);
-            self.term_scope.set(previous);
-            scope.pop();
-            return resolved;
-        }
-        let local = self.render_named_args(args, scope)?;
+        // The call arguments render in the caller's scope and bind in
+        // a term frame on the scope (rhoella-rs#124: no nested
+        // Formatter, and literal arguments bind by slice).
+        let locals = match args {
+            Some(_) => Some(self.render_named_args(args, scope)?),
+            None => None,
+        };
         scope.push((id, None));
-        let transform = self.transform.clone();
-        let resolved = Formatter {
-            messages: self.messages,
-            vars: self.vars,
-            local,
-            term_scope: std::cell::Cell::new(true),
-            budget: self.budget,
-            functions: self.functions,
-            locale: self.locale,
-            use_isolating: self.use_isolating,
-            transform: transform,
-        }
-        .format_pattern(pattern, scope, out);
+        scope.enter_term(locals);
+        let resolved = self.format_pattern(pattern, scope, out);
+        scope.leave_term();
         scope.pop();
         resolved
     }
@@ -4259,21 +4292,14 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, Some(attr));
             return Ok(());
         }
-        let local = self.render_named_args(args, scope)?;
+        let locals = match args {
+            Some(_) => Some(self.render_named_args(args, scope)?),
+            None => None,
+        };
         scope.push((id, Some(attr)));
-        let transform = self.transform.clone();
-        let resolved = Formatter {
-            messages: self.messages,
-            vars: self.vars,
-            local,
-            term_scope: std::cell::Cell::new(true),
-            budget: self.budget,
-            functions: self.functions,
-            locale: self.locale,
-            use_isolating: self.use_isolating,
-            transform: transform,
-        }
-        .format_pattern(elements, scope, out);
+        scope.enter_term(locals);
+        let resolved = self.format_pattern(elements, scope, out);
+        scope.leave_term();
         scope.pop();
         resolved
     }
@@ -4292,9 +4318,22 @@ impl<'a, 'v> Formatter<'a, 'v> {
         let mut local = Locals::new();
         if let Some(args) = args {
             for (name, element) in &args.named {
-                let mut rendered = String::new();
-                self.render_arg(element, scope, &mut rendered)?;
-                local.push(name.as_str(), rendered);
+                // A string literal (never transformed) and a plain text
+                // run (when the bundle carries no transform) render as
+                // themselves: bind the parsed slice, not a new String
+                // (rhoella-rs#124).
+                let value = match element {
+                    Element::Str(text) => Bound::Borrowed(text.as_str()),
+                    Element::Text(text) if self.transform.is_none() => {
+                        Bound::Borrowed(text.as_str())
+                    }
+                    other => {
+                        let mut rendered = String::new();
+                        self.render_arg(other, scope, &mut rendered)?;
+                        Bound::Owned(rendered)
+                    }
+                };
+                local.push(name.as_str(), value);
             }
         }
         Ok(local)
@@ -4391,7 +4430,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
         match element {
             Element::Var(name) => {
                 self.budget.spend()?;
-                match self.var_lookup(name) {
+                match self.var_lookup(scope, name) {
                     Some(value) => out.push_str(value),
                     None => {
                         out.push_str("{$");

@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.30](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.30) — 2027-01-01
+
+`RUNTIME-CONTRACT.md` segmentation section updated for rhoella-cldr 0.2.56 (rhoella/rhoella-cldr#186, rhoella/rhoella#481): the second Unicode 18.0.0 rule override — line rule 12.1 → `[^ $SP $HY $HH] × $GL` (UAX #14 rev 57 [187-C46], LB12a) — closes the last UCD line-break ruling: **all 22,655 UCD 18.0.0 break tests pass with 0 ruled** (grapheme 853/853, word 1,944/1,944, sentence 512/512, line 19,346/19,346). The 281-case oracle is unchanged (sha256 `6a5623…`); `surfaces.json` unchanged (182).
+
 ## [v0.1.29](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.29) — 2027-01-01
 
 The core semantics vectors gain the selector-cycle cases (rhoella/rhoella#480, the fuzz find in rhoella-rs#145): `selector-cycle-self` → `Value`, `selector-cycle-indirect-a`/`b` → `Y` — a message reference inside a select selector or call argument that reaches itself on the stack falls back to `{id}` (never unbounded recursion). `core.json` now 119 vectors; `resources/core.ftl` carries the three messages. `RUNTIME-CONTRACT.md` and `surfaces.json` unchanged.

@@ -1859,12 +1859,13 @@ fn segmentation_ruleset(
 
 /// The compiled break-DFA matcher for a break kind and locale
 /// (rhoella/rhoella-cldr#179): the fast path over the sealed
-/// break-dfa.json tables (rhoella-cldr 0.2.55), compiled once per
+/// break-dfa.json tables (rhoella-cldr 0.2.55+), compiled once per
 /// Context under (kind, resolved locale override key). `Ok(None)` when
 /// the package carries no break-dfa.json or the locale configuration
 /// has no expressible DFA tailoring — the rule engine answers; the
 /// compiled matcher itself answers `None` for a text on which the two
-/// paths differ (the CLDR LB12a BA-before-GL rule text), and the
+/// paths differ (the LB12a BA-before-GL guard — inert since rhoella-cldr
+/// 0.2.56 bakes the Unicode 18 final rule text), and the
 /// caller falls back to the rule engine.
 fn segmentation_dfa(
     kind: &'static str,

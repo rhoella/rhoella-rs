@@ -30,17 +30,24 @@ jobs:
         run: |
           cargo install cargo-deny --locked
           cargo deny check
-      - name: SBOM — CycloneDX attached to the GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # The SBOM is generated outside the working tree: cargo publish
+      # refuses a dirty tree, and rhoella.cdx.json written at the repo
+      # root made every publish fail with "1 files ... not yet committed".
+      - name: SBOM — CycloneDX (generated outside the tree)
         run: |
           set -euo pipefail
           cargo install cargo-cyclonedx --locked
           cargo cyclonedx --format json
-          version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json, sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
-          ls -la rhoella.cdx.json
-          gh release upload "v${version}" rhoella.cdx.json --clobber
+          mv rhoella.cdx.json "${RUNNER_TEMP}/rhoella.cdx.json"
       - name: Publish to crates.io
         run: cargo publish
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - name: Attach the SBOM to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json, sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
+          ls -la "${RUNNER_TEMP}/rhoella.cdx.json"
+          gh release upload "v${version}" "${RUNNER_TEMP}/rhoella.cdx.json" --clobber

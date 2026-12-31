@@ -90,10 +90,11 @@ jobs:
           components: rust-src
       - name: Install cargo-fuzz
         run: cargo install cargo-fuzz --locked
-      # Each sanitizer gets its own target directory: cargo-fuzz builds
-      # the standard library with -Zbuild-std, and swapping sanitizers
-      # inside one target directory reuses std artifacts built for the
-      # other sanitizer (rustc then refuses the ABI mismatch).
+      # Each sanitizer gets its own target directory so an ASan artifact
+      # never mixes with the TSan build. TSan changes the ABI and needs
+      # the standard library built with it: --build-std instruments
+      # std with the thread sanitizer (rust-src component above). ASan
+      # runs on the prebuilt std.
       - name: ASan smoke — every fuzz target
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/target-asan
@@ -109,7 +110,7 @@ jobs:
         run: |
           for target in fluent_bundle mf2 cst; do
             echo "::group::tsan $target"
-            cargo fuzz run --sanitizer thread "$target" -- -max_total_time=15 -rss_limit_mb=4096
+            cargo fuzz run --sanitizer thread --build-std "$target" -- -max_total_time=15 -rss_limit_mb=4096
             echo "::endgroup::"
           done
 

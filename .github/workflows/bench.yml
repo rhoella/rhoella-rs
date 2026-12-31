@@ -47,10 +47,8 @@ jobs:
           else
             cargo bench --bench fluent --bench cldr --bench head2head --bench cold -- --save-baseline main
           fi
-      - name: Cross-engine gate (rhoella <= fluent-rs on every head-to-head row)
-        env:
-          BASELINE: ${{ github.event_name == 'pull_request' && 'pull-request' || 'main' }}
-        run: ruby tools/bench_refresh.rb --parse-only --baseline "$BASELINE" --check
+      - name: Cross-engine gate (paired rhoella vs fluent-rs measurement)
+        run: cargo run --profile bench --quiet --example paired -- --check
       - name: Refresh the BENCHMARKS block from this run
         env:
           BASELINE: ${{ github.event_name == 'pull_request' && 'pull-request' || 'main' }}

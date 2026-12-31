@@ -14,15 +14,15 @@
 #   ruby tools/bench_refresh.rb --parse-only # no run: print the block from existing target/criterion
 #   ruby tools/bench_refresh.rb --force      # run even when the host is loaded
 #   ruby tools/bench_refresh.rb --max-load 3.0 --host "label" --out fragment.ts
-#   ruby tools/bench_refresh.rb --parse-only --baseline main --check
-#                                            # the cross-engine gate (rhoella-rs#124): fail
-#                                            # when rhoella > fluent-rs on any head-to-head row
-#                                            # (bench.yml runs it on every bench-gate run)
 #
 # The load gate reads the 1-minute load average and refuses when it is
 # above half the core count (--max-load overrides the threshold).
 # --baseline NAME reads the estimates of a named criterion baseline
 # (`--save-baseline NAME` in bench.yml) instead of the default `new`.
+# The cross-engine gate (rhoella <= fluent-rs on every head-to-head
+# row) is the paired measurement in examples/paired.rs, run by
+# bench.yml — criterion measures the engines in separate runs, which
+# flips ties when the runner drifts.
 
 require "etc"
 require "date"
@@ -32,7 +32,7 @@ require "optparse"
 ROOT = File.expand_path("..", __dir__)
 
 options = { quick: false, parse_only: false, force: false, max_load: nil, host: nil, out: nil,
-            baseline: "new", check: false }
+            baseline: "new" }
 OptionParser.new do |opts|
   opts.banner = "Usage: ruby tools/bench_refresh.rb [options]"
   opts.on("--quick", "shortened criterion flags (the CI-gate args)") { options[:quick] = true }
@@ -42,7 +42,6 @@ OptionParser.new do |opts|
   opts.on("--host LABEL", "host label for the block (default: OS + CPU)") { |v| options[:host] = v }
   opts.on("--out FILE", "write the block to FILE as well as stdout") { |v| options[:out] = v }
   opts.on("--baseline NAME", "read the criterion baseline NAME (default: new)") { |v| options[:baseline] = v }
-  opts.on("--check", "cross-engine gate: fail when rhoella > fluent-rs on any row") { options[:check] = true }
 end.parse!
 
 def load_average
@@ -117,7 +116,7 @@ command = cargo.join(" ")
 
 load_before = load_average
 threshold = options[:max_load] || (Etc.nprocessors / 2.0)
-unless options[:parse_only] || options[:force] || options[:check]
+unless options[:parse_only] || options[:force]
   if load_before > threshold
     abort "refusing to measure: 1-minute load #{load_before} > #{threshold} " \
           "(#{Etc.nprocessors} cores; --max-load or --force overrides) — wait for a quiet host"
@@ -137,22 +136,6 @@ rows = ROWS.map do |group, bench, rhoella_dir, fluent_dir, note|
   fluent_ns = median_ns(fluent_dir, started, options[:baseline])
   ratio = rhoella_ns / fluent_ns
   [group, bench, rhoella_ns, fluent_ns, ratio, note]
-end
-
-if options[:check]
-  failed = []
-  rows.each do |group, bench, rhoella_ns, fluent_ns, ratio, _note|
-    state = ratio <= 1.0 ? "ok  " : "FAIL"
-    puts format("%s %-62s rhoella %9.1f ns  fluent-rs %9.1f ns  ratio %.2fx",
-                state, "#{group}: #{bench}", rhoella_ns, fluent_ns, ratio)
-    failed << format("%s: %s (ratio %.2fx)", group, bench, ratio) if ratio > 1.0
-  end
-  $stdout.flush
-  unless failed.empty?
-    abort("cross-engine gate FAILED — rhoella is slower than fluent-rs on: #{failed.join('; ')}")
-  end
-  puts "cross-engine gate: rhoella <= fluent-rs on all #{rows.size} head-to-head rows"
-  exit 0
 end
 
 cargo_toml = File.read(File.join(ROOT, "Cargo.toml"))

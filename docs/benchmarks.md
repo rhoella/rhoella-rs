@@ -12,6 +12,7 @@ they are never hand-typed.
 |---|---|---|---|
 | `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
 | `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0 | the four-way board: the same rows across the Rust and JS ecosystems, plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) | `ruby tools/fourway.rb` in the `fourway` job of `.github/workflows/bench.yml` |
+| `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process** (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
 | `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
 | `benches/fluent.rs`, `benches/cldr.rs` (criterion) | rhoella only | the internal hot paths (parse, format, seal verification, per-surface lookups) | the `bench` job |
 
@@ -90,12 +91,25 @@ comparison honestly:
 - **Criterion rows** (`head2head`, `cold`, `fluent`, `cldr`): criterion
   defaults on the CI runner (100 samples, 3 s warm-up, 5 s measurement,
   median estimate). GitHub-hosted runner absolute times swing ±30–50%;
-  the ratios hold.
+  the ratios hold. Criterion measures each engine in its own benchmark
+  run, so runner drift between runs can flip ties on the 30–70 ns rows
+  — the cross-engine gate therefore uses the paired measurement below,
+  while the criterion numbers stay the published ones.
 - **Four-way rows**: a min-of-rounds batch loop — every round runs one
   batch of iterations per engine in a rotating order, the fastest batch
   per engine is the estimate. This is robust on a loaded host, where a
   mean over a starved runner swings; the batch sizes are fixed in the
   harness (`benches/fourway/src/main.rs`, `benches/fourway/js/fourway.mjs`).
+- **Paired cross-engine gate** (`examples/paired.rs`): the same seven
+  rows, every round running one batch per engine back to back
+  (alternating which engine goes first; the fastest batch per engine
+  is its estimate). The clock is **thread CPU time**
+  (`clock_gettime(CLOCK_THREAD_CPUTIME_ID)`), so a preempted runner
+  adds no wait time to a batch and drift hits both engines alike. The
+  gate fails when `rhoella / fluent-rs` exceeds the tie band,
+  `--tolerance` (default **1.02** = 2%, the noise band on the 30–70 ns
+  rows); the exact ratio of every row is printed. The same
+  identical-output precheck runs first.
 - **Allocation profile** (`tests/alloc_profile.rs`): a counting global
   allocator around the bundle build and the cold start, averaged over
   200 iterations; the test asserts rhoella's allocation count is ≤
@@ -110,7 +124,6 @@ quiet host:
 ```sh
 ruby tools/bench_refresh.rb            # load gate + full criterion run (defaults)
 ruby tools/bench_refresh.rb --quick    # shortened flags (--warm-up-time 1 --measurement-time 3 --sample-size 20)
-ruby tools/bench_refresh.rb --parse-only --baseline main --check   # cross-engine gate on an existing run
 ruby tools/bench_refresh.rb --parse-only --host "label" --out bench-refresh.ts
 ```
 
@@ -118,10 +131,13 @@ ruby tools/bench_refresh.rb --parse-only --host "label" --out bench-refresh.ts
   is above half the core count (`--max-load` or `--force` overrides).
 - `--baseline NAME` reads a named criterion baseline
   (`--save-baseline NAME` in `bench.yml`); the default is `new`.
-- `--check` is the **cross-engine gate**: it reads the head-to-head rows
-  and fails when rhoella is slower than fluent-rs on any row.
 - `--out FILE` writes the finished `BENCHMARKS` block (the same shape as
   the site file's `export const BENCHMARKS = { … }`).
+
+The **cross-engine gate** is the paired measurement, runnable locally
+too: `cargo run --profile bench --example paired -- --check` (exits 1
+when a row is slower than fluent-rs beyond the tolerance; `--tolerance`
+and `--rounds` override the defaults).
 
 ## What the CI gate enforces
 
@@ -133,11 +149,14 @@ the workflow:
    than the main baseline by more than +25% fails the run; 10–25% is
    reported in the PR comment without failing (runner noise makes
    tighter gates false-positive).
-2. **Cross-engine gate** (`tools/bench_refresh.rb --parse-only --baseline
-   <baseline> --check`): rhoella must be ≤ fluent-rs on every
-   head-to-head row — parse → bundle (8 and 200 messages), format
-   variables / plural select / term / term with an argument, cold
-   start. A slower row fails the run with the ratio printed.
+2. **Cross-engine gate** (`cargo run --profile bench --example paired --
+   --check`): rhoella must be ≤ fluent-rs on every head-to-head row —
+   parse → bundle (8 and 200 messages), format variables / plural
+   select / term / term with an argument, cold start — measured paired
+   and interleaved in one process (thread CPU time, fastest of nine
+   batches per engine). A row slower than fluent-rs beyond the 1.02×
+   tie band fails the run with the row, both times and the ratio
+   printed; the identical-output precheck runs before any number.
 3. **BENCHMARKS refresh**: the job writes `bench-refresh.ts` (the block
    the site publishes, host "GitHub Actions ubuntu-latest runner
    (x86_64)") and uploads it as the `bench-refresh-<event>` artifact;

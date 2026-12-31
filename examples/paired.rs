@@ -1,0 +1,387 @@
+//! The paired cross-engine gate (rhoella-rs#124): rhoella against
+//! fluent-rs 0.17 on the head-to-head rows, measured **interleaved in
+//! one process** instead of as two separate criterion runs.
+//!
+//! Why paired: criterion measures each engine in its own benchmark
+//! run, so a runner whose frequency or contention drifts between the
+//! two runs flips ties (a row that reads 0.94x on one gate run read
+//! 1.00x on the next, same code). Here every round runs one batch per
+//! engine back to back (alternating who goes first) and the estimate
+//! is the fastest batch per engine — drift and contention hit both
+//! engines alike. The time is THREAD CPU TIME (clock_gettime
+//! CLOCK_THREAD_CPUTIME_ID), so a preempted runner does not add wait
+//! time to a batch.
+//!
+//! The gate: fail when rhoella is slower than fluent-rs beyond the
+//! tie band — `--tolerance` (default 1.02 = 2%, the runner-noise band
+//! on the 30-70 ns rows). The exact ratios are always printed. Before
+//! any number is reported the engines must produce identical strings
+//! for every corpus message (the same precheck as
+//! benches/head2head.rs).
+//!
+//!   cargo run --profile bench --example paired -- --check
+//!
+//! The site's published numbers still come from the criterion benches
+//! (benches/head2head.rs, benches/cold.rs, refreshed through
+//! tools/bench_refresh.rb); this gate only enforces the cross-engine
+//! bar.
+
+use std::hint::black_box;
+
+use fluent::{FluentArgs, FluentBundle, FluentResource, FluentValue};
+
+#[repr(C)]
+struct Timespec {
+    tv_sec: i64,
+    tv_nsec: i64,
+}
+
+extern "C" {
+    fn clock_gettime(clk_id: i32, tp: *mut Timespec) -> i32;
+}
+
+/// `CLOCK_THREAD_CPUTIME_ID`: Linux 3, macOS 16.
+#[cfg(target_os = "macos")]
+const CLOCK_THREAD_CPUTIME_ID: i32 = 16;
+#[cfg(not(target_os = "macos"))]
+const CLOCK_THREAD_CPUTIME_ID: i32 = 3;
+
+/// CPU time spent by this thread, in nanoseconds.
+fn thread_cpu_ns() -> u64 {
+    let mut ts = Timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    let rc = unsafe { clock_gettime(CLOCK_THREAD_CPUTIME_ID, &mut ts) };
+    debug_assert_eq!(rc, 0, "clock_gettime failed");
+    (ts.tv_sec as u64) * 1_000_000_000 + ts.tv_nsec as u64
+}
+
+const SMALL_SOURCE: &str = r#"
+greeting = Hello, { $who }!
+farewell = Goodbye, { $who }.
+signed-off = Version { $version } signed off.
+.term = A term
+-term = A term
+uses-term = { -term } in text
+uses-term-param = { -term(param: "x") } in text
+pick = { $count ->
+    [one] One item
+   *[other] { $count } items
+}
+"#;
+
+const LARGE_MESSAGES: usize = 200;
+
+fn large_source(messages: usize) -> String {
+    let mut out = String::with_capacity(messages * 48);
+    for i in 0..messages {
+        out.push_str(&format!(
+            "msg{i} = Message {i} with {{ $arg{i} }} and {{ msg{i}a }}.\nmsg{i}a = The annex of {i}.\n"
+        ));
+    }
+    out
+}
+
+const MESSAGES: [&str; 6] = [
+    "greeting",
+    "farewell",
+    "signed-off",
+    "uses-term",
+    "uses-term-param",
+    "pick",
+];
+
+const RHOELLA_ARGS: &[(&str, &str)] = &[("who", "rhoella"), ("version", "1.5"), ("count", "7")];
+
+fn rhoella_bundle(source: &str) -> rhoella::Bundle {
+    let mut bundle = rhoella::Bundle::new();
+    bundle.set_locale("en-US");
+    bundle.set_isolating(false);
+    bundle.add_resource(source).expect("resource adds");
+    bundle
+}
+
+fn fluent_bundle(source: &str) -> FluentBundle<FluentResource> {
+    let resource = FluentResource::try_new(source.to_string()).expect("bench source parses");
+    let mut bundle = FluentBundle::new(vec![unic_langid::langid!("en-US")]);
+    bundle.set_use_isolating(false);
+    bundle.add_resource(resource).expect("resource adds");
+    bundle
+}
+
+fn fluent_args() -> FluentArgs<'static> {
+    let mut args = FluentArgs::new();
+    args.set("who", FluentValue::from("rhoella"));
+    args.set("version", FluentValue::from("1.5"));
+    args.set("count", FluentValue::from(7));
+    args
+}
+
+fn fluent_format(bundle: &FluentBundle<FluentResource>, id: &str, args: &FluentArgs) -> String {
+    let pattern = bundle
+        .get_message(id)
+        .expect("message")
+        .value()
+        .expect("value");
+    let mut errors = Vec::new();
+    bundle
+        .format_pattern(pattern, Some(args), &mut errors)
+        .into_owned()
+}
+
+/// One batch: `iters` iterations of `f`, reported as ns per iteration
+/// of thread CPU time.
+fn batch(iters: u64, f: &mut impl FnMut()) -> f64 {
+    let start = thread_cpu_ns();
+    for _ in 0..iters {
+        f();
+    }
+    (thread_cpu_ns() - start) as f64 / iters as f64
+}
+
+/// Interleaved measurement: every round runs one batch of `a` then one
+/// of `b` (alternating which goes first); the fastest batch per engine
+/// is its estimate.
+fn duel(
+    iters: u64,
+    rounds: u32,
+    mut a: impl FnMut(),
+    mut b: impl FnMut(),
+) -> (f64, f64) {
+    for _ in 0..iters.min(500) {
+        a();
+        b();
+    }
+    let mut best_a = f64::MAX;
+    let mut best_b = f64::MAX;
+    for round in 0..rounds {
+        if round % 2 == 0 {
+            best_a = best_a.min(batch(iters, &mut a));
+            best_b = best_b.min(batch(iters, &mut b));
+        } else {
+            best_b = best_b.min(batch(iters, &mut b));
+            best_a = best_a.min(batch(iters, &mut a));
+        }
+    }
+    (best_a, best_b)
+}
+
+/// Both engines must agree on the corpus before any number means
+/// anything (the head2head bench's precheck).
+fn engines_agree_on_the_corpus(ours: &rhoella::Bundle, theirs: &FluentBundle<FluentResource>) {
+    let args = fluent_args();
+    for id in MESSAGES {
+        let left = ours
+            .format_with_args(id, RHOELLA_ARGS, None)
+            .expect("formats")
+            .expect("value");
+        let right = fluent_format(theirs, id, &args);
+        assert_eq!(left, right, "rhoella and fluent-rs disagree on {id}");
+    }
+}
+
+struct Row {
+    label: &'static str,
+    rhoella: f64,
+    fluent: f64,
+}
+
+fn fmt_ns(ns: f64) -> String {
+    if ns >= 1_000_000.0 {
+        format!("{:.2} ms", ns / 1_000_000.0)
+    } else if ns >= 1_000.0 {
+        let us = ns / 1_000.0;
+        if us >= 100.0 {
+            format!("{us:.0} µs")
+        } else {
+            format!("{us:.2} µs")
+        }
+    } else {
+        format!("{ns:.1} ns")
+    }
+}
+
+fn main() {
+    let mut check = false;
+    let mut tolerance = 1.02_f64;
+    let mut rounds = 9_u32;
+    let mut args = std::env::args().skip(1);
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--check" => check = true,
+            "--tolerance" => {
+                tolerance = args
+                    .next()
+                    .and_then(|v| v.parse().ok())
+                    .expect("--tolerance needs a number (e.g. 1.02)");
+            }
+            "--rounds" => {
+                rounds = args
+                    .next()
+                    .and_then(|v| v.parse().ok())
+                    .expect("--rounds needs an integer");
+            }
+            other => {
+                eprintln!("usage: paired [--check] [--tolerance RATIO] [--rounds N] (unexpected {other:?})");
+                std::process::exit(2);
+            }
+        }
+    }
+
+    rhoella::load_cldr_data(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/cldr-data"
+    ))
+    .expect("the CLDR fixture loads");
+    let large = large_source(LARGE_MESSAGES);
+    let ours = rhoella_bundle(SMALL_SOURCE);
+    let theirs = fluent_bundle(SMALL_SOURCE);
+    engines_agree_on_the_corpus(&ours, &theirs);
+
+    let mut rows: Vec<Row> = Vec::new();
+
+    // parse → bundle
+    let (a, b) = duel(
+        20_000,
+        rounds,
+        || {
+            black_box(rhoella_bundle(black_box(SMALL_SOURCE)));
+        },
+        || {
+            black_box(fluent_bundle(black_box(SMALL_SOURCE)));
+        },
+    );
+    rows.push(Row {
+        label: "parse → bundle — 8 messages (282 B)",
+        rhoella: a,
+        fluent: b,
+    });
+    let (a, b) = duel(
+        300,
+        rounds,
+        || {
+            black_box(rhoella_bundle(black_box(&large)));
+        },
+        || {
+            black_box(fluent_bundle(black_box(&large)));
+        },
+    );
+    rows.push(Row {
+        label: "parse → bundle — 200 messages (15.9 KB)",
+        rhoella: a,
+        fluent: b,
+    });
+
+    // format rows
+    let fluent_args = fluent_args();
+    for (label, id, iters) in [
+        ("format — variables: Hello, { $who }!", "greeting", 200_000_u64),
+        ("format — plural select", "pick", 50_000),
+        ("format — term reference: { -term }", "uses-term", 200_000),
+        (
+            "format — term with an argument: { -term(param: \"x\") }",
+            "uses-term-param",
+            100_000,
+        ),
+    ] {
+        let pattern = theirs
+            .get_message(id)
+            .expect("message")
+            .value()
+            .expect("value")
+            .clone();
+        let (a, b) = duel(
+            iters,
+            rounds,
+            || {
+                black_box(
+                    ours.format_with_args(black_box(id), black_box(RHOELLA_ARGS), None)
+                        .expect("formats")
+                        .expect("value"),
+                );
+            },
+            || {
+                let mut errors = Vec::new();
+                black_box(
+                    theirs
+                        .format_pattern(black_box(&pattern), Some(&fluent_args), &mut errors)
+                        .into_owned(),
+                );
+            },
+        );
+        rows.push(Row {
+            label,
+            rhoella: a,
+            fluent: b,
+        });
+    }
+
+    // cold start: build the bundle and format one message
+    let (a, b) = duel(
+        10_000,
+        rounds,
+        || {
+            let bundle = rhoella_bundle(SMALL_SOURCE);
+            black_box(
+                bundle
+                    .format_with_args("greeting", &[("who", "rhoella")], None)
+                    .expect("formats")
+                    .expect("value"),
+            );
+        },
+        || {
+            let bundle = fluent_bundle(SMALL_SOURCE);
+            let pattern = bundle
+                .get_message("greeting")
+                .expect("message")
+                .value()
+                .expect("value")
+                .clone();
+            let mut args = FluentArgs::new();
+            args.set("who", FluentValue::from("rhoella"));
+            let mut errors = Vec::new();
+            black_box(
+                bundle
+                    .format_pattern(&pattern, Some(&args), &mut errors)
+                    .into_owned(),
+            );
+        },
+    );
+    rows.push(Row {
+        label: "cold start — parse the file + format one message",
+        rhoella: a,
+        fluent: b,
+    });
+
+    println!(
+        "paired cross-engine gate — min thread-CPU time of {} interleaved batches per engine; ratio = rhoella / fluent-rs",
+        rounds
+    );
+    let mut failed = Vec::new();
+    for row in &rows {
+        let ratio = row.rhoella / row.fluent;
+        let state = if ratio <= tolerance { "ok  " } else { "FAIL" };
+        println!(
+            "{state} {:<52} rhoella {:>10}  fluent-rs {:>10}  ratio {:.2}x",
+            row.label,
+            fmt_ns(row.rhoella),
+            fmt_ns(row.fluent),
+            ratio
+        );
+        if ratio > tolerance {
+            failed.push(format!("{} (ratio {:.2}x)", row.label, ratio));
+        }
+    }
+    if check && !failed.is_empty() {
+        eprintln!(
+            "cross-engine gate FAILED — rhoella is slower than fluent-rs beyond the {tolerance:.2}x tie band on: {}",
+            failed.join("; ")
+        );
+        std::process::exit(1);
+    }
+    println!(
+        "cross-engine gate: rhoella <= fluent-rs (tolerance {tolerance:.2}x) on all {} rows",
+        rows.len()
+    );
+}

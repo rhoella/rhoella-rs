@@ -183,10 +183,12 @@ refreshes them through `tools/bench_refresh.rb` — it refuses unless the
 `cargo bench --bench head2head --bench cold`, and prints the finished
 `BENCHMARKS` block for `rhoella.github.io/src/lib/benchmarks.ts`
 (rhoella-rs#114). The bench gate also enforces the cross-engine bar
-(rhoella-rs#124): `tools/bench_refresh.rb --parse-only --baseline
-<pull-request|main> --check` fails the run when rhoella is slower than
-fluent-rs on any head-to-head row, and the main-push run uploads the
-refreshed `BENCHMARKS` block as the `bench-refresh-push` artifact.
+(rhoella-rs#124) with a paired measurement (`examples/paired.rs`): the
+same rows measured interleaved in one process on thread CPU time, the
+fastest of nine batches per engine; the run fails when rhoella is
+slower than fluent-rs beyond the 1.02× tie band. The main-push run
+uploads the refreshed `BENCHMARKS` block as the `bench-refresh-push`
+artifact.
 
 The four-way board (`benches/fourway/`, `benches/fourway/js/`,
 `tools/fourway.rb`; the `fourway` job in `bench.yml`) measures rhoella,

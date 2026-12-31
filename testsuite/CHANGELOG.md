@@ -4,6 +4,10 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.24](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.24) — 2026-12-31
+
+`surfaces.json` regenerated with all four legs wired: the five segmentation rows (`grapheme_boundaries`, `word_boundaries`, `sentence_boundaries`, `line_break_opportunities`, `segment`) and the seven transforms/unit-conversion rows (`transforms`, `transform_lookup`, `transliterate`, `convert_unit`, `convert_unit_to_parts`, `convert_unit_to_preferred`, `unit_quantity`) now carry their Rust, TypeScript and Python export names beside the Ruby column (rhoella/rhoella#442, #445) — 179 surfaces, all four main legs filled for the 12 new rows.
+
 ## [v0.1.23](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.23) — 2026-12-31
 
 The CLDR transforms and unit-conversion contract (rhoella/rhoella#445): `RUNTIME-CONTRACT.md` gains the section — the seven surfaces (`transforms`, `transform_lookup`, `transliterate`, `convert_unit`, `convert_unit_to_parts`, `convert_unit_to_preferred`, `unit_quantity`), their errors, and the two oracles (`tools/transforms_oracle.rb`: 119 cases + 19 lookups + the 265-id supported list + 4 error cases; `tools/unit_conversion_oracle.rb`: 600 cases + 11 error cases); `surfaces.json` adds the seven rows (179 total; the Ruby column filled, the other legs null until their ports land). The segmentation section's documented rulings drop the Line_Break `@missing` item fixed by rhoella-cldr 0.2.52 (19,337 pass / 9 ruled).

@@ -4382,10 +4382,13 @@ mod unit_conversion;
 mod sha256;
 
 pub mod cst;
+pub mod extract;
 pub mod fmt;
 pub mod lsp;
+pub mod mcp;
 pub mod mf2;
 mod punctuation;
+pub mod validate;
 
 pub use mf2::{
     mf2_format, mf2_format_parts, mf2_format_parts_with_functions, mf2_format_with,

@@ -23,12 +23,11 @@
 //!   its attributes, variables and references.
 //! * `version` / `help`.
 
-use std::collections::HashMap;
 use std::io::Read;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use rhoella::{CallArgs, Element, FluentError, Message};
+use rhoella::FluentError;
 
 const USAGE: &str = "Usage: rhoella <command> [options] [files...]
 
@@ -138,18 +137,6 @@ fn lint(files: &[String]) -> u8 {
 
 // --- validate -----------------------------------------------------------
 
-struct Entry {
-    file: String,
-    message: Message,
-    attribute_order: Vec<String>,
-}
-
-struct WalkContext<'a> {
-    by_id: &'a HashMap<String, &'a Message>,
-    locale: Option<&'a str>,
-    categories: Option<&'a [String]>,
-}
-
 fn validate(args: &[String]) -> u8 {
     let mut locale: Option<String> = None;
     let mut cldr_path: Option<String> = None;
@@ -184,231 +171,28 @@ fn validate(args: &[String]) -> u8 {
         rhoella::cldr_data::set_data_dir(Some(PathBuf::from(path)));
     }
 
-    let mut entries: Vec<Entry> = Vec::new();
-    let mut errors: Vec<String> = Vec::new();
+    let mut sources: Vec<(String, String)> = Vec::new();
     for file in &files {
         let Some(source) = read_file(file) else {
             return 2;
         };
-        for record in rhoella::cst::diagnostics(&source) {
-            errors.push(format!("{file}: {}: {}", record.kind, record.message));
-        }
-        for cst_entry in rhoella::cst::parse(&source) {
-            if cst_entry.kind != "message" {
-                continue;
-            }
-            let Ok(parsed) = rhoella::parse(&cst_entry.text) else {
-                continue;
-            };
-            let attribute_order: Vec<String> = cst_entry
-                .attributes
-                .as_ref()
-                .map(|attributes| attributes.iter().map(|a| a.name.clone()).collect())
-                .unwrap_or_default();
-            for message in parsed {
-                entries.push(Entry {
-                    file: file.clone(),
-                    message,
-                    attribute_order: attribute_order.clone(),
-                });
-            }
-        }
+        sources.push((file.clone(), source));
     }
-
-    let mut by_id: HashMap<String, &Message> = HashMap::new();
-    let mut seen_in: HashMap<String, String> = HashMap::new();
-    for entry in &entries {
-        if let Some(first) = seen_in.get(&entry.message.id) {
-            errors.push(format!(
-                "{}: duplicate id {:?} (also in {})",
-                entry.file, entry.message.id, first
-            ));
-        } else {
-            seen_in.insert(entry.message.id.clone(), entry.file.clone());
-            by_id.insert(entry.message.id.clone(), &entry.message);
-        }
-    }
-
-    let plural: Option<(String, Vec<String>)> = locale.as_ref().and_then(|loc| {
-        match rhoella::cldr_data::plural_rules(loc, "cardinal") {
-            Ok(Some(rules)) => {
-                let mut categories: Vec<String> = rules.iter().map(|(key, _)| key.clone()).collect();
-                if !categories.iter().any(|category| category == "other") {
-                    categories.push("other".to_string());
-                }
-                Some((loc.clone(), categories))
-            }
-            _ => None,
-        }
-    });
-    let context = WalkContext {
-        by_id: &by_id,
-        locale: plural.as_ref().map(|p| p.0.as_str()),
-        categories: plural.as_ref().map(|p| p.1.as_slice()),
-    };
-
-    for entry in &entries {
-        let where_ = format!("{}:{}", entry.file, entry.message.id);
-        if let Some(pattern) = &entry.message.pattern {
-            walk_elements(pattern, &context, &mut errors, &where_);
-        }
-        let ordered = ordered_attributes(&entry.message.attributes, &entry.attribute_order);
-        for name in ordered {
-            let elements = &entry.message.attributes[name];
-            walk_elements(elements, &context, &mut errors, &format!("{where_}.{name}"));
-        }
-    }
-
-    for line in &errors {
+    let report = rhoella::validate::validate(&sources, locale.as_deref());
+    for line in &report.errors {
         println!("{line}");
     }
     println!(
         "validate: {} file(s), {} message(s), {} error(s)",
-        files.len(),
-        entries.len(),
-        errors.len()
+        report.files,
+        report.messages,
+        report.errors.len()
     );
-    if errors.is_empty() {
+    if report.errors.is_empty() {
         0
     } else {
         1
     }
-}
-
-fn ordered_attributes<'a>(
-    attributes: &'a HashMap<String, Vec<Element>>,
-    attribute_order: &'a [String],
-) -> Vec<&'a String> {
-    let mut ordered: Vec<&'a String> = attribute_order
-        .iter()
-        .filter(|name| attributes.contains_key(*name))
-        .collect();
-    let mut rest: Vec<&'a String> = attributes
-        .keys()
-        .filter(|name| !attribute_order.contains(name))
-        .collect();
-    rest.sort();
-    ordered.extend(rest);
-    ordered
-}
-
-fn walk_elements(
-    elements: &[Element],
-    context: &WalkContext,
-    errors: &mut Vec<String>,
-    where_: &str,
-) {
-    for element in elements {
-        match element {
-            Element::MessageRef(id) => {
-                check_target(id, None, context, errors, where_, "message")
-            }
-            Element::MessageAttr { id, attr } => {
-                check_target(id, Some(attr), context, errors, where_, "message")
-            }
-            Element::TermRef { id, args } => {
-                check_target(id, None, context, errors, where_, "term");
-                if let Some(args) = args {
-                    walk_args(args, context, errors, where_);
-                }
-            }
-            Element::TermAttr { id, attr, args } => {
-                check_target(id, Some(attr), context, errors, where_, "term");
-                if let Some(args) = args {
-                    walk_args(args, context, errors, where_);
-                }
-            }
-            Element::FuncRef { args, .. } => walk_args(args, context, errors, where_),
-            Element::Select {
-                selector, variants, ..
-            } => {
-                walk_elements(std::slice::from_ref(selector), context, errors, where_);
-                if let Element::FuncRef { name, .. } = selector.as_ref() {
-                    if name == "NUMBER" {
-                        if let (Some(locale), Some(categories)) =
-                            (context.locale, context.categories)
-                        {
-                            check_plural_select(variants, locale, categories, errors, where_);
-                        }
-                    }
-                }
-                for (_key, arm) in variants {
-                    walk_elements(arm, context, errors, where_);
-                }
-            }
-            _ => {}
-        }
-    }
-}
-
-fn walk_args(args: &CallArgs, context: &WalkContext, errors: &mut Vec<String>, where_: &str) {
-    for value in &args.positional {
-        walk_value(value, context, errors, where_);
-    }
-    for (_name, value) in &args.named {
-        walk_value(value, context, errors, where_);
-    }
-}
-
-fn walk_value(value: &Element, context: &WalkContext, errors: &mut Vec<String>, where_: &str) {
-    walk_elements(std::slice::from_ref(value), context, errors, where_);
-}
-
-fn check_target(
-    id: &str,
-    attribute: Option<&str>,
-    context: &WalkContext,
-    errors: &mut Vec<String>,
-    where_: &str,
-    kind: &str,
-) {
-    match context.by_id.get(id) {
-        None => errors.push(format!("{where_}: undefined {kind} {id:?}")),
-        Some(target) => {
-            if let Some(attribute) = attribute {
-                if !target.attributes.contains_key(attribute) {
-                    errors.push(format!(
-                        "{where_}: {kind} {id:?} has no attribute .{attribute}"
-                    ));
-                }
-            }
-        }
-    }
-}
-
-fn check_plural_select(
-    variants: &[(String, Vec<Element>)],
-    locale: &str,
-    categories: &[String],
-    errors: &mut Vec<String>,
-    where_: &str,
-) {
-    for (key, _arm) in variants {
-        if is_numeric_key(key) {
-            continue;
-        }
-        if categories.iter().any(|category| category == key) {
-            continue;
-        }
-        errors.push(format!(
-            "{where_}: plural key [{key}] is not a CLDR plural category for {locale} (valid: {})",
-            categories.join(", ")
-        ));
-    }
-}
-
-/// `\A-?\d+(?:\.\d+)?\z` — a numeric select key (no CLDR category
-/// check).
-fn is_numeric_key(key: &str) -> bool {
-    let unsigned = key.strip_prefix('-').unwrap_or(key);
-    let mut parts = unsigned.split('.');
-    let integral = parts.next().unwrap_or("");
-    let fractional = parts.next();
-    if parts.next().is_some() {
-        return false;
-    }
-    let digits = |part: &str| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit());
-    digits(integral) && fractional.map_or(true, digits)
 }
 
 // --- fmt ----------------------------------------------------------------
@@ -515,109 +299,24 @@ fn extract(args: &[String]) -> u8 {
     if files.is_empty() {
         return usage_error("extract needs at least one FILE");
     }
-    let mut file_entries: Vec<serde_json::Value> = Vec::new();
-    let mut errors = 0usize;
+    let mut sources: Vec<(String, String)> = Vec::new();
     for file in &files {
         let Some(source) = read_file(file) else {
             return 2;
         };
-        for record in rhoella::cst::diagnostics(&source) {
-            errors += 1;
-            eprintln!("{file}: {}: {}", record.kind, record.message);
-        }
-        let mut message_entries: Vec<serde_json::Value> = Vec::new();
-        for cst_entry in rhoella::cst::parse(&source) {
-            if cst_entry.kind != "message" {
-                continue;
-            }
-            let Ok(parsed) = rhoella::parse(&cst_entry.text) else {
-                continue;
-            };
-            let attribute_order: Vec<String> = cst_entry
-                .attributes
-                .as_ref()
-                .map(|attributes| attributes.iter().map(|a| a.name.clone()).collect())
-                .unwrap_or_default();
-            for message in parsed {
-                let mut variables: Vec<String> = Vec::new();
-                let mut references: Vec<String> = Vec::new();
-                if let Some(pattern) = &message.pattern {
-                    collect(pattern, &mut variables, &mut references);
-                }
-                let attributes = ordered_attributes(&message.attributes, &attribute_order);
-                for name in &attributes {
-                    collect(&message.attributes[*name], &mut variables, &mut references);
-                }
-                let attribute_names: Vec<&String> = attributes;
-                let mut object = serde_json::Map::new();
-                object.insert("id".to_string(), serde_json::json!(message.id));
-                object.insert("attributes".to_string(), serde_json::json!(attribute_names));
-                object.insert("variables".to_string(), serde_json::json!(variables));
-                object.insert("references".to_string(), serde_json::json!(references));
-                message_entries.push(serde_json::Value::Object(object));
-            }
-        }
-        let mut object = serde_json::Map::new();
-        object.insert("path".to_string(), serde_json::json!(file));
-        object.insert("messages".to_string(), serde_json::Value::Array(message_entries));
-        file_entries.push(serde_json::Value::Object(object));
+        sources.push((file.clone(), source));
     }
-    let mut root = serde_json::Map::new();
-    root.insert("files".to_string(), serde_json::Value::Array(file_entries));
-    let rendered = serde_json::to_string_pretty(&serde_json::Value::Object(root))
-        .expect("a JSON tree serializes");
+    let extraction = rhoella::extract::extract(&sources);
+    for (file, record) in &extraction.diagnostics {
+        eprintln!("{file}: {}: {}", record.kind, record.message);
+    }
+    let rendered =
+        serde_json::to_string_pretty(&extraction.catalog).expect("a JSON tree serializes");
     println!("{rendered}");
-    if errors == 0 {
+    if extraction.diagnostics.is_empty() {
         0
     } else {
         1
-    }
-}
-
-fn push_unique(list: &mut Vec<String>, value: &str) {
-    if !list.iter().any(|existing| existing == value) {
-        list.push(value.to_string());
-    }
-}
-
-fn collect(elements: &[Element], variables: &mut Vec<String>, references: &mut Vec<String>) {
-    for element in elements {
-        match element {
-            Element::Var(name) => push_unique(variables, name),
-            Element::MessageRef(id) => push_unique(references, id),
-            Element::MessageAttr { id, .. } => push_unique(references, id),
-            Element::TermRef { id, args } => {
-                push_unique(references, id);
-                if let Some(args) = args {
-                    collect_args(args, variables, references);
-                }
-            }
-            Element::TermAttr { id, args, .. } => {
-                push_unique(references, id);
-                if let Some(args) = args {
-                    collect_args(args, variables, references);
-                }
-            }
-            Element::FuncRef { args, .. } => collect_args(args, variables, references),
-            Element::Select {
-                selector, variants, ..
-            } => {
-                collect(std::slice::from_ref(selector), variables, references);
-                for (_key, arm) in variants {
-                    collect(arm, variables, references);
-                }
-            }
-            _ => {}
-        }
-    }
-}
-
-fn collect_args(args: &CallArgs, variables: &mut Vec<String>, references: &mut Vec<String>) {
-    for value in &args.positional {
-        collect(std::slice::from_ref(value), variables, references);
-    }
-    for (_name, value) in &args.named {
-        collect(std::slice::from_ref(value), variables, references);
     }
 }
 

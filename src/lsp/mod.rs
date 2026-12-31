@@ -24,12 +24,23 @@
 //!   or term id with all its references, or a `$variable` within the
 //!   resource
 //! * `textDocument/documentSymbol` — the CST outline: messages and
-//!   terms with their attributes
+//!   terms with their attributes; for MF2, the `.input`/`.local`
+//!   declarations and the `.match` variants
 //! * `textDocument/codeAction` — quick fixes: the missing `-` term
 //!   sigil (a `{ name }` that only a term `-name` defines, and the
 //!   reverse), and commenting out a junk line
 //! * `textDocument/formatting` — the whole document through
 //!   [`crate::fmt::format_source`]
+//! * `textDocument/completion` — messages, terms, `$variables` (from the
+//!   open documents), the built-in functions, the attributes after
+//!   `id.`, and the built-in functions' named options at a call argument
+//! * `textDocument/signatureHelp` — the active parameter (and named
+//!   option) of a built-in function call
+//! * `textDocument/semanticTokens/full` — the fixed legend's tokens for
+//!   ids, terms, attributes, variables, functions, comments, strings,
+//!   numbers and variant keys (FTL and MF2)
+//! * `workspace/symbol` — messages and terms across the open documents
+//!   and the workspace's `.ftl` files
 //!
 //! Diagnostics come from [`crate::cst::diagnostics`] (ranges narrowed to
 //! the id or attribute name a message-block error names), plus
@@ -39,7 +50,9 @@
 //! a single resource opened without a workspace root cannot see the
 //! definitions in its sibling files. MF2 documents are checked with
 //! [`crate::mf2::parse`] (the error covers the document — MF2 errors
-//! carry no offsets) and get no formatting.
+//! carry no offsets); they get the outline, `$variable` rename,
+//! semantic tokens and `$variable` completion, and no formatting (MF2
+//! has no canonical formatter).
 //!
 //! The workspace scope for definition/references/rename is the open
 //! documents plus every `.ftl` file under the workspace root (skipping
@@ -56,8 +69,10 @@ use std::path::{Path, PathBuf};
 use serde_json::{json, Map, Value};
 
 use analysis::{
-    attribute_hover, entry_hover, function_hover, reference_diagnostics, variable_hover, Definitions,
-    FluentDoc, LineIndex, RefKind, Span, Symbol,
+    attribute_hover, builtin_signatures, call_site_at, completion_context, doc_comment, entry_hover,
+    function_hover, function_sig, reference_diagnostics, semantic_tokens, signature_label,
+    variable_hover, CompletionKind, Definitions, FluentDoc, LineIndex, Mf2Doc, Mf2RefKind, RefKind,
+    SemToken, Span, Symbol, SEMANTIC_TOKEN_TYPES,
 };
 
 /// A JSON-RPC error response's payload.
@@ -131,6 +146,7 @@ struct Document {
     version: i64,
     language: Language,
     fluent: Option<FluentDoc>,
+    mf2: Option<Mf2Doc>,
 }
 
 impl Document {
@@ -140,17 +156,26 @@ impl Document {
         } else {
             None
         };
+        let mf2 = if language == Language::Mf2 {
+            Some(Mf2Doc::new(&text))
+        } else {
+            None
+        };
         Document {
             text,
             version,
             language,
             fluent,
+            mf2,
         }
     }
 
     fn set_text(&mut self, text: String) {
         if self.language == Language::Fluent {
             self.fluent = Some(FluentDoc::new(&text));
+        }
+        if self.language == Language::Mf2 {
+            self.mf2 = Some(Mf2Doc::new(&text));
         }
         self.text = text;
     }
@@ -248,6 +273,10 @@ impl Server {
             "textDocument/documentSymbol" => self.document_symbols(params),
             "textDocument/codeAction" => self.code_actions(params),
             "textDocument/formatting" => self.formatting(params),
+            "textDocument/completion" => self.completion(params),
+            "textDocument/signatureHelp" => self.signature_help(params),
+            "textDocument/semanticTokens/full" => self.semantic_tokens(params),
+            "workspace/symbol" => self.workspace_symbols(params),
             other => Err(RpcError::method_not_found(other)),
         }
     }
@@ -315,7 +344,17 @@ impl Server {
                 "renameProvider": {"prepareProvider": true},
                 "documentSymbolProvider": true,
                 "codeActionProvider": {"codeActionKinds": ["quickfix"]},
-                "documentFormattingProvider": true
+                "documentFormattingProvider": true,
+                "completionProvider": {
+                    "triggerCharacters": [".", "$", "-", "(", ",", ":"],
+                    "resolveProvider": false
+                },
+                "signatureHelpProvider": {"triggerCharacters": ["(", ",", ":"]},
+                "semanticTokensProvider": {
+                    "legend": {"tokenTypes": SEMANTIC_TOKEN_TYPES, "tokenModifiers": []},
+                    "full": true
+                },
+                "workspaceSymbolProvider": true
             },
             "serverInfo": {"name": "rhoella-lsp", "version": env!("CARGO_PKG_VERSION")}
         }))
@@ -707,6 +746,28 @@ impl Server {
     // --- rename ----------------------------------------------------------
 
     fn prepare_rename(&mut self, params: &Value) -> Result<Value, RpcError> {
+        if let Some(uri) = uri_of(params) {
+            if let Some(doc) = self.docs.get(uri) {
+                if doc.language == Language::Mf2 {
+                    let Some(mf2) = &doc.mf2 else {
+                        return Ok(Value::Null);
+                    };
+                    let Some((line, character)) = position_of(params) else {
+                        return Err(RpcError::invalid_params("the request needs a position"));
+                    };
+                    let index = LineIndex::new(&mf2.chars);
+                    let offset = index.offset(&mf2.chars, line, character);
+                    let Some(i) = mf2.variable_at(offset) else {
+                        return Ok(Value::Null);
+                    };
+                    let reference = &mf2.refs[i];
+                    return Ok(json!({
+                        "range": range_json(&index, &mf2.chars, reference.span),
+                        "placeholder": reference.name,
+                    }));
+                }
+            }
+        }
         let Some((_, fluent, index, offset)) = self.fluent_at(params)? else {
             return Ok(Value::Null);
         };
@@ -747,6 +808,48 @@ impl Server {
             .and_then(Value::as_str)
             .ok_or_else(|| RpcError::invalid_params("rename needs a newName"))?
             .to_string();
+        if let Some(doc) = self.docs.get(&uri) {
+            if doc.language == Language::Mf2 {
+                let Some(mf2) = &doc.mf2 else {
+                    return Ok(Value::Null);
+                };
+                let Some((line, character)) = position_of(params) else {
+                    return Err(RpcError::invalid_params("the request needs a position"));
+                };
+                let index = LineIndex::new(&mf2.chars);
+                let offset = index.offset(&mf2.chars, line, character);
+                let Some(i) = mf2.variable_at(offset) else {
+                    return Ok(Value::Null);
+                };
+                let old = mf2.refs[i].name.clone();
+                let bare = new_name.strip_prefix('$').unwrap_or(&new_name);
+                if !is_identifier(bare) {
+                    return Err(RpcError::request_failed(format!(
+                        "invalid variable name {new_name:?}: expected [A-Za-z][A-Za-z0-9_-]*"
+                    )));
+                }
+                if bare == old {
+                    return Ok(Value::Null);
+                }
+                let edits: Vec<Value> = mf2
+                    .refs
+                    .iter()
+                    .filter(|r| r.kind == Mf2RefKind::Variable && r.name == old)
+                    .map(|r| {
+                        json!({
+                            "range": range_json(&index, &mf2.chars, r.span),
+                            "newText": bare,
+                        })
+                    })
+                    .collect();
+                if edits.is_empty() {
+                    return Ok(Value::Null);
+                }
+                let mut changes = Map::new();
+                changes.insert(uri.clone(), Value::Array(edits));
+                return Ok(json!({"changes": Value::Object(changes)}));
+            }
+        }
         let Some((_, fluent, _, offset)) = self.fluent_at(params)? else {
             return Ok(Value::Null);
         };
@@ -899,6 +1002,12 @@ impl Server {
         let Some(doc) = self.docs.get(uri) else {
             return Ok(json!([]));
         };
+        if doc.language == Language::Mf2 {
+            let Some(mf2) = &doc.mf2 else {
+                return Ok(json!([]));
+            };
+            return Ok(mf2_document_symbols(mf2));
+        }
         let Some(fluent) = &doc.fluent else {
             return Ok(json!([]));
         };
@@ -1081,6 +1190,489 @@ impl Server {
             // A resource with parse errors is not formatted.
             Err(_) => Ok(Value::Null),
         }
+    }
+    // --- completion ------------------------------------------------------
+
+    fn completion(&mut self, params: &Value) -> Result<Value, RpcError> {
+        let empty = json!({"isIncomplete": false, "items": []});
+        let Some(uri) = uri_of(params).map(str::to_string) else {
+            return Ok(empty);
+        };
+        let Some((line, character)) = position_of(params) else {
+            return Err(RpcError::invalid_params("the request needs a position"));
+        };
+        let Some(doc) = self.docs.get(&uri) else {
+            return Ok(empty);
+        };
+        let items = match doc.language {
+            Language::Mf2 => {
+                let Some(mf2) = &doc.mf2 else {
+                    return Ok(empty);
+                };
+                let index = LineIndex::new(&mf2.chars);
+                let offset = index.offset(&mf2.chars, line, character);
+                mf2_completion_items(mf2, &index, offset)
+            }
+            Language::Fluent => {
+                let Some(fluent) = &doc.fluent else {
+                    return Ok(empty);
+                };
+                let index = fluent.index();
+                let offset = index.offset(&fluent.chars, line, character);
+                self.fluent_completion_items(&uri, fluent, &index, offset)
+            }
+        };
+        Ok(json!({"isIncomplete": false, "items": items}))
+    }
+
+    fn fluent_completion_items(
+        &self,
+        uri: &str,
+        fluent: &FluentDoc,
+        index: &LineIndex,
+        offset: usize,
+    ) -> Vec<Value> {
+        let Some(context) = completion_context(&fluent.chars, offset) else {
+            return Vec::new();
+        };
+        let start = context.start;
+        let edit = |new_text: &str| -> Value {
+            json!({
+                "range": range_json(index, &fluent.chars, [start, offset]),
+                "newText": new_text,
+            })
+        };
+        match context.kind {
+            CompletionKind::Attribute { base, .. } => {
+                let scope = self.scope(uri);
+                let Some((target, entry)) = find_definition(&scope, &base) else {
+                    return Vec::new();
+                };
+                let Some(attributes) = &target.doc.entries[entry].attributes else {
+                    return Vec::new();
+                };
+                attributes
+                    .iter()
+                    .map(|attr| {
+                        json!({
+                            "label": attr.name,
+                            "kind": 5, // Field
+                            "detail": "attribute",
+                            "textEdit": edit(&attr.name),
+                            "filterText": attr.name,
+                        })
+                    })
+                    .collect()
+            }
+            CompletionKind::Variable { .. } => {
+                variable_completion_items(self, Some(uri), fluent, &edit)
+            }
+            CompletionKind::Term { .. } => {
+                let scope = self.scope(uri);
+                let mut defs = Definitions::default();
+                for item in &scope {
+                    defs.add(&item.doc);
+                }
+                let mut terms: Vec<&String> = defs.terms.iter().collect();
+                terms.sort();
+                terms
+                    .into_iter()
+                    .map(|term| {
+                        json!({
+                            "label": term,
+                            "kind": 21, // Constant
+                            "detail": "term",
+                            "textEdit": edit(term),
+                            "filterText": term,
+                        })
+                    })
+                    .collect()
+            }
+            CompletionKind::FunctionOption { function, .. } => {
+                let Some(sig) = function_sig(&function) else {
+                    return Vec::new();
+                };
+                sig.options
+                    .iter()
+                    .map(|(name, documentation)| {
+                        let new_text = format!("{name}: ");
+                        json!({
+                            "label": *name,
+                            "kind": 10, // Property
+                            "detail": "option",
+                            "documentation": {"kind": "markdown", "value": documentation},
+                            "textEdit": edit(&new_text),
+                            "filterText": name,
+                        })
+                    })
+                    .collect()
+            }
+            CompletionKind::Reference { .. } => {
+                let scope = self.scope(uri);
+                let mut items: Vec<Value> = Vec::new();
+                let mut seen: HashSet<String> = HashSet::new();
+                for item in &scope {
+                    for (i, entry) in item.doc.entries.iter().enumerate() {
+                        if entry.kind != "message" {
+                            continue;
+                        }
+                        let Some(id) = &entry.id else { continue };
+                        if !seen.insert(id.clone()) {
+                            continue;
+                        }
+                        let is_term = id.starts_with('-');
+                        let mut completion = json!({
+                            "label": id,
+                            "kind": if is_term { 21 } else { 12 }, // Constant / Function
+                            "detail": if is_term { "term" } else { "message" },
+                            "textEdit": edit(id),
+                            "filterText": id,
+                        });
+                        let docs = doc_comment(&item.doc.entries, i).join("\n");
+                        if !docs.is_empty() {
+                            completion["documentation"] =
+                                json!({"kind": "markdown", "value": docs});
+                        }
+                        items.push(completion);
+                    }
+                }
+                for sig in builtin_signatures() {
+                    items.push(json!({
+                        "label": sig.name,
+                        "kind": 3, // Function
+                        "detail": "built-in function",
+                        "documentation": {"kind": "markdown", "value": sig.summary},
+                        "textEdit": edit(sig.name),
+                        "filterText": sig.name,
+                    }));
+                }
+                items.extend(variable_completion_items(self, Some(uri), fluent, &edit));
+                items
+            }
+        }
+    }
+
+    // --- signature help --------------------------------------------------
+
+    fn signature_help(&mut self, params: &Value) -> Result<Value, RpcError> {
+        let Some(uri) = uri_of(params).map(str::to_string) else {
+            return Ok(Value::Null);
+        };
+        let Some((line, character)) = position_of(params) else {
+            return Err(RpcError::invalid_params("the request needs a position"));
+        };
+        let Some(doc) = self.docs.get(&uri) else {
+            return Ok(Value::Null);
+        };
+        let Some(fluent) = &doc.fluent else {
+            return Ok(Value::Null);
+        };
+        let index = fluent.index();
+        let offset = index.offset(&fluent.chars, line, character);
+        let Some(site) = call_site_at(&fluent.chars, offset) else {
+            return Ok(Value::Null);
+        };
+        let Some(sig) = function_sig(&site.function) else {
+            return Ok(Value::Null);
+        };
+        let label = signature_label(sig);
+        let mut parameters = vec![json!({
+            "label": "value",
+            "documentation": "The value argument: a number (NUMBER, SPELLOUT, ORDINAL), an ISO-8601 date or date-time string (DATETIME) or a comma-separated list (LIST).",
+        })];
+        for (name, documentation) in sig.options {
+            parameters.push(json!({
+                "label": format!("{name}:"),
+                "documentation": documentation,
+            }));
+        }
+        let active = match &site.active_option {
+            Some(option) => sig
+                .options
+                .iter()
+                .position(|(name, _)| name == option)
+                .map(|i| i + 1)
+                .unwrap_or(0),
+            None => site.active_parameter.min(parameters.len() - 1),
+        };
+        Ok(json!({
+            "signatures": [{
+                "label": label,
+                "documentation": {"kind": "markdown", "value": sig.summary},
+                "parameters": parameters,
+            }],
+            "activeSignature": 0,
+            "activeParameter": active,
+        }))
+    }
+
+    // --- semantic tokens -------------------------------------------------
+
+    fn semantic_tokens(&mut self, params: &Value) -> Result<Value, RpcError> {
+        let empty = json!({"data": []});
+        let Some(uri) = uri_of(params) else {
+            return Ok(empty);
+        };
+        let Some(doc) = self.docs.get(uri) else {
+            return Ok(empty);
+        };
+        let (chars, tokens): (&[char], Vec<SemToken>) = match doc.language {
+            Language::Fluent => match &doc.fluent {
+                Some(fluent) => (&fluent.chars, semantic_tokens(fluent)),
+                None => return Ok(empty),
+            },
+            Language::Mf2 => match &doc.mf2 {
+                Some(mf2) => (&mf2.chars, mf2.semantic_tokens()),
+                None => return Ok(empty),
+            },
+        };
+        let index = LineIndex::new(chars);
+        let mut data: Vec<u32> = Vec::new();
+        let mut prev_line = 0u32;
+        let mut prev_start = 0u32;
+        for token in tokens {
+            let (line, start) = index.position(chars, token.span[0]);
+            let (end_line, end_column) = index.position(chars, token.span[1]);
+            if end_line != line || end_column <= start {
+                continue;
+            }
+            let delta_line = line - prev_line;
+            let delta_start = if delta_line == 0 { start - prev_start } else { start };
+            data.extend_from_slice(&[
+                delta_line,
+                delta_start,
+                end_column - start,
+                token.kind.index(),
+                0,
+            ]);
+            prev_line = line;
+            prev_start = start;
+        }
+        Ok(json!({"data": data}))
+    }
+
+    // --- workspace symbols ------------------------------------------------
+
+    fn workspace_symbols(&mut self, params: &Value) -> Result<Value, RpcError> {
+        let query = params
+            .get("query")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_lowercase();
+        let mut symbols: Vec<Value> = Vec::new();
+        let mut seen: HashSet<String> = HashSet::new();
+        for (uri, doc) in &self.docs {
+            if let Some(fluent) = &doc.fluent {
+                seen.insert(uri.clone());
+                collect_workspace_symbols(uri, fluent, &query, &mut symbols);
+                if symbols.len() >= MAX_WORKSPACE_SYMBOLS {
+                    return Ok(Value::Array(symbols));
+                }
+            }
+        }
+        if let Some(root) = &self.root {
+            for (uri, text) in scan_workspace(root, &seen) {
+                let doc = FluentDoc::new(&text);
+                collect_workspace_symbols(&uri, &doc, &query, &mut symbols);
+                if symbols.len() >= MAX_WORKSPACE_SYMBOLS {
+                    break;
+                }
+            }
+        }
+        Ok(Value::Array(symbols))
+    }
+}
+
+/// The most results `workspace/symbol` returns.
+const MAX_WORKSPACE_SYMBOLS: usize = 1000;
+
+/// Variable (`$name`) completion items: every variable used in the current
+/// document and in the other open documents.
+fn variable_completion_items(
+    server: &Server,
+    current_uri: Option<&str>,
+    current: &FluentDoc,
+    edit: &dyn Fn(&str) -> Value,
+) -> Vec<Value> {
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut names: Vec<String> = Vec::new();
+    fn push(doc: &FluentDoc, names: &mut Vec<String>, seen: &mut HashSet<String>) {
+        for reference in &doc.refs {
+            if reference.kind == RefKind::Variable && seen.insert(reference.name.clone()) {
+                names.push(reference.name.clone());
+            }
+        }
+    }
+    push(current, &mut names, &mut seen);
+    for (uri, doc) in &server.docs {
+        if Some(uri.as_str()) == current_uri {
+            continue;
+        }
+        if let Some(fluent) = &doc.fluent {
+            push(fluent, &mut names, &mut seen);
+        }
+    }
+    names.sort();
+    names
+        .into_iter()
+        .map(|name| {
+            let label = format!("${name}");
+            json!({
+                "label": label,
+                "kind": 6, // Variable
+                "detail": "variable",
+                "textEdit": edit(&label),
+                "filterText": label,
+            })
+        })
+        .collect()
+}
+
+/// Completion items inside an MF2 document: the resource's `$variables`
+/// after a `$` sigil.
+fn mf2_completion_items(mf2: &Mf2Doc, index: &LineIndex, offset: usize) -> Vec<Value> {
+    let offset = offset.min(mf2.chars.len());
+    let mut word_start = offset;
+    while word_start > 0 && analysis::is_ident_char(mf2.chars[word_start - 1]) {
+        word_start -= 1;
+    }
+    if word_start == 0 || mf2.chars[word_start - 1] != '$' {
+        return Vec::new();
+    }
+    let start = word_start - 1;
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut names: Vec<String> = Vec::new();
+    for reference in &mf2.refs {
+        if reference.kind == Mf2RefKind::Variable && seen.insert(reference.name.clone()) {
+            names.push(reference.name.clone());
+        }
+    }
+    names.sort();
+    let range = range_json(index, &mf2.chars, [start, offset]);
+    names
+        .into_iter()
+        .map(|name| {
+            let label = format!("${name}");
+            json!({
+                "label": label,
+                "kind": 6, // Variable
+                "detail": "variable",
+                "textEdit": {"range": range.clone(), "newText": label},
+                "filterText": label,
+            })
+        })
+        .collect()
+}
+
+/// Does the range `[a, b)` stay on one line?
+fn same_line(chars: &[char], a: usize, b: usize) -> bool {
+    let a = a.min(chars.len());
+    let b = b.min(chars.len());
+    a <= b && !chars[a..b].iter().any(|c| matches!(c, '\n' | '\r'))
+}
+
+/// The range of the line containing `offset`, without its line break.
+fn line_range(index: &LineIndex, chars: &[char], offset: usize) -> Value {
+    let offset = offset.min(chars.len());
+    let mut start = offset;
+    while start > 0 && !matches!(chars[start - 1], '\n' | '\r') {
+        start -= 1;
+    }
+    let mut end = offset;
+    while end < chars.len() && !matches!(chars[end], '\n' | '\r') {
+        end += 1;
+    }
+    range_json(index, chars, [start, end])
+}
+
+/// The outline of an MF2 resource: one symbol per `.input` / `.local`
+/// declaration (named by its `$variable`, kind Variable) and one `.match`
+/// symbol (kind Key) with a child per variant key (kind EnumMember). A
+/// resource with no declarations or select has an empty outline.
+fn mf2_document_symbols(mf2: &Mf2Doc) -> Value {
+    let chars = &mf2.chars;
+    let index = LineIndex::new(chars);
+    let mut symbols: Vec<Value> = Vec::new();
+    for (i, reference) in mf2.refs.iter().enumerate() {
+        if reference.kind != Mf2RefKind::Keyword {
+            continue;
+        }
+        match reference.name.as_str() {
+            "input" | "local" => {
+                let variable = mf2.refs[i + 1..].iter().find(|r| {
+                    r.kind == Mf2RefKind::Variable
+                        && r.span[0] >= reference.span[1]
+                        && same_line(chars, reference.span[1], r.span[0])
+                });
+                let Some(variable) = variable else { continue };
+                let selection = [variable.span[0].saturating_sub(1), variable.span[1]];
+                symbols.push(json!({
+                    "name": format!("${}", variable.name),
+                    "kind": 13, // Variable
+                    "detail": reference.name,
+                    "range": line_range(&index, chars, reference.span[0]),
+                    "selectionRange": range_json(&index, chars, selection),
+                }));
+            }
+            "match" => {
+                let mut children: Vec<Value> = Vec::new();
+                for candidate in &mf2.refs[i + 1..] {
+                    if candidate.kind == Mf2RefKind::Keyword {
+                        break;
+                    }
+                    if candidate.kind == Mf2RefKind::Variant {
+                        children.push(json!({
+                            "name": candidate.name,
+                            "kind": 22, // EnumMember
+                            "range": line_range(&index, chars, candidate.span[0]),
+                            "selectionRange": range_json(&index, chars, candidate.span),
+                        }));
+                    }
+                }
+                let mut symbol = json!({
+                    "name": ".match",
+                    "kind": 20, // Key
+                    "detail": "match",
+                    "range": line_range(&index, chars, reference.span[0]),
+                    "selectionRange": range_json(&index, chars, reference.span),
+                });
+                if !children.is_empty() {
+                    symbol["children"] = Value::Array(children);
+                }
+                symbols.push(symbol);
+            }
+            _ => {}
+        }
+    }
+    Value::Array(symbols)
+}
+
+/// Append the message and term symbols of an FTL document whose id matches
+/// `query` (case-insensitive substring; empty matches everything).
+fn collect_workspace_symbols(uri: &str, doc: &FluentDoc, query: &str, out: &mut Vec<Value>) {
+    let index = doc.index();
+    let container = uri.rsplit('/').next().unwrap_or(uri);
+    for entry in &doc.entries {
+        if out.len() >= MAX_WORKSPACE_SYMBOLS {
+            return;
+        }
+        if entry.kind != "message" {
+            continue;
+        }
+        let Some(id) = &entry.id else { continue };
+        if !query.is_empty() && !id.to_lowercase().contains(query) {
+            continue;
+        }
+        let span = match entry.id_span {
+            Some(span) => [span[0] as usize, span[1] as usize],
+            None => [entry.span[0] as usize, entry.span[1] as usize],
+        };
+        out.push(json!({
+            "name": id,
+            "kind": if id.starts_with('-') { 14 } else { 12 },
+            "location": {"uri": uri, "range": range_json(&index, &doc.chars, span)},
+            "containerName": container,
+        }));
     }
 }
 

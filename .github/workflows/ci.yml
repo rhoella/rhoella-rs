@@ -166,5 +166,11 @@ jobs:
         run: |
           npx --yes tree-sitter-cli@0.27.3 test -p editors/tree-sitter/tree-sitter-fluent
           npx --yes tree-sitter-cli@0.27.3 test -p editors/tree-sitter/tree-sitter-mf2
-      - name: VS Code extension — package the VSIX
-        run: bash editors/vscode/package-vsix.sh
+      - name: VS Code extension — package the VSIX (universal and bundled)
+        run: |
+          bash editors/vscode/package-vsix.sh
+          printf '#!/bin/sh\necho rhoella-lsp\n' > /tmp/rhoella-lsp
+          bash editors/vscode/package-vsix.sh 0.0.0-test --platform linux-x64 --lsp /tmp/rhoella-lsp
+          unzip -l editors/vscode/dist/rhoella-lang-0.0.0-test-linux-x64.vsix | grep -q 'bin/linux-x64/rhoella-lsp'
+          unzip -l editors/vscode/dist/rhoella-lang-0.0.0-test-linux-x64.vsix | grep -q 'extension/LICENSE.txt'
+          test ! -d editors/vscode/bin

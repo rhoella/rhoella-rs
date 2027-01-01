@@ -137,7 +137,6 @@ pub fn category(
     locale: &str,
     plural_type: &str,
 ) -> Result<String, crate::FluentError> {
-    let language = language_of(locale);
     // The host override table (rare, explicit configuration): compile
     // the override rules on the fly. The lock is still taken on every
     // call — the host may change the table between calls — and the
@@ -147,6 +146,7 @@ pub fn category(
     {
         let overrides = rule_overrides().read().unwrap();
         if !overrides.is_empty() {
+            let language = language_of(locale);
             if let Some(table) = overrides.get(locale).or_else(|| overrides.get(language)) {
                 let compiled: CompiledRules = table
                     .iter()
@@ -169,6 +169,18 @@ pub fn category(
 /// rule in CLDR canonical order wins, "other" otherwise (also for a
 /// number the operand parser rejects).
 fn evaluate(rules: &CompiledRules, number: &str) -> String {
+    // The common plural-select input is a plain integer: its operands
+    // are n = i = |value| and v = w = f = t = e = 0, so the walk runs
+    // on i128 values directly — no `Operands` struct, no Decimal
+    // cross-multiplication (rhoella-rs#163).
+    if let Some(magnitude) = plain_integer_magnitude(number.trim()) {
+        for (key, condition) in rules.iter() {
+            if int_condition_matches(condition, magnitude) {
+                return key.clone();
+            }
+        }
+        return "other".into();
+    }
     let Some(operands) = operands_for(number) else {
         return "other".into();
     };
@@ -178,6 +190,62 @@ fn evaluate(rules: &CompiledRules, number: &str) -> String {
         }
     }
     "other".into()
+}
+
+/// The magnitude of a plain decimal integer (optional `-`, ASCII
+/// digits, no fraction or exponent): the shape every integer plural
+/// select passes.
+#[inline]
+fn plain_integer_magnitude(text: &str) -> Option<i128> {
+    let digits = text.strip_prefix('-').unwrap_or(text);
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    digits.parse::<i128>().ok()
+}
+
+/// The compiled-tree walk over integer operands (see `evaluate`): the
+/// same semantics as `condition_matches` with n = i = magnitude and
+/// every fraction operand 0.
+fn int_condition_matches(condition: &Condition, magnitude: i128) -> bool {
+    match condition {
+        Condition::Or(list) => list.iter().any(|c| int_condition_matches(c, magnitude)),
+        Condition::And(list) => list.iter().all(|c| int_condition_matches(c, magnitude)),
+        Condition::Relation(relation) => int_relation_matches(relation, magnitude),
+        Condition::Never => false,
+    }
+}
+
+#[inline]
+fn int_relation_matches(relation: &Relation, magnitude: i128) -> bool {
+    let mut value = match relation.operand {
+        b'n' | b'i' => magnitude,
+        _ => 0,
+    };
+    if let Some(m) = relation.modulus {
+        value %= m;
+    }
+    let hit = relation.bounds.iter().any(|bound| match bound {
+        RangeBound::Range(begin, end) => {
+            compare_integer(value, begin) != std::cmp::Ordering::Less
+                && compare_integer(value, end) != std::cmp::Ordering::Greater
+        }
+        RangeBound::Value(expected) => {
+            compare_integer(value, expected) == std::cmp::Ordering::Equal
+        }
+    });
+    if relation.negated {
+        !hit
+    } else {
+        hit
+    }
+}
+
+/// An integer operand against a rule bound: the same cross-multiplied
+/// comparison as `Decimal::compare` of the whole value.
+#[inline]
+fn compare_integer(value: i128, bound: &Decimal) -> std::cmp::Ordering {
+    (value * bound.den).cmp(&bound.num)
 }
 
 /// A locale's rules in CLDR evaluation order with each rule compiled.

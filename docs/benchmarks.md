@@ -237,3 +237,39 @@ the workflow:
 
 The test job additionally runs `tests/alloc_profile.rs`, whose
 assertions keep rhoella ≤ fluent-rs on allocation counts.
+
+## The cold-start allocation diet (rhoella-rs#163)
+
+The four-way board's cold-start row (parse a Fluent file into a bundle
+and format one message) showed rhoella behind FormatJS's Rust ICU
+formatter (1.33 µs vs 972 ns on the 0.3.80 CI run). A counting-allocation
+profile of the 8-message corpus attributed most of the cost to
+per-resource heap traffic, and the parser now carries the following
+shape (allocations per call, `tests/alloc_profile.rs`):
+
+- **Element arena** — every parsed pattern's `SpanElement`s live in one
+  contiguous arena per resource (`Resource::arena`); a pattern is a
+  `(base, start, len)` run over it, selectors are arena indices and
+  select-arm keys are spans of the section bytes (no key `String`, no
+  `from_utf8_lossy`). A pattern's own elements stage on an inline stack
+  (`Staged`, first 8 slots inline) and move to the arena as one run when
+  the pattern closes, so nested arms never split the parent's run.
+- **Plain-span fast path** — the first (cold) format no longer
+  materializes the leaf message into owned `Element`s: a requested
+  pattern made only of text runs and variables formats straight from
+  the spans.
+- **Inline storage** — the staging stack, the bundle locale (tags up to
+  23 bytes) and the linear store's first resource sit inline; a
+  single-resource bundle allocates no resource-list vector.
+- **Lazy parser errors** — parser errors are recorded as source ranges
+  and rendered into `BundleError` only when `Bundle::errors()` is read.
+- **Word-at-a-time scanning** — `scan_line` (line end, indent,
+  blankness, brace/quote balance) and the text-run scan use an inline
+  8-byte SWAR step instead of a per-byte loop or a library call.
+- **Plural integer fast path** — plain integer inputs evaluate the
+  compiled plural rule tree on `i128` values directly.
+
+The 8-message bundle build drops from 23 allocations (1 realloc) to 8,
+and the cold start from 28 (1 realloc) to 9 — fewer allocations than
+fluent-rs on every `tests/alloc_profile.rs` row. The paired cross-engine
+gate and the primitive gate are unchanged.

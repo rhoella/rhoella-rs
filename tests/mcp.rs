@@ -444,7 +444,7 @@ fn the_binary_speaks_mcp_over_stdio() {
     assert_eq!(modern_list["resultType"], "complete");
     assert_eq!(modern_list["ttlMs"], 3_600_000);
     assert_eq!(modern_list["cacheScope"], "public");
-    assert_eq!(modern_list["tools"].as_array().expect("tools").len(), 10);
+    assert_eq!(modern_list["tools"].as_array().expect("tools").len(), 12);
 
     let modern_call = client.call(16, "rhoella_lint", json!({"source": "a = b\n"}));
     assert!(!is_error(&modern_call));
@@ -503,6 +503,29 @@ fn the_binary_speaks_mcp_over_stdio() {
     assert!(is_error(&missing_arguments));
     assert!(tool_text(&missing_arguments)
         .contains("Invalid arguments for tool rhoella_lint: Missing required property 'source' or 'path'"));
+
+    // --- rhoella_qa and rhoella_diff over the wire ---
+    let qa = client.call(
+        25,
+        "rhoella_qa",
+        json!({"source": "hello = Hello { $name }\n", "target": "hello = Bonjour\n"}),
+    );
+    assert!(!is_error(&qa), "{}", tool_text(&qa));
+    let payload = tool_json(&qa);
+    assert_eq!(payload["summary"]["findings"], 1);
+    assert_eq!(payload["findings"][0]["code"], "missing-variable");
+    assert_eq!(payload["findings"][0]["detail"], "name");
+
+    let diff = client.call(
+        26,
+        "rhoella_diff",
+        json!({"old": "a = One\n", "new": "a = Two\nb = Three\n"}),
+    );
+    assert!(!is_error(&diff), "{}", tool_text(&diff));
+    let payload = tool_json(&diff);
+    assert_eq!(payload["summary"]["changes"], 2);
+    assert_eq!(payload["changes"][0]["code"], "changed-value");
+    assert_eq!(payload["changes"][1]["code"], "added");
 
     // A malformed line answers with a ParseError (id null) and the
     // session continues.
@@ -752,6 +775,73 @@ fn the_cldr_tools_work_with_a_sealed_package() {
     assert!(is_error(&incompatible));
     assert!(tool_text(&incompatible).contains("IncompatibleUnitsError"));
 
+    // --- rhoella_qa: findings mirror the library report ---
+    let source = "hello = Hello, { $name }!\nitems = { $count ->\n    [one] One item\n   *[other] { $count } items\n}\n";
+    let target = "hello = Bonjour !\nitems = { $count ->\n    [one] Un article\n   *[other] { $count } articles\n}\nunused = Extra\n";
+    let qa = call_tool(
+        &mut server,
+        22,
+        "rhoella_qa",
+        json!({"source": source, "target": target, "sourceLocale": "en", "targetLocale": "fr"}),
+    );
+    assert!(!is_error(&qa), "{}", tool_text(&qa));
+    let report = tool_json(&qa);
+    assert_eq!(
+        report["findings"],
+        rhoella::qa_catalog(source, target, "en", "fr").expect("library qa")["findings"]
+    );
+    assert_eq!(report["summary"]["findings"], 2);
+    assert_eq!(report["findings"][0]["code"], "missing-variable");
+    assert_eq!(report["findings"][0]["entry"], "hello");
+    assert_eq!(report["findings"][0]["detail"], "name");
+    assert_eq!(report["findings"][1]["code"], "extra-message");
+    assert_eq!(report["findings"][1]["entry"], "unused");
+
+    // targetLocale drives the CLDR cardinal plural-arm coverage check.
+    let plural_source =
+        "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n";
+    let plural_target = "items = { NUMBER($count) ->\n    [one] { $count } article\n   *[other] { $count } articles\n}\n";
+    let pl = tool_json(&call_tool(
+        &mut server,
+        23,
+        "rhoella_qa",
+        json!({"source": plural_source, "target": plural_target, "targetLocale": "pl"}),
+    ));
+    let arms: Vec<&str> = pl["findings"]
+        .as_array()
+        .expect("findings")
+        .iter()
+        .map(|finding| {
+            assert_eq!(finding["code"], "missing-plural-arm");
+            finding["detail"].as_str().expect("detail")
+        })
+        .collect();
+    assert_eq!(arms, ["few", "many"]);
+
+    // --- rhoella_diff: change records mirror the library report ---
+    let old = "greeting = Hello, { $name }!\nbye = Bye\n";
+    let new = "greeting = Hello, { $name }! Welcome, { $title }.\nbye = Bye\nlater = Later\n";
+    let diff = call_tool(
+        &mut server,
+        24,
+        "rhoella_diff",
+        json!({"old": old, "new": new}),
+    );
+    assert!(!is_error(&diff), "{}", tool_text(&diff));
+    let changes = tool_json(&diff);
+    assert_eq!(
+        changes["changes"],
+        rhoella::diff_catalog(old, new).expect("library diff")["changes"]
+    );
+    let codes: Vec<&str> = changes["changes"]
+        .as_array()
+        .expect("changes")
+        .iter()
+        .map(|change| change["code"].as_str().expect("code"))
+        .collect();
+    assert_eq!(codes, ["changed-value", "variable-added", "added"]);
+    assert_eq!(changes["summary"]["changes"], 3);
+
     // --- rhoella_conformance now reports the loaded package ---
     let conformance = tool_json(&call_tool(&mut server, 21, "rhoella_conformance", json!({})));
     assert_eq!(conformance["cldr"]["loaded"], true);
@@ -785,7 +875,7 @@ fn the_modern_protocol_is_stateless() {
     // no initialize.
     let list = request(&mut server, 2, "tools/list", modern_params(json!({})));
     assert_eq!(list["result"]["resultType"], "complete");
-    assert_eq!(list["result"]["tools"].as_array().expect("tools").len(), 10);
+    assert_eq!(list["result"]["tools"].as_array().expect("tools").len(), 12);
     assert_eq!(list["result"]["ttlMs"], 3_600_000);
     assert_eq!(list["result"]["cacheScope"], "public");
     let call = request(
@@ -809,7 +899,13 @@ fn the_modern_protocol_is_stateless() {
         json!({"_meta": {"io.modelcontextprotocol/protocolVersion": "2025-11-25"}}),
     );
     assert!(classic_inline["result"].get("resultType").is_none());
-    assert_eq!(classic_inline["result"]["tools"].as_array().expect("tools").len(), 10);
+    assert_eq!(
+        classic_inline["result"]["tools"]
+            .as_array()
+            .expect("tools")
+            .len(),
+        12
+    );
 
     // An unsupported inline version is UnsupportedProtocolVersionError.
     let unsupported = request(
@@ -838,7 +934,7 @@ fn the_modern_protocol_is_stateless() {
     // classic requests need no session either (the server is stateless
     // for tools): tools/list works before any initialize.
     let list_classic = request(&mut server, 8, "tools/list", json!({}));
-    assert_eq!(list_classic["result"]["tools"].as_array().expect("tools").len(), 10);
+    assert_eq!(list_classic["result"]["tools"].as_array().expect("tools").len(), 12);
     let ping_classic = request(&mut server, 9, "ping", json!({}));
     assert_eq!(ping_classic["result"], json!({}));
 
@@ -999,5 +1095,5 @@ fn serve_reads_newline_delimited_messages_and_reports_parse_errors() {
     assert_eq!(lines[1]["id"], Value::Null);
     assert_eq!(lines[1]["error"]["code"], -32700);
     assert_eq!(lines[2]["id"], 2);
-    assert_eq!(lines[2]["result"]["tools"].as_array().expect("tools").len(), 10);
+    assert_eq!(lines[2]["result"]["tools"].as_array().expect("tools").len(), 12);
 }

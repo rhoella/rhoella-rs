@@ -735,6 +735,10 @@
       "sha256": "1ee9d08c8bd36ee625b3bce2b34b022dba60854184ae37a4cbca23223eaca505",
       "bytes": 364223
     },
+    "calendar-data.json": {
+      "sha256": "0af489599c2600566fad68f71fef7b7eef9e3923569f24e5f6c4ab8ad06d44d4",
+      "bytes": 1885
+    },
     "calendar-preferences.json": {
       "sha256": "b1d1510e345b562e1a3f3806299d3e284aacd8dbff5550083455f0a80210d8bd",
       "bytes": 2497
@@ -1123,6 +1127,10 @@
       "sha256": "b6bd8b2cdab6d6fafecdd3b543c93ab9de75da1f882397f1b599aecb89e977c7",
       "bytes": 17829
     },
+    "casing.json": {
+      "sha256": "b44ec66e7922008c1f5413d7cbe999397a960cfcdf384e25bddf1eefbd9c4d5e",
+      "bytes": 129932
+    },
     "character-fallbacks.json": {
       "sha256": "36389b7a2550113ab5278dff962d08123eafc0b0c42ef269f2002d79b22bfab9",
       "bytes": 2940
@@ -1134,6 +1142,10 @@
     "client-coverage.json": {
       "sha256": "eca1767070609d97555301a1ac15a36717b284257aec4dc80229c3ec8452b132",
       "bytes": 2687548
+    },
+    "code-mappings.json": {
+      "sha256": "6a2731ec5fe192d6f65cddeb933b7768da9063999e3a2c3138184405dfe27a78",
+      "bytes": 18118
     },
     "collation/af.json": {
       "sha256": "b8730499fca6a026ba302ef38b69d4ec32b474686629b001f4df773b7335194f",
@@ -3360,8 +3372,8 @@
       "bytes": 165
     },
     "delta.json": {
-      "sha256": "72f9eb28af03f2a45429cf9fedeafef660dfa90dee44c3684214239be807bb60",
-      "bytes": 220
+      "sha256": "06ee7c217b3e300d5209313c9a2885e66931267d2cfba696c8f89626d789650a",
+      "bytes": 386
     },
     "display-names/af.json": {
       "sha256": "4a388f7cff72c2cedc4030b8fffdbd6d667235f18b8462273cd92c3d68a640de",
@@ -3758,6 +3770,10 @@
     "grammatical-features.json": {
       "sha256": "3be019e95271b4a396a872a5a9da7f3b0cf8b9c274efc6446cef99834ccb6d95",
       "bytes": 10928
+    },
+    "language-groups.json": {
+      "sha256": "0da829400dd3de61a4c285ce3d1d73121d2dac2bd14c3e4b214484688d90ff30",
+      "bytes": 126343
     },
     "language-matching.json": {
       "sha256": "5475270eb5b85c15f46406a3c3122b2fcc5562b1961b68f08c5b2c55d293d886",
@@ -4199,6 +4215,10 @@
       "sha256": "46f0b60534aeca1777fc04ba377298f772f87616a87f72014998677594e75d16",
       "bytes": 15906
     },
+    "primary-zones.json": {
+      "sha256": "e8c3fab799f8bff5eab2c548e9960094ad927053ca5eb397de690b0b78099146",
+      "bytes": 280
+    },
     "rbnf/af.json": {
       "sha256": "c3843541b84477aaef1927458ec523172b0fbbb1a64b7f04041b1ede474999cf",
       "bytes": 1945
@@ -4563,6 +4583,10 @@
       "sha256": "62c2f6571929186640016783dca8115fbbea1437d91db19924204956657c4355",
       "bytes": 1566
     },
+    "script-metadata.json": {
+      "sha256": "9d7d0971178d5721c3cd5fd68f584bb73e1bdb67eabdcd407c73ee31ceba1023",
+      "bytes": 38607
+    },
     "segmentation-rules.json": {
       "sha256": "7d978616074ec05508684f3b634438013971cb65c9f99fe99f4dc4756a1e498d",
       "bytes": 15457
@@ -4586,6 +4610,10 @@
     "territory-containment.json": {
       "sha256": "f0a7905c29e55127e4f27167fad4dd978515dee594269f5750224429dc5a7959",
       "bytes": 3855
+    },
+    "territory-info.json": {
+      "sha256": "84b2a29c315d331354b34011d5957906d0d6bd4d80e1c42d4e93a0434cd3c772",
+      "bytes": 95739
     },
     "time-data.json": {
       "sha256": "9842e3288011e1a606d8f5199b3296e028989e85ac444c6d8935f2f1d4f829c8",

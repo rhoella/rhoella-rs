@@ -5001,6 +5001,8 @@ impl<'a, 'v, 't> Formatter<'a, 'v, 't> {
 // never silently wrong.
 // ---------------------------------------------------------------------------
 
+mod case_map;
+mod catalog;
 mod cldr;
 mod collation;
 
@@ -5057,9 +5059,10 @@ pub mod punctuation_data {
 pub mod cldr_data {
     //! The sealed-package loader (the reference's `Rhoella::Cldr`).
     pub use crate::cldr::{
-        bcp47_keyword, bcp47_keywords, calendar_preference, calendar_symbols, calendar_symbols_in,
+        bcp47_keyword, bcp47_keywords, calendar_data, calendar_preference, calendar_symbols,
+        calendar_symbols_in,
         canonical_locale, character_fallback, character_fallbacks, character_label,
-        character_label_pattern, character_labels, code_pattern, collation_compare,
+        character_label_pattern, character_labels, code_mappings, code_pattern, collation_compare,
         collation_compare_cps, collation_compare_with, collation_parent, collation_search,
         collation_sort_key, collation_sort_key_cps, collation_sort_key_with,
         compact_decimal_formats, compact_decimal_pattern, context_transform, context_transforms,
@@ -5069,17 +5072,19 @@ pub mod cldr_data {
         day_period_rules, default_numbering_system, delimiters, display_name, duration_pattern,
         emoji_annotation, emoji_annotations, emoji_derived_annotation, emoji_derived_annotations,
         exemplar_characters, grammatical_data, grammatical_derivations, grammatical_features,
-        interval_format_fallback, language_match_distance, language_matching, list, list_patterns,
+        interval_format_fallback, language_group, language_groups, language_match_distance,
+        language_matching, list, list_patterns,
         load_cldr_data, load_cldr_data_text, locale_display_pattern, locale_keywords, locale_layout,
         locales, maximize_locale, measurement_data, metazone_name, minimize_locale,
         number_format, number_patterns, number_symbols, number_symbols_for, numbering_system,
         numbering_systems, ordinal, ordinal_decimal, other_numbering_systems, parent_locale,
         person_list_gender, person_name_order, person_name_pattern, person_names, plural_range,
-        plural_rules, rbnf, rbnf_rulesets, relative_date, relative_time_pattern, release, rg_scope,
+        plural_rules, primary_zone, rbnf, rbnf_rulesets, relative_date, relative_time_pattern, release,
+        rg_scope, script_metadata,
         segmentations, sentence_suppressions, set_artifact_text, set_data_dir, spellout,
         spellout_decimal, subdivision_alias, subdivision_container, subdivision_containment,
         subdivision_contains, subdivision_name, subdivision_names, territory_containers,
-        territory_containment, territory_contains, time_data, time_zone_exemplar_city,
+        territory_containment, territory_contains, territory_info, time_data, time_zone_exemplar_city,
         time_zone_formats, time_zone_metazone, time_zone_name, typographic_name,
         typographic_names, unit_compound_pattern, unit_gender, unit_grammatical_pattern,
         unit_name, unit_pattern, unit_preference, unit_preferences, unit_sequence, verify,
@@ -5828,6 +5833,86 @@ pub fn minimize_locale(locale: &str, favor: &str) -> Result<Option<String>, Flue
 /// (the host localizes; rhoella only joins).
 pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
     cldr::list(items, locale, conj, style)
+}
+
+/// Locale-aware Unicode 18.0.0 case mapping (rhoella/rhoella#495,
+/// rhoella/rhoella#496): `kind` is `upper`, `lower`, `title` or `fold`
+/// (an unknown kind is a `FluentError::Argument`); the locale's language
+/// subtag selects the Turkic (`tr`, `az`) and Lithuanian (`lt`)
+/// SpecialCasing entries. Reads the sealed `casing.json` and
+/// `unicode-properties.json` artifacts.
+pub fn case_map(text: &str, locale: &str, kind: &str) -> Result<String, FluentError> {
+    case_map::case_map(text, locale, kind)
+}
+
+/// Compare an FTL translation catalog with its source (rhoella/rhoella#495,
+/// #497): returns the report `{source, target, findings: [{code, entry,
+/// attribute, detail, side}], summary: {findings}}` in the deterministic
+/// order of the reference (`docs/catalog-qa.md`). A missing package with
+/// a `target_locale` raises the named CldrError (the plural-category
+/// check reads the sealed plural rules).
+pub fn qa_catalog(
+    source: &str,
+    target: &str,
+    source_locale: &str,
+    target_locale: &str,
+) -> Result<serde_json::Value, FluentError> {
+    catalog::qa_catalog(source, target, source_locale, target_locale)
+}
+
+/// The deterministic change list between two FTL catalog versions
+/// (rhoella/rhoella#495, #497): `{old, new, changes: [{code, entry,
+/// attribute, detail}], summary: {changes}}`.
+pub fn diff_catalog(old: &str, new: &str) -> Result<serde_json::Value, FluentError> {
+    catalog::diff_catalog(old, new)
+}
+
+/// Pseudo-localize a text string (rhoella/rhoella#495, #497): the fixed
+/// accent map of the 52 ASCII letters; everything else is unchanged.
+pub fn pseudo_localize(text: &str) -> String {
+    catalog::pseudo_localize(text)
+}
+
+/// The CLDR script metadata record for a script code (`Latn`)
+/// (rhoella/rhoella#495, #498). None for an unknown code.
+pub fn script_metadata(script: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::script_metadata(script)
+}
+
+/// The CLDR territory info record for a territory code (`DE`)
+/// (rhoella/rhoella#495, #498). None for an unknown code.
+pub fn territory_info(territory: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::territory_info(territory)
+}
+
+/// The primary IANA time zone of a territory (rhoella/rhoella#495, #498).
+/// None for a territory CLDR does not name.
+pub fn primary_zone(territory: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::primary_zone(territory)
+}
+
+/// The CLDR calendar data record for a calendar id (`gregorian`)
+/// (rhoella/rhoella#495, #498). None for an unknown calendar.
+pub fn calendar_data(calendar: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::calendar_data(calendar)
+}
+
+/// The CLDR code mappings record for a territory or currency code
+/// (rhoella/rhoella#495, #498). None for an unknown code.
+pub fn code_mappings(code: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::code_mappings(code)
+}
+
+/// The member codes of a CLDR language group (rhoella/rhoella#495, #498),
+/// or None for an unknown group.
+pub fn language_group(group: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::language_group(group)
+}
+
+/// The CLDR language groups a language code belongs to
+/// (rhoella/rhoella#495, #498), or None for a code no group lists.
+pub fn language_groups(language: &str) -> Result<Option<serde_json::Value>, FluentError> {
+    cldr::language_groups(language)
 }
 
 /// Point the loader at an explicit rhoella-cldr data directory and

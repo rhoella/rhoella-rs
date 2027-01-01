@@ -19,6 +19,15 @@
 //! * `fmt [--check] [--stdin] FILE...` — canonical formatting
 //!   (AST/CST-based; verified semantics-preserving); `--check` lists
 //!   the files that would change and exits 1.
+//! * `qa --source FILE --target FILE --source-locale L --target-locale L
+//!   [--json]` — compare a translation catalog with its source (the
+//!   findings of [`rhoella::qa_catalog`], one line each, then
+//!   `qa: N finding(s)`; exit 1 when there is at least one finding, 0
+//!   clean, 2 on a usage error or a missing file).
+//! * `diff OLD NEW [--json]` — the changes between two catalog
+//!   versions (the records of [`rhoella::diff_catalog`], then
+//!   `diff: N change(s)`; exit 0, 2 on a usage error or a missing
+//!   file).
 //! * `extract FILE...` — a JSON catalog stub: per file, per message,
 //!   its attributes, variables and references.
 //! * `xliff export FILE [--format ftl|mf2] [--source-locale L]
@@ -51,6 +60,12 @@ Commands:
                                cross-reference checks: undefined message / term / attribute
                                references, duplicate ids, and select keys against the sealed
                                CLDR plural categories (when a locale and the package are given)
+  qa --source FILE --target FILE --source-locale L --target-locale L [--json]
+                               compare a translation catalog with its source: missing/extra messages
+                               and attributes, variables, terms, plural arms, values identical to the
+                               source (exit 1 on findings)
+  diff OLD NEW [--json]        list the changes between two catalog versions (entries, values,
+                               attributes, variables, terms, plural arms)
   fmt [--check] [--stdin] FILE...
                                canonical pretty-printing of FTL resources; --check lists the
                                files that would change and exits 1; --stdin formats stdin
@@ -85,6 +100,8 @@ fn run(args: &[String]) -> u8 {
     match command.as_str() {
         "lint" => lint(rest),
         "validate" => validate(rest),
+        "qa" => qa(rest),
+        "diff" => diff(rest),
         "fmt" => fmt_command(rest),
         "extract" => extract(rest),
         "xliff" => xliff(rest),
@@ -217,6 +234,181 @@ fn validate(args: &[String]) -> u8 {
         0
     } else {
         1
+    }
+}
+
+// --- qa -----------------------------------------------------------------
+
+/// `qa --source FILE --target FILE --source-locale L --target-locale L
+/// [--json]` — compare a translation catalog with its source
+/// (rhoella/rhoella#497). Mirrors the gem CLI's output lines and exit
+/// codes: exit 1 when there is at least one finding, 0 clean, 2 on a
+/// usage error or a missing file.
+fn qa(args: &[String]) -> u8 {
+    let mut source_file: Option<String> = None;
+    let mut target_file: Option<String> = None;
+    let mut source_locale: Option<String> = None;
+    let mut target_locale: Option<String> = None;
+    let mut json = false;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--source" => {
+                source_file = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--target" => {
+                target_file = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--source-locale" => {
+                source_locale = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--target-locale" => {
+                target_locale = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--json" => {
+                json = true;
+                i += 1;
+            }
+            other => {
+                if other.starts_with("--") {
+                    return usage_error(&format!("unknown option {other}"));
+                }
+                return usage_error(&format!("qa takes no positional arguments: {other}"));
+            }
+        }
+    }
+    let Some(source_file) = source_file else {
+        return usage_error("qa needs --source FILE");
+    };
+    let Some(target_file) = target_file else {
+        return usage_error("qa needs --target FILE");
+    };
+    let Some(source_locale) = source_locale else {
+        return usage_error("qa needs --source-locale LOCALE");
+    };
+    let Some(target_locale) = target_locale else {
+        return usage_error("qa needs --target-locale LOCALE");
+    };
+    let Some(source) = read_file(&source_file) else {
+        return 2;
+    };
+    let Some(target) = read_file(&target_file) else {
+        return 2;
+    };
+    let report = match rhoella::qa_catalog(&source, &target, &source_locale, &target_locale) {
+        Ok(report) => report,
+        Err(error) => {
+            eprintln!("rhoella: {}", error_message(&error));
+            return 1;
+        }
+    };
+    let findings: Vec<serde_json::Value> =
+        report["findings"].as_array().cloned().unwrap_or_default();
+    if json {
+        let doc = serde_json::json!({
+            "source": source_file,
+            "target": target_file,
+            "findings": findings,
+            "summary": {"findings": findings.len()},
+        });
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&doc).expect("a JSON tree serializes")
+        );
+    } else {
+        for finding in &findings {
+            println!("{}", finding_line(finding));
+        }
+        println!("qa: {} finding(s)", findings.len());
+    }
+    if findings.is_empty() {
+        0
+    } else {
+        1
+    }
+}
+
+// --- diff ---------------------------------------------------------------
+
+/// `diff OLD NEW [--json]` — the changes between two FTL catalog
+/// versions (rhoella/rhoella#497). Mirrors the gem CLI's output lines
+/// and exit codes: exit 0 (a diff is informational), 2 on a usage error
+/// or a missing file.
+fn diff(args: &[String]) -> u8 {
+    let mut json = false;
+    let mut files: Vec<String> = Vec::new();
+    for arg in args {
+        if arg == "--json" {
+            json = true;
+        } else if arg.starts_with("--") {
+            return usage_error(&format!("unknown option {arg}"));
+        } else {
+            files.push(arg.clone());
+        }
+    }
+    if files.len() != 2 {
+        return usage_error("diff needs OLD and NEW files");
+    }
+    let Some(old_source) = read_file(&files[0]) else {
+        return 2;
+    };
+    let Some(new_source) = read_file(&files[1]) else {
+        return 2;
+    };
+    let report = match rhoella::diff_catalog(&old_source, &new_source) {
+        Ok(report) => report,
+        Err(error) => {
+            eprintln!("rhoella: {}", error_message(&error));
+            return 1;
+        }
+    };
+    let changes: Vec<serde_json::Value> = report["changes"].as_array().cloned().unwrap_or_default();
+    if json {
+        let doc = serde_json::json!({
+            "old": files[0],
+            "new": files[1],
+            "changes": changes,
+            "summary": {"changes": changes.len()},
+        });
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&doc).expect("a JSON tree serializes")
+        );
+    } else {
+        for change in &changes {
+            println!("{}", finding_line(change));
+        }
+        println!("diff: {} change(s)", changes.len());
+    }
+    0
+}
+
+/// One finding/change line: `CODE: entry[.attribute]` plus ` (detail)`
+/// when the detail is non-empty; a parse-error renders as
+/// `parse-error: side: message`.
+fn finding_line(record: &serde_json::Value) -> String {
+    let code = record["code"].as_str().unwrap_or("");
+    if code == "parse-error" {
+        return format!(
+            "parse-error: {}: {}",
+            record["side"].as_str().unwrap_or(""),
+            record["detail"].as_str().unwrap_or("")
+        );
+    }
+    let mut subject = record["entry"].as_str().unwrap_or("").to_string();
+    if let Some(attribute) = record["attribute"].as_str() {
+        subject.push('.');
+        subject.push_str(attribute);
+    }
+    let detail = record["detail"].as_str().unwrap_or("");
+    if detail.is_empty() {
+        format!("{code}: {subject}")
+    } else {
+        format!("{code}: {subject} ({detail})")
     }
 }
 

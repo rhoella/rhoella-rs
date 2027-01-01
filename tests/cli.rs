@@ -450,3 +450,228 @@ fn validate_needs_a_file() {
     assert_eq!(code(&output), 2);
     assert!(err(&output).contains("validate needs at least one FILE"));
 }
+
+/// Run the binary with the full sealed fixture package discovered through
+/// RHOELLA_CLDR_DATA (the qa plural-arm check reads its plural rules).
+fn run_with_fixture(args: &[&str]) -> Output {
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/cldr-data");
+    Command::new(env!("CARGO_BIN_EXE_rhoella"))
+        .args(args)
+        .env("RHOELLA_CLDR_DATA", &fixture)
+        .output()
+        .expect("run rhoella")
+}
+
+// --- qa (rhoella/rhoella-rs#170, #497) ------------------------------------
+
+#[test]
+fn qa_reports_the_findings_the_summary_and_the_exit_status() {
+    let dir = TempDir::new("qa");
+    let source = dir.write(
+        "en.ftl",
+        "greet = Hello { $name }\nitems = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+    );
+    let target = dir.write(
+        "pl.ftl",
+        "greet = Bonjour { $name } { $total }\nitems = { NUMBER($count) ->\n    [one] Jeden element\n   *[other] { $count } elementów\n}\n",
+    );
+    let output = run_with_fixture(&[
+        "qa",
+        "--source",
+        &source,
+        "--target",
+        &target,
+        "--source-locale",
+        "en",
+        "--target-locale",
+        "pl",
+    ]);
+    assert_eq!(code(&output), 1, "{}", err(&output));
+    let text = out(&output);
+    assert!(text.contains("extra-variable: greet (total)"), "{text}");
+    assert!(text.contains("missing-plural-arm: items (few)"), "{text}");
+    assert!(text.contains("missing-plural-arm: items (many)"), "{text}");
+    assert!(text.contains("qa: 3 finding(s)"), "{text}");
+
+    let clean_source = dir.write("c-en.ftl", "hello = Hello\n");
+    let clean_target = dir.write("c-fr.ftl", "hello = Bonjour\n");
+    let output = run_with_fixture(&[
+        "qa",
+        "--source",
+        &clean_source,
+        "--target",
+        &clean_target,
+        "--source-locale",
+        "en",
+        "--target-locale",
+        "fr",
+    ]);
+    assert_eq!(code(&output), 0, "{}", err(&output));
+    assert!(out(&output).contains("qa: 0 finding(s)"));
+}
+
+#[test]
+fn qa_prints_a_json_document_with_json() {
+    let dir = TempDir::new("qa-json");
+    let source = dir.write("en.ftl", "greet = Hello { $name }\n");
+    let target = dir.write("fr.ftl", "greet = Bonjour { $total }\n");
+    let output = run_with_fixture(&[
+        "qa",
+        "--source",
+        &source,
+        "--target",
+        &target,
+        "--source-locale",
+        "en",
+        "--target-locale",
+        "fr",
+        "--json",
+    ]);
+    assert_eq!(code(&output), 1);
+    let doc: serde_json::Value = serde_json::from_str(&out(&output)).expect("qa JSON");
+    assert_eq!(doc["source"], serde_json::json!(source));
+    assert_eq!(doc["target"], serde_json::json!(target));
+    assert_eq!(
+        doc["findings"],
+        serde_json::json!([
+            {"code": "missing-variable", "entry": "greet", "attribute": null, "detail": "name", "side": null},
+            {"code": "extra-variable", "entry": "greet", "attribute": null, "detail": "total", "side": null}
+        ])
+    );
+    assert_eq!(doc["summary"], serde_json::json!({"findings": 2}));
+}
+
+#[test]
+fn qa_reports_parse_errors_and_usage_errors() {
+    let dir = TempDir::new("qa-bad");
+    let source = dir.write("s.ftl", "ok = fine\n???\n");
+    let target = dir.write("t.ftl", "ok = bien\n");
+    let output = run_with_fixture(&[
+        "qa",
+        "--source",
+        &source,
+        "--target",
+        &target,
+        "--source-locale",
+        "en",
+        "--target-locale",
+        "en",
+    ]);
+    assert_eq!(code(&output), 1);
+    assert!(
+        out(&output).contains("parse-error: source: junk line \"???\""),
+        "{}",
+        out(&output)
+    );
+    assert!(out(&output).contains("qa: 1 finding(s)"));
+
+    let output = run(&["qa", "--source", &source]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("qa needs --target FILE"));
+    let output = run(&["qa", "--target", &target]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("qa needs --source FILE"));
+    let output = run(&["qa", "--source", &source, "--target", &target]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("qa needs --source-locale LOCALE"));
+    let output = run(&[
+        "qa",
+        "--source",
+        &source,
+        "--target",
+        &target,
+        "--source-locale",
+        "en",
+    ]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("qa needs --target-locale LOCALE"));
+    let output = run(&[
+        "qa",
+        "--source",
+        &source,
+        "--target",
+        &target,
+        "--source-locale",
+        "en",
+        "--target-locale",
+        "en",
+        "--bogus",
+    ]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("unknown option --bogus"));
+    let missing = dir
+        .path
+        .join("missing.ftl")
+        .to_str()
+        .expect("utf-8")
+        .to_string();
+    let output = run(&[
+        "qa",
+        "--source",
+        &missing,
+        "--target",
+        &target,
+        "--source-locale",
+        "en",
+        "--target-locale",
+        "en",
+    ]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("no such file"));
+}
+
+// --- diff (rhoella/rhoella-rs#170, #497) ----------------------------------
+
+#[test]
+fn diff_lists_the_changes_the_summary_and_the_json_document() {
+    let dir = TempDir::new("diff");
+    let old = dir.write("old.ftl", "greet = Hello { $name }\nbye = Bye\n");
+    let new_file = dir.write(
+        "new.ftl",
+        "greet = Hello { $name } { $title }\nwelcome = Welcome\n",
+    );
+
+    let output = run(&["diff", &old, &new_file]);
+    assert_eq!(code(&output), 0);
+    let text = out(&output);
+    assert!(text.contains("changed-value: greet"), "{text}");
+    assert!(text.contains("variable-added: greet (title)"), "{text}");
+    assert!(text.contains("removed: bye"), "{text}");
+    assert!(text.contains("added: welcome"), "{text}");
+    assert!(text.contains("diff: 4 change(s)"), "{text}");
+
+    let output = run(&["diff", &old, &old]);
+    assert_eq!(code(&output), 0);
+    assert!(out(&output).contains("diff: 0 change(s)"));
+
+    let output = run(&["diff", &old, &new_file, "--json"]);
+    assert_eq!(code(&output), 0);
+    let doc: serde_json::Value = serde_json::from_str(&out(&output)).expect("diff JSON");
+    let codes: Vec<&str> = doc["changes"]
+        .as_array()
+        .expect("changes")
+        .iter()
+        .map(|change| change["code"].as_str().expect("code"))
+        .collect();
+    assert_eq!(
+        codes,
+        vec!["changed-value", "variable-added", "removed", "added"]
+    );
+    assert_eq!(doc["summary"], serde_json::json!({"changes": 4}));
+
+    let output = run(&["diff", &old]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("diff needs OLD and NEW files"));
+    let missing = dir
+        .path
+        .join("missing.ftl")
+        .to_str()
+        .expect("utf-8")
+        .to_string();
+    let output = run(&["diff", &old, &missing]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("no such file"));
+    let output = run(&["diff", &old, &new_file, "--bogus"]);
+    assert_eq!(code(&output), 2);
+    assert!(err(&output).contains("unknown option --bogus"));
+}

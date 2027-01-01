@@ -101,6 +101,39 @@ data):
   `unit-conversion.json` factors, offsets and prefixes, the Beaufort
   special scale, and the deprecated unit/usage aliases;
   `cargo test --test unit_conversion` (the 600-case oracle).
+- **locale-aware case mapping** (rhoella/rhoella#495, #496) —
+  `case_map(text, locale, kind)` with `kind` `upper` / `lower` /
+  `title` / `fold`: Unicode 18.0.0 full case mapping over the sealed
+  `casing.json` artifact (simple mappings, the unconditional and
+  conditional special-casing entries — `Final_Sigma`,
+  `After_Soft_Dotted`, `More_Above`, `Before_Dot`, `After_I`,
+  `Not_Before_Dot`, the `tr`/`az`/`lt` language entries — and full case
+  folding including the Turkic rules; `title` runs over the core's
+  UAX #29 word boundaries). No host upcase/lowercase is consulted; an
+  unknown kind is an `ArgumentError` message through `FluentError::Argument`;
+  `cargo test --test case_map` (the 8,737-case oracle, Unicode 18.0.0).
+- **catalog QA, diff and pseudo-localization** (rhoella/rhoella#495,
+  #497) — `qa_catalog(source, target, source_locale, target_locale)`
+  returns the JSON report `{source, target, findings: [{code, entry,
+  attribute, detail, side}], summary: {findings}}` (parser diagnostics;
+  missing/extra messages and attributes; variable and term drift;
+  identical-to-source; `missing-plural-arm` against the CLDR cardinal
+  categories of `target_locale`); `diff_catalog(old, new)` returns
+  `{old, new, changes: [{code, entry, attribute, detail}], summary:
+  {changes}}`; `pseudo_localize(text)` returns the pseudo-localized
+  string. The analysis runs over the engine's own parser and CST
+  diagnostics; nothing renders; `cargo test --test catalog_workflow`
+  (the 14 QA / 6 diff / 5 pseudo-localization oracle cases).
+- **CLDR supplementary register** (rhoella/rhoella#495, #498) —
+  `script_metadata(script)`, `territory_info(territory)`,
+  `primary_zone(territory)`, `calendar_data(calendar)`,
+  `code_mappings(code)`, `language_group(group)` and
+  `language_groups(language)`: plain case-sensitive lookups over the
+  sealed `script-metadata.json`, `territory-info.json`,
+  `primary-zones.json`, `calendar-data.json`, `code-mappings.json` and
+  `language-groups.json` artifacts, `None` for unknown codes (no subtag
+  ladder, no fallback); `cargo test --test supplementary_register` (the
+  1,496-case oracle).
 
 The DATA is not bundled: it lives in the optional
 [rhoella-cldr](https://github.com/rhoella/rhoella-cldr) package. Attach
@@ -130,8 +163,8 @@ global read-only content is shared, context information is not shared
 unless explicitly useful and safe. `cldr.rs` keeps two explicit layers
 behind the one lock — `Data` (the source location, the sealed manifest
 and the parsed artifacts: read-only, shared by every caller) and
-`Context` (the state compiled FROM the data — the RBNF rule groups and
-the collation comparators; immutable `Arc` objects, cleared whole
+`Context` (the state compiled FROM the data — the RBNF rule groups,
+the collation comparators and the compiled case-mapping tables; immutable `Arc` objects, cleared whole
 whenever the source changes: `set_data_dir`, `load_cldr_data_text`, and
 conservatively `set_artifact_text`). `plural_rules::rule_overrides` is
 explicit host configuration, not one of the layers.
@@ -140,8 +173,9 @@ explicit host configuration, not one of the layers.
 
 The crate ships a standalone `rhoella` executable (`src/bin/rhoella.rs`,
 rhoella/rhoella-rs#125) — the Ruby gem's CLI semantics without a Ruby
-host, plus a canonical formatter, a catalog stub, the XLIFF 2.2
-round-trip and the ICU MessageFormat 1 → MF2/Fluent migration:
+host, plus a canonical formatter, a catalog stub, catalog QA and diff,
+the XLIFF 2.2 round-trip and the ICU MessageFormat 1 → MF2/Fluent
+migration:
 
     cargo install rhoella          # builds the lib and the `rhoella` + `rhoella-lsp` + `rhoella-mcp` binaries
 
@@ -165,6 +199,8 @@ and run:
 |---|---|
 | `lint FILE...` | parser error records `FILE: TYPE: DESC`, then `lint: N file(s), M error(s)`; exit 0 clean, 1 errors, 2 usage/unreadable file |
 | `validate FILE... [--locale LOCALE] [--cldr PATH]` | duplicate ids, undefined message/term/attribute references, `NUMBER(...)` select keys against the sealed CLDR plural categories; exit 0 clean, 1 errors |
+| `qa --source FILE --target FILE --source-locale L --target-locale L [--json]` | catalog QA of a target against its source: parser diagnostics, missing/extra messages and attributes, variable and term drift, identical-to-source, plural-arm coverage against the target locale's CLDR cardinal categories; `CODE: ENTRY[.ATTR] (DETAIL)` lines then `qa: N finding(s)`, or `--json` `{source, target, findings, summary}`; exit 0 clean, 1 findings, 2 usage/missing file |
+| `diff OLD NEW [--json]` | change records between two catalog versions (`added`, `removed`, `changed-value`, `added`/`removed`/`changed-attribute`, `variable`/`term`/`arm` `added`/`removed`) in the same line format then `diff: N change(s)`, or `--json` `{old, new, changes, summary}`; exit 0 (informational), 2 usage/missing file |
 | `fmt [--check] [--stdin] FILE...` | canonical pretty-printing over the CST/AST; `--check` lists the files that would change and exits 1; `--stdin` reads stdin and writes stdout |
 | `extract FILE...` | JSON catalog stub: per file, per message — `id`, `attributes`, `variables`, `references` |
 | `xliff export FILE [--format ftl\|mf2] [--source-locale L] [--target-locale L] [--out FILE] [--json]` | XLIFF 2.2 document (Core + the Plural, Gender, and Select module `pgs:1.0`) from FTL (default) or MessageFormat 2 source; loss records `FILE: severity [category]: message` and `xliff export: 1 file(s), M loss(es), K error(s)` on stderr |
@@ -174,7 +210,7 @@ and run:
 | `doctor [--cldr PATH]` | engine, platform, CLDR package directory and seal status |
 | `version`, `help` | `rhoella <version>` / the usage text |
 
-`lint`, `validate`, `cldr verify`, `cldr locales`, `doctor`, the
+`lint`, `validate`, `qa`, `diff`, `cldr verify`, `cldr locales`, `doctor`, the
 `xliff export|import` commands and `migrate icu-mf1` are the same
 semantics as the gem's `exe/rhoella` (the Ruby reference CLI): the
 error records, message wording, summary lines and exit codes are
@@ -425,6 +461,8 @@ archives carry it too.
 | `rhoella_collate` | UCA compare (`a`/`b`), sort (`strings`), sort key (`key`) with the runtime options (strength, case-first, case-level, numeric, ignore-punctuation) and the locale's CLDR tailoring |
 | `rhoella_transliterate` | CLDR transform rules (e.g. `Cyrillic-Latin`, `Hiragana-Latin`) |
 | `rhoella_convert_unit` | unit conversion — direct (`value`/`from`/`to`), mixed-unit chain (`to` as a list), preferred unit (`locale`, `usage`), or the quantity of a unit id (`unit`) |
+| `rhoella_qa` | QA a translation catalog against its source (`source`, `target`; optional `sourceLocale`, `targetLocale`) — findings `{code, entry, attribute, detail, side}` with the summary, including plural-arm coverage against the target locale's CLDR cardinal categories |
+| `rhoella_diff` | diff two Fluent catalog versions (`old`, `new`) — change records `{code, entry, attribute, detail}` with the summary |
 | `rhoella_cldr_verify` | verify every seal of a sealed rhoella-cldr package (`path` optional) and report its release and locales |
 | `rhoella_conformance` | server/engine version, platform, formats, supported protocol versions, tool list, CLDR package status |
 

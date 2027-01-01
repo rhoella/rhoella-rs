@@ -47,7 +47,7 @@ pub const CLASSIC_PROTOCOL_VERSIONS: [&str; 4] = [
 
 /// The tools, in deterministic order (the issue's order: the spec asks
 /// servers to return `tools/list` deterministically for client caches).
-pub const TOOL_NAMES: [&str; 10] = [
+pub const TOOL_NAMES: [&str; 12] = [
     "rhoella_lint",
     "rhoella_validate",
     "rhoella_format",
@@ -56,11 +56,13 @@ pub const TOOL_NAMES: [&str; 10] = [
     "rhoella_collate",
     "rhoella_transliterate",
     "rhoella_convert_unit",
+    "rhoella_qa",
+    "rhoella_diff",
     "rhoella_cldr_verify",
     "rhoella_conformance",
 ];
 
-const INSTRUCTIONS: &str = "Rhoella's localization engine: lint, validate, format and extract Fluent (FTL) resources; segment text (UAX #29 / UAX #14); collate strings (UCA with CLDR tailorings); transliterate (CLDR transforms); convert units; verify and describe the sealed rhoella-cldr data package. Tools return JSON text and never write files. Set the CLDR package with --cldr PATH, RHOELLA_CLDR_DATA, or the cldrPath argument of rhoella_validate.";
+const INSTRUCTIONS: &str = "Rhoella's localization engine: lint, validate, format and extract Fluent (FTL) resources; QA a translation catalog against its source and diff two catalog versions; segment text (UAX #29 / UAX #14); collate strings (UCA with CLDR tailorings); transliterate (CLDR transforms); convert units; verify and describe the sealed rhoella-cldr data package. Tools return JSON text and never write files. Set the CLDR package with --cldr PATH, RHOELLA_CLDR_DATA, or the cldrPath argument of rhoella_validate.";
 
 /// The cache TTL hint for `tools/list` (static per server version).
 const TOOLS_TTL_MS: u64 = 3_600_000;
@@ -603,6 +605,8 @@ fn call_tool(name: &str, arguments: &Value) -> (String, bool) {
         "rhoella_collate" => tool_collate(&args),
         "rhoella_transliterate" => tool_transliterate(&args),
         "rhoella_convert_unit" => tool_convert_unit(&args),
+        "rhoella_qa" => tool_qa(&args),
+        "rhoella_diff" => tool_diff(&args),
         "rhoella_cldr_verify" => tool_cldr_verify(&args),
         "rhoella_conformance" => Ok(ToolResponse::ok(conformance())),
         other => unreachable!("tool name {other:?} was checked before dispatch"),
@@ -891,6 +895,23 @@ fn tool_convert_unit(args: &Map<String, Value>) -> Result<ToolResponse, ToolErro
     }
 }
 
+fn tool_qa(args: &Map<String, Value>) -> Result<ToolResponse, ToolError> {
+    let source = required_string(args, "source")?;
+    let target = required_string(args, "target")?;
+    let source_locale = optional_string(args, "sourceLocale")?.unwrap_or_default();
+    let target_locale = optional_string(args, "targetLocale")?.unwrap_or_default();
+    let report =
+        crate::qa_catalog(&source, &target, &source_locale, &target_locale).map_err(failed)?;
+    Ok(ToolResponse::ok(report))
+}
+
+fn tool_diff(args: &Map<String, Value>) -> Result<ToolResponse, ToolError> {
+    let old = required_string(args, "old")?;
+    let new = required_string(args, "new")?;
+    let report = crate::diff_catalog(&old, &new).map_err(failed)?;
+    Ok(ToolResponse::ok(report))
+}
+
 fn tool_cldr_verify(args: &Map<String, Value>) -> Result<ToolResponse, ToolError> {
     let path = optional_string(args, "path")?;
     if let Some(path) = &path {
@@ -1107,6 +1128,36 @@ pub fn tool_definitions() -> Vec<Value> {
                     "preferred": {"type": "boolean", "description": "Force the preferred-unit conversion (requires locale)"},
                     "unit": {"type": "string", "description": "A unit id: return its quantity (with no value/from)"}
                 }
+            },
+            "annotations": annotations(),
+        }),
+        json!({
+            "name": "rhoella_qa",
+            "title": "QA a translation catalog against its source",
+            "description": "Compare an FTL translation catalog with its source catalog: parser diagnostics on either side, missing/extra messages and attributes, missing/extra variables and terms, plural-arm coverage of NUMBER selects against the CLDR cardinal categories of `targetLocale` (skipped when no locale rules exist), and values identical to the source. Returns the deterministic report {source, target, findings: [{code, entry, attribute, detail, side}], summary: {findings}}. Read-only; mirrors `rhoella qa`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "source": {"type": "string", "description": "The source catalog (FTL text)"},
+                    "target": {"type": "string", "description": "The translation catalog (FTL text)"},
+                    "sourceLocale": {"type": "string", "description": "Source locale identifier (e.g. \"en\"); informational"},
+                    "targetLocale": {"type": "string", "description": "Target locale identifier (e.g. \"pl\"); the plural-arm check reads its sealed CLDR plural rules"}
+                },
+                "required": ["source", "target"]
+            },
+            "annotations": annotations(),
+        }),
+        json!({
+            "name": "rhoella_diff",
+            "title": "Diff two Fluent catalog versions",
+            "description": "List the changes between two FTL catalog versions: added/removed entries, changed values and attributes (sorted by name), and per-part variable, term and plural-arm additions/removals. Returns {old, new, changes: [{code, entry, attribute, detail}], summary: {changes}}. Read-only; mirrors `rhoella diff`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "old": {"type": "string", "description": "The old catalog (FTL text)"},
+                    "new": {"type": "string", "description": "The new catalog (FTL text)"}
+                },
+                "required": ["old", "new"]
             },
             "annotations": annotations(),
         }),

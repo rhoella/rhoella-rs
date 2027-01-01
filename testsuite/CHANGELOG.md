@@ -4,6 +4,14 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-testsuite).
 
+## [v0.1.32](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.32) — 2027-01-02
+
+Adjacent-use-case surfaces (rhoella/rhoella#495): `surfaces.json` grows from 182 to **193 rows** with the eleven new reference surfaces — `case_map`, `qa_catalog`, `diff_catalog`, `pseudo_localize`, `script_metadata`, `territory_info`, `primary_zone`, `calendar_data`, `code_mappings`, `language_group`, `language_groups` (the ruby column filled; the other leg columns follow in the next snapshot). `RUNTIME-CONTRACT.md` gains the case-mapping, catalog QA/diff and supplementary-register sections.
+
+## [v0.1.31](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.31) — 2027-01-01
+
+`RUNTIME-CONTRACT.md` gains the **Unicode normalization** section (rhoella/rhoella#490): the four predefined Fluent/transform ops NFC, NFD, NFKC and NFKD evaluate the baked UCD 18.0.0 tables on every Ractor (the canonical NFD decompositions and combining classes from the reference, the compatibility decompositions and composition exclusions from rhoella-cldr 0.2.57 `normalization.json`), and every leg replays the 1,259-case oracle `testsuite/fuzz/normalization-oracle.json` (`tools/normalization_oracle.rb`, sha256 `28d98401…`: curated UCD-18-new compatibility entries, composition exclusions, new combining classes, Hangul, singletons and a systematic UCD 18.0.0 NormalizationTest.txt slice). `surfaces.json` unchanged (182).
+
 ## [v0.1.30](https://github.com/rhoella/rhoella-testsuite/releases/tag/v0.1.30) — 2027-01-01
 
 `RUNTIME-CONTRACT.md` segmentation section updated for rhoella-cldr 0.2.56 (rhoella/rhoella-cldr#186, rhoella/rhoella#481): the second Unicode 18.0.0 rule override — line rule 12.1 → `[^ $SP $HY $HH] × $GL` (UAX #14 rev 57 [187-C46], LB12a) — closes the last UCD line-break ruling: **all 22,655 UCD 18.0.0 break tests pass with 0 ruled** (grapheme 853/853, word 1,944/1,944, sentence 512/512, line 19,346/19,346). The 281-case oracle is unchanged (sha256 `6a5623…`); `surfaces.json` unchanged (182).

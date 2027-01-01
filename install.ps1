@@ -215,7 +215,7 @@ try {
     }
 
     $sep = [string][IO.Path]::PathSeparator
-    $onPath = @(($env:PATH -split [Regex]::Escape($sep)) | Where-Object { $_.TrimEnd('\', '/') -ieq $InstallDir.TrimEnd('\', '/') })
+    $onPath = @(($env:PATH -split ([Regex]::Escape($sep))) | Where-Object { $_.TrimEnd('\', '/') -ieq $InstallDir.TrimEnd('\', '/') })
     if ($onPath.Count -eq 0) {
         Write-Host "rhoella: note: $InstallDir is not on your PATH — add it, e.g.: setx PATH `"%PATH%;$InstallDir`""
     }

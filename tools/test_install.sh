@@ -243,6 +243,33 @@ else
   bad "unsupported Linux architecture: exit $rc, output: $(cat "$work/out-det-err.txt")"
 fi
 
+# --- 8. latest-version resolution (fake curl: the /releases/latest redirect) -
+
+make_fake_uname Linux x86_64
+# shellcheck disable=SC2016  # the fake curl script's own printf format
+printf '#!/bin/sh\nprintf "%%s\\n" "https://github.com/rhoella/rhoella-rs/releases/tag/v1.2.3"\n' > "$fake/curl"
+chmod 755 "$fake/curl"
+out="$(RHOELLA_INSTALL_DIR="$work/dry-latest" RHOELLA_RELEASE_BASE="https://example.invalid/dl" \
+  PATH="$fake:$PATH" sh "$installer" --dry-run 2>&1 || true)"
+case "$out" in
+  *"rhoella-1.2.3-x86_64-unknown-linux-gnu.tar.gz"*) ok ;;
+  *) bad "latest-version resolution (v1.2.3 redirect): $out" ;;
+esac
+
+# shellcheck disable=SC2016
+printf '#!/bin/sh\nprintf "%%s\\n" "https://github.com/rhoella/rhoella-rs/releases/tag/not-a-version"\n' > "$fake/curl"
+set +e
+RHOELLA_INSTALL_DIR="$work/dry-latest" RHOELLA_RELEASE_BASE="https://example.invalid/dl" \
+  PATH="$fake:$PATH" sh "$installer" --dry-run > "$work/out-latest-bad.txt" 2>&1
+rc=$?
+set -e
+if [ "$rc" = "1" ] && grep -qi 'could not resolve the latest rhoella release' "$work/out-latest-bad.txt"; then
+  ok
+else
+  bad "bad latest redirect: exit $rc, output: $(cat "$work/out-latest-bad.txt")"
+fi
+rm -f "$fake/curl"
+
 # --- summary ----------------------------------------------------------------
 
 echo "install tests: $passed passed, $failed failed"

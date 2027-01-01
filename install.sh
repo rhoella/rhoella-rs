@@ -80,6 +80,7 @@ case "$version" in
     target_url="$(curl -fsSL -o /dev/null -w '%{url_effective}' \
       "https://github.com/rhoella/rhoella-rs/releases/latest" || true)"
     version="${target_url##*/tag/}"
+    version="${version#v}"
     case "$version" in
       [0-9]*.[0-9]*.[0-9]*) ;;
       *) die "could not resolve the latest rhoella release (pass --version or RHOELLA_VERSION)" 1 ;;

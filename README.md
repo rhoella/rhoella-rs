@@ -132,8 +132,8 @@ explicit host configuration, not one of the layers.
 
 The crate ships a standalone `rhoella` executable (`src/bin/rhoella.rs`,
 rhoella/rhoella-rs#125) — the Ruby gem's CLI semantics without a Ruby
-host, plus a canonical formatter, a catalog stub and the XLIFF 2.2
-round-trip:
+host, plus a canonical formatter, a catalog stub, the XLIFF 2.2
+round-trip and the ICU MessageFormat 1 → MF2/Fluent migration:
 
     cargo install rhoella          # builds the lib and the `rhoella` + `rhoella-lsp` + `rhoella-mcp` binaries
 
@@ -160,19 +160,19 @@ and run:
 | `extract FILE...` | JSON catalog stub: per file, per message — `id`, `attributes`, `variables`, `references` |
 | `xliff export FILE [--format ftl\|mf2] [--source-locale L] [--target-locale L] [--out FILE] [--json]` | XLIFF 2.2 document (Core + the Plural, Gender, and Select module `pgs:1.0`) from FTL (default) or MessageFormat 2 source; loss records `FILE: severity [category]: message` and `xliff export: 1 file(s), M loss(es), K error(s)` on stderr |
 | `xliff import FILE [--format ftl\|mf2] [--out FILE] [--source] [--json]` | read an XLIFF 2.2 document back into FTL (default) or MF2 source (a segment's `<target>` when present, else `<source>`); `--source` forces `<source>` |
+| `migrate icu-mf1 FILE... [--format mf2\|ftl] [--id ID] [--locale LOCALE] [--out FILE] [--json]` | convert ICU MessageFormat 1 messages to MessageFormat 2 (default) or Fluent (FTL); the converted text goes to stdout (or `--out FILE`, with a `# <file>` header per file when given several), loss records `FILE: severity [category]: message` and `migrate: N file(s), M loss(es), K error(s)` go to stderr; exit 0 when every file converted (losses are reported, not failures), 1 when a file could not be parsed or converted (the other files still convert), 2 on a usage error or a missing file |
 | `cldr verify [PATH]` / `cldr locales [PATH]` | verify every artifact's seal in the sealed package, or list its locales |
 | `doctor [--cldr PATH]` | engine, platform, CLDR package directory and seal status |
 | `version`, `help` | `rhoella <version>` / the usage text |
 
-`lint`, `validate`, `cldr verify`, `cldr locales`, `doctor` and the
-`xliff export|import` commands are the same semantics as the gem's
-`exe/rhoella` (the Ruby reference CLI): the
+`lint`, `validate`, `cldr verify`, `cldr locales`, `doctor`, the
+`xliff export|import` commands and `migrate icu-mf1` are the same
+semantics as the gem's `exe/rhoella` (the Ruby reference CLI): the
 error records, message wording, summary lines and exit codes are
 identical — `tests/cli.rs` pins them against the gem's
 `spec/cli_spec.rb` expectations, and the corpus lint count (168 files,
 448 records) matches the reference. `fmt` and `extract` are additions
-of the standalone binary; `migrate icu-mf1` remains a gem-executable
-command (its converter is not ported to the Rust binary). The package resolves through `--cldr PATH`
+of the standalone binary. The package resolves through `--cldr PATH`
 (then `RHOELLA_CLDR_DATA`), like the library loader.
 
 ### `rhoella fmt`
@@ -233,6 +233,33 @@ reference's exported XML and imported source
 (`tests/xliff-corpus.json`, `tests/xliff-golden.json`) and sweeps the
 vendored FTL corpus (`export -> import` preserves the canonical sign,
 or the file is refused loudly).
+
+### `rhoella migrate icu-mf1`
+
+`rhoella::migrate` is the Rust port of the ICU MessageFormat 1 →
+MessageFormat 2 / Fluent migration (rhoella/rhoella#465; the contract
+is `docs/icu-mf1-migration.md` in rhoella/rhoella):
+
+    rhoella migrate icu-mf1 count.txt                       # MF2 on stdout
+    rhoella migrate icu-mf1 count.txt --format ftl --id count
+    rhoella migrate icu-mf1 msg.txt --format ftl --locale de --out msg.ftl
+    rhoella migrate icu-mf1 a.txt b.txt --json
+
+The parser accepts ICU argument placeholders (`{name}` / `{0}`),
+`number` / `date` / `time` styles and `::skeletons`, `plural` /
+`selectordinal` / `select` with arms, `#` and `offset:N`, and ICU
+apostrophe quoting; `plural` / `selectordinal` / `select` with unknown
+types or styles are carried with the same loss records as the
+reference. MF2 output compiles to `.input` / `.local` / `.match` (a
+plural `offset:N` becomes a `:offset subtract=N` local and a second
+selector; `selectordinal` becomes `number select=ordinal`; nested
+selects expand to variant tuples, cap 256 variants — beyond that a
+conversion error); FTL output nests `{ $var -> … }` selects directly
+with `NUMBER` / `DATETIME` / `SPELLOUT` / `ORDINAL`. `tests/migrate.rs`
+replays the committed 59-case corpus against the reference's converted
+text, arguments and losses byte for byte (`tests/icu-mf1-corpus.json`,
+`tests/icu-mf1-golden.json`), checks the converted messages format to
+the corpus's ICU expectations, and pins the CLI contract.
 
 ## Language server and editor support (`rhoella-lsp`)
 

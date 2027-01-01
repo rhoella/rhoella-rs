@@ -28,6 +28,13 @@
 //!   `pgs:1.0`) over [`rhoella::xliff`]; losses and the summary go to
 //!   standard error, exit 0 on success, 1 on a conversion error, 2 on a
 //!   usage error or a missing file.
+//! * `migrate icu-mf1 FILE... [--format mf2|ftl] [--id ID] [--locale
+//!   LOCALE] [--out FILE] [--json]` — convert ICU MessageFormat 1
+//!   messages to MessageFormat 2 (default) or Fluent over
+//!   [`rhoella::migrate`]; losses and the summary go to standard error,
+//!   exit 0 when every file converted (losses are reported, not
+//!   failures), 1 when a file could not be parsed or converted (the
+//!   other files still convert), 2 on a usage error or a missing file.
 //! * `version` / `help`.
 
 use std::io::Read;
@@ -55,6 +62,9 @@ Commands:
   xliff import FILE [--format ftl|mf2] [--out FILE] [--source] [--json]
                                read an XLIFF 2.2 document back into FTL (default) or MessageFormat 2
                                source (a segment's <target> when present, else <source>)
+  migrate icu-mf1 FILE... [--format mf2|ftl] [--id ID] [--locale LOCALE] [--out FILE] [--json]
+                               convert ICU MessageFormat 1 messages to MessageFormat 2 (default) or
+                               Fluent (FTL); losses and the summary go to standard error
   cldr verify [PATH]           verify the sealed CLDR data package (every artifact's seal)
   cldr locales [PATH]          list the sealed package's locales and its release
   doctor [--cldr PATH]         print the engine and CLDR package diagnostics
@@ -78,6 +88,7 @@ fn run(args: &[String]) -> u8 {
         "fmt" => fmt_command(rest),
         "extract" => extract(rest),
         "xliff" => xliff(rest),
+        "migrate" => migrate(rest),
         "cldr" => cldr(rest),
         "doctor" => doctor(rest),
         "version" | "--version" | "-v" => {
@@ -370,10 +381,7 @@ fn xliff_json_doc(file: &str, result: &rhoella::xliff::XliffResult) -> serde_jso
         },
     );
     file_object.insert("text".to_string(), serde_json::json!(result.text));
-    file_object.insert(
-        "losses".to_string(),
-        serde_json::Value::Array(losses),
-    );
+    file_object.insert("losses".to_string(), serde_json::Value::Array(losses));
     let mut summary = serde_json::Map::new();
     summary.insert("files".to_string(), serde_json::json!(1));
     summary.insert("errors".to_string(), serde_json::json!(0));
@@ -565,6 +573,227 @@ fn xliff_import(args: &[String]) -> u8 {
     0
 }
 
+// --- migrate ------------------------------------------------------------
+
+fn migrate(args: &[String]) -> u8 {
+    match args.first().map(|s| s.as_str()) {
+        Some("icu-mf1") => migrate_icu_mf1(&args[1..]),
+        _ => usage_error("migrate needs a subcommand: icu-mf1"),
+    }
+}
+
+/// The FTL message id for a file: the basename without its extension,
+/// non-`[A-Za-z0-9_-]` runs folded to `_`, a leading non-letter
+/// dropped, empty → `message` (the reference `ftl_id_for`).
+fn ftl_id_for(file: &str) -> String {
+    let name = std::path::Path::new(file)
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| file.to_string());
+    let stem = match name.rfind('.') {
+        Some(i) => name[..i].to_string(),
+        None => name,
+    };
+    let mut folded = String::new();
+    let mut in_run = false;
+    for c in stem.chars() {
+        if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
+            folded.push(c);
+            in_run = false;
+        } else if !in_run {
+            folded.push('_');
+            in_run = true;
+        }
+    }
+    let trimmed = folded.trim_start_matches(|c: char| !c.is_ascii_alphabetic());
+    if trimmed.is_empty() {
+        "message".to_string()
+    } else {
+        trimmed.to_string()
+    }
+}
+
+fn migrate_json_doc(
+    records: &[(String, rhoella::migrate::MigrateResult)],
+    files_len: usize,
+    errors: usize,
+    total_losses: usize,
+) -> serde_json::Value {
+    let files: Vec<serde_json::Value> = records
+        .iter()
+        .map(|(file, result)| {
+            let losses: Vec<serde_json::Value> = result
+                .losses
+                .iter()
+                .map(|loss| {
+                    let mut object = serde_json::Map::new();
+                    object.insert(
+                        "severity".to_string(),
+                        serde_json::json!(loss.severity.as_str()),
+                    );
+                    object.insert("category".to_string(), serde_json::json!(loss.category));
+                    object.insert("message".to_string(), serde_json::json!(loss.message));
+                    serde_json::Value::Object(object)
+                })
+                .collect();
+            let mut arguments = serde_json::Map::new();
+            for (name, var) in &result.arguments {
+                arguments.insert(name.clone(), serde_json::json!(var));
+            }
+            let mut file_object = serde_json::Map::new();
+            file_object.insert("path".to_string(), serde_json::json!(file));
+            file_object.insert("format".to_string(), serde_json::json!(result.format));
+            file_object.insert(
+                "id".to_string(),
+                match &result.id {
+                    Some(id) => serde_json::json!(id),
+                    None => serde_json::Value::Null,
+                },
+            );
+            file_object.insert("text".to_string(), serde_json::json!(result.text));
+            file_object.insert(
+                "arguments".to_string(),
+                serde_json::Value::Object(arguments),
+            );
+            file_object.insert("losses".to_string(), serde_json::Value::Array(losses));
+            serde_json::Value::Object(file_object)
+        })
+        .collect();
+    let mut summary = serde_json::Map::new();
+    summary.insert("files".to_string(), serde_json::json!(files_len));
+    summary.insert("errors".to_string(), serde_json::json!(errors));
+    summary.insert("losses".to_string(), serde_json::json!(total_losses));
+    let mut doc = serde_json::Map::new();
+    doc.insert("files".to_string(), serde_json::Value::Array(files));
+    doc.insert("summary".to_string(), serde_json::Value::Object(summary));
+    serde_json::Value::Object(doc)
+}
+
+fn migrate_icu_mf1(args: &[String]) -> u8 {
+    let mut format = "mf2".to_string();
+    let mut id: Option<String> = None;
+    let mut locale: Option<String> = None;
+    let mut out_file: Option<String> = None;
+    let mut json = false;
+    let mut files: Vec<String> = Vec::new();
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--format" => {
+                format = args.get(i + 1).cloned().unwrap_or_default();
+                if format != "mf2" && format != "ftl" {
+                    return usage_error("--format must be mf2 or ftl");
+                }
+                i += 2;
+            }
+            "--id" => {
+                id = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--locale" => {
+                locale = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--out" => {
+                out_file = args.get(i + 1).cloned();
+                i += 2;
+            }
+            "--json" => {
+                json = true;
+                i += 1;
+            }
+            other => {
+                if other.starts_with("--") {
+                    return usage_error(&format!("unknown option {other}"));
+                }
+                files.push(other.to_string());
+                i += 1;
+            }
+        }
+    }
+    if files.is_empty() {
+        return usage_error("migrate icu-mf1 needs at least one FILE");
+    }
+
+    let mut records: Vec<(String, rhoella::migrate::MigrateResult)> = Vec::new();
+    let mut errors = 0usize;
+    let mut total_losses = 0usize;
+    for file in &files {
+        let Some(source) = read_file(file) else {
+            return 2;
+        };
+        let msg_id = id.clone().unwrap_or_else(|| {
+            if format == "ftl" {
+                ftl_id_for(file)
+            } else {
+                "m".to_string()
+            }
+        });
+        match rhoella::migrate::icu_mf1_with(&source, &format, &msg_id, locale.as_deref()) {
+            Ok(result) => {
+                total_losses += result.losses.len();
+                for loss in &result.losses {
+                    eprintln!(
+                        "{file}: {} [{}]: {}",
+                        loss.severity.as_str(),
+                        loss.category,
+                        loss.message
+                    );
+                }
+                records.push((file.clone(), result));
+            }
+            Err(error) => {
+                errors += 1;
+                eprintln!("{file}: {}", error.message());
+            }
+        }
+    }
+
+    if json {
+        let doc = migrate_json_doc(&records, files.len(), errors, total_losses);
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&doc).expect("a JSON tree serializes")
+        );
+    } else {
+        let text: String = records
+            .iter()
+            .map(|(file, result)| {
+                let body = if result.text.ends_with('\n') {
+                    result.text.clone()
+                } else {
+                    format!("{}\n", result.text)
+                };
+                if files.len() > 1 {
+                    format!("# {file}\n{body}")
+                } else {
+                    body
+                }
+            })
+            .collect();
+        if let Some(out) = &out_file {
+            if let Err(error) = std::fs::write(out, &text) {
+                eprintln!("rhoella: cannot write {out}: {error}");
+                return 2;
+            }
+            eprintln!("migrate: wrote {out}");
+        } else {
+            print!("{text}");
+        }
+    }
+    eprintln!(
+        "migrate: {} file(s), {} loss(es), {} error(s)",
+        files.len(),
+        total_losses,
+        errors
+    );
+    if errors == 0 {
+        0
+    } else {
+        1
+    }
+}
+
 // --- cldr ---------------------------------------------------------------
 
 fn cldr(args: &[String]) -> u8 {
@@ -639,7 +868,11 @@ fn doctor(args: &[String]) -> u8 {
     }
     println!("rhoella {}", env!("CARGO_PKG_VERSION"));
     println!("engine: rust (rhoella-rs core)");
-    println!("platform: {}/{}", std::env::consts::OS, std::env::consts::ARCH);
+    println!(
+        "platform: {}/{}",
+        std::env::consts::OS,
+        std::env::consts::ARCH
+    );
     let dir = match cldr_path {
         Some(path) => {
             rhoella::cldr_data::set_data_dir(Some(PathBuf::from(&path)));
@@ -655,10 +888,7 @@ fn doctor(args: &[String]) -> u8 {
     };
     println!("cldr package: {dir}");
     match rhoella::cldr_data::verify() {
-        Ok(_) => match (
-            rhoella::cldr_data::release(),
-            rhoella::cldr_data::locales(),
-        ) {
+        Ok(_) => match (rhoella::cldr_data::release(), rhoella::cldr_data::locales()) {
             (Ok(release), Ok(locales)) => {
                 println!("seal: verified ({release}, {} locales)", locales.len());
                 0

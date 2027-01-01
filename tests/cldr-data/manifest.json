@@ -3360,8 +3360,8 @@
       "bytes": 165
     },
     "delta.json": {
-      "sha256": "3ed4261a28e606ab530aec055ac52b529651bee5915435ed2c21c00a46132fd0",
-      "bytes": 225
+      "sha256": "72f9eb28af03f2a45429cf9fedeafef660dfa90dee44c3684214239be807bb60",
+      "bytes": 220
     },
     "display-names/af.json": {
       "sha256": "4a388f7cff72c2cedc4030b8fffdbd6d667235f18b8462273cd92c3d68a640de",
@@ -3782,6 +3782,10 @@
     "measurement-data.json": {
       "sha256": "963f39cd7f341ba28952cb2d8d5359149b0ac433719d0bfe3ab1747c7158dd11",
       "bytes": 13400
+    },
+    "normalization.json": {
+      "sha256": "0760c29c7e5e33102bc7934f466e7801490a04a98d47febd3cd63a96ecd799f2",
+      "bytes": 106822
     },
     "number-patterns.json": {
       "sha256": "8c38952f47dd14b02303576295b56a47d6bade6e5805d450064b21ff1a50690c",

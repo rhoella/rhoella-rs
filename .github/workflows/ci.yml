@@ -147,6 +147,35 @@ jobs:
       - name: cargo deny check
         run: cargo deny check
 
+  # Supply-chain trust (rhoella/rhoella#466): cargo-vet checks the
+  # dependency graph against the committed supply-chain/ store
+  # (supply-chain/config.toml: every current crate exempted as the
+  # bootstrap baseline, rhoella itself first-party; supply-chain/audits.toml
+  # for audits). A new or upgraded dependency version is not covered by an
+  # exemption — run `cargo vet regenerate exemptions` (or add an audit)
+  # and commit supply-chain/.
+  vet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - name: Install cargo-vet
+        run: cargo install cargo-vet --locked --version 0.10.5
+      - name: cargo vet
+        run: cargo vet
+
+  # Reproducible build (rhoella/rhoella#466): the rhoella release binary
+  # built twice in clean target directories with the canonical
+  # reproducible environment (SOURCE_DATE_EPOCH, path remapping) must be
+  # byte-identical.
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - name: Reproducible build — build twice and compare
+        run: bash tools/repro_check.sh
+
   # Editor support (rhoella/rhoella-rs#443): the tree-sitter grammars
   # under editors/tree-sitter/ — the committed parser must be the
   # grammar.js output (it is regenerated and diffed), and the corpus

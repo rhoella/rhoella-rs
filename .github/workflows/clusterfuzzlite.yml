@@ -1,0 +1,55 @@
+name: ClusterFuzzLite
+
+# Continuous fuzzing in code-change mode (rhoella/rhoella#466): the
+# .clusterfuzzlite/ integration builds the five cargo-fuzz targets
+# (fuzz/fuzz_targets: fluent_bundle, mf2, cst, collation, rbnf) in the
+# official ClusterFuzzLite builder image and fuzzes them for a bounded
+# budget on pull requests that touch the engine, the fuzz targets or the
+# integration itself. This complements the `fuzz` CI job (cargo-fuzz
+# directly over the seed corpus) with the ClusterFuzzLite workflow
+# (affected-target selection, crash reports). Applying the project to
+# OSS-Fuzz proper (long-running batch fuzzing on Google's
+# infrastructure) is a maintainer step.
+#
+# The actions are pinned to the commit of google/clusterfuzzlite's v1
+# tag (884713a6c30a92e5e8544c39945cd7cb630abcd1). Code-change mode needs
+# no secrets: the workflow uses the run's GITHUB_TOKEN.
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'fuzz/**'
+      - 'Cargo.toml'
+      - '.clusterfuzzlite/**'
+      - '.dockerignore'
+      - '.github/workflows/clusterfuzzlite.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: read-all
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build fuzzers (address)
+        id: build
+        uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          language: rust
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          sanitizer: address
+      - name: Run fuzzers (address, code-change)
+        id: run
+        uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          fuzz-seconds: 120
+          mode: 'code-change'
+          sanitizer: address
+          output-sarif: true

@@ -56,6 +56,17 @@ jobs:
         with:
           toolchain: stable
           targets: ${{ matrix.target }}
+      # Reproducible-build environment (rhoella/rhoella#466): the commit
+      # timestamp as SOURCE_DATE_EPOCH and path remapping so the workspace
+      # and cargo-home paths never embed in the binary. The same env on
+      # two clean builds gives byte-identical binaries
+      # (tools/repro_check.sh).
+      - name: Reproducible-build environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+          echo "RUSTFLAGS=--remap-path-prefix=${{ github.workspace }}=/rhoella --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo" >> "$GITHUB_ENV"
       - name: Install cross
         if: matrix.build == 'cross'
         run: cargo install cross --locked
@@ -103,7 +114,20 @@ jobs:
           cp "target/${target}/release/${lsp}" "dist/${name}/${lsp}"
           cp "target/${target}/release/${mcp}" "dist/${name}/${mcp}"
           cp README.md "dist/${name}/README.md"
-          tar -czf "dist/${name}.tar.gz" -C dist "${name}"
+          # Deterministic archive (rhoella/rhoella#466): fixed mtimes
+          # (1970-01-01 UTC), sorted member list, uid/gid 0, ustar format
+          # and gzip -n (no name/timestamp header). GNU tar (Linux, Windows
+          # Git Bash) normalizes owners with --owner/--group/--mtime;
+          # bsdtar (macOS) with --uid/--gid/--uname/--gname/--no-mac-metadata
+          # over the mtimes set by touch.
+          chmod 755 "dist/${name}" "dist/${name}/${exe}" "dist/${name}/${lsp}" "dist/${name}/${mcp}"
+          chmod 644 "dist/${name}/README.md"
+          TZ=UTC touch -t 197001010000.00 "dist/${name}" "dist/${name}/${exe}" "dist/${name}/${lsp}" "dist/${name}/${mcp}" "dist/${name}/README.md"
+          if tar --version 2>/dev/null | grep -q 'GNU tar'; then
+            (cd dist && find "${name}" \( -type d -o -type f \) | LC_ALL=C sort | tar --format=ustar --no-recursion --owner=0 --group=0 --numeric-owner --mtime='@0' -cf - -T - | gzip -n > "${name}.tar.gz")
+          else
+            (cd dist && find "${name}" \( -type d -o -type f \) | LC_ALL=C sort | tar --format=ustar --no-recursion --uid 0 --gid 0 --uname root --gname root --no-mac-metadata -cf - -T - | gzip -n > "${name}.tar.gz")
+          fi
           if command -v sha256sum > /dev/null 2>&1; then
             (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
           else

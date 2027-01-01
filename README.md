@@ -432,6 +432,9 @@ rhoella/rhoella-rs#127):
 | sanitizers | `sanitizers` | ASan (every fuzz target, 20 s each) or TSan (the thread-shared `fluent_bundle`, `mf2`, `cst` targets, 15 s each) finding |
 | mutation testing | `mutants` | a missed mutant in `src/nfd.rs` — the pinned module set (`.cargo/mutants.toml`), mutated and run against the module's unit tests; `tools/mutation_gate.py` reads the cargo-mutants report and fails on missed mutants or failed builds (a timeout counts as caught: the mutation hangs the tests) |
 | supply chain | `deny` | a RUSTSEC advisory (the dev-only `unsafe-libyaml` advisory is the one recorded exception), a license outside `deny.toml`'s allowlist, a wildcard dependency, or an unknown registry/source |
+| vetting | `vet` | a dependency version not covered by `supply-chain/config.toml`'s exemptions baseline or an audit in `supply-chain/audits.toml` (cargo-vet; a new or upgraded crate needs `cargo vet regenerate exemptions` committed, or an audit) |
+| ClusterFuzzLite | `ClusterFuzzLite` (`clusterfuzzlite.yml`) | the ClusterFuzzLite code-change fuzz run (the `.clusterfuzzlite/` rust integration: the five cargo-fuzz targets built in the official builder image, address sanitizer, 120 s) finding a crash on a PR that touches `src/`, `fuzz/` or the integration |
+| reproducible build | `repro` | the `rhoella` release binary built twice in clean target directories with the canonical reproducible environment (`SOURCE_DATE_EPOCH`, `RUSTFLAGS` path remapping) not byte-identical (`tools/repro_check.sh`) |
 | surface parity | `test` + leg suites | a public surface missing from `testsuite/surfaces.json`'s column for a leg, or a surface the matrix claims the leg no longer exports |
 | ICU4X differential (`bench.yml`) | `icu4x` | an undocumented difference from ICU4X 2.4 on plural categories, collation order, date skeleton shape or display names (`--check`; every difference must match a documented cause in `docs/icu4x-differential.md`) |
 | ICU4X primitive ratios (`bench.yml`) | `fourway` | rhoella / ICU4X above the row's bar on plural category (13×), number format (4×), list format (4×) or collation compare (5×) — `ruby tools/fourway.rb --check-primitives` (rhoella-rs#143) |
@@ -448,9 +451,15 @@ or more of the four main legs is required in all four.
 The release workflow (`release.yml`) runs `cargo deny check` and attaches
 a CycloneDX SBOM (`cargo cyclonedx`) to the version's GitHub Release
 before the crates.io publish; `cli-binaries.yml` attaches the
-per-platform CLI archives. Continuous fuzzing (ClusterFuzzLite /
-OSS-Fuzz) and `cargo vet` audits are deferred pending an owner decision
-on the external service and the audit set.
+per-platform CLI archives. `supply-chain/` is the cargo-vet store
+(`config.toml`: the 98-crate exemptions baseline — every current
+dependency, rhoella itself first-party; `audits.toml`: audits).
+`.clusterfuzzlite/` integrates the `fuzz/` targets with ClusterFuzzLite
+(rust; address sanitizer) and `.github/workflows/clusterfuzzlite.yml`
+runs them in code-change mode on engine/fuzz PRs; applying the project
+to OSS-Fuzz proper (long-running batch fuzzing on Google's
+infrastructure) remains a maintainer step. The release archives are
+reproducible (below).
 
 ## Security and supply chain
 
@@ -471,6 +480,24 @@ token). `.github/workflows/scorecard.yml` runs OpenSSF Scorecard weekly
 and publishes the result to the Scorecard API (badge above). The
 optional CLDR data package (`rhoella-cldr`) checksum-verifies every
 artifact against its sealed manifest; the core needs no ICU at runtime.
+
+### Reproducible builds
+
+The release binaries are built with the canonical reproducible
+environment (`cli-binaries.yml`): `SOURCE_DATE_EPOCH` is the tagged
+commit's timestamp and `RUSTFLAGS` remaps the workspace and cargo-home
+paths (`--remap-path-prefix=<workspace>=/rhoella`,
+`--remap-path-prefix=<cargo home>=/cargo`). Two clean builds of
+`--release --bin rhoella` with that environment are byte-identical —
+`tools/repro_check.sh` builds twice into fresh target directories and
+compares the sha256 (the CI `repro` job runs it; it passes on
+ubuntu-latest and macOS arm64). The release `.tar.gz` archives are made
+deterministic per target: fixed mtimes (1970-01-01 UTC), sorted member
+list, uid/gid 0, `ustar` format and `gzip -n` (GNU tar on Linux and
+Windows Git Bash, bsdtar on macOS with the same normalization). Cross-
+platform bit equality of the binaries themselves is not claimed (each
+target's toolchain/linker decides its bytes); the archive *contents* are
+deterministic for a given target.
 
 ## WebAssembly
 
@@ -494,5 +521,10 @@ cargo +nightly fuzz run mf2 -- -max_total_time=60
 ```
 
 CI runs every target for a short budget over its seed corpus on each
-PR (the `fuzz` job in `ci.yml`). The `fuzz/` crate is `publish = false`
+PR (the `fuzz` job in `ci.yml`). `.clusterfuzzlite/` (project.yaml,
+Dockerfile on the official `base-builder-rust` image, build.sh) is the
+ClusterFuzzLite integration — `.github/workflows/clusterfuzzlite.yml`
+fuzzes in code-change mode with the address sanitizer over the same
+targets and seed corpora (`collation` and `rbnf` read the sealed CLDR
+fixture in `tests/cldr-data`). The `fuzz/` crate is `publish = false`
 and excluded from the published package.

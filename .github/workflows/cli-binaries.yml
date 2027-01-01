@@ -12,8 +12,9 @@ name: cli-binaries
 # final job writes the combined SHA256SUMS. Runs when a Release is published (gh release create
 # vX.Y.Z ...) and can be re-dispatched for an existing tag — uploads
 # use --clobber, so a re-run replaces the assets idempotently. The
-# build is not --locked: Cargo.lock is not committed (library crate),
-# the runner resolves the graph from Cargo.toml. The checksums job also
+# build resolves from the committed Cargo.lock (rhoella/rhoella#466:
+# the lock is committed so cargo vet, the reproducible builds and the
+# release archives all see one dependency graph). The checksums job also
 # attests the archives, the VSIX and SHA256SUMS with SLSA build
 # provenance (rhoella/rhoella#466).
 

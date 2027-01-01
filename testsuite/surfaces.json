@@ -44,9 +44,9 @@
     {
       "id": "calendar_data",
       "ruby": "calendar_data",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "calendar_data",
+      "ts": "calendarData",
+      "python": "calendar_data",
       "wasm": null
     },
     {
@@ -84,9 +84,9 @@
     {
       "id": "case_map",
       "ruby": "case_map",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "case_map",
+      "ts": "caseMap",
+      "python": "case_map",
       "wasm": null
     },
     {
@@ -148,9 +148,9 @@
     {
       "id": "code_mappings",
       "ruby": "code_mappings",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "code_mappings",
+      "ts": "codeMappings",
+      "python": "code_mappings",
       "wasm": null
     },
     {
@@ -263,7 +263,7 @@
       "rust": "convert_unit",
       "ts": "convertUnit",
       "python": "convert_unit",
-      "wasm": null
+      "wasm": "convert_unit"
     },
     {
       "id": "convert_unit_to_parts",
@@ -271,7 +271,7 @@
       "rust": "convert_unit_to_parts",
       "ts": "convertUnitToParts",
       "python": "convert_unit_to_parts",
-      "wasm": null
+      "wasm": "convert_unit_to_parts"
     },
     {
       "id": "convert_unit_to_preferred",
@@ -279,7 +279,7 @@
       "rust": "convert_unit_to_preferred",
       "ts": "convertUnitToPreferred",
       "python": "convert_unit_to_preferred",
-      "wasm": null
+      "wasm": "convert_unit_to_preferred"
     },
     {
       "id": "coordinate_unit_name",
@@ -444,9 +444,9 @@
     {
       "id": "diff_catalog",
       "ruby": "diff_catalog",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "diff_catalog",
+      "ts": "diffCatalog",
+      "python": "diff_catalog",
       "wasm": null
     },
     {
@@ -567,7 +567,7 @@
       "rust": "grapheme_boundaries",
       "ts": "graphemeBoundaries",
       "python": "grapheme_boundaries",
-      "wasm": null
+      "wasm": "grapheme_boundaries"
     },
     {
       "id": "has_message",
@@ -588,17 +588,17 @@
     {
       "id": "language_group",
       "ruby": "language_group",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "language_group",
+      "ts": "languageGroup",
+      "python": "language_group",
       "wasm": null
     },
     {
       "id": "language_groups",
       "ruby": "language_groups",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "language_groups",
+      "ts": "languageGroups",
+      "python": "language_groups",
       "wasm": null
     },
     {
@@ -623,7 +623,7 @@
       "rust": "line_break_opportunities",
       "ts": "lineBreakOpportunities",
       "python": "line_break_opportunities",
-      "wasm": null
+      "wasm": "line_break_opportunities"
     },
     {
       "id": "list",
@@ -964,17 +964,17 @@
     {
       "id": "primary_zone",
       "ruby": "primary_zone",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "primary_zone",
+      "ts": "primaryZone",
+      "python": "primary_zone",
       "wasm": null
     },
     {
       "id": "pseudo_localize",
       "ruby": "pseudo_localize",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "pseudo_localize",
+      "ts": "pseudoLocalize",
+      "python": "pseudo_localize",
       "wasm": null
     },
     {
@@ -1052,9 +1052,9 @@
     {
       "id": "qa_catalog",
       "ruby": "qa_catalog",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "qa_catalog",
+      "ts": "qaCatalog",
+      "python": "qa_catalog",
       "wasm": null
     },
     {
@@ -1132,9 +1132,9 @@
     {
       "id": "script_metadata",
       "ruby": "script_metadata",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "script_metadata",
+      "ts": "scriptMetadata",
+      "python": "script_metadata",
       "wasm": null
     },
     {
@@ -1143,7 +1143,7 @@
       "rust": "segment",
       "ts": "segment",
       "python": "segment",
-      "wasm": null
+      "wasm": "segment"
     },
     {
       "id": "segmentations",
@@ -1159,7 +1159,7 @@
       "rust": "sentence_boundaries",
       "ts": "sentenceBoundaries",
       "python": "sentence_boundaries",
-      "wasm": null
+      "wasm": "sentence_boundaries"
     },
     {
       "id": "sentence_suppressions",
@@ -1308,9 +1308,9 @@
     {
       "id": "territory_info",
       "ruby": "territory_info",
-      "rust": null,
-      "ts": null,
-      "python": null,
+      "rust": "territory_info",
+      "ts": "territoryInfo",
+      "python": "territory_info",
       "wasm": null
     },
     {
@@ -1359,7 +1359,7 @@
       "rust": "transform_lookup",
       "ts": "transformLookup",
       "python": "transform_lookup",
-      "wasm": null
+      "wasm": "transform_lookup"
     },
     {
       "id": "transforms",
@@ -1367,7 +1367,7 @@
       "rust": "transforms",
       "ts": "transforms",
       "python": "transforms",
-      "wasm": null
+      "wasm": "transforms"
     },
     {
       "id": "transliterate",
@@ -1375,7 +1375,7 @@
       "rust": "transliterate",
       "ts": "transliterate",
       "python": "transliterate",
-      "wasm": null
+      "wasm": "transliterate"
     },
     {
       "id": "typographic_name",
@@ -1455,7 +1455,7 @@
       "rust": "unit_quantity",
       "ts": "unitQuantity",
       "python": "unit_quantity",
-      "wasm": null
+      "wasm": "unit_quantity"
     },
     {
       "id": "unit_sequence",
@@ -1527,7 +1527,7 @@
       "rust": "word_boundaries",
       "ts": "wordBoundaries",
       "python": "word_boundaries",
-      "wasm": null
+      "wasm": "word_boundaries"
     },
     {
       "id": "xliff_export",

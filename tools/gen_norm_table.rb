@@ -5,43 +5,119 @@
 # ::NFC / ::NFD / ::NFKC / ::NFKD invocations), companion to
 # src/nfd_table.rs.
 #
-# Two pieces of data:
+# Two pieces of data, both pinned to UCD 18.0.0:
 #
 # - the compatibility decomposition table: every code point whose NFKD
-#   differs from its NFD, with its full compatibility expansion. It is
-#   read from Ruby's Unicode normalizer (String#unicode_normalize
-#   (:nfkd) — the same authority the Ruby reference's main Ractor uses,
-#   so the Rust and Ruby results agree byte for byte);
-# - the canonical composition exclusion list: the baked NFD-table code
-#   points whose NFD does not recompose to the code point itself
-#   (script-specific exclusions and singleton duplicates such as
-#   U+212B). The composition pairs are derived at run time from the
-#   existing NFD table (src/nfd_table.rs) plus this list.
+#   differs from its NFD, with its full compatibility expansion (the
+#   expansion is computed by recursing the sealed artifact's raw
+#   one-step compatibility decompositions — rhoella-cldr's
+#   normalization.json, `compatibility_decompositions` — through
+#   themselves and the canonical NFD table, Hangul algorithmic, then
+#   canonically ordered). The artifact is the durable UCD 18.0.0 source
+#   (its provenance pins UnicodeData.txt + DerivedNormalizationProps.txt
+#   by sha256), so the table no longer depends on the host Ruby's
+#   Unicode normalizer — the Ruby reference's own tables are pinned to
+#   the same UCD 18.0.0 data (rhoella/rhoella#486), so the Rust and Ruby
+#   results agree byte for byte;
+# - the canonical composition exclusion list (Full_Composition_Exclusion
+#   from the same artifact). The composition pairs are derived at run
+#   time from the existing NFD table (src/nfd_table.rs) plus this list.
 #
-#   ruby tools/gen_norm_table.rb [path/to/collation_nfd.rb]
+#   ruby tools/gen_norm_table.rb [path/to/normalization.json] [path/to/collation_nfd.rb]
 
-source = ARGV[0] || File.expand_path("../../rhoella/reference/ruby/rhoella/collation_nfd.rb", __dir__)
-abort "no such file: #{source} (pass the gem's collation_nfd.rb path)" unless File.file?(source)
-load source
+require "json"
 
-decompositions = Rhoella::Collation::NFD_DECOMPOSITIONS
+norm_json = ARGV[0] || File.expand_path("../tests/cldr-data/normalization.json", __dir__)
+nfd_source = ARGV[1] || File.expand_path("../../rhoella/reference/ruby/rhoella/collation_nfd.rb", __dir__)
+abort "no such file: #{norm_json} (pass the sealed normalization.json path)" unless File.file?(norm_json)
+abort "no such file: #{nfd_source} (pass the gem's collation_nfd.rb path)" unless File.file?(nfd_source)
+load nfd_source
 
-excluded = []
-decompositions.sort_by { |cp, _| cp }.each do |cp, seq|
-  next if seq.length < 2
-
-  s = [cp].pack("U")
-  excluded << cp unless s.unicode_normalize(:nfc) == s
+artifact = JSON.parse(File.read(norm_json))
+unless artifact["unicode_version"] == "18.0.0"
+  abort "norm table: normalization.json pins unicode_version #{artifact['unicode_version'].inspect}; expected 18.0.0"
 end
 
-compat = {}
-(0..0x10FFFF).each do |cp|
-  next if cp >= 0xD800 && cp <= 0xDFFF
+def parse_cp(text)
+  unless text.is_a?(String) && text.match?(/\AU\+[0-9A-F]{4,6}\z/)
+    raise "norm table: bad code point #{text.inspect}"
+  end
 
-  s = [cp].pack("U")
-  nfd = s.unicode_normalize(:nfd)
-  nfkd = s.unicode_normalize(:nfkd)
-  compat[cp] = nfkd.codepoints if nfkd != nfd
+  text.delete_prefix("U+").to_i(16)
+end
+
+canon = Rhoella::Collation::NFD_DECOMPOSITIONS
+ccc = Rhoella::Collation::CANONICAL_COMBINING_CLASSES
+
+compat_raw = {}
+artifact["compatibility_decompositions"].each do |key, values|
+  compat_raw[parse_cp(key)] = values.map { |v| parse_cp(v) }
+end
+excluded = artifact["composition_exclusions"].map { |v| parse_cp(v) }.uniq.sort
+
+hangul = ->(cp) do
+  index = cp - 0xAC00
+  out = [0x1100 + index / 588, 0x1161 + (index % 588) / 28]
+  trailing = index % 28
+  out << (0x11A7 + trailing) if trailing.positive?
+  out
+end
+
+# Canonical order (UAX #15 D109): stable insertion sort of non-starters by ccc.
+canonical_order = lambda do |cps|
+  i = 1
+  while i < cps.length
+    cls = ccc[cps[i]].to_i
+    if cls.positive?
+      j = i
+      while j.positive?
+        prev = ccc[cps[j - 1]].to_i
+        break if prev.zero? || prev <= cls
+
+        cps[j - 1], cps[j] = cps[j], cps[j - 1]
+        j -= 1
+      end
+    end
+    i += 1
+  end
+  cps
+end
+
+memo = {}
+expanding = {}
+expand = lambda do |cp|
+  return memo[cp] if memo.key?(cp)
+
+  if cp.between?(0xAC00, 0xD7A3)
+    out = hangul.call(cp)
+  elsif (raw = compat_raw[cp])
+    raise "norm table: compatibility decomposition cycle at U+#{cp.to_s(16).upcase}" if expanding[cp]
+
+    expanding[cp] = true
+    out = raw.flat_map { |target| expand.call(target) }
+    expanding.delete(cp)
+  elsif (canonical = canon[cp])
+    out = canonical.flat_map { |target| expand.call(target) }
+  else
+    out = [cp]
+  end
+  memo[cp] = canonical_order.call(out.dup).freeze
+end
+
+nfd_full = lambda do |cp|
+  if cp.between?(0xAC00, 0xD7A3)
+    hangul.call(cp)
+  else
+    canon[cp] || [cp]
+  end
+end
+
+# Every code point whose full NFKD differs from its full NFD.
+candidates = (compat_raw.keys + canon.keys).uniq.sort
+compat = {}
+candidates.each do |cp|
+  expansion = expand.call(cp)
+  compat[cp] = expansion if expansion != nfd_full.call(cp)
 end
 
 keys = compat.keys.sort
@@ -62,10 +138,12 @@ def format_array(items, width: 12)
 end
 
 out = +""
-out << "// Generated by tools/gen_norm_table.rb — the Unicode compatibility\n"
-out << "// decomposition expansions (NFKD) and the canonical composition\n"
-out << "// exclusion list of the Rust core's NFC/NFD/NFKC/NFKD\n"
-out << "// (rhoella/rhoella#445). Do not edit by hand.\n\n"
+out << "// Generated by tools/gen_norm_table.rb from the sealed rhoella-cldr\n"
+out << "// normalization.json (UCD 18.0.0) and the reference's canonical NFD\n"
+out << "// tables (collation_nfd.rb): the compatibility decomposition expansions\n"
+out << "// (NFKD) and the canonical composition exclusion list of the Rust\n"
+out << "// core's NFC/NFD/NFKC/NFKD (rhoella/rhoella#445, #470). Do not edit by\n"
+out << "// hand.\n\n"
 out << "/// The code point of each compatibility-decomposition entry (sorted,\n"
 out << "/// binary-searched): every code point whose NFKD differs from its NFD.\n"
 out << "pub(crate) static COMPAT_KEYS: [u32; #{keys.length}] = [\n"
@@ -79,8 +157,8 @@ out << "/// The full compatibility decompositions (NFKD), concatenated.\n"
 out << "pub(crate) static COMPAT_VALUES: [u32; #{values.length}] = [\n"
 out << format_array(values)
 out << "\n];\n\n"
-out << "/// NFD-table code points that do not recompose to themselves (the\n"
-out << "/// canonical composition exclusions, sorted).\n"
+out << "/// The full-composition-exclusion code points (UCD 18.0.0\n"
+out << "/// Full_Composition_Exclusion, sorted).\n"
 out << "pub(crate) static COMPOSE_EXCLUDED: [u32; #{excluded.length}] = [\n"
 out << format_array(excluded)
 out << "\n];\n"

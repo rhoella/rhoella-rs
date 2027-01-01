@@ -1,0 +1,1368 @@
+{
+  "generator": "reference/ruby/rhoella/migrate.rb @ rhoella ae20426 (Rhoella::Migrate.icu_mf1; mf2: format: :mf2; ftl: id \"m\", locale when not en-US)",
+  "cases": [
+    {
+      "name": "plain/string",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "Hello, {$name}!",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = Hello, {$name}!\n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/positional",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$arg0} of {$arg1}",
+        "arguments": {
+          "0": "arg0",
+          "1": "arg1"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = {$arg0} of {$arg1}\n",
+        "arguments": {
+          "0": "arg0",
+          "1": "arg1"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/escaped-apostrophe",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "It's {$name}'s turn",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = It's {$name}'s turn\n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/quoted-argument",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "\\{name\\} is literal, {$name} is not",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = {\"{\"}name{\"}\"} is literal, {$name} is not\n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/quoted-braces",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "\\{ brace and \\} brace",
+        "arguments": {},
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = {\"{\"} brace and {\"}\"} brace\n",
+        "arguments": {},
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/literal-apostrophe",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "don't panic, {$name}",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = don't panic, {$name}\n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/hash-outside-plural",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "Issue #{$n} of {$total}",
+        "arguments": {
+          "n": "n",
+          "total": "total"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = Issue #{$n} of {$total}\n",
+        "arguments": {
+          "n": "n",
+          "total": "total"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/leading-whitespace",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "  {$name} padded",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = {\" \"}{\" \"}{$name} padded\n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/trailing-whitespace",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$name} padded  ",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = {$name} padded  \n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plain/newline",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "line one\nline two {$name}",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = line one{\"\\u000A\"}line two {$name}\n",
+        "arguments": {
+          "name": "name"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/default",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/integer",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :integer}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, maximumFractionDigits: 0) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/percent",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :percent}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, style: \"percent\") }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/locale-de",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, locale: \"de\") }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/skeleton-currency",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :currency currency=USD}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, style: \"currency\", currency: \"USD\") }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/skeleton-fraction",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number minimumFractionDigits=2 maximumFractionDigits=2}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, minimumFractionDigits: 2, maximumFractionDigits: 2) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/skeleton-maxfraction",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number maximumFractionDigits=2}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, maximumFractionDigits: 2) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/skeleton-combined",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :currency currency=EUR minimumFractionDigits=2 maximumFractionDigits=2}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, style: \"currency\", currency: \"EUR\", minimumFractionDigits: 2, maximumFractionDigits: 2) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/skeleton-compact",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "notation-unsupported",
+            "message": "ICU number skeleton token \"compact-short\": MF2 :number has no notation option (converted without compact notation)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n, notation: \"compact\", compactDisplay: \"short\") }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "number/currency-without-code",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "currency-without-code",
+            "message": "ICU {n, number, currency} carries no currency code; MF2 :currency requires currency=XXX (converted to :number)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "currency-without-code",
+            "message": "ICU {n, number, currency} carries no currency code (converted to plain NUMBER)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "number/custom-pattern",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :number}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "custom-number-pattern",
+            "message": "ICU numeric pattern \"#,##0.00\" cannot be expressed as :number options (converted to :number)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { NUMBER($n) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "custom-number-pattern",
+            "message": "ICU numeric pattern \"#,##0.00\" cannot be expressed as NUMBER options (converted to plain NUMBER)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "number/unsupported-type",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "unsupported-type",
+            "message": "ICU argument type \"duration\" has no MessageFormat 2 equivalent (converted to a plain placeholder {$n})"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = {$n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "unsupported-type",
+            "message": "ICU argument type \"duration\" has no Fluent function equivalent (converted to a plain placeholder {$n})"
+          }
+        ]
+      }
+    },
+    {
+      "name": "date/medium",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date length=medium}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d, dateStyle: \"medium\") }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "date/long",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date length=long}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d, dateStyle: \"long\") }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "date/full",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date fields=year-month-day-weekday length=long}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": [
+          {
+            "severity": "fuzzy",
+            "category": "date-full-weekday",
+            "message": "ICU date 'full' has a long weekday; the MF2 :date long weekday field is not in the CLDR availableFormats table here — the long date renders without the weekday (use format: :ftl for the exact 'full' date)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d, dateStyle: \"full\") }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "date/short",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date length=short}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": [
+          {
+            "severity": "fuzzy",
+            "category": "date-short-year",
+            "message": "ICU date 'short' uses a two-digit year; MF2 :date length=short renders the CLDR short skeleton (four-digit year in en)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d, dateStyle: \"short\") }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "date/default",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date length=short}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": [
+          {
+            "severity": "note",
+            "category": "date-default",
+            "message": "ICU {d, date} with no style maps to the CLDR numeric short date (length=short, the FormatJS default); ICU4J's DEFAULT date style is medium"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d) }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "date/skeleton-yMMMEd",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date fields=year-month-day-weekday length=medium}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d, year: \"numeric\", month: \"short\", day: \"numeric\", weekday: \"short\") }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "date/skeleton-yMd",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$d :date length=short}",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($d, year: \"numeric\", month: \"numeric\", day: \"numeric\") }\n",
+        "arguments": {
+          "d": "d"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "time/short",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$t :time precision=minute}",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($t, timeStyle: \"short\") }\n",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "time/medium",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$t :time precision=second}",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($t, timeStyle: \"medium\") }\n",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "time/long",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$t :time precision=second timeZoneStyle=short}",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": [
+          {
+            "severity": "fuzzy",
+            "category": "time-zone-name",
+            "message": "ICU time 'long' includes a short time-zone name; MF2 :time does not render zone names (converted without the zone; format: :ftl renders it)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($t, timeStyle: \"long\") }\n",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "time/full",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$t :time precision=second timeZoneStyle=long}",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": [
+          {
+            "severity": "fuzzy",
+            "category": "time-zone-name",
+            "message": "ICU time 'full' includes a long time-zone name; MF2 :time does not render zone names (converted without the zone; format: :ftl renders it)"
+          }
+        ]
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($t, timeStyle: \"full\") }\n",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "time/default",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$t :time precision=second}",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($t, timeStyle: \"medium\") }\n",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "time/skeleton-Hm",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$t :time precision=minute hour12=false}",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { DATETIME($t, hour: \"numeric\", hour12: \"false\", minute: \"numeric\") }\n",
+        "arguments": {
+          "t": "t"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/one",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.match $count\none {{{$count} item}}\n* {{{$count} items}}",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [one] { NUMBER($count) } item\n   *[other] { NUMBER($count) } items\n}\n",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/other",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.match $count\none {{{$count} item}}\n* {{{$count} items}}",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [one] { NUMBER($count) } item\n   *[other] { NUMBER($count) } items\n}\n",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/exact-zero",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.match $count\n0 {{No items}}\none {{{$count} item}}\n* {{{$count} items}}",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [0] No items\n    [one] { NUMBER($count) } item\n   *[other] { NUMBER($count) } items\n}\n",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/exact-one-wins",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.match $count\n1 {{Just one}}\none {{{$count} item}}\n* {{{$count} items}}",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [1] Just one\n    [one] { NUMBER($count) } item\n   *[other] { NUMBER($count) } items\n}\n",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/grouping-in-arm",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.match $count\none {{{$count} item}}\n* {{{$count} items}}",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [one] { NUMBER($count) } item\n   *[other] { NUMBER($count) } items\n}\n",
+        "arguments": {
+          "count": "count"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/few-pl",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number}\n.match $n\none {{{$n} plik}}\nfew {{{$n} pliki}}\nmany {{{$n} plików}}\n* {{{$n} pliku}}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] { NUMBER($n) } plik\n    [few] { NUMBER($n) } pliki\n    [many] { NUMBER($n) } plików\n   *[other] { NUMBER($n) } pliku\n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/many-pl",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number}\n.match $n\none {{{$n} plik}}\nfew {{{$n} pliki}}\nmany {{{$n} plików}}\n* {{{$n} pliku}}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] { NUMBER($n) } plik\n    [few] { NUMBER($n) } pliki\n    [many] { NUMBER($n) } plików\n   *[other] { NUMBER($n) } pliku\n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/offset-zero",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.local $count_off = {$count :offset subtract=1}\n.match $count $count_off\n0 * {{No one}}\n* one {{{$count_off} item for {$name}}}\n* * {{{$count_off} items for {$name}}}",
+        "arguments": {
+          "count": "count",
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [0] No one\n    [one] { NUMBER($count) } item for {$name}\n   *[other] { NUMBER($count) } items for {$name}\n}\n",
+        "arguments": {
+          "count": "count",
+          "name": "name"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "plural-offset",
+            "message": "ICU plural offset:1 has no Fluent equivalent; arm selection and # use the unadjusted number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plural/offset-one",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.local $count_off = {$count :offset subtract=1}\n.match $count $count_off\n0 * {{No one}}\n* one {{{$count_off} item for {$name}}}\n* * {{{$count_off} items for {$name}}}",
+        "arguments": {
+          "count": "count",
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [0] No one\n    [one] { NUMBER($count) } item for {$name}\n   *[other] { NUMBER($count) } items for {$name}\n}\n",
+        "arguments": {
+          "count": "count",
+          "name": "name"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "plural-offset",
+            "message": "ICU plural offset:1 has no Fluent equivalent; arm selection and # use the unadjusted number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plural/offset-two",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$count :number}\n.local $count_off = {$count :offset subtract=1}\n.match $count $count_off\n0 * {{No one}}\n* one {{{$count_off} item for {$name}}}\n* * {{{$count_off} items for {$name}}}",
+        "arguments": {
+          "count": "count",
+          "name": "name"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $count ->\n    [0] No one\n    [one] { NUMBER($count) } item for {$name}\n   *[other] { NUMBER($count) } items for {$name}\n}\n",
+        "arguments": {
+          "count": "count",
+          "name": "name"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "plural-offset",
+            "message": "ICU plural offset:1 has no Fluent equivalent; arm selection and # use the unadjusted number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plural/arm-leading-whitespace",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number}\n.match $n\none {{ one}}\n* {{many}}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] {\" \"}one\n   *[other] many\n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/nested-plural-inner-hash",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$a :number}\n.input {$b :number}\n.match $a $b\none * {{{$b} inner}}\n* * {{{$a} outer}}",
+        "arguments": {
+          "a": "a",
+          "b": "b"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $a ->\n    [one] { $b ->\n       *[other] { NUMBER($b) } inner\n    }\n   *[other] { NUMBER($a) } outer\n}\n",
+        "arguments": {
+          "a": "a",
+          "b": "b"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "plural/nested-plural-outer-hash",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$a :number}\n.input {$b :number}\n.match $a $b\none * {{{$b} inner}}\n* * {{{$a} outer}}",
+        "arguments": {
+          "a": "a",
+          "b": "b"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $a ->\n    [one] { $b ->\n       *[other] { NUMBER($b) } inner\n    }\n   *[other] { NUMBER($a) } outer\n}\n",
+        "arguments": {
+          "a": "a",
+          "b": "b"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "selectordinal/first",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number select=ordinal}\n.match $n\none {{{$n}st}}\ntwo {{{$n}nd}}\nfew {{{$n}rd}}\n* {{{$n}th}}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] { NUMBER($n) }st\n    [two] { NUMBER($n) }nd\n    [few] { NUMBER($n) }rd\n   *[other] { NUMBER($n) }th\n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "selectordinal-ftl",
+            "message": "Fluent select matches cardinal plural categories only; ICU selectordinal {n} is emitted as a select whose ordinal-only arms will not match"
+          }
+        ]
+      }
+    },
+    {
+      "name": "selectordinal/two",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number select=ordinal}\n.match $n\none {{{$n}st}}\ntwo {{{$n}nd}}\nfew {{{$n}rd}}\n* {{{$n}th}}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] { NUMBER($n) }st\n    [two] { NUMBER($n) }nd\n    [few] { NUMBER($n) }rd\n   *[other] { NUMBER($n) }th\n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "selectordinal-ftl",
+            "message": "Fluent select matches cardinal plural categories only; ICU selectordinal {n} is emitted as a select whose ordinal-only arms will not match"
+          }
+        ]
+      }
+    },
+    {
+      "name": "selectordinal/eleven",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number select=ordinal}\n.match $n\none {{{$n}st}}\ntwo {{{$n}nd}}\nfew {{{$n}rd}}\n* {{{$n}th}}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] { NUMBER($n) }st\n    [two] { NUMBER($n) }nd\n    [few] { NUMBER($n) }rd\n   *[other] { NUMBER($n) }th\n}\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": [
+          {
+            "severity": "loss",
+            "category": "selectordinal-ftl",
+            "message": "Fluent select matches cardinal plural categories only; ICU selectordinal {n} is emitted as a select whose ordinal-only arms will not match"
+          }
+        ]
+      }
+    },
+    {
+      "name": "select/basic",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$g :string}\n.match $g\nmale {{He}}\nfemale {{She}}\n* {{They}}",
+        "arguments": {
+          "g": "g"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $g ->\n    [male] He\n    [female] She\n   *[other] They\n}\n",
+        "arguments": {
+          "g": "g"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "select/other",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$g :string}\n.match $g\nmale {{He}}\nfemale {{She}}\n* {{They}}",
+        "arguments": {
+          "g": "g"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $g ->\n    [male] He\n    [female] She\n   *[other] They\n}\n",
+        "arguments": {
+          "g": "g"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "select/numeric-key",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$v :string}\n.match $v\n0 {{zero}}\n1 {{one}}\n* {{other}}",
+        "arguments": {
+          "v": "v"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $v ->\n    [0] zero\n    [1] one\n   *[other] other\n}\n",
+        "arguments": {
+          "v": "v"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "select+plural/select-with-nested-plural",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$g :string}\n.input {$n :number}\n.match $g $n $n\nmale one * {{He has {$n} item}}\nmale * * {{He has {$n} items}}\n* * one {{They have {$n} item}}\n* * * {{They have {$n} items}}",
+        "arguments": {
+          "g": "g",
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $g ->\n    [male] { $n ->\n        [one] He has { NUMBER($n) } item\n       *[other] He has { NUMBER($n) } items\n    }\n   *[other] { $n ->\n        [one] They have { NUMBER($n) } item\n       *[other] They have { NUMBER($n) } items\n    }\n}\n",
+        "arguments": {
+          "g": "g",
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "select+plural/plural-with-nested-select",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$n :number}\n.input {$g :string}\n.match $n $g $g\none male * {{He has one item}}\none * * {{They has one item}}\n* * male {{He has {$n} items}}\n* * * {{They has {$n} items}}",
+        "arguments": {
+          "n": "n",
+          "g": "g"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $n ->\n    [one] { $g ->\n        [male] He\n       *[other] They\n    } has one item\n   *[other] { $g ->\n        [male] He\n       *[other] They\n    } has { NUMBER($n) } items\n}\n",
+        "arguments": {
+          "n": "n",
+          "g": "g"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "select/two-selects",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": ".input {$a :string}\n.input {$b :string}\n.match $a $b\nx y {{A=a B=b}}\nx * {{A=a B=o}}\n* y {{A=o B=b}}\n* * {{A=o B=o}}",
+        "arguments": {
+          "a": "a",
+          "b": "b"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { $a ->\n    [x] A=a\n   *[other] A=o\n} { $b ->\n    [y] B=b\n   *[other] B=o\n}\n",
+        "arguments": {
+          "a": "a",
+          "b": "b"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "spellout",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :spellout}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { SPELLOUT($n) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    },
+    {
+      "name": "ordinal",
+      "mf2": {
+        "format": "mf2",
+        "id": null,
+        "text": "{$n :ordinal}",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      },
+      "ftl": {
+        "format": "ftl",
+        "id": "m",
+        "text": "m = { ORDINAL($n) }\n",
+        "arguments": {
+          "n": "n"
+        },
+        "losses": []
+      }
+    }
+  ]
+}

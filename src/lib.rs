@@ -4397,6 +4397,7 @@ pub mod fmt;
 pub mod lsp;
 pub mod mcp;
 pub mod mf2;
+pub mod migrate;
 mod punctuation;
 pub mod validate;
 pub mod xliff;

@@ -1,0 +1,1091 @@
+{
+  "generator": "tools/icu_mf1_oracle.rb",
+  "version": 1,
+  "cldr_release": "49.1.0",
+  "note": "ICU MessageFormat 1 -> MF2/FTL migration corpus (rhoella/rhoella#465): expect.mf2 is the Rhoella.mf2_format output (bidi_isolation: none), expect.ftl the Rhoella::Bundle output of the converted message; losses pin the converter's loss categories.",
+  "cases": [
+    {
+      "name": "plain/string",
+      "icu": "Hello, {name}!",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "Hello, Ann!",
+        "ftl": "Hello, Ann!"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/positional",
+      "icu": "{0} of {1}",
+      "params": {
+        "0": "alpha",
+        "1": "beta"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "alpha of beta",
+        "ftl": "alpha of beta"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/escaped-apostrophe",
+      "icu": "It''s {name}''s turn",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "It's Ann's turn",
+        "ftl": "It's Ann's turn"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/quoted-argument",
+      "icu": "'{name}' is literal, {name} is not",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "{name} is literal, Ann is not",
+        "ftl": "{name} is literal, Ann is not"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/quoted-braces",
+      "icu": "'{' brace and '}' brace",
+      "params": {},
+      "locale": "en-US",
+      "expect": {
+        "mf2": "{ brace and } brace",
+        "ftl": "{ brace and } brace"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/literal-apostrophe",
+      "icu": "don't panic, {name}",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "don't panic, Ann",
+        "ftl": "don't panic, Ann"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/hash-outside-plural",
+      "icu": "Issue #{n} of {total}",
+      "params": {
+        "n": 3,
+        "total": 5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "Issue #3 of 5",
+        "ftl": "Issue #3 of 5"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/leading-whitespace",
+      "icu": "  {name} padded",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "  Ann padded",
+        "ftl": "  Ann padded"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/trailing-whitespace",
+      "icu": "{name} padded  ",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "Ann padded  ",
+        "ftl": "Ann padded  "
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plain/newline",
+      "icu": "line one\nline two {name}",
+      "params": {
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "line one\nline two Ann",
+        "ftl": "line one\nline two Ann"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/default",
+      "icu": "{n, number}",
+      "params": {
+        "n": 1234.5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "1,234.5",
+        "ftl": "1,234.5"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/integer",
+      "icu": "{n, number, integer}",
+      "params": {
+        "n": 3.7
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "4",
+        "ftl": "4"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/percent",
+      "icu": "{n, number, percent}",
+      "params": {
+        "n": 0.25
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "25%",
+        "ftl": "25%"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/locale-de",
+      "icu": "{n, number}",
+      "params": {
+        "n": 1234.5
+      },
+      "locale": "de",
+      "expect": {
+        "mf2": "1.234,5",
+        "ftl": "1.234,5"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/skeleton-currency",
+      "icu": "{n, number, ::currency/USD}",
+      "params": {
+        "n": 1234.5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "$1,234.50",
+        "ftl": "$1,234.50"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/skeleton-fraction",
+      "icu": "{n, number, ::.00}",
+      "params": {
+        "n": 3.5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "3.50",
+        "ftl": "3.50"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/skeleton-maxfraction",
+      "icu": "{n, number, ::.##}",
+      "params": {
+        "n": 3.567
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "3.57",
+        "ftl": "3.57"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "number/skeleton-combined",
+      "icu": "{n, number, ::currency/EUR .00}",
+      "params": {
+        "n": 1234.5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "€1,234.50",
+        "ftl": "€1,234.50"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "ftl"
+      ]
+    },
+    {
+      "name": "number/skeleton-compact",
+      "icu": "{n, number, ::compact-short}",
+      "params": {
+        "n": 1500
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "1,500",
+        "ftl": "1.5K"
+      },
+      "losses": {
+        "mf2": [
+          "notation-unsupported"
+        ],
+        "ftl": []
+      },
+      "oracle": "none",
+      "icu_matches": [
+        "ftl"
+      ]
+    },
+    {
+      "name": "number/currency-without-code",
+      "icu": "{n, number, currency}",
+      "params": {
+        "n": 5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "5",
+        "ftl": "5"
+      },
+      "losses": {
+        "mf2": [
+          "currency-without-code"
+        ],
+        "ftl": [
+          "currency-without-code"
+        ]
+      },
+      "oracle": "none"
+    },
+    {
+      "name": "number/custom-pattern",
+      "icu": "{n, number, #,##0.00}",
+      "params": {
+        "n": 3.5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "3.5",
+        "ftl": "3.5"
+      },
+      "losses": {
+        "mf2": [
+          "custom-number-pattern"
+        ],
+        "ftl": [
+          "custom-number-pattern"
+        ]
+      },
+      "oracle": "none"
+    },
+    {
+      "name": "number/unsupported-type",
+      "icu": "{n, duration}",
+      "params": {
+        "n": 3
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "3",
+        "ftl": "3"
+      },
+      "losses": {
+        "mf2": [
+          "unsupported-type"
+        ],
+        "ftl": [
+          "unsupported-type"
+        ]
+      },
+      "oracle": "none"
+    },
+    {
+      "name": "date/medium",
+      "icu": "{d, date, medium}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "Dec 31, 2026",
+        "ftl": "Dec 31, 2026"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "date/long",
+      "icu": "{d, date, long}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "December 31, 2026",
+        "ftl": "December 31, 2026"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "date/full",
+      "icu": "{d, date, full}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "December 31, 2026",
+        "ftl": "Thursday, December 31, 2026"
+      },
+      "losses": {
+        "mf2": [
+          "date-full-weekday"
+        ],
+        "ftl": []
+      },
+      "oracle": "none",
+      "icu_matches": [
+        "ftl"
+      ]
+    },
+    {
+      "name": "date/short",
+      "icu": "{d, date, short}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "12/31/2026",
+        "ftl": "12/31/26"
+      },
+      "losses": {
+        "mf2": [
+          "date-short-year"
+        ],
+        "ftl": []
+      },
+      "oracle": "none",
+      "icu_matches": [
+        "ftl"
+      ]
+    },
+    {
+      "name": "date/default",
+      "icu": "{d, date}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "12/31/2026",
+        "ftl": "12/31/2026"
+      },
+      "losses": {
+        "mf2": [
+          "date-default"
+        ],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "date/skeleton-yMMMEd",
+      "icu": "{d, date, ::yMMMEd}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "Thu, Dec 31, 2026",
+        "ftl": "Thu, Dec 31, 2026"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "date/skeleton-yMd",
+      "icu": "{d, date, ::yMd}",
+      "params": {
+        "d": "2026-12-31"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "12/31/2026",
+        "ftl": "12/31/2026"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "time/short",
+      "icu": "{t, time, short}",
+      "params": {
+        "t": "2026-12-31T14:05:09"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "2:05 PM",
+        "ftl": "2:05 PM"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "time/medium",
+      "icu": "{t, time, medium}",
+      "params": {
+        "t": "2026-12-31T14:05:09"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "2:05:09 PM",
+        "ftl": "2:05:09 PM"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "time/long",
+      "icu": "{t, time, long}",
+      "params": {
+        "t": "2026-12-31T14:05:09"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "2:05:09 PM",
+        "ftl": "2:05:09 PM UTC"
+      },
+      "losses": {
+        "mf2": [
+          "time-zone-name"
+        ],
+        "ftl": []
+      },
+      "oracle": "none",
+      "icu_matches": [
+        "ftl"
+      ]
+    },
+    {
+      "name": "time/full",
+      "icu": "{t, time, full}",
+      "params": {
+        "t": "2026-12-31T14:05:09"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "2:05:09 PM",
+        "ftl": "2:05:09 PM Coordinated Universal Time"
+      },
+      "losses": {
+        "mf2": [
+          "time-zone-name"
+        ],
+        "ftl": []
+      },
+      "oracle": "none",
+      "icu_matches": [
+        "ftl"
+      ]
+    },
+    {
+      "name": "time/default",
+      "icu": "{t, time}",
+      "params": {
+        "t": "2026-12-31T14:05:09"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "2:05:09 PM",
+        "ftl": "2:05:09 PM"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "time/skeleton-Hm",
+      "icu": "{t, time, ::Hm}",
+      "params": {
+        "t": "2026-12-31T14:05:09"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "14:05",
+        "ftl": "14:05"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/one",
+      "icu": "{count, plural, one {# item} other {# items}}",
+      "params": {
+        "count": 1
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "1 item",
+        "ftl": "1 item"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/other",
+      "icu": "{count, plural, one {# item} other {# items}}",
+      "params": {
+        "count": 3
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "3 items",
+        "ftl": "3 items"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/exact-zero",
+      "icu": "{count, plural, =0 {No items} one {# item} other {# items}}",
+      "params": {
+        "count": 0
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "No items",
+        "ftl": "No items"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/exact-one-wins",
+      "icu": "{count, plural, =1 {Just one} one {# item} other {# items}}",
+      "params": {
+        "count": 1
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "Just one",
+        "ftl": "Just one"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/grouping-in-arm",
+      "icu": "{count, plural, one {# item} other {# items}}",
+      "params": {
+        "count": 1234
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "1,234 items",
+        "ftl": "1,234 items"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/few-pl",
+      "icu": "{n, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+      "params": {
+        "n": 2
+      },
+      "locale": "pl",
+      "expect": {
+        "mf2": "2 pliki",
+        "ftl": "2 pliki"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/many-pl",
+      "icu": "{n, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+      "params": {
+        "n": 5
+      },
+      "locale": "pl",
+      "expect": {
+        "mf2": "5 plików",
+        "ftl": "5 plików"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/offset-zero",
+      "icu": "{count, plural, offset:1 =0 {No one} one {# item for {name}} other {# items for {name}}}",
+      "params": {
+        "count": 0,
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "No one",
+        "ftl": "No one"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": [
+          "plural-offset"
+        ]
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "mf2"
+      ]
+    },
+    {
+      "name": "plural/offset-one",
+      "icu": "{count, plural, offset:1 =0 {No one} one {# item for {name}} other {# items for {name}}}",
+      "params": {
+        "count": 1,
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "0 items for Ann",
+        "ftl": "1 item for Ann"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": [
+          "plural-offset"
+        ]
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "mf2"
+      ]
+    },
+    {
+      "name": "plural/offset-two",
+      "icu": "{count, plural, offset:1 =0 {No one} one {# item for {name}} other {# items for {name}}}",
+      "params": {
+        "count": 2,
+        "name": "Ann"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "1 item for Ann",
+        "ftl": "2 items for Ann"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": [
+          "plural-offset"
+        ]
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "mf2"
+      ]
+    },
+    {
+      "name": "plural/arm-leading-whitespace",
+      "icu": "{n, plural, one { one} other {many}}",
+      "params": {
+        "n": 1
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": " one",
+        "ftl": " one"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/nested-plural-inner-hash",
+      "icu": "{a, plural, one {{b, plural, other {# inner}}} other {# outer}}",
+      "params": {
+        "a": 1,
+        "b": 5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "5 inner",
+        "ftl": "5 inner"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "plural/nested-plural-outer-hash",
+      "icu": "{a, plural, one {{b, plural, other {# inner}}} other {# outer}}",
+      "params": {
+        "a": 2,
+        "b": 5
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "2 outer",
+        "ftl": "2 outer"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "selectordinal/first",
+      "icu": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "params": {
+        "n": 1
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "1st",
+        "ftl": "1st"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": [
+          "selectordinal-ftl"
+        ]
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "mf2"
+      ]
+    },
+    {
+      "name": "selectordinal/two",
+      "icu": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "params": {
+        "n": 22
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "22nd",
+        "ftl": "22th"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": [
+          "selectordinal-ftl"
+        ]
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "mf2"
+      ]
+    },
+    {
+      "name": "selectordinal/eleven",
+      "icu": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "params": {
+        "n": 11
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "11th",
+        "ftl": "11th"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": [
+          "selectordinal-ftl"
+        ]
+      },
+      "oracle": "icu",
+      "icu_matches": [
+        "mf2"
+      ]
+    },
+    {
+      "name": "select/basic",
+      "icu": "{g, select, male {He} female {She} other {They}}",
+      "params": {
+        "g": "female"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "She",
+        "ftl": "She"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "select/other",
+      "icu": "{g, select, male {He} female {She} other {They}}",
+      "params": {
+        "g": "unknown"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "They",
+        "ftl": "They"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "select/numeric-key",
+      "icu": "{v, select, 0 {zero} 1 {one} other {other}}",
+      "params": {
+        "v": "0"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "zero",
+        "ftl": "zero"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "select+plural/select-with-nested-plural",
+      "icu": "{g, select, male {{n, plural, one {He has # item} other {He has # items}}} other {{n, plural, one {They have # item} other {They have # items}}}}",
+      "params": {
+        "g": "male",
+        "n": 1
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "He has 1 item",
+        "ftl": "He has 1 item"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "select+plural/plural-with-nested-select",
+      "icu": "{n, plural, one {{g, select, male {He} other {They}} has one item} other {{g, select, male {He} other {They}} has # items}}",
+      "params": {
+        "n": 3,
+        "g": "male"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "He has 3 items",
+        "ftl": "He has 3 items"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "select/two-selects",
+      "icu": "{a, select, x {A=a} other {A=o}} {b, select, y {B=b} other {B=o}}",
+      "params": {
+        "a": "x",
+        "b": "y"
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "A=a B=b",
+        "ftl": "A=a B=b"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "icu"
+    },
+    {
+      "name": "spellout",
+      "icu": "{n, spellout}",
+      "params": {
+        "n": 42
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "forty-two",
+        "ftl": "forty-two"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "rhoella"
+    },
+    {
+      "name": "ordinal",
+      "icu": "{n, ordinal}",
+      "params": {
+        "n": 22
+      },
+      "locale": "en-US",
+      "expect": {
+        "mf2": "twenty-second",
+        "ftl": "twenty-second"
+      },
+      "losses": {
+        "mf2": [],
+        "ftl": []
+      },
+      "oracle": "rhoella"
+    }
+  ]
+}

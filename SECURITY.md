@@ -38,8 +38,9 @@ coordinate disclosure and a patched release with you.
 - **Build provenance (SLSA)**: the `.crate` published to crates.io and
   the CycloneDX SBOM are attested with
   `actions/attest-build-provenance` in `.github/workflows/release.yml`;
-  the per-platform release archives, the VS Code extension (`.vsix`)
-  and the combined `SHA256SUMS` are attested in
+  the per-platform release archives, the VS Code extension (`.vsix`),
+  the installer scripts (`install.sh`, `install.ps1`) and the combined
+  `SHA256SUMS` are attested in
   `.github/workflows/cli-binaries.yml`. Verify a downloaded file with:
 
       gh attestation verify rhoella-<version>.crate --repo rhoella/rhoella-rs

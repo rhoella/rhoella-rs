@@ -205,7 +205,7 @@ jobs:
           test ! -d editors/vscode/bin
 
   # The composite GitHub Action (action.yml, action/run.sh): exercised
-  # through `uses: ./` against the published v0.3.81 release — the
+  # through `uses: ./` against the published v0.3.82 release — the
   # download, sha256 verification and unpack path — for lint, fmt-check,
   # fmt (in place), validate with the sealed CLDR fixture, and the
   # exit-code propagation of a failing command.
@@ -226,13 +226,13 @@ jobs:
         with:
           command: lint
           files: action-smoke/hello.ftl
-          version: "0.3.81"
+          version: "0.3.82"
       - name: Format check through the action (a canonical file passes)
         uses: ./
         with:
           command: fmt-check
           files: action-smoke/canonical.ftl
-          version: "0.3.81"
+          version: "0.3.82"
       - name: Format check through the action (an unformatted file fails)
         id: fmt-check-fail
         continue-on-error: true
@@ -240,7 +240,7 @@ jobs:
         with:
           command: fmt-check
           files: action-smoke/unformatted.ftl
-          version: "0.3.81"
+          version: "0.3.82"
       - name: Assert the failing fmt-check propagated its exit code
         if: steps.fmt-check-fail.outcome != 'failure'
         run: |
@@ -251,7 +251,7 @@ jobs:
         with:
           command: fmt
           files: action-smoke/unformatted.ftl
-          version: "0.3.81"
+          version: "0.3.82"
       - name: Assert the formatted file
         run: |
           grep -qx 'unformatted = Hello' action-smoke/unformatted.ftl
@@ -262,4 +262,35 @@ jobs:
           files: action-smoke/hello.ftl
           locale: en
           cldr-path: tests/cldr-data
-          version: "0.3.81"
+          version: "0.3.82"
+
+  # The one-line installer scripts (install.sh for Linux/macOS,
+  # install.ps1 for Windows): hermetic smoke tests over a fake release
+  # layout (no network) — target detection (macOS/Linux arches, musl,
+  # unsupported OS/arch errors via fake uname/ldd), sha256 verification,
+  # extraction and install under sh (dash on this runner) and bash, the
+  # tampered-archive rejection, --dry-run and --help; the PowerShell
+  # installer under pwsh (parse, install, tampered archive, -DryRun,
+  # unsupported host); and shellcheck on the shell scripts.
+  installer-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Shellcheck the installer scripts
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -s sh install.sh tools/test_install.sh
+          else
+            echo "::notice::shellcheck is not available on this runner; skipped"
+          fi
+      - name: Installer smoke test (sh — dash on this runner — and bash)
+        run: |
+          sh tools/test_install.sh
+          bash tools/test_install.sh
+      - name: PowerShell installer smoke test (pwsh)
+        run: |
+          if command -v pwsh >/dev/null 2>&1; then
+            pwsh -NoProfile -File tools/test_install.ps1
+          else
+            echo "::notice::pwsh is not available on this runner; the PowerShell installer test is skipped"
+          fi

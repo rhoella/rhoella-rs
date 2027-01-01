@@ -149,8 +149,9 @@ Per-platform binaries (linux x86_64/aarch64 gnu+musl, macOS
 x86_64/aarch64, Windows x86_64/aarch64) are attached to every GitHub
 Release as `rhoella-<version>-<target>.tar.gz` — carrying `rhoella`,
 `rhoella-lsp` and `rhoella-mcp` — with a `.sha256` beside it, the VS Code extension as
-`rhoella-lang-<version>.vsix`, and a combined `SHA256SUMS` (the
-`cli-binaries` workflow), so a host without a Rust toolchain can unpack
+`rhoella-lang-<version>.vsix`, the installer scripts `install.sh` and
+`install.ps1`, and a combined `SHA256SUMS` (the `cli-binaries`
+workflow), so a host without a Rust toolchain can install or unpack
 and run:
 
     rhoella version
@@ -183,22 +184,55 @@ identical — `tests/cli.rs` pins them against the gem's
 of the standalone binary. The package resolves through `--cldr PATH`
 (then `RHOELLA_CLDR_DATA`), like the library loader.
 
+### Install script
+
+One line downloads the release archive for this OS and architecture,
+verifies its published `.sha256` and installs `rhoella`, `rhoella-lsp`
+and `rhoella-mcp` into `$HOME/.local/bin` — Linux and macOS:
+
+    curl -fsSL https://raw.githubusercontent.com/rhoella/rhoella-rs/main/install.sh | sh
+
+Windows (x64 and arm64), PowerShell 5.1 or later:
+
+    irm https://raw.githubusercontent.com/rhoella/rhoella-rs/main/install.ps1 | iex
+
+Both scripts are also attached to every release (`install.sh`,
+`install.ps1` — listed in `SHA256SUMS` and attested), so they can be
+inspected there before running. Options (flags or environment variables):
+
+| flag | environment | default | meaning |
+|---|---|---|---|
+| `--version VER` | `RHOELLA_VERSION` | latest release | version to install (`0.3.82` or `v0.3.82`) |
+| `--dir DIR` | `RHOELLA_INSTALL_DIR` | `$HOME/.local/bin` (`%LOCALAPPDATA%\Programs\rhoella` on Windows) | install directory |
+| `--target TARGET` | `RHOELLA_TARGET` | detected from `uname` / the OS architecture | release target override (e.g. `x86_64-unknown-linux-musl`) |
+| `--dry-run`, `-n` (PowerShell: `-DryRun`) | — | — | print what would be downloaded and installed, then exit |
+
+`RHOELLA_RELEASE_BASE` overrides the download base (a local directory
+path or `file://` URL is accepted) for mirrors and for the hermetic
+tests. `tools/test_install.sh` (run under `sh` and `bash`) and
+`tools/test_install.ps1` (pwsh) exercise the scripts in the CI
+`installer-smoke` job over a fake release layout: target detection
+(macOS arm64/x86_64, Linux x86_64/aarch64, musl via `ldd`,
+unsupported OS/architecture errors), sha256 verification, extraction
+and install, the tampered-archive rejection (`checksum mismatch`) and
+`--dry-run`.
+
 ### GitHub Action
 
 `action.yml` at the repository root is a composite action that runs the
 CLI in a workflow on Linux, macOS and Windows runners:
 
-    - uses: rhoella/rhoella-rs@v0.3.81
+    - uses: rhoella/rhoella-rs@v0.3.82
       with:
         command: lint
         files: 'locales/**/*.ftl'
 
-    - uses: rhoella/rhoella-rs@v0.3.81
+    - uses: rhoella/rhoella-rs@v0.3.82
       with:
         command: fmt-check
         files: 'locales/**/*.ftl'
 
-    - uses: rhoella/rhoella-rs@v0.3.81
+    - uses: rhoella/rhoella-rs@v0.3.82
       with:
         command: validate
         locale: en
@@ -216,11 +250,11 @@ unpacks `rhoella` to `$RUNNER_TEMP/rhoella-bin` and runs the command.
 | `files` | `**/*.ftl` | space-separated paths or glob patterns (`**/` is recursive), expanded from the workspace root |
 | `locale` | — | BCP 47 locale for `validate` |
 | `cldr-path` | — | sealed rhoella-cldr package directory for `validate` (`--cldr PATH`) |
-| `version` | the action's ref tag, else `latest` | release version to download (`rhoella/rhoella-rs@v0.3.81` → `0.3.81`) |
+| `version` | the action's ref tag, else `latest` | release version to download (`rhoella/rhoella-rs@v0.3.82` → `0.3.82`) |
 | `binary` | — | path to an existing `rhoella` binary; skips the download |
 
 The `action-smoke` job in `ci.yml` exercises the action through
-`uses: ./` against the published `v0.3.81` archive: `lint`, `fmt-check`
+`uses: ./` against the published `v0.3.82` archive: `lint`, `fmt-check`
 (canonical pass and unformatted fail with its exit code propagated),
 `fmt` in place, and `validate` against the sealed CLDR fixture.
 
@@ -230,17 +264,19 @@ The linux/amd64 release binaries (`rhoella`, `rhoella-lsp`,
 `rhoella-mcp`) are published on `debian:bookworm-slim` with
 `ca-certificates`, `ENTRYPOINT ["rhoella"]`:
 
-    docker run --rm -v "$PWD:/work" ghcr.io/rhoella/rhoella:0.3.81 lint /work/catalog.ftl
-    docker run --rm -v "$PWD:/work" ghcr.io/rhoella/rhoella:0.3.81 validate /work/catalog.ftl --locale en --cldr /work/rhoella-cldr
-    docker run --rm ghcr.io/rhoella/rhoella:0.3.81 version
+    docker run --rm -v "$PWD:/work" ghcr.io/rhoella/rhoella:0.3.82 lint /work/catalog.ftl
+    docker run --rm -v "$PWD:/work" ghcr.io/rhoella/rhoella:0.3.82 validate /work/catalog.ftl --locale en --cldr /work/rhoella-cldr
+    docker run --rm ghcr.io/rhoella/rhoella:0.3.82 version
 
 `rhoella-lsp` and `rhoella-mcp` sit beside `rhoella` in
 `/usr/local/bin` (`docker run --rm --entrypoint rhoella-lsp …`). The
 image is built and pushed by `container.yml` when a Release is
 published — tagged `:<version>` and `:latest` — and can be
 re-dispatched for an existing tag (`gh workflow run container.yml -f
-tag=v0.3.81`); the workflow pulls and smokes the published image. The
-image is `linux/amd64` only.
+tag=v0.3.82`); the workflow pulls and smokes the published image. The
+image is `linux/amd64` only. The same three binaries install without
+Docker through the one-line installer (`install.sh` / `install.ps1`,
+above).
 
 ### `rhoella fmt`
 
@@ -536,7 +572,8 @@ reporting — see [SECURITY.md](SECURITY.md).
 The `.crate` published to crates.io and the CycloneDX SBOM are attested
 with SLSA build provenance (`actions/attest-build-provenance` in
 `.github/workflows/release.yml`), and the release archives, the VS Code
-extension VSIX and the combined `SHA256SUMS` are attested in
+extension VSIX, the installer scripts (`install.sh`, `install.ps1`) and
+the combined `SHA256SUMS` are attested in
 `.github/workflows/cli-binaries.yml`. Verify a downloaded file with:
 
     gh attestation verify rhoella-<version>.crate --repo rhoella/rhoella-rs

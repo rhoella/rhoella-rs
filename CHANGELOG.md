@@ -4,6 +4,18 @@ Every notable change is documented here, newest first. The GitHub
 Release objects are the canonical record — this file mirrors them
 (rhoella/rhoella-rs).
 
+## [v0.3.80](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.80) — 2027-01-01
+
+The CLI-parity and assurance patch: `rhoella migrate icu-mf1` in the standalone binary, ClusterFuzzLite, cargo vet and reproducible builds, and the normalization tables pinned to UCD 18.0.0.
+
+**`rhoella migrate icu-mf1` in the standalone binary (rhoella/rhoella#465).** `src/migrate.rs` ports `Rhoella::Migrate`: the ICU MessageFormat 1 parser (typed arguments, styles and `::skeletons`, plural/selectordinal/select, `offset:N`, `=N` exact arms, `#` rebinding, ICU apostrophe quoting), the MF2 converter (`.input`/`.local`/`.match`, offset local + dual selector, `select=ordinal`, nested-select tuple expansion capped at 256) and the FTL converter (`NUMBER`/`DATETIME`/`SPELLOUT`/`ORDINAL`), with the reference's loss categories and the gem CLI's contract (`FILE...`, `--format mf2|ftl`, `--id`, `--locale`, `--out`, `--json`, the stdout/stderr lines and exit codes 0/1/2). `tests/migrate.rs` (30 tests): the 59-case corpus converts byte-for-byte against the Ruby goldens (`tests/icu-mf1-golden.json`), and every converted message formats through the core's MF2 and FTL evaluators to the corpus expectations. Every gem CLI subcommand is now carried by both distributions.
+
+**Trust gates (rhoella/rhoella#466).** ClusterFuzzLite: `.clusterfuzzlite/` (Rust, address sanitizer; the five cargo-fuzz targets with their seed corpora) and `.github/workflows/clusterfuzzlite.yml` (google/clusterfuzzlite v1, code-change mode, 120 s, on engine/fuzz PR paths) — the `ClusterFuzzLite (code-change)` check runs green. cargo vet: `supply-chain/` (`config.toml`, `audits.toml`, `imports.lock`, cargo-vet 0.10.5; 98 exemptions baseline plus the first-party `rhoella` policy) with the `vet` CI job; `Cargo.lock` is now committed so the gate and the builds see one dependency graph. Reproducible builds: `cli-binaries.yml` builds with `SOURCE_DATE_EPOCH` and `--remap-path-prefix` and writes deterministic tar.gz archives (sorted member list, uid/gid 0, fixed mtimes, ustar, `gzip -n`); `tools/repro_check.sh` and the `repro` CI job show two clean builds byte-identical on the same platform and toolchain.
+
+**Unicode normalization pinned to UCD 18.0.0 (rhoella/rhoella#470, #486).** `src/nfd_table.rs` regenerated from the reference's UCD 18.0.0 tables (combining classes 968 → 1,002); `tools/gen_norm_table.rb` now builds `src/norm_table.rs` from the sealed `normalization.json` (rhoella-cldr 0.2.57) instead of the host Ruby's normalizer — the 3,901 compatibility decompositions expand to 3,917 full-NFKD keys (the 68 Unicode-18-new compatibility points included) and the 1,120 `Full_Composition_Exclusion` list is carried. UCD 18.0.0 `NormalizationTest.txt` is vendored (`tests/ucd-18.0.0/`), and `src/norm.rs` replays Parts 0–5: **20,171/20,171** for NFC/NFD/NFKC/NFKD — the Rust core and the Ruby reference agree byte for byte on normalization.
+
+**Fixtures.** `tests/cldr-data` synced to rhoella-cldr **0.2.57** (`normalization.json` + manifest/delta; 1,325 artifacts).
+
 ## [v0.3.79](https://github.com/rhoella/rhoella-rs/releases/tag/v0.3.79) — 2027-01-01
 
 The 2027 wave: the ICU4X primitive performance gap closed, the TR35 plural laws, the Unicode 18 segmentation corrections, an MCP server, the new benchmark rivals, trust signals, the complete LSP, 285/380 CLDR transforms, the break-DFA fast path and the XLIFF 2.2 binary.

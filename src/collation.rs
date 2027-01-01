@@ -34,6 +34,132 @@ pub struct Element {
     pub v: u32,
 }
 
+/// How many code points / elements the compare scratch buffers hold
+/// inline before spilling to the heap: words and short phrases (the
+/// typical `collation_compare` input) never allocate.
+const COMPARE_INLINE_CPS: usize = 64;
+const COMPARE_INLINE_ELEMENTS: usize = 96;
+
+/// A stack-first codepoint buffer (the compare path's decomposition
+/// scratch, rhoella-rs#163).
+struct CpsScratch {
+    inline: [u32; COMPARE_INLINE_CPS],
+    len: usize,
+    heap: Option<Vec<u32>>,
+}
+
+impl CpsScratch {
+    #[inline]
+    fn new() -> Self {
+        CpsScratch {
+            inline: [0; COMPARE_INLINE_CPS],
+            len: 0,
+            heap: None,
+        }
+    }
+
+    #[inline]
+    fn push(&mut self, cp: u32) {
+        match &mut self.heap {
+            Some(heap) => heap.push(cp),
+            None => {
+                if self.len < COMPARE_INLINE_CPS {
+                    self.inline[self.len] = cp;
+                    self.len += 1;
+                } else {
+                    let mut heap = Vec::with_capacity(COMPARE_INLINE_CPS * 2);
+                    heap.extend_from_slice(&self.inline[..self.len]);
+                    heap.push(cp);
+                    self.heap = Some(heap);
+                }
+            }
+        }
+    }
+
+    fn as_mut_slice(&mut self) -> &mut [u32] {
+        match &mut self.heap {
+            Some(heap) => heap.as_mut_slice(),
+            None => {
+                let len = self.len;
+                &mut self.inline[..len]
+            }
+        }
+    }
+}
+
+/// A stack-first element buffer (the compare path's element streams).
+struct ElsScratch {
+    inline: [Element; COMPARE_INLINE_ELEMENTS],
+    len: usize,
+    heap: Option<Vec<Element>>,
+}
+
+const EMPTY_ELEMENT: Element = Element {
+    p: 0,
+    s: 0,
+    t: 0,
+    v: 0,
+};
+
+impl ElsScratch {
+    #[inline]
+    fn new() -> Self {
+        ElsScratch {
+            inline: [EMPTY_ELEMENT; COMPARE_INLINE_ELEMENTS],
+            len: 0,
+            heap: None,
+        }
+    }
+
+    #[inline]
+    fn push(&mut self, el: Element) {
+        match &mut self.heap {
+            Some(heap) => heap.push(el),
+            None => {
+                if self.len < COMPARE_INLINE_ELEMENTS {
+                    self.inline[self.len] = el;
+                    self.len += 1;
+                } else {
+                    let mut heap = Vec::with_capacity(COMPARE_INLINE_ELEMENTS * 2);
+                    heap.extend_from_slice(&self.inline[..self.len]);
+                    heap.push(el);
+                    self.heap = Some(heap);
+                }
+            }
+        }
+    }
+
+    fn as_slice(&self) -> &[Element] {
+        match &self.heap {
+            Some(heap) => heap.as_slice(),
+            None => &self.inline[..self.len],
+        }
+    }
+}
+
+/// Where a collation element stream is written: a heap `Vec` (the
+/// public `elements` / sort-key paths) or the compare path's stack
+/// scratch.
+trait ElSink {
+    fn extend_els(&mut self, els: &[Element]);
+}
+
+impl ElSink for Vec<Element> {
+    #[inline]
+    fn extend_els(&mut self, els: &[Element]) {
+        self.extend_from_slice(els);
+    }
+}
+
+impl ElSink for ElsScratch {
+    #[inline]
+    fn extend_els(&mut self, els: &[Element]) {
+        for el in els {
+            self.push(*el);
+        }
+    }
+}
+
 /// The root weight tables: the JSON source read into owned maps, or the
 /// baked binary (collation/root.bin, rhoella#398) served by reference
 /// from its mmap.
@@ -211,6 +337,15 @@ pub struct Collation {
     ccc_table: FxHashMap<u32, u8>,
     assigned_ranges: Vec<(u32, u32)>,
     tailoring: Option<Tailoring>,
+    /// Direct root-weight lookup for ASCII (U+0000..U+0080) built once
+    /// at assemble: offsets into `direct_els` — ASCII text skips the
+    /// per-code-point root lookup (binary search on the baked table /
+    /// hash on the owned one), rhoella-rs#163.
+    direct_off: [u32; 129],
+    direct_els: Vec<Element>,
+    /// ASCII code points that start a root contraction (bitmap): a
+    /// clear bit skips the `sequences` hash lookup.
+    ascii_sequences: u128,
 }
 
 impl Collation {
@@ -333,6 +468,22 @@ impl Collation {
             ccc_table.keys().all(|&cp| cp >= 0x0300),
             "combining classes start at U+0300 (fast path in ccc())"
         );
+        const ASCII_CPS: usize = 128;
+        let mut direct_off = [0u32; ASCII_CPS + 1];
+        let mut direct_els: Vec<Element> = Vec::new();
+        for cp in 0..ASCII_CPS as u32 {
+            direct_off[cp as usize] = direct_els.len() as u32;
+            if let Some(entry) = root.single(cp) {
+                direct_els.extend_from_slice(entry);
+            }
+        }
+        direct_off[ASCII_CPS] = direct_els.len() as u32;
+        let mut ascii_sequences: u128 = 0;
+        for &cp in sequences.keys() {
+            if cp < ASCII_CPS as u32 {
+                ascii_sequences |= 1u128 << cp;
+            }
+        }
         Collation {
             uca_version,
             root,
@@ -340,7 +491,36 @@ impl Collation {
             ccc_table,
             assigned_ranges,
             tailoring,
+            direct_off,
+            direct_els,
+            ascii_sequences,
         }
+    }
+
+    /// The root weight elements for one code point: the direct ASCII
+    /// table first, the root table (baked binary search or owned hash)
+    /// otherwise.
+    #[inline]
+    fn single_elements(&self, cp: u32) -> Option<&[Element]> {
+        if cp < 128 {
+            let off = self.direct_off[cp as usize] as usize;
+            let end = self.direct_off[cp as usize + 1] as usize;
+            if off == end {
+                return None;
+            }
+            return Some(&self.direct_els[off..end]);
+        }
+        self.root.single(cp)
+    }
+
+    /// The root contraction bucket for a starter code point (None for
+    /// an ASCII starter without one, without hashing).
+    #[inline]
+    fn sequence_bucket(&self, cp: u32) -> Option<&Vec<(Vec<u32>, String)>> {
+        if cp < 128 && (self.ascii_sequences & (1u128 << cp)) == 0 {
+            return None;
+        }
+        self.sequences.get(&cp)
     }
 
     pub fn uca_version(&self) -> &str {
@@ -377,12 +557,40 @@ impl Collation {
         cps
     }
 
-    fn emit_own(&self, els: &mut Vec<Element>, cp: u32) {
-        match self.root.single(cp) {
-            Some(entry) => els.extend(entry.iter().copied()),
+    fn decompose_str_into(input: &str, out: &mut CpsScratch) {
+        for ch in input.chars() {
+            let cp = ch as u32;
+            // No canonical decomposition exists below U+00C0 (the
+            // table's first key — pinned in `nfd::tests`): ASCII and
+            // C1 pass through with no table search.
+            if cp < 0xC0 {
+                out.push(cp);
+                continue;
+            }
+            if (0xAC00..=0xD7A3).contains(&cp) {
+                let index = cp - 0xAC00;
+                out.push(0x1100 + index / 588);
+                out.push(0x1161 + (index % 588) / 28);
+                let trailing = index % 28;
+                if trailing > 0 {
+                    out.push(0x11A7 + trailing);
+                }
+            } else if let Some(expansion) = crate::nfd::decomposition(cp) {
+                for &c in expansion {
+                    out.push(c);
+                }
+            } else {
+                out.push(cp);
+            }
+        }
+    }
+
+    fn emit_own<S: ElSink>(&self, els: &mut S, cp: u32) {
+        match self.single_elements(cp) {
+            Some(entry) => els.extend_els(entry),
             None => {
                 let assigned = self.assigned(cp);
-                els.extend(implicit_weights(cp, assigned));
+                els.extend_els(&implicit_weights(cp, assigned));
             }
         }
     }
@@ -407,9 +615,9 @@ impl Collation {
         }
     }
 
-    fn emit_matched(&self, els: &mut Vec<Element>, matched: &Match) {
+    fn emit_matched<S: ElSink>(&self, els: &mut S, matched: &Match) {
         if let Some(entry) = self.root.weight_key(matched.key) {
-            els.extend(entry.iter().copied());
+            els.extend_els(entry);
         }
         for c in &matched.skipped {
             self.emit_own(els, *c);
@@ -469,6 +677,15 @@ impl Collation {
 
     fn elements_decomposed(&self, mut cps: Vec<u32>) -> Vec<Element> {
         let mut els: Vec<Element> = Vec::with_capacity(cps.len());
+        self.elements_from_cps(&mut cps, &mut els);
+        els
+    }
+
+    /// The element stream for a canonical-ordered code point slice
+    /// written into any sink (the compare path's stack scratch or a
+    /// heap Vec), rhoella-rs#163: the slice is reordered in place
+    /// (canonical ordering inside combining clusters) before matching.
+    fn elements_from_cps<S: ElSink>(&self, cps: &mut [u32], els: &mut S) {
         let mut i = 0usize;
         while i < cps.len() {
             // the combining cluster: the head (a ccc-0 starter, or a
@@ -489,26 +706,25 @@ impl Collation {
 
             let mut matched: Option<Match<'_>> = None;
             for (seq, key) in self
-                .sequences
-                .get(&cps[i])
+                .sequence_bucket(cps[i])
                 .map(|b| b.as_slice())
                 .unwrap_or(&[])
             {
-                if let Some(consumed) = self.match_contraction(seq, key, &cps, i, cps.len()) {
+                if let Some(consumed) = self.match_contraction(seq, key, cps, i, cps.len()) {
                     matched = Some(consumed);
                     break;
                 }
             }
             match matched {
                 Some(consumed) => {
-                    self.emit_matched(&mut els, &consumed);
+                    self.emit_matched(els, &consumed);
                     i = consumed.pos;
                 }
                 None => {
                     // a mark head participates in the reorder-rewalk
                     // below — it is NOT emitted here
                     if !head_is_mark {
-                        self.emit_own(&mut els, cps[i]);
+                        self.emit_own(els, cps[i]);
                     }
                     // failed head: re-walk the run with contraction
                     // attempts at each mark
@@ -518,26 +734,25 @@ impl Collation {
                         while m < j {
                             let mut consumed: Option<Match<'_>> = None;
                             for (seq, key) in self
-                                .sequences
-                                .get(&cps[m])
+                                .sequence_bucket(cps[m])
                                 .map(|b| b.as_slice())
                                 .unwrap_or(&[])
                             {
-                                if let Some(c) = self.match_contraction(seq, key, &cps, m, cps.len()) {
+                                if let Some(c) = self.match_contraction(seq, key, cps, m, cps.len()) {
                                     consumed = Some(c);
                                     break;
                                 }
                             }
                             match consumed {
                                 Some(c) => {
-                                    self.emit_matched(&mut els, &c);
+                                    self.emit_matched(els, &c);
                                     if c.pos > rewalk_end {
                                         rewalk_end = c.pos;
                                     }
                                     m = c.pos;
                                 }
                                 None => {
-                                    self.emit_own(&mut els, cps[m]);
+                                    self.emit_own(els, cps[m]);
                                     m += 1;
                                 }
                             }
@@ -547,7 +762,6 @@ impl Collation {
                 }
             }
         }
-        els
     }
 
     /// The UCA sort key: primaries | separator | secondaries |
@@ -625,9 +839,18 @@ impl Collation {
             let eb = self.elements_seven_decomposed(Self::decomposed_str(b));
             return self.compare_streams(&ea, &eb);
         }
-        let ea = self.elements_decomposed(Self::decomposed_str(a));
-        let eb = self.elements_decomposed(Self::decomposed_str(b));
-        self.compare_elements(&ea, &eb)
+        // Root comparison on stack buffers (rhoella-rs#163): words and
+        // short phrases decompose, reorder and emit their elements
+        // without touching the heap.
+        let mut cps_a = CpsScratch::new();
+        Self::decompose_str_into(a, &mut cps_a);
+        let mut cps_b = CpsScratch::new();
+        Self::decompose_str_into(b, &mut cps_b);
+        let mut ea = ElsScratch::new();
+        self.elements_from_cps(cps_a.as_mut_slice(), &mut ea);
+        let mut eb = ElsScratch::new();
+        self.elements_from_cps(cps_b.as_mut_slice(), &mut eb);
+        self.compare_elements(ea.as_slice(), eb.as_slice())
     }
 
     /// The root comparator over two element streams, level by level,

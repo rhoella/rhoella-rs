@@ -139,6 +139,76 @@ fn parse_number(text: &str) -> Option<Dec> {
     Some(Dec { neg, digits, exp })
 }
 
+/// The optionless `NUMBER(value)` default format (static en-US
+/// defaults, no options): a plain non-negative decimal with at most
+/// three fraction digits — `1234567.89` → `1,234,567.89` — in one
+/// pass with one allocation. `None` for any other shape (a sign, more
+/// fraction digits needing rounding, an exponent, non-digits), which
+/// goes through the general pipeline unchanged.
+fn default_decimal_fast(value: &str) -> Option<String> {
+    let trimmed = value.trim();
+    let bytes = trimmed.as_bytes();
+    if bytes.is_empty() {
+        return None;
+    }
+    let mut dot = None;
+    for (i, &b) in bytes.iter().enumerate() {
+        if b == b'.' {
+            if dot.is_some() {
+                return None;
+            }
+            dot = Some(i);
+        } else if !b.is_ascii_digit() {
+            return None;
+        }
+    }
+    let (int_part, frac_part) = match dot {
+        Some(at) => (&trimmed[..at], &trimmed[at + 1..]),
+        None => (trimmed, ""),
+    };
+    if int_part.is_empty() || (dot.is_some() && frac_part.is_empty()) {
+        return None;
+    }
+    // Default max fraction digits is 3; more needs the rounding path.
+    if frac_part.len() > 3 {
+        return None;
+    }
+    let int_trimmed = int_part.trim_start_matches('0');
+    let int_str = if int_trimmed.is_empty() {
+        "0"
+    } else {
+        int_trimmed
+    };
+    let frac_str = frac_part.trim_end_matches('0');
+    let int_len = int_str.len();
+    // data.min_grouping = 1, group_size = 3: grouped from 4 digits.
+    let grouped = int_len >= 4;
+    let groups = if grouped { (int_len - 1) / 3 } else { 0 };
+    let mut out = String::with_capacity(
+        int_len + groups + if frac_str.is_empty() { 0 } else { frac_str.len() + 1 },
+    );
+    if grouped {
+        let mut first = int_len % 3;
+        if first == 0 {
+            first = 3;
+        }
+        out.push_str(&int_str[..first]);
+        let mut at = first;
+        while at < int_len {
+            out.push(',');
+            out.push_str(&int_str[at..at + 3]);
+            at += 3;
+        }
+    } else {
+        out.push_str(int_str);
+    }
+    if !frac_str.is_empty() {
+        out.push('.');
+        out.push_str(frac_str);
+    }
+    Some(out)
+}
+
 /// A Dec from formatted integer/fraction digit strings (no sign).
 fn dec_from_int_frac(int_str: &str, frac_str: &str) -> Dec {
     let text = if frac_str.is_empty() {
@@ -1605,6 +1675,18 @@ pub(crate) fn number_function(
     named: &HashMap<String, String>,
 ) -> Result<String, FluentError> {
     let value = positional.first().map(String::as_str).unwrap_or("");
+    // The optionless default path (the Fluent `NUMBER($n)` with the
+    // static en-US defaults): a plain non-negative decimal with at
+    // most three fraction digits formats in one pass into one String
+    // (rhoella-rs#163) — the same int/frac/grouping result the general
+    // pipeline computes (digits_for's default max 3 fraction digits,
+    // trailing zeros trimmed, min_integer 1, en-US grouping every 3
+    // digits from 4, no sign for non-negative values).
+    if named.is_empty() {
+        if let Some(formatted) = default_decimal_fast(value) {
+            return Ok(formatted);
+        }
+    }
     let Some(parsed) = parse_number(value) else {
         return Err(function_error(format!(
             "NUMBER expects a number, got {}",
@@ -2882,6 +2964,78 @@ pub(crate) fn datetime_function(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn default_decimal_fast_matches_the_general_pipeline() {
+        // The optionless default-decimal fast path must print exactly
+        // what the general pipeline prints with the same effective
+        // options (an explicit style: "decimal" keeps the default
+        // semantics but takes the general path).
+        let mut general: HashMap<String, String> = HashMap::new();
+        general.insert("style".to_string(), "decimal".to_string());
+        let empty: HashMap<String, String> = HashMap::new();
+        let eligible = [
+            "1234567.89",
+            "1234",
+            "999",
+            "1000",
+            "0",
+            "000",
+            "0.000",
+            "000.50",
+            "12.340",
+            "1.234",
+            "12345.678",
+            "7",
+            "123456789012345.12",
+            "999999.999",
+            "1000000",
+            " 42.5 ",
+        ];
+        let fallback = [
+            "12.3456",
+            "0.0001",
+            "-5",
+            "-1234.5",
+            "+5",
+            "1e3",
+            "",
+            ".5",
+            "5.",
+            "1.2.3",
+            "abc",
+            "12345678901234567890123456789012345678901234",
+        ];
+        for input in eligible {
+            assert!(
+                default_decimal_fast(input).is_some(),
+                "fast path: {input:?}"
+            );
+        }
+        for input in eligible.iter().chain(fallback.iter()) {
+            let positional = vec![input.to_string()];
+            let fast = number_function(&positional, &empty);
+            let slow = number_function(&positional, &general);
+            match (fast, slow) {
+                (Ok(a), Ok(b)) => assert_eq!(a, b, "fast/slow disagree for {input:?}"),
+                (Err(a), Err(b)) => {
+                    assert_eq!(
+                        format!("{a:?}"),
+                        format!("{b:?}"),
+                        "error differs for {input:?}"
+                    )
+                }
+                (a, b) => panic!("fast/slow outcome differs for {input:?}: {a:?} vs {b:?}"),
+            }
+        }
+        // Spot pins of the default en-US shapes.
+        let out = |s: &str| number_function(&[s.to_string()], &empty).expect("formats");
+        assert_eq!(out("1234567.89"), "1,234,567.89");
+        assert_eq!(out("1234"), "1,234");
+        assert_eq!(out("000.50"), "0.5");
+        assert_eq!(out("0.000"), "0");
+        assert_eq!(out("12.3456"), "12.346");
+    }
 
     #[test]
     fn significant_rounding_keeps_the_reference_shapes() {

@@ -4183,7 +4183,7 @@ impl Bundle {
             functions: self.functions.as_deref(),
             locale: self.locale(),
             use_isolating: self.use_isolating,
-            transform: self.transform.clone(),
+            transform: self.transform.as_deref(),
         };
         formatter.format_pattern(pattern, &mut scope, out)?;
         Ok(Some(out.len() - before))
@@ -4491,7 +4491,7 @@ fn is_plain_span_pattern(elements: &[SpanElement]) -> bool {
     })
 }
 
-struct Formatter<'a, 'v> {
+struct Formatter<'a, 'v, 't> {
     messages: MessagesView<'a>,
     /// The outer variable bag — ignored inside a term scope (the
     /// scope's term frame supplies the bindings).
@@ -4507,11 +4507,12 @@ struct Formatter<'a, 'v> {
     use_isolating: bool,
     /// The bundle transform (rhoella#93): applied to TEXT only — never
     /// to string literals, number literals, variables, function results
-    /// or variant keys (the tagged runs' literal spans gate it).
-    transform: Option<std::sync::Arc<dyn Fn(&str) -> String>>,
+    /// or variant keys (the tagged runs' literal spans gate it). Borrowed
+    /// from the bundle (no Arc clone per format, rhoella-rs#163).
+    transform: Option<&'t (dyn Fn(&str) -> String)>,
 }
 
-impl<'a, 'v> Formatter<'a, 'v> {
+impl<'a, 'v, 't> Formatter<'a, 'v, 't> {
     /// The value for variable `name`, or None when missing (a missing
     /// variable renders as its own literal {$name}). Inside a term the
     /// scope's term frame is the only source: term parameters bind
@@ -4563,14 +4564,14 @@ impl<'a, 'v> Formatter<'a, 'v> {
             let start = out.len();
             match element {
                 Element::Text(text) => {
-                    if let Some(transform) = self.transform.as_deref() {
+                    if let Some(transform) = self.transform {
                         out.push_str(&transform(text));
                     } else {
                         out.push_str(text);
                     }
                 }
                 Element::TextTagged { text, spans } => {
-                    if let Some(transform) = self.transform.as_deref() {
+                    if let Some(transform) = self.transform {
                         let mut pos = 0;
                         for (start, length, literal) in spans {
                             if *start > pos {

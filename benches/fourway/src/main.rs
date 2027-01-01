@@ -743,21 +743,23 @@ fn icu4x_rows() -> Vec<Value> {
 
 /// The primitive gate (rhoella-rs#143): rhoella's CLDR primitives
 /// against ICU4X's formatters on the four primitive rows of the board.
-/// The bars are generous multiples of the post-fix ratios (see
-/// docs/benchmarks.md: on the first gated run plural 9.65x, number
-/// 2.54x, list 2.32x, collation 2.95x) so runner noise cannot fail the
-/// job, while a regression toward the 0.3.78 numbers (plural 9.9-12.5x,
-/// number 5.1-7.4x, list 80-114x, collation 44x) trips them. The
-/// plural bar is widest because ICU4X's plural lookup itself ranges
-/// 5.6-11 ns across runner generations while rhoella's String-returning
-/// call stays ~50-60 ns.
+/// The bars are generous multiples of the measured ratios (see
+/// docs/benchmarks.md: the second round, rhoella-rs#163, tightened the
+/// number, list and collation bars after the default-decimal fast path,
+/// the single-buffer list composer and the stack-scratch collation
+/// comparer) so shared-runner noise cannot fail the job, while a
+/// regression toward the 0.3.78 numbers (plural 9.9-12.5x, number
+/// 5.1-7.4x, list 80-114x, collation 44x) trips them. The plural bar is
+/// widest because ICU4X's plural lookup itself ranges 5.6-11 ns across
+/// runner generations while rhoella's String-returning call stays
+/// ~50-60 ns.
 /// `--check-primitives` fails the run when rhoella / ICU4X exceeds a
 /// bar.
 const PRIMITIVE_BARS: [(&str, &str, f64); 4] = [
     ("icu4x_plural_category", "plural category", 13.0),
-    ("icu4x_number_format", "number format", 4.0),
-    ("icu4x_list_format", "list format", 4.0),
-    ("icu4x_collation_compare", "collation compare", 5.0),
+    ("icu4x_number_format", "number format", 2.0),
+    ("icu4x_list_format", "list format", 3.0),
+    ("icu4x_collation_compare", "collation compare", 2.5),
 ];
 
 fn primitive_gate(rows: &[Value]) -> bool {

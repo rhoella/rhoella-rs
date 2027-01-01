@@ -2656,6 +2656,9 @@ struct ListPatterns {
     middle_pair: String,
     end: String,
     two: String,
+    /// Precomputed at load: every pattern's braces are exactly `{0}` /
+    /// `{1}` placeholders (the single-buffer composer's precondition).
+    clean: bool,
 }
 
 impl ListPatterns {
@@ -2683,12 +2686,22 @@ impl ListPatterns {
         let end = slot("end");
         let two = slot("2");
         const FALLBACK: &str = "{0}, {1}";
+        let start_opt = start;
+        let start = start.unwrap_or(FALLBACK);
+        let middle_join = middle.unwrap_or(FALLBACK);
+        let middle_pair = middle.or(start_opt).unwrap_or(FALLBACK);
+        let end = end.or(middle).unwrap_or(FALLBACK);
+        let two = two.or(start_opt).unwrap_or(FALLBACK);
+        let clean = [start, middle_join, middle_pair, end, two]
+            .iter()
+            .all(|pattern| pattern_braces_clean(pattern));
         Some(ListPatterns {
-            start: start.unwrap_or(FALLBACK).to_string(),
-            middle_join: middle.unwrap_or(FALLBACK).to_string(),
-            middle_pair: middle.or(start).unwrap_or(FALLBACK).to_string(),
-            end: end.or(middle).unwrap_or(FALLBACK).to_string(),
-            two: two.or(start).unwrap_or(FALLBACK).to_string(),
+            start: start.to_string(),
+            middle_join: middle_join.to_string(),
+            middle_pair: middle_pair.to_string(),
+            end: end.to_string(),
+            two: two.to_string(),
+            clean,
         })
     }
 
@@ -2773,35 +2786,37 @@ pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<Str
         return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
     };
     let slot = list_slot(conj, style);
-    let patterns = {
-        let mut guard = state();
-        if let Some(cached) = guard
+    let mut guard = state();
+    match guard
+        .context
+        .list_patterns
+        .get(locale)
+        .and_then(|slots| slots.0[slot].as_ref())
+    {
+        // The cached patterns are borrowed straight out of the Context
+        // (no Arc clone) and composed under the guard — compose_list
+        // never re-enters the loader (rhoella-rs#163).
+        Some(Some(cached)) => return Ok(compose_list(items, cached)),
+        Some(None) => return Ok(items.join(", ")),
+        None => {}
+    }
+    let computed = list_patterns_in(&mut guard, locale, base_type, style)?;
+    let cacheable = locale.len() <= MAX_CACHE_KEY_LEN
+        && (guard.context.list_patterns.contains_key(locale)
+            || guard.context.list_patterns.len() < MAX_LOCALE_CACHE_KEYS);
+    let answer = match &computed {
+        Some(patterns) => compose_list(items, patterns),
+        None => items.join(", "),
+    };
+    if cacheable {
+        let slots = guard
             .context
             .list_patterns
-            .get(locale)
-            .and_then(|slots| slots.0[slot].as_ref())
-        {
-            cached.clone()
-        } else {
-            let computed = list_patterns_in(&mut guard, locale, base_type, style)?;
-            let cacheable = locale.len() <= MAX_CACHE_KEY_LEN
-                && (guard.context.list_patterns.contains_key(locale)
-                    || guard.context.list_patterns.len() < MAX_LOCALE_CACHE_KEYS);
-            if cacheable {
-                let slots = guard
-                    .context
-                    .list_patterns
-                    .entry(locale.to_string())
-                    .or_default();
-                slots.0[slot] = Some(computed.clone());
-            }
-            computed
-        }
-    };
-    let Some(patterns) = patterns else {
-        return Ok(items.join(", "));
-    };
-    Ok(compose_list(items, &patterns))
+            .entry(locale.to_string())
+            .or_default();
+        slots.0[slot] = Some(computed);
+    }
+    Ok(answer)
 }
 
 /// ListPattern composition (CLDR): two items use the "2" pair
@@ -2811,8 +2826,96 @@ fn compose_list(items: &[&str], patterns: &ListPatterns) -> String {
     match items.len() {
         0 => String::new(),
         1 => items[0].to_string(),
+        _ if patterns.clean && items.iter().all(|item| {
+            !item.contains('{') && !item.contains('}')
+        }) =>
+        {
+            let estimate = items.iter().map(|item| item.len()).sum::<usize>()
+                + 2 * (patterns.end.len() + patterns.start.len())
+                + 4;
+            let mut out = String::with_capacity(estimate);
+            write_list_level(
+                &mut out,
+                items,
+                patterns,
+                if items.len() == 2 { "2" } else { "end" },
+            );
+            out
+        }
         _ => build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" }),
     }
+}
+
+/// True when a pattern's braces are exactly `{0}` / `{1}` placeholders
+/// (no stray brace text the sequential `replace` chain would treat
+/// differently) — the single-buffer composer's precondition.
+fn pattern_braces_clean(pattern: &str) -> bool {
+    let bytes = pattern.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'{' => {
+                if pattern[i..].starts_with("{0}") || pattern[i..].starts_with("{1}") {
+                    i += 3;
+                } else {
+                    return false;
+                }
+            }
+            b'}' => return false,
+            _ => i += 1,
+        }
+    }
+    true
+}
+
+/// Writes the nested composition of `items` straight into `out` (one
+/// buffer for the whole list, rhoella-rs#163): the caller has checked
+/// the patterns are clean and the items carry no braces.
+fn write_list_level(out: &mut String, items: &[&str], patterns: &ListPatterns, level: &str) {
+    let mut rest;
+    if items.len() == 2 {
+        rest = patterns.for_level(level);
+        let (first, second) = (items[0], items[1]);
+        while let Some(at) = rest.find('{') {
+            out.push_str(&rest[..at]);
+            let tail = &rest[at..];
+            if tail.starts_with("{0}") {
+                out.push_str(first);
+                rest = &tail[3..];
+            } else if tail.starts_with("{1}") {
+                out.push_str(second);
+                rest = &tail[3..];
+            } else {
+                out.push('{');
+                rest = &tail[1..];
+            }
+        }
+        out.push_str(rest);
+        return;
+    }
+    let head_level = if items.len() == 3 { "start" } else { "middle" };
+    rest = match level {
+        "start" => &patterns.start,
+        "middle" => &patterns.middle_join,
+        _ => &patterns.end,
+    };
+    let head = &items[..items.len() - 1];
+    let last = items[items.len() - 1];
+    while let Some(at) = rest.find('{') {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at..];
+        if tail.starts_with("{0}") {
+            write_list_level(out, head, patterns, head_level);
+            rest = &tail[3..];
+        } else if tail.starts_with("{1}") {
+            out.push_str(last);
+            rest = &tail[3..];
+        } else {
+            out.push('{');
+            rest = &tail[1..];
+        }
+    }
+    out.push_str(rest);
 }
 
 fn build_list_level(items: &[&str], patterns: &ListPatterns, level: &str) -> String {
@@ -5143,5 +5246,83 @@ mod global_state_tests {
         assert!(message.contains("checksum mismatch"), "read error: {message}");
         set_data_dir(None);
         let _ = std::fs::remove_dir_all(&tmp);
+    }
+}
+
+#[cfg(test)]
+mod list_compose_tests {
+    use super::*;
+
+    fn patterns(start: &str, middle: &str, end: &str, two: &str) -> ListPatterns {
+        let middle_join = middle;
+        let middle_pair = if middle.is_empty() { start } else { middle };
+        let end = if end.is_empty() { middle_pair } else { end };
+        let two = if two.is_empty() { start } else { two };
+        let clean = [start, middle_join, middle_pair, end, two]
+            .iter()
+            .all(|p| pattern_braces_clean(p));
+        ListPatterns {
+            start: start.to_string(),
+            middle_join: middle_join.to_string(),
+            middle_pair: middle_pair.to_string(),
+            end: end.to_string(),
+            two: two.to_string(),
+            clean,
+        }
+    }
+
+    fn legacy(items: &[&str], patterns: &ListPatterns) -> String {
+        match items.len() {
+            0 => String::new(),
+            1 => items[0].to_string(),
+            _ => build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" }),
+        }
+    }
+
+    #[test]
+    fn the_single_buffer_composer_matches_the_sequential_replace_path() {
+        let en = patterns("{0}, {1}", "{0}, {1}", "{0}, and {1}", "{0} and {1}");
+        assert!(en.clean);
+        let lists: &[&[&str]] = &[
+            &[],
+            &["a"],
+            &["a", "b"],
+            &["a", "b", "c"],
+            &["a", "b", "c", "d"],
+            &["a", "b", "c", "d", "e"],
+            &["a", "b", "c", "d", "e", "f"],
+            &["a{1}", "b"],
+            &["a", "b{1}", "c"],
+            &["{0}", "{1}", "x"],
+            &["", "b", "c"],
+            &["α", "β", "γ", "δ"],
+        ];
+        for items in lists {
+            assert_eq!(
+                compose_list(items, &en),
+                legacy(items, &en),
+                "compose differs for {items:?}"
+            );
+        }
+        // Reordered and non-standard patterns: {1} before {0}, a
+        // literal prefix, and a non-clean pattern (stray brace text —
+        // takes the legacy path).
+        let reordered = patterns(" {0} - {1} ", "{1}/{0}", "[{0}] {1}", "{1} & {0}");
+        for items in lists {
+            assert_eq!(compose_list(items, &reordered), legacy(items, &reordered), "{items:?}");
+        }
+        let not_clean = patterns("{0}, {1}", "{0}, {1}", "{0}, and {{1}}", "{0} & {1}");
+        assert!(!not_clean.clean);
+        for items in lists {
+            assert_eq!(compose_list(items, &not_clean), legacy(items, &not_clean), "{items:?}");
+        }
+    }
+
+    #[test]
+    fn the_single_buffer_composer_writes_the_expected_shapes() {
+        let en = patterns("{0}, {1}", "{0}, {1}", "{0}, and {1}", "{0} and {1}");
+        assert_eq!(compose_list(&["a", "b"], &en), "a and b");
+        assert_eq!(compose_list(&["a", "b", "c"], &en), "a, b, and c");
+        assert_eq!(compose_list(&["a", "b", "c", "d"], &en), "a, b, c, and d");
     }
 }

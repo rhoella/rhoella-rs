@@ -1,0 +1,17 @@
+# Docker build context for the ClusterFuzzLite builder image
+# (.clusterfuzzlite/Dockerfile, rhoella/rhoella#466): keep the build
+# context to the source tree — no local build directories, caches or git
+# history. tests/cldr-data stays: the collation and rbnf fuzz targets
+# read the sealed CLDR fixture from tests/cldr-data at runtime.
+.git
+target
+fuzz/target
+fuzz/artifacts
+mutants.out*
+benches/fourway/target
+benches/fourway/js/node_modules
+benches/icu4x/target
+editors/vscode/node_modules
+editors/vscode/dist
+**/node_modules
+**/*.vsix

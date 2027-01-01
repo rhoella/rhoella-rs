@@ -280,8 +280,12 @@ pub struct Message {
 }
 
 /// Zero-copy pattern element: names and text are byte ranges into the
-/// owning resource's text buffer; only decoded literals, numbers and
-/// select keys own bytes at parse time. Materializes to `Element` on
+/// owning resource's text buffer; only decoded literals and numbers
+/// own bytes at parse time. Every element lives in the resource's
+/// flat element arena (`Resource::arena`): a pattern is a contiguous
+/// run of it, and a select's selector and arms are an index (or a
+/// range) into the SAME arena — one element allocation per resource,
+/// not one per pattern (rhoella-rs#163). Materializes to `Element` on
 /// first format (fluent-rs's slice discipline).
 #[derive(Debug, Clone)]
 enum SpanElement {
@@ -296,6 +300,9 @@ enum SpanElement {
     TextMixed(Vec<SpanRunPart>),
     /// A decoded string literal (select selectors, call arguments).
     Str(String),
+    /// A plain (escape-free) string literal: a span of the resource
+    /// text — no copy at parse time.
+    StrSpan(u32, u32),
     Var(u32, u32),
     MessageRef(u32, u32),
     MessageAttr(u32, u32, u32, u32),
@@ -313,8 +320,11 @@ enum SpanElement {
         args: Box<SpanCallArgs>,
     },
     Select {
-        selector: Box<SpanElement>,
-        variants: Vec<(String, Vec<SpanElement>)>,
+        /// The selector element's index in the resource arena.
+        selector: u32,
+        /// Each arm: its key's span (relative to the pattern base) and
+        /// the arm's element range in the resource arena.
+        variants: Vec<((u32, u32), SpanRange)>,
         default: usize,
     },
 }
@@ -337,12 +347,34 @@ struct SpanCallArgs {
     positional: Vec<SpanElement>,
 }
 
-/// A parsed pattern: element spans are relative to `base` within the
-/// resource text.
-#[derive(Debug, Clone)]
+/// A contiguous element run in the resource arena.
+#[derive(Debug, Clone, Copy)]
+struct SpanRange {
+    start: u32,
+    len: u32,
+}
+
+/// A parsed pattern: its elements are the arena run `[start, start +
+/// len)`; element spans (and select-arm key spans) are relative to
+/// `base` within the resource text. Copy: 12 bytes inline in the
+/// message span (no per-pattern vector).
+#[derive(Debug, Clone, Copy)]
 struct SpanPattern {
     base: u32,
-    elements: Vec<SpanElement>,
+    start: u32,
+    len: u32,
+}
+
+impl SpanPattern {
+    #[inline]
+    fn elements<'a>(&self, arena: &'a [SpanElement]) -> &'a [SpanElement] {
+        &arena[self.start as usize..(self.start + self.len) as usize]
+    }
+
+    #[inline]
+    fn is_empty(&self) -> bool {
+        self.len == 0
+    }
 }
 
 /// A parsed message: id and attribute names are ranges into the
@@ -356,12 +388,63 @@ struct SpanMessage {
 }
 
 /// One resource's parse: the owned text (the caller's source, CR
-/// normalized when needed, with joined multi-line sections appended)
-/// and the messages whose spans index into it.
+/// normalized when needed, with joined multi-line sections appended),
+/// the messages whose spans index into it, and the flat element arena
+/// the pattern runs live in.
 #[derive(Debug, Clone)]
 struct Resource {
     text: String,
     messages: Vec<SpanMessage>,
+    arena: Vec<SpanElement>,
+    /// The parser's error records, rendered on demand when the bundle's
+    /// error list is read (rhoella-rs#163).
+    errors: Vec<PendingError>,
+}
+
+/// The linear store's resources: the FIRST resource sits inline (the
+/// common single-file bundle), later ones spill to a vector — a bundle
+/// that adds one resource allocates no resource list (rhoella-rs#163).
+#[derive(Debug, Clone, Default)]
+struct ResourceList {
+    first: Option<Resource>,
+    more: Vec<Resource>,
+}
+
+impl ResourceList {
+    #[inline]
+    fn len(&self) -> usize {
+        self.first.is_some() as usize + self.more.len()
+    }
+
+    #[inline]
+    fn get(&self, index: usize) -> Option<&Resource> {
+        if index == 0 {
+            self.first.as_ref()
+        } else {
+            self.more.get(index - 1)
+        }
+    }
+
+    #[inline]
+    fn iter(&self) -> impl Iterator<Item = &Resource> {
+        self.first.iter().chain(self.more.iter())
+    }
+
+    fn push(&mut self, resource: Resource) {
+        if self.first.is_none() {
+            self.first = Some(resource);
+        } else {
+            self.more.push(resource);
+        }
+    }
+
+    /// Moves the resources into a vector in order (the index fold).
+    fn into_vec(self) -> Vec<Resource> {
+        let mut out = Vec::with_capacity(self.len());
+        out.extend(self.first);
+        out.extend(self.more);
+        out
+    }
 }
 
 /// A message materialized out of its spans: the value pattern and the
@@ -417,23 +500,24 @@ impl Indexed {
             }
             let (resource, message) = self.span(current);
             let text = resource.text.as_str();
+            let arena = resource.arena.as_slice();
             let mut referenced = Vec::new();
             if let Some(pattern) = &message.value {
-                collect_span_references(text, pattern, &mut referenced);
+                collect_span_references(text, pattern, arena, &mut referenced);
             }
             for (_, pattern) in &message.attrs {
-                collect_span_references(text, pattern, &mut referenced);
+                collect_span_references(text, pattern, arena, &mut referenced);
             }
             let pattern = message
                 .value
                 .as_ref()
-                .map(|pattern| materialize_pattern(text, pattern));
+                .map(|pattern| materialize_pattern(text, pattern, arena));
             let attributes = message
                 .attrs
                 .iter()
                 .map(|(name, pattern)| {
                     let slice = &text[name.0 as usize..name.1 as usize];
-                    (slice.to_string(), materialize_pattern(text, pattern))
+                    (slice.to_string(), materialize_pattern(text, pattern, arena))
                 })
                 .collect();
             self.materialized.borrow_mut()[current as usize] =
@@ -460,14 +544,14 @@ enum MessagesView<'a> {
         cache: &'a [Option<MatMessage>],
     },
     Linear {
-        resources: &'a [Resource],
+        resources: &'a ResourceList,
         cache: &'a [(u32, u32, MatMessage)],
     },
 }
 
 /// The first message with `id` in the linear store: (resource, message).
 /// The first definition wins, as in the index fold.
-fn linear_find(resources: &[Resource], id: &str) -> Option<(u32, u32)> {
+fn linear_find(resources: &ResourceList, id: &str) -> Option<(u32, u32)> {
     for (resource_index, resource) in resources.iter().enumerate() {
         for (message_index, message) in resource.messages.iter().enumerate() {
             let start = message.id.0 as usize;
@@ -483,7 +567,7 @@ fn linear_find(resources: &[Resource], id: &str) -> Option<(u32, u32)> {
 /// Materializes the message at `(resource, message)` and its transitive
 /// reference closure into the call-local cache (the cold linear path).
 fn linear_materialize(
-    resources: &[Resource],
+    resources: &ResourceList,
     resource: u32,
     message: u32,
     cache: &mut Vec<(u32, u32, MatMessage)>,
@@ -497,26 +581,29 @@ fn linear_materialize(
         {
             continue;
         }
-        let resource_ref = &resources[resource_index as usize];
+        let resource_ref = resources
+            .get(resource_index as usize)
+            .expect("linear resource index");
         let span = &resource_ref.messages[message_index as usize];
         let text = resource_ref.text.as_str();
+        let arena = resource_ref.arena.as_slice();
         let mut referenced = Vec::new();
         if let Some(pattern) = &span.value {
-            collect_span_references(text, pattern, &mut referenced);
+            collect_span_references(text, pattern, arena, &mut referenced);
         }
         for (_, pattern) in &span.attrs {
-            collect_span_references(text, pattern, &mut referenced);
+            collect_span_references(text, pattern, arena, &mut referenced);
         }
         let pattern = span
             .value
             .as_ref()
-            .map(|pattern| materialize_pattern(text, pattern));
+            .map(|pattern| materialize_pattern(text, pattern, arena));
         let attributes = span
             .attrs
             .iter()
             .map(|(name, pattern)| {
                 let slice = &text[name.0 as usize..name.1 as usize];
-                (slice.to_string(), materialize_pattern(text, pattern))
+                (slice.to_string(), materialize_pattern(text, pattern, arena))
             })
             .collect();
         cache.push((
@@ -592,22 +679,33 @@ impl<'a> MessagesView<'a> {
 /// The reference ids a span pattern names (rhoella-rs#103's closure
 /// walk): message and term references, attribute references and the
 /// expressions nested in call arguments and select arms.
-fn collect_span_references(text: &str, pattern: &SpanPattern, refs: &mut Vec<String>) {
-    for element in &pattern.elements {
-        collect_span_element_references(text, pattern.base, element, refs);
+fn collect_span_references(
+    text: &str,
+    pattern: &SpanPattern,
+    arena: &[SpanElement],
+    refs: &mut Vec<String>,
+) {
+    for element in pattern.elements(arena) {
+        collect_span_element_references(text, pattern.base, element, arena, refs);
     }
 }
 
-fn collect_span_element_references(text: &str, base: u32, element: &SpanElement, refs: &mut Vec<String>) {
+fn collect_span_element_references(
+    text: &str,
+    base: u32,
+    element: &SpanElement,
+    arena: &[SpanElement],
+    refs: &mut Vec<String>,
+) {
     let slice = |range: (u32, u32)| {
         &text[base as usize + range.0 as usize..base as usize + range.1 as usize]
     };
     let walk_args = |args: &SpanCallArgs, refs: &mut Vec<String>| {
         for (_, _, element) in &args.named {
-            collect_span_element_references(text, base, element, refs);
+            collect_span_element_references(text, base, element, arena, refs);
         }
         for element in &args.positional {
-            collect_span_element_references(text, base, element, refs);
+            collect_span_element_references(text, base, element, arena, refs);
         }
     };
     match element {
@@ -630,10 +728,10 @@ fn collect_span_element_references(text: &str, base: u32, element: &SpanElement,
         SpanElement::Select {
             selector, variants, ..
         } => {
-            collect_span_element_references(text, base, selector, refs);
-            for (_, arm) in variants {
-                for element in arm {
-                    collect_span_element_references(text, base, element, refs);
+            collect_span_element_references(text, base, &arena[*selector as usize], arena, refs);
+            for (_, range) in variants {
+                for element in &arena[range.start as usize..(range.start + range.len) as usize] {
+                    collect_span_element_references(text, base, element, arena, refs);
                 }
             }
         }
@@ -646,13 +744,55 @@ fn collect_span_element_references(text: &str, base: u32, element: &SpanElement,
 /// message materialization is lazy per format call (rhoella-rs#103).
 #[derive(Debug, Clone)]
 enum Store {
-    Linear(Vec<Resource>),
+    Linear(ResourceList),
     Indexed(Box<Indexed>),
 }
 
 impl Default for Store {
     fn default() -> Self {
-        Store::Linear(Vec::new())
+        Store::Linear(ResourceList::default())
+    }
+}
+
+/// A locale tag stored inline when short: every BCP 47 tag a host
+/// passes in practice fits the 23-byte inline slot, so setting the
+/// bundle locale allocates nothing (rhoella-rs#163); a longer tag
+/// spills to a String. The inline bytes always come from a `&str`
+/// slice, so the tag reads back as valid UTF-8.
+#[derive(Clone)]
+enum LocaleTag {
+    Inline { len: u8, bytes: [u8; 23] },
+    Heap(String),
+}
+
+impl LocaleTag {
+    #[inline]
+    fn from_str(tag: &str) -> LocaleTag {
+        let bytes = tag.as_bytes();
+        if bytes.len() <= 23 {
+            let mut inline = [0u8; 23];
+            inline[..bytes.len()].copy_from_slice(bytes);
+            LocaleTag::Inline {
+                len: bytes.len() as u8,
+                bytes: inline,
+            }
+        } else {
+            LocaleTag::Heap(tag.to_string())
+        }
+    }
+
+    #[inline]
+    fn as_str(&self) -> &str {
+        match self {
+            LocaleTag::Inline { len, bytes } => {
+                let slice = &bytes[..*len as usize];
+                debug_assert!(std::str::from_utf8(slice).is_ok());
+                // SAFETY: the inline bytes are copied from a `&str`'s
+                // slice by `from_str`, so they are valid UTF-8.
+                unsafe { std::str::from_utf8_unchecked(slice) }
+            }
+            LocaleTag::Heap(tag) => tag.as_str(),
+        }
     }
 }
 
@@ -665,6 +805,101 @@ impl Default for Store {
 pub struct BundleError {
     pub error_type: String,
     pub desc: String,
+}
+
+/// The reference's junk-line wording (`junk line` plus the line as the
+/// reference's inspect prints it), sized for a single allocation
+/// (rhoella-rs#163): `format!` grows its buffer twice for the common
+/// short line.
+fn junk_line_desc(line: &str) -> String {
+    use std::fmt::Write;
+    let mut desc = String::with_capacity(12 + line.len());
+    desc.push_str("junk line ");
+    let _ = write!(desc, "{line:?}");
+    desc
+}
+
+/// A parser error before rendering (rhoella-rs#163): the source ranges
+/// are kept and the message text built on demand, so a clean parse
+/// records nothing and a junk line costs one compact entry in the
+/// resource's error list instead of a formatted String, the error-type
+/// String and the rendered vector's growth. `Bundle::errors()` renders
+/// the list in order on first read.
+#[derive(Debug, Clone)]
+pub(crate) enum PendingError {
+    /// An unindented non-blank line outside any message: the line's
+    /// byte range in the resource text.
+    JunkLine { start: u32, end: u32 },
+    /// `broken value on {id}`.
+    BrokenValue { id: (u32, u32) },
+    /// `broken attribute .{attr} on {id}`.
+    BrokenAttr { attr: (u32, u32), id: (u32, u32) },
+    /// `no value on {id}`.
+    NoValue { id: (u32, u32) },
+    /// `no attribute value on {id}`.
+    NoAttrValue { id: (u32, u32) },
+}
+
+impl PendingError {
+    /// The rendered error against the resource text — the reference
+    /// wording, byte for byte.
+    fn render(&self, text: &str) -> BundleError {
+        let slice = |range: (u32, u32)| &text[range.0 as usize..range.1 as usize];
+        match self {
+            PendingError::JunkLine { start, end } => {
+                BundleError::parser(junk_line_desc(&text[*start as usize..*end as usize]))
+            }
+            PendingError::BrokenValue { id } => {
+                BundleError::parser(format!("broken value on {}", slice(*id)))
+            }
+            PendingError::BrokenAttr { attr, id } => BundleError::parser(format!(
+                "broken attribute .{} on {}",
+                slice(*attr),
+                slice(*id)
+            )),
+            PendingError::NoValue { id } => {
+                BundleError::parser(format!("no value on {}", slice(*id)))
+            }
+            PendingError::NoAttrValue { id } => {
+                BundleError::parser(format!("no attribute value on {}", slice(*id)))
+            }
+        }
+    }
+}
+
+/// Renders a resource's pending parser errors against its text.
+pub(crate) fn render_pending_errors(text: &str, errors: &[PendingError]) -> Vec<BundleError> {
+    errors.iter().map(|error| error.render(text)).collect()
+}
+
+/// One recorded construction error, in chronological order: a
+/// resource's pending parser records (rendered against the resource on
+/// first read) or a fully built error (an Overriding ruling recorded by
+/// the fold or `register`).
+#[derive(Clone)]
+enum ErrorEntry {
+    /// The parser records of resource `index` (the store's resource
+    /// order).
+    ResourceParsed(u32),
+    Rendered(BundleError),
+}
+
+/// The bundle's error list: entries recorded by parse, the fold and
+/// `register`, rendered into the public `Vec<BundleError>` on first
+/// read (rhoella-rs#163).
+#[derive(Clone, Default)]
+struct BundleErrors {
+    entries: Vec<ErrorEntry>,
+    rendered: Option<Vec<BundleError>>,
+}
+
+impl BundleErrors {
+    /// Records an entry; a rendered list from an earlier read is
+    /// dropped so the next read rebuilds from the full entry list.
+    fn push_entry(&mut self, entry: ErrorEntry) {
+        self.entries.push(entry);
+        self.rendered = None;
+    }
 }
 
 impl BundleError {
@@ -702,13 +937,13 @@ pub struct Bundle {
     /// The bundle locale: the CLDR plural-category source for the
     /// numeric SELECT arm (the reference's `locales.first`). `None`
     /// means the default `en-US`.
-    locale: Option<String>,
+    locale: Option<LocaleTag>,
     /// The construction-error list. Parser errors record as resources
     /// parse; Overriding errors record when the id index resolves
     /// duplicates (the lazy fold — hashing at `add_resource` time cost
     /// a quarter of the parse profile, so `errors()` forces the fold
     /// before reading).
-    errors: std::cell::RefCell<Vec<BundleError>>,
+    errors: std::cell::RefCell<BundleErrors>,
     /// Whether placeables carry the U+2068/U+2069 isolation marks (the
     /// reference's `use_isolating`, default FALSE — normative
     /// publication).
@@ -755,13 +990,17 @@ impl Bundle {
     /// The bundle locale (the plural-category lookup for the numeric
     /// SELECT arm); `en-US` unless `set_locale` replaced it.
     pub fn locale(&self) -> &str {
-        self.locale.as_deref().unwrap_or("en-US")
+        self.locale
+            .as_ref()
+            .map_or("en-US", |tag| tag.as_str())
     }
 
     /// Sets the bundle locale — the CLDR plural category source for
-    /// the numeric SELECT arm (the reference's `locales.first`).
-    pub fn set_locale(&mut self, locale: impl Into<String>) -> &mut Self {
-        self.locale = Some(locale.into());
+    /// the numeric SELECT arm (the reference's `locales.first`). A tag
+    /// up to 23 bytes is stored inline, so `set_locale("en-US")` on a
+    /// fresh bundle allocates nothing (rhoella-rs#163).
+    pub fn set_locale(&mut self, locale: impl AsRef<str>) -> &mut Self {
+        self.locale = Some(LocaleTag::from_str(locale.as_ref()));
         self
     }
 
@@ -778,9 +1017,9 @@ impl Bundle {
         if self.functions().contains_key(&name) {
             self.errors
                 .borrow_mut()
-                .push(BundleError::overriding(format!(
+                .push_entry(ErrorEntry::Rendered(BundleError::overriding(format!(
                     "function {name} is already registered"
-                )));
+                ))));
             return self;
         }
         let mut map = self.functions().clone();
@@ -794,7 +1033,36 @@ impl Bundle {
     /// id is visible here without any format call.
     pub fn errors(&self) -> std::cell::Ref<'_, Vec<BundleError>> {
         self.indexed();
-        self.errors.borrow()
+        {
+            let mut errors = self.errors.borrow_mut();
+            if errors.rendered.is_none() {
+                let rendered = {
+                    let store = self.store.borrow();
+                    let resources: &[Resource] = match &*store {
+                        Store::Indexed(indexed) => &indexed.resources,
+                        Store::Linear(_) => unreachable!("folded above"),
+                    };
+                    let mut rendered: Vec<BundleError> =
+                        Vec::with_capacity(errors.entries.len());
+                    for entry in &errors.entries {
+                        match entry {
+                            ErrorEntry::ResourceParsed(index) => {
+                                let resource = &resources[*index as usize];
+                                for pending in &resource.errors {
+                                    rendered.push(pending.render(&resource.text));
+                                }
+                            }
+                            ErrorEntry::Rendered(error) => rendered.push(error.clone()),
+                        }
+                    }
+                    rendered
+                };
+                errors.rendered = Some(rendered);
+            }
+        }
+        std::cell::Ref::map(self.errors.borrow(), |errors| {
+            errors.rendered.as_ref().expect("rendered above")
+        })
     }
 
     /// Whether a PUBLIC message is present (the reference's
@@ -811,15 +1079,18 @@ impl Bundle {
                 let Some((resource, message)) = linear_find(resources, id) else {
                     return false;
                 };
-                let message = &resources[resource as usize].messages[message as usize];
+                let message = &resources
+                    .get(resource as usize)
+                    .expect("linear resource index")
+                    .messages[message as usize];
                 message
                     .value
                     .as_ref()
-                    .is_some_and(|pattern| !pattern.elements.is_empty())
+                    .is_some_and(|pattern| !pattern.is_empty())
                     || message
                         .attrs
                         .iter()
-                        .any(|(_, pattern)| !pattern.elements.is_empty())
+                        .any(|(_, pattern)| !pattern.is_empty())
             }
             Store::Indexed(indexed) => {
                 let Some(ordinal) = indexed.index.get(id).copied() else {
@@ -829,11 +1100,11 @@ impl Bundle {
                 message
                     .value
                     .as_ref()
-                    .is_some_and(|pattern| !pattern.elements.is_empty())
+                    .is_some_and(|pattern| !pattern.is_empty())
                     || message
                         .attrs
                         .iter()
-                        .any(|(_, pattern)| !pattern.elements.is_empty())
+                        .any(|(_, pattern)| !pattern.is_empty())
             }
         }
     }
@@ -851,7 +1122,7 @@ impl Bundle {
         let mut ids: Vec<String> = Vec::new();
         match &*store {
             Store::Linear(resources) => {
-                for resource in resources {
+                for resource in resources.iter() {
                     for message in &resource.messages {
                         let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
                         if seen.insert(id.to_string()) {
@@ -887,7 +1158,9 @@ impl Bundle {
                 let Some((resource, message)) = linear_find(resources, id) else {
                     return Vec::new();
                 };
-                let resource = &resources[resource as usize];
+                let resource = resources
+                    .get(resource as usize)
+                    .expect("linear resource index");
                 (
                     resource.text.as_str(),
                     &resource.messages[message as usize],
@@ -1140,10 +1413,13 @@ impl OpenBlock {
 /// tab, LF, VT, FF, CR, space. Pure ASCII, so byte iteration is
 /// equivalent (any other byte, including UTF-8 payload, is non-blank).
 #[inline]
+fn is_blank_byte(c: u8) -> bool {
+    matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00)
+}
+
+#[inline]
 fn is_blank_bytes(bytes: &[u8]) -> bool {
-    bytes
-        .iter()
-        .all(|&c| matches!(c, b' ' | b'\t' | b'\n' | 0x0B | 0x0C | b'\r' | 0x00))
+    bytes.iter().all(|&c| is_blank_byte(c))
 }
 
 fn ruby_strip(line: &str) -> &str {
@@ -1180,41 +1456,130 @@ struct Scanned {
     in_string: bool,
 }
 
+/// Word-at-a-time helpers for the byte scans the parser runs on short
+/// runs: an 8-byte step with the classic zero-byte mask — an inline
+/// SWAR loop beats a SIMD library call on the parser's ~15-byte lines
+/// (rhoella-rs#163).
 #[inline]
+fn swar_repeat(byte: u8) -> u64 {
+    0x0101_0101_0101_0101u64.wrapping_mul(byte as u64)
+}
+
+/// The high bit of every byte of `x` that holds zero (plus harmful
+/// only-after-the-first-zero marks, which callers re-read the byte to
+/// dismiss).
+#[inline]
+fn swar_zeros(x: u64) -> u64 {
+    x.wrapping_sub(0x0101_0101_0101_0101) & !x & 0x8080_8080_8080_8080
+}
+
+/// The first occurrence of `needle` in `haystack`.
+#[inline]
+fn find_byte(needle: u8, haystack: &[u8]) -> Option<usize> {
+    let repeated = swar_repeat(needle);
+    let mut offset = 0usize;
+    let mut chunks = haystack.chunks_exact(8);
+    for chunk in &mut chunks {
+        let word = u64::from_le_bytes([
+            chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7],
+        ]);
+        let mask = swar_zeros(word ^ repeated);
+        if mask != 0 {
+            return Some(offset + (mask.trailing_zeros() / 8) as usize);
+        }
+        offset += 8;
+    }
+    for (i, &byte) in chunks.remainder().iter().enumerate() {
+        if byte == needle {
+            return Some(offset + i);
+        }
+    }
+    None
+}
+
+#[inline(always)]
 fn scan_line(bytes: &[u8], start: usize, in_string: bool) -> Scanned {
+    // The leading space/tab run (the indent).
     let mut i = 0usize;
     while i < bytes.len() && (bytes[i] == b' ' || bytes[i] == b'\t') {
         i += 1;
     }
     let indent = i;
-    let mut blank = true;
+    // One word-at-a-time pass finds the line end and the brace/quote
+    // specials together: a word with none of them skips 8 bytes.
+    let rest = &bytes[i..];
+    let quote = swar_repeat(b'"');
+    let open = swar_repeat(b'{');
+    let close = swar_repeat(b'}');
+    let newline = swar_repeat(b'\n');
     let mut open_delta = 0i32;
     let mut in_str = in_string;
-    while i < bytes.len() {
-        match bytes[i] {
-            b'\n' => break,
-            b'"' => {
-                in_str = !in_str;
-                blank = false;
+    let mut line_len = bytes.len();
+    let mut offset = 0usize;
+    let mut chunks = rest.chunks_exact(8);
+    let mut finished = false;
+    for chunk in &mut chunks {
+        let word = u64::from_le_bytes([
+            chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7],
+        ]);
+        let mut mask = swar_zeros(word ^ quote)
+            | swar_zeros(word ^ open)
+            | swar_zeros(word ^ close)
+            | swar_zeros(word ^ newline);
+        while mask != 0 {
+            let at = (mask.trailing_zeros() / 8) as usize;
+            let byte = chunk[at];
+            if byte == b'\n' {
+                line_len = i + offset + at;
+                finished = true;
+                break;
             }
-            b'{' if !in_str => {
-                open_delta += 1;
-                blank = false;
+            match byte {
+                b'"' => in_str = !in_str,
+                b'{' if !in_str => open_delta += 1,
+                b'}' if !in_str => open_delta -= 1,
+                _ => {}
             }
-            b'}' if !in_str => {
-                open_delta -= 1;
-                blank = false;
-            }
-            b' ' | b'\t' | 0x0B | 0x0C | b'\r' | 0x00 => {}
-            _ => blank = false,
+            mask &= !(0x80u64 << (at * 8));
         }
-        i += 1;
+        if finished {
+            break;
+        }
+        offset += 8;
     }
-    let line_end = start + i;
-    let next = if i < bytes.len() {
+    if !finished {
+        let tail = chunks.remainder();
+        for (at, &byte) in tail.iter().enumerate() {
+            if byte == b'\n' {
+                line_len = i + offset + at;
+                break;
+            }
+            match byte {
+                b'"' => in_str = !in_str,
+                b'{' if !in_str => open_delta += 1,
+                b'}' if !in_str => open_delta -= 1,
+                _ => {}
+            }
+        }
+    }
+    let line_end = start + line_len;
+    let next = if line_len < bytes.len() {
         line_end + 1
     } else {
         line_end
+    };
+    // Blankness: every byte before the newline sits in the reference's
+    // blank set. After the leading space/tab run the head byte settles
+    // the common cases at once; the rarer whitespace controls (VT, FF,
+    // CR, NUL) run the full check.
+    let line = &bytes[..line_len];
+    let blank = if line_len == indent {
+        true
+    } else {
+        match line[indent] {
+            0x0B | 0x0C | b'\r' | 0x00 => is_blank_bytes(line),
+            _ => false,
+        }
     };
     Scanned {
         line_end,
@@ -1519,6 +1884,17 @@ fn push_units(run: &mut String, carry: &mut Option<u32>, units: &[u32]) {
 /// the stop-arm lookahead probes for).
 #[inline]
 fn text_run_end(raw: &[u8], start: usize, stop_arm: bool) -> usize {
+    if !stop_arm {
+        // A plain text run ends at the next '{' or the pattern's end:
+        // a word-at-a-time byte search — '{' (0x7B) never occurs
+        // inside a multi-byte UTF-8 sequence, so the hit is a run
+        // boundary and the whole UTF-8 windows in between stay intact
+        // (rhoella-rs#163).
+        return match find_byte(b'{', &raw[start..]) {
+            Some(at) => start + at,
+            None => raw.len(),
+        };
+    }
     let mut end = start;
     while end < raw.len() {
         let b = raw[end];
@@ -2114,7 +2490,7 @@ fn flush_run_span(
     pending: &mut Option<SpanRunPart>,
     parts: &mut Vec<SpanRunPart>,
     carry: &mut Option<u32>,
-    elements: &mut Vec<SpanElement>,
+    elements: &mut Staged,
 ) {
     settle_carry(pending, parts, carry);
     if parts.is_empty() {
@@ -2140,19 +2516,83 @@ fn flush_run_span(
     parts.clear();
 }
 
+/// The pattern staging stack (rhoella-rs#163): a pattern's own elements
+/// accumulate here and move to the resource arena as one contiguous run
+/// when the pattern closes. The first slots sit inline — a message
+/// pattern carries a handful of elements — so parsing a resource
+/// allocates no staging vector; deeper stacks spill to the heap.
+struct Staged {
+    inline: [Option<SpanElement>; 8],
+    inline_len: usize,
+    spill: Vec<SpanElement>,
+}
+
+impl Staged {
+    #[inline]
+    fn new() -> Self {
+        Staged {
+            inline: [const { None }; 8],
+            inline_len: 0,
+            spill: Vec::new(),
+        }
+    }
+
+    #[inline]
+    fn len(&self) -> usize {
+        self.inline_len + self.spill.len()
+    }
+
+    #[inline]
+    fn push(&mut self, element: SpanElement) {
+        if self.inline_len < self.inline.len() {
+            self.inline[self.inline_len] = Some(element);
+            self.inline_len += 1;
+        } else {
+            self.spill.push(element);
+        }
+    }
+
+    /// Moves the stack's elements from `base` on into `arena` as one
+    /// contiguous run, in stack order, and returns the run's start
+    /// index in the arena.
+    fn drain_into(&mut self, base: usize, arena: &mut Vec<SpanElement>) -> u32 {
+        let start = arena.len() as u32;
+        let inline_from = base.min(self.inline_len);
+        for slot in &mut self.inline[inline_from..self.inline_len] {
+            arena.push(slot.take().expect("occupied inline slot"));
+        }
+        self.inline_len = inline_from;
+        let spill_from = base.saturating_sub(self.inline.len());
+        if spill_from < self.spill.len() {
+            arena.extend(self.spill.drain(spill_from..));
+        }
+        start
+    }
+}
+
 /// Span mirror of parse_elements: identical structure, spans instead
-/// of owned text.
-fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<Vec<SpanElement>> {
-    // Most patterns carry one or two elements; SpanElement is ~48
-    // bytes, so capacity 2 halves the allocation class.
-    let mut elements: Vec<SpanElement> = Vec::new();
+/// of owned text. The pattern's own elements stage on `scratch` and
+/// move to the resource `arena` as one contiguous run when the
+/// pattern closes — a nested select parses its selector and arms
+/// into the arena while the parent's run is still staged, so nested
+/// elements never split the parent's run (rhoella-rs#163).
+fn parse_elements_span(
+    raw: &[u8],
+    pos: &mut usize,
+    stop_arm: bool,
+    arena: &mut Vec<SpanElement>,
+    scratch: &mut Staged,
+) -> PResult<SpanRange> {
+    // The pattern's own elements accumulate on the staging stack; the
+    // run moves to the arena at the end (one allocation per resource).
+    let base_len = scratch.len();
     let mut parts: Vec<SpanRunPart> = Vec::new();
     let mut pending: Option<SpanRunPart> = None;
     // A pending high surrogate: a literal's trailing high surrogate
     // pairs with the next unit — even a following literal's.
     let mut carry: Option<u32> = None;
     // Reused scratch for one string literal's UTF-16 units.
-    let mut scratch = Vec::new();
+    let mut scratch_units = Vec::new();
     while *pos < raw.len() {
         if stop_arm {
             let mut scan = *pos;
@@ -2180,12 +2620,14 @@ fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<V
                 &mut pending,
                 &mut parts,
                 &mut carry,
-                &mut scratch,
+                &mut scratch_units,
+                arena,
+                scratch,
             )? {
                 SpanPiece::Merged => {}
                 SpanPiece::Element(element) => {
-                    flush_run_span(&mut pending, &mut parts, &mut carry, &mut elements);
-                    elements.push(element);
+                    flush_run_span(&mut pending, &mut parts, &mut carry, scratch);
+                    scratch.push(element);
                 }
             }
         } else {
@@ -2194,8 +2636,10 @@ fn parse_elements_span(raw: &[u8], pos: &mut usize, stop_arm: bool) -> PResult<V
             *pos = run_end;
         }
     }
-    flush_run_span(&mut pending, &mut parts, &mut carry, &mut elements);
-    Ok(elements)
+    flush_run_span(&mut pending, &mut parts, &mut carry, scratch);
+    let len = (scratch.len() - base_len) as u32;
+    let start = scratch.drain_into(base_len, arena);
+    Ok(SpanRange { start, len })
 }
 
 /// Span mirror of parse_placeable. String literals and number
@@ -2210,12 +2654,14 @@ fn parse_placeable_span(
     parts: &mut Vec<SpanRunPart>,
     carry: &mut Option<u32>,
     scratch: &mut Vec<u32>,
+    arena: &mut Vec<SpanElement>,
+    staged: &mut Staged,
 ) -> PResult<SpanPiece> {
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'{' {
         // Placeables nest: { { "Foo" } }.
         *pos += 1;
-        let inner = parse_placeable_span(raw, pos, stop, pending, parts, carry, scratch)?;
+        let inner = parse_placeable_span(raw, pos, stop, pending, parts, carry, scratch, arena, staged)?;
         *pos = skip_placeable_spaces(raw, *pos);
         expect(raw, pos, b'}')?;
         return Ok(inner);
@@ -2228,7 +2674,8 @@ fn parse_placeable_span(
         if at(raw, *pos, b"->") {
             *pos += 2;
             let selector = decode_units(scratch);
-            return parse_select_span(raw, pos, SpanElement::Str(selector)).map(SpanPiece::Element);
+            return parse_select_span(raw, pos, SpanElement::Str(selector), arena, staged)
+                .map(SpanPiece::Element);
         }
         push_literal(pending, parts, carry, scratch);
         expect(raw, pos, b'}')?;
@@ -2241,7 +2688,7 @@ fn parse_placeable_span(
             *pos = skip_placeable_spaces(raw, *pos);
             if at(raw, *pos, b"->") {
                 *pos += 2;
-                return parse_select_span(raw, pos, SpanElement::TextDecoded(text))
+                return parse_select_span(raw, pos, SpanElement::TextDecoded(text), arena, staged)
                     .map(SpanPiece::Element);
             }
             push_literal_str(pending, parts, carry, text);
@@ -2255,7 +2702,7 @@ fn parse_placeable_span(
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            return parse_select_span(raw, pos, SpanElement::Var(name.0, name.1))
+            return parse_select_span(raw, pos, SpanElement::Var(name.0, name.1), arena, staged)
                 .map(SpanPiece::Element);
         }
         expect(raw, pos, b'}')?;
@@ -2263,7 +2710,7 @@ fn parse_placeable_span(
     }
     if *pos < raw.len() && (raw[*pos].is_ascii_alphabetic() || raw[*pos] == b'-') {
         let name = ident_span(raw, pos)?;
-        return parse_reference_span(raw, pos, name, stop);
+        return parse_reference_span(raw, pos, name, stop, arena, staged);
     }
     Err(Fail::UnsupportedPlaceable(*pos))
 }
@@ -2276,6 +2723,8 @@ fn parse_reference_span(
     pos: &mut usize,
     name: (u32, u32),
     _stop: bool,
+    arena: &mut Vec<SpanElement>,
+    staged: &mut Staged,
 ) -> PResult<SpanPiece> {
     let mut attribute: Option<(u32, u32)> = None;
     if *pos < raw.len() && raw[*pos] == b'.' {
@@ -2303,6 +2752,8 @@ fn parse_reference_span(
                     attr,
                     args,
                 },
+                arena,
+                staged,
             )
             .map(SpanPiece::Element);
         }
@@ -2324,7 +2775,7 @@ fn parse_reference_span(
         *pos = skip_placeable_spaces(raw, *pos);
         if at(raw, *pos, b"->") {
             *pos += 2;
-            return parse_select_span(raw, pos, SpanElement::FuncRef { name, args })
+            return parse_select_span(raw, pos, SpanElement::FuncRef { name, args }, arena, staged)
                 .map(SpanPiece::Element);
         }
         expect(raw, pos, b'}')?;
@@ -2341,7 +2792,7 @@ fn parse_reference_span(
             Some(attr) => SpanElement::MessageAttr(name.0, name.1, attr.0, attr.1),
             None => SpanElement::MessageRef(name.0, name.1),
         };
-        return parse_select_span(raw, pos, element).map(SpanPiece::Element);
+        return parse_select_span(raw, pos, element, arena, staged).map(SpanPiece::Element);
     }
     expect(raw, pos, b'}')?;
     Ok(SpanPiece::Element(match attribute {
@@ -2431,13 +2882,10 @@ fn parse_arg_expression_span(raw: &[u8], pos: &mut usize) -> PResult<SpanElement
     *pos = skip_placeable_spaces(raw, *pos);
     if *pos < raw.len() && raw[*pos] == b'"' {
         if let Some(end) = plain_ascii_literal_end(raw, *pos) {
-            let text = &raw[*pos + 1..end - 1];
+            // An escape-free literal stays a span of the resource text.
+            let span = ((*pos + 1) as u32, (end - 1) as u32);
             *pos = skip_placeable_spaces(raw, end);
-            return Ok(SpanElement::Str(
-                std::str::from_utf8(text)
-                    .expect("an ASCII literal")
-                    .to_string(),
-            ));
+            return Ok(SpanElement::StrSpan(span.0, span.1));
         }
         let mut units = Vec::new();
         parse_string_literal(raw, pos, true, &mut units)?;
@@ -2492,9 +2940,21 @@ fn ident_span(raw: &[u8], pos: &mut usize) -> PResult<(u32, u32)> {
     Err(Fail::Ident(*pos))
 }
 
-/// Span mirror of parse_select.
-fn parse_select_span(raw: &[u8], pos: &mut usize, selector: SpanElement) -> PResult<SpanElement> {
-    let mut variants: Vec<(String, Vec<SpanElement>)> = Vec::with_capacity(2);
+/// Span mirror of parse_select. The selector lands in the resource
+/// arena at once (the Select names it by index); each arm's elements
+/// move to the arena as a contiguous run, the key staying a span of
+/// the section bytes (trimmed of the blank set, the reference's
+/// ruby_strip — no key string is built at parse time).
+fn parse_select_span(
+    raw: &[u8],
+    pos: &mut usize,
+    selector: SpanElement,
+    arena: &mut Vec<SpanElement>,
+    staged: &mut Staged,
+) -> PResult<SpanElement> {
+    let selector_index = arena.len() as u32;
+    arena.push(selector);
+    let mut variants: Vec<((u32, u32), SpanRange)> = Vec::with_capacity(2);
     let mut default: Option<usize> = None;
     loop {
         *pos = skip_placeable_spaces(raw, *pos);
@@ -2506,16 +2966,26 @@ fn parse_select_span(raw: &[u8], pos: &mut usize, selector: SpanElement) -> PRes
             return Err(Fail::SelectorArm(*pos));
         }
         *pos += 1;
+        let open = *pos;
         let close = raw[*pos..]
             .iter()
             .position(|b| *b == b']')
             .map(|i| i + *pos)
             .ok_or(Fail::UnclosedArmKey)?;
-        let key = ruby_strip(&String::from_utf8_lossy(&raw[*pos..close])).to_string();
+        let key_bytes = &raw[open..close];
+        let lead = key_bytes
+            .iter()
+            .position(|b| !is_blank_byte(*b))
+            .unwrap_or(key_bytes.len());
+        let trail = key_bytes
+            .iter()
+            .rposition(|b| !is_blank_byte(*b))
+            .map_or(lead, |i| i + 1);
+        let key = ((open + lead) as u32, (open + trail) as u32);
         *pos = close + 1;
         *pos = skip_placeable_spaces(raw, *pos);
-        let elements = parse_elements_span(raw, pos, true)?;
-        variants.push((key, elements));
+        let range = parse_elements_span(raw, pos, true, arena, staged)?;
+        variants.push((key, range));
         if default_arm {
             default = Some(variants.len() - 1);
         }
@@ -2527,7 +2997,7 @@ fn parse_select_span(raw: &[u8], pos: &mut usize, selector: SpanElement) -> PRes
     }
     match default {
         Some(default) => Ok(SpanElement::Select {
-            selector: Box::new(selector),
+            selector: selector_index,
             variants,
             default,
         }),
@@ -2537,7 +3007,7 @@ fn parse_select_span(raw: &[u8], pos: &mut usize, selector: SpanElement) -> PRes
 
 // ---- materialization (spans -> public Elements) ----
 
-fn materialize_message(text: &str, message: &SpanMessage) -> Message {
+fn materialize_message(text: &str, message: &SpanMessage, arena: &[SpanElement]) -> Message {
     let range = |base: u32, r: (u32, u32)| {
         let start = base as usize + r.0 as usize;
         let end = base as usize + r.1 as usize;
@@ -2546,7 +3016,7 @@ fn materialize_message(text: &str, message: &SpanMessage) -> Message {
     let pattern = message
         .value
         .as_ref()
-        .map(|pattern| materialize_pattern(text, pattern));
+        .map(|pattern| materialize_pattern(text, pattern, arena));
     let mut references = Vec::new();
     if let Some(elements) = &pattern {
         collect_references(elements, &mut references);
@@ -2560,7 +3030,7 @@ fn materialize_message(text: &str, message: &SpanMessage) -> Message {
             .map(|(name, pattern)| {
                 (
                     range(0, *name).to_string(),
-                    materialize_pattern(text, pattern),
+                    materialize_pattern(text, pattern, arena),
                 )
             })
             .collect(),
@@ -2598,15 +3068,24 @@ fn collect_references(elements: &[Element], refs: &mut Vec<String>) {
     }
 }
 
-fn materialize_pattern(text: &str, pattern: &SpanPattern) -> Vec<Element> {
+fn materialize_pattern(
+    text: &str,
+    pattern: &SpanPattern,
+    arena: &[SpanElement],
+) -> Vec<Element> {
     pattern
-        .elements
+        .elements(arena)
         .iter()
-        .map(|element| materialize_element(text, pattern.base, element))
+        .map(|element| materialize_element(text, pattern.base, element, arena))
         .collect()
 }
 
-fn materialize_element(text: &str, base: u32, element: &SpanElement) -> Element {
+fn materialize_element(
+    text: &str,
+    base: u32,
+    element: &SpanElement,
+    arena: &[SpanElement],
+) -> Element {
     let slice = |r: (u32, u32)| {
         let start = base as usize + r.0 as usize;
         let end = base as usize + r.1 as usize;
@@ -2658,6 +3137,7 @@ fn materialize_element(text: &str, base: u32, element: &SpanElement) -> Element 
             }
         }
         SpanElement::Str(text) => Element::Str(text.clone()),
+        SpanElement::StrSpan(r, s) => Element::Str(slice((*r, *s)).to_string()),
         SpanElement::Var(r, s) => Element::Var(slice((*r, *s)).to_string()),
         SpanElement::MessageRef(r, s) => Element::MessageRef(slice((*r, *s)).to_string()),
         SpanElement::MessageAttr(a, b, c, d) => Element::MessageAttr {
@@ -2666,31 +3146,40 @@ fn materialize_element(text: &str, base: u32, element: &SpanElement) -> Element 
         },
         SpanElement::TermRef { id, args } => Element::TermRef {
             id: slice(*id).to_string(),
-            args: args.as_ref().map(|args| materialize_args(text, base, args)),
+            args: args
+                .as_ref()
+                .map(|args| materialize_args(text, base, args, arena)),
         },
         SpanElement::TermAttr { id, attr, args } => Element::TermAttr {
             id: slice(*id).to_string(),
             attr: slice(*attr).to_string(),
-            args: args.as_ref().map(|args| materialize_args(text, base, args)),
+            args: args
+                .as_ref()
+                .map(|args| materialize_args(text, base, args, arena)),
         },
         SpanElement::FuncRef { name, args } => Element::FuncRef {
             name: slice(*name).to_string(),
-            args: materialize_args(text, base, args),
+            args: materialize_args(text, base, args, arena),
         },
         SpanElement::Select {
             selector,
             variants,
             default,
         } => Element::Select {
-            selector: Box::new(materialize_element(text, base, selector)),
+            selector: Box::new(materialize_element(
+                text,
+                base,
+                &arena[*selector as usize],
+                arena,
+            )),
             variants: variants
                 .iter()
-                .map(|(key, elements)| {
+                .map(|(key, range)| {
                     (
-                        key.clone(),
-                        elements
+                        slice(*key).to_string(),
+                        arena[range.start as usize..(range.start + range.len) as usize]
                             .iter()
-                            .map(|element| materialize_element(text, base, element))
+                            .map(|element| materialize_element(text, base, element, arena))
                             .collect(),
                     )
                 })
@@ -2700,7 +3189,7 @@ fn materialize_element(text: &str, base: u32, element: &SpanElement) -> Element 
     }
 }
 
-fn materialize_args(text: &str, base: u32, args: &SpanCallArgs) -> CallArgs {
+fn materialize_args(text: &str, base: u32, args: &SpanCallArgs, arena: &[SpanElement]) -> CallArgs {
     CallArgs {
         named: args
             .named
@@ -2710,14 +3199,14 @@ fn materialize_args(text: &str, base: u32, args: &SpanCallArgs) -> CallArgs {
                 let stop = base as usize + *end as usize;
                 (
                     text[start..stop].to_string(),
-                    materialize_element(text, base, element),
+                    materialize_element(text, base, element, arena),
                 )
             })
             .collect(),
         positional: args
             .positional
             .iter()
-            .map(|element| materialize_element(text, base, element))
+            .map(|element| materialize_element(text, base, element, arena))
             .collect(),
     }
 }
@@ -2770,7 +3259,7 @@ fn parse_select(raw: &[u8], pos: &mut usize, selector: Element) -> PResult<Eleme
 /// scanned once (end, indent, blankness and brace delta in the same
 /// loop), blocks and sections live as byte ranges, and each pattern
 /// parses at its close into spans over the resource text.
-struct Machine<'s, 'e> {
+struct Machine<'s> {
     /// The read side: the source, CR-normalized when needed (the
     /// common case borrows the caller's str — no copy).
     src: &'s str,
@@ -2779,7 +3268,15 @@ struct Machine<'s, 'e> {
     /// appended in place as the section closes.
     text: String,
     messages: Vec<SpanMessage>,
-    errors: &'e mut Vec<BundleError>,
+    /// The resource's flat element arena (rhoella-rs#163): every
+    /// pattern's own elements move here as one contiguous run when the
+    /// pattern parses; nested arms and selectors index the same arena.
+    arena: Vec<SpanElement>,
+    /// The pattern-element staging stack: a pattern's own elements
+    /// accumulate here and move to the arena when it closes, so a
+    /// nested select's arms never split the parent's run.
+    staged: Staged,
+    errors: Vec<PendingError>,
     block: Option<OpenBlock>,
     /// A blank line arrived inside an open block. Whether it is
     /// interior is decided by the NEXT non-blank line — the reference
@@ -2790,7 +3287,7 @@ struct Machine<'s, 'e> {
     attr_scratch: Vec<((u32, u32), Section)>,
 }
 
-impl<'s, 'e> Machine<'s, 'e> {
+impl<'s> Machine<'s> {
     /// The single-pass line machine: a message block is its id line
     /// plus the lines that follow it (indented lines, blank lines and —
     /// while the pattern has unbalanced braces — any line at all).
@@ -2884,9 +3381,10 @@ impl<'s, 'e> Machine<'s, 'e> {
                         // Junk outside any message: consumed, recorded
                         // with the reference's `junk line` wording
                         // (rhoella/rhoella#264).
-                        let line = &src[pos..line_end];
-                        self.errors
-                            .push(BundleError::parser(format!("junk line {line:?}")));
+                        self.errors.push(PendingError::JunkLine {
+                            start: pos as u32,
+                            end: line_end as u32,
+                        });
                     }
                 }
                 c if c.is_ascii_alphabetic() || c == b'-' => {
@@ -2938,6 +3436,8 @@ impl<'s, 'e> Machine<'s, 'e> {
         Resource {
             text: self.text,
             messages: self.messages,
+            arena: self.arena,
+            errors: self.errors,
         }
     }
 
@@ -2984,9 +3484,10 @@ impl<'s, 'e> Machine<'s, 'e> {
             // The reference's construction-error text: `junk line` plus
             // the line quoted as the reference's inspect prints it
             // (rhoella/rhoella#264 — the fuzz corpus pins the wording).
-            let line = &self.src[line_start..line_end];
-            self.errors
-                .push(BundleError::parser(format!("junk line {line:?}")));
+            self.errors.push(PendingError::JunkLine {
+                start: line_start as u32,
+                end: line_end as u32,
+            });
         }
     }
 
@@ -3005,12 +3506,10 @@ impl<'s, 'e> Machine<'s, 'e> {
             mut attrs,
             ..
         } = block;
-        let (id_start, id_end) = (id.0 as usize, id.1 as usize);
         let value_pattern = match self.parse_section(&value) {
             Some(pattern) => Some(pattern),
             None => {
-                let desc = format!("broken value on {}", &self.src[id_start..id_end]);
-                self.errors.push(BundleError::parser(desc));
+                self.errors.push(PendingError::BrokenValue { id });
                 attrs.clear();
                 self.attr_scratch = attrs;
                 return;
@@ -3026,24 +3525,17 @@ impl<'s, 'e> Machine<'s, 'e> {
             match self.parse_section(section) {
                 Some(pattern) => attr_patterns.push((*name, pattern)),
                 None => {
-                    let desc = format!(
-                        "broken attribute .{} on {}",
-                        &self.src[name.0 as usize..name.1 as usize],
-                        &self.src[id_start..id_end]
-                    );
-                    self.errors.push(BundleError::parser(desc));
+                    self.errors.push(PendingError::BrokenAttr { attr: *name, id });
                 }
             }
         }
         if value_pattern.is_none() && attr_patterns.is_empty() {
-            let desc = format!("no value on {}", &self.src[id_start..id_end]);
-            self.errors.push(BundleError::parser(desc));
+            self.errors.push(PendingError::NoValue { id });
         } else if attr_patterns
             .iter()
-            .any(|(_, pattern)| pattern.elements.is_empty())
+            .any(|(_, pattern)| pattern.is_empty())
         {
-            let desc = format!("no attribute value on {}", &self.src[id_start..id_end]);
-            self.errors.push(BundleError::parser(desc));
+            self.errors.push(PendingError::NoAttrValue { id });
         }
         attrs.clear();
         self.attr_scratch = attrs;
@@ -3058,27 +3550,35 @@ impl<'s, 'e> Machine<'s, 'e> {
     /// single-line section spans its own bytes in place; a multi-line
     /// section joins its stripped lines straight into the resource text
     /// (one copy — the joined bytes of a broken section are truncated
-    /// away again).
+    /// away again). The pattern's elements land on the resource arena.
     fn parse_section(&mut self, section: &Section) -> Option<SpanPattern> {
         let prefix = section.prefix() as usize;
         if !section.multi {
             let base = section.head.0 as usize + prefix;
-            let raw = &self.src.as_bytes()[base..section.head.1 as usize];
-            let mut pos = 0;
-            let elements = parse_elements_span(raw, &mut pos, false).ok()?;
+            let range = {
+                let raw = &self.src.as_bytes()[base..section.head.1 as usize];
+                let mut pos = 0;
+                parse_elements_span(raw, &mut pos, false, &mut self.arena, &mut self.staged)
+            }
+            .ok()?;
             return Some(SpanPattern {
                 base: base as u32,
-                elements,
+                start: range.start,
+                len: range.len,
             });
         }
         let base = self.text.len();
         self.append_joined(section, prefix);
-        let raw = &self.text.as_bytes()[base..];
-        let mut pos = 0;
-        match parse_elements_span(raw, &mut pos, false) {
-            Ok(elements) => Some(SpanPattern {
+        let parsed = {
+            let raw = &self.text.as_bytes()[base..];
+            let mut pos = 0;
+            parse_elements_span(raw, &mut pos, false, &mut self.arena, &mut self.staged)
+        };
+        match parsed {
+            Ok(range) => Some(SpanPattern {
                 base: base as u32,
-                elements,
+                start: range.start,
+                len: range.len,
             }),
             Err(_) => {
                 self.text.truncate(base);
@@ -3225,9 +3725,9 @@ fn attr_line(stripped: &str) -> Option<((u32, u32), usize)> {
 }
 
 /// Parses a full resource: the owned text (CR normalized when needed)
-/// plus span messages. Junk and degenerate entries record Parser errors
-/// into `errors`.
-fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
+/// plus span messages. Junk and degenerate entries record pending
+/// Parser errors on the resource.
+fn parse_resource(source: &str) -> Resource {
     // The read side: the common case borrows the caller's str; only a
     // CR-carrying source normalizes into an owned buffer.
     let normalized;
@@ -3248,7 +3748,13 @@ fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
         src,
         text,
         messages: Vec::with_capacity((src.len() / 36 + 1).min(1024)),
-        errors,
+        // The element arena starts at a size estimate of the source's
+        // placeables and text runs (one allocation per resource): a
+        // 282-byte 8-message file holds 18 elements; ~12 source bytes
+        // per element covers the common catalogs without a regrow.
+        arena: Vec::with_capacity(8 + src.len() / 12),
+        staged: Staged::new(),
+        errors: Vec::new(),
         block: None,
         pending_blank: false,
         attr_scratch: Vec::new(),
@@ -3266,11 +3772,10 @@ fn parse_resource(source: &str, errors: &mut Vec<BundleError>) -> Resource {
 /// Parses into the zero-copy span representation, then materializes
 /// the owned `Message` tree (the public contract) in one pass.
 pub fn parse(source: &str) -> Result<Vec<Message>, FluentError> {
-    let mut sink = Vec::new();
-    let resource = parse_resource(source, &mut sink);
+    let resource = parse_resource(source);
     let mut messages = Vec::with_capacity(resource.messages.len());
     for message in &resource.messages {
-        messages.push(materialize_message(&resource.text, message));
+        messages.push(materialize_message(&resource.text, message, &resource.arena));
     }
     Ok(messages)
 }
@@ -3295,26 +3800,35 @@ impl Bundle {
         // Linear→Indexed fold) must keep accepting resources.
         let indexed = matches!(&*self.store.borrow(), Store::Indexed(_));
         if !indexed {
-            let resource = {
-                let mut errors = self.errors.borrow_mut();
-                parse_resource(source, &mut errors)
-            };
-            if let Store::Linear(resources) = &mut *self.store.borrow_mut() {
+            let resource = parse_resource(source);
+            let has_errors = !resource.errors.is_empty();
+            let mut store = self.store.borrow_mut();
+            let resource_index = if let Store::Linear(resources) = &mut *store {
+                let index = resources.len() as u32;
                 resources.push(resource);
+                index
             } else {
                 unreachable!("not indexed above");
+            };
+            drop(store);
+            if has_errors {
+                self.errors
+                    .borrow_mut()
+                    .push_entry(ErrorEntry::ResourceParsed(resource_index));
             }
             return Ok(self);
         }
         // An indexed bundle gains more resources: parse, then fold them
         // in with the Overriding ruling — the first definition wins, a
         // duplicate id records an error.
-        let resource = {
-            let mut errors = self.errors.borrow_mut();
-            parse_resource(source, &mut errors)
-        };
+        let resource = parse_resource(source);
         if let Store::Indexed(indexed) = &mut *self.store.borrow_mut() {
             let resource_ordinal = indexed.resources.len() as u32;
+            if !resource.errors.is_empty() {
+                self.errors
+                    .borrow_mut()
+                    .push_entry(ErrorEntry::ResourceParsed(resource_ordinal));
+            }
             let mut materialized = indexed.materialized.borrow_mut();
             for (message_index, message) in resource.messages.iter().enumerate() {
                 let id = &resource.text[message.id.0 as usize..message.id.1 as usize];
@@ -3325,9 +3839,9 @@ impl Bundle {
                     std::collections::hash_map::Entry::Occupied(_) => {
                         self.errors
                             .borrow_mut()
-                            .push(BundleError::overriding(format!(
+                            .push_entry(ErrorEntry::Rendered(BundleError::overriding(format!(
                                 "message {id} is already defined"
-                            )));
+                            ))));
                     }
                     std::collections::hash_map::Entry::Vacant(slot) => {
                         slot.insert(ordinal);
@@ -3372,9 +3886,11 @@ impl Bundle {
                         ordinals.push((resource_index as u32, message_index as u32));
                         match index.entry(id.to_string()) {
                             std::collections::hash_map::Entry::Occupied(_) => {
-                                errors.push(BundleError::overriding(format!(
-                                    "message {id} is already defined"
-                                )));
+                                errors.push_entry(ErrorEntry::Rendered(
+                                    BundleError::overriding(format!(
+                                        "message {id} is already defined"
+                                    )),
+                                ));
                             }
                             std::collections::hash_map::Entry::Vacant(slot) => {
                                 slot.insert(ordinal);
@@ -3385,7 +3901,7 @@ impl Bundle {
                 let cache: Vec<Option<MatMessage>> =
                     std::iter::repeat_with(|| None).take(ordinals.len()).collect();
                 *store = Store::Indexed(Box::new(Indexed {
-                    resources: std::mem::take(resources),
+                    resources: std::mem::take(resources).into_vec(),
                     index,
                     ordinals,
                     materialized: std::cell::RefCell::new(cache),
@@ -3525,7 +4041,7 @@ impl Bundle {
     #[allow(clippy::too_many_arguments)]
     fn format_linear<'a>(
         &self,
-        resources: &'a [Resource],
+        resources: &'a ResourceList,
         resource: u32,
         message_index: u32,
         id: &str,
@@ -3534,27 +4050,67 @@ impl Bundle {
         out: &mut String,
         before: usize,
     ) -> Result<Option<usize>, FluentError> {
-        let resource_ref = &resources[resource as usize];
+        let resource_ref = resources
+            .get(resource as usize)
+            .expect("linear resource index");
         let span = &resource_ref.messages[message_index as usize];
         let text = resource_ref.text.as_str();
+        let arena = resource_ref.arena.as_slice();
+        // The plain-span fast path (rhoella-rs#163) first: a requested
+        // pattern that is only text runs and variables has no
+        // references by construction, so it formats straight from the
+        // spans — no reference walk, no materialized `Element` vector,
+        // no per-element strings, no attribute map. Anything else
+        // (references, functions, selects, isolation marks, a bundle
+        // transform, an unknown attribute, a valueless message) falls
+        // to the paths below unchanged.
+        if !self.use_isolating && self.transform.is_none() {
+            let plain = match attribute {
+                None => span.value.as_ref(),
+                Some(attr) => span
+                    .attrs
+                    .iter()
+                    .find(|(name, _)| &text[name.0 as usize..name.1 as usize] == attr)
+                    .map(|(_, pattern)| pattern),
+            };
+            if let Some(pattern) = plain {
+                if is_plain_span_pattern(pattern.elements(arena)) {
+                    let budget = Budget::new();
+                    let formatter = Formatter {
+                        messages: MessagesView::Linear {
+                            resources,
+                            cache: &[],
+                        },
+                        vars,
+                        budget: &budget,
+                        functions: self.functions.as_deref(),
+                        locale: self.locale(),
+                        use_isolating: false,
+                        transform: None,
+                    };
+                    formatter.format_plain_spans(pattern, text, arena, out)?;
+                    return Ok(Some(out.len() - before));
+                }
+            }
+        }
         let mut referenced = Vec::new();
         if let Some(pattern) = &span.value {
-            collect_span_references(text, pattern, &mut referenced);
+            collect_span_references(text, pattern, arena, &mut referenced);
         }
         for (_, pattern) in &span.attrs {
-            collect_span_references(text, pattern, &mut referenced);
+            collect_span_references(text, pattern, arena, &mut referenced);
         }
         if referenced.is_empty() {
             let pattern = span
                 .value
                 .as_ref()
-                .map(|pattern| materialize_pattern(text, pattern));
+                .map(|pattern| materialize_pattern(text, pattern, arena));
             let attributes = span
                 .attrs
                 .iter()
                 .map(|(name, pattern)| {
                     let slice = &text[name.0 as usize..name.1 as usize];
-                    (slice.to_string(), materialize_pattern(text, pattern))
+                    (slice.to_string(), materialize_pattern(text, pattern, arena))
                 })
                 .collect();
             let single = [(resource, message_index, MatMessage { pattern, attributes })];
@@ -3917,6 +4473,24 @@ impl<'v> Locals<'v> {
     }
 }
 
+/// Whether a span pattern is plain text runs and variables only — the
+/// leaf shapes the cold span fast path formats without materializing
+/// (rhoella-rs#163).
+fn is_plain_span_pattern(elements: &[SpanElement]) -> bool {
+    elements.iter().all(|element| {
+        matches!(
+            element,
+            SpanElement::Text(_, _)
+                | SpanElement::TextDecoded(_)
+                | SpanElement::TextLiteral(_)
+                | SpanElement::TextMixed(_)
+                | SpanElement::Str(_)
+                | SpanElement::StrSpan(_, _)
+                | SpanElement::Var(_, _)
+        )
+    })
+}
+
 struct Formatter<'a, 'v> {
     messages: MessagesView<'a>,
     /// The outer variable bag — ignored inside a term scope (the
@@ -4053,6 +4627,63 @@ impl<'a, 'v> Formatter<'a, 'v> {
         Ok(())
     }
 
+    /// Formats a plain span pattern (text runs and variables only, no
+    /// isolation marks, no transform) straight into `out` — the cold
+    /// path's allocation-free equivalent of `format_pattern` over the
+    /// materialized `Element`s (rhoella-rs#163). The caller has checked
+    /// `is_plain_span_pattern` and that no term frame can be active
+    /// (the pattern is a leaf message/attribute: the root scope has no
+    /// locals, so a variable reads the outer bag directly).
+    fn format_plain_spans(
+        &self,
+        pattern: &SpanPattern,
+        text: &str,
+        arena: &[SpanElement],
+        out: &mut String,
+    ) -> Result<(), FluentError> {
+        let base = pattern.base as usize;
+        for element in pattern.elements(arena) {
+            match element {
+                SpanElement::Text(a, b) => {
+                    out.push_str(&text[base + *a as usize..base + *b as usize]);
+                }
+                SpanElement::TextDecoded(decoded) | SpanElement::TextLiteral(decoded) => {
+                    out.push_str(decoded);
+                }
+                SpanElement::TextMixed(parts) => {
+                    for part in parts {
+                        match part {
+                            SpanRunPart::Span(a, b) => {
+                                out.push_str(&text[base + *a as usize..base + *b as usize]);
+                            }
+                            SpanRunPart::Decoded(decoded) | SpanRunPart::Literal(decoded) => {
+                                out.push_str(decoded);
+                            }
+                        }
+                    }
+                }
+                SpanElement::Str(value) => out.push_str(value),
+                SpanElement::StrSpan(a, b) => {
+                    out.push_str(&text[base + *a as usize..base + *b as usize]);
+                }
+                SpanElement::Var(r, s) => {
+                    self.budget.spend()?;
+                    let name = &text[base + *r as usize..base + *s as usize];
+                    match self.vars.get(name) {
+                        Some(value) => out.push_str(value),
+                        None => {
+                            out.push_str("{$");
+                            out.push_str(name);
+                            out.push('}');
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
     /// A cyclic reference falls back to its source form and resolution
     /// continues (it does not raise); an unknown message and a
     /// valueless (NoValue) message fall back the same way.
@@ -4114,6 +4745,7 @@ impl<'a, 'v> Formatter<'a, 'v> {
     /// semantics — externals are not inherited into term resolution,
     /// only the call arguments are visible inside. Positional
     /// arguments parse but are ignored.
+    #[inline]
     fn format_term<'s>(
         &self,
         id: &'s str,
@@ -4130,20 +4762,21 @@ impl<'a, 'v> Formatter<'a, 'v> {
             Self::push_missing(out, id, None);
             return Ok(());
         };
-        if scope.on_stack(id, None) {
-            Self::push_missing(out, id, None);
-            return Ok(());
-        }
         // A term whose pattern is one plain text run (the common
         // glossary term) formats directly: a single element cannot
-        // reference anything (no cycle), never isolates, and with no
-        // transform and no call arguments no frame is needed
-        // (rhoella-rs#124).
+        // reference anything (no cycle — so the on-stack guard below is
+        // moot for it), never isolates, and with no transform and no
+        // call arguments no frame is needed (rhoella-rs#124,
+        // rhoella-rs#163).
         if args.is_none() && self.transform.is_none() {
             if let [Element::Text(text)] = pattern {
                 out.push_str(text);
                 return Ok(());
             }
+        }
+        if scope.on_stack(id, None) {
+            Self::push_missing(out, id, None);
+            return Ok(());
         }
         // The call arguments render in the caller's scope and bind in
         // a term frame on the scope (rhoella-rs#124: no nested

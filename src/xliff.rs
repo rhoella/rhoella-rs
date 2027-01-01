@@ -1369,10 +1369,10 @@ mod ftl {
     /// `Parser.parse(source, errors:)` pair): a non-empty sink refuses
     /// the source with `Syntax`.
     fn parse_ftl(source: &str) -> XResult<Vec<Message>> {
-        let mut sink: Vec<crate::BundleError> = Vec::new();
-        let resource = crate::parse_resource(source, &mut sink);
-        if !sink.is_empty() {
-            let joined = sink
+        let resource = crate::parse_resource(source);
+        if !resource.errors.is_empty() {
+            let rendered = crate::render_pending_errors(&resource.text, &resource.errors);
+            let joined = rendered
                 .iter()
                 .map(|e| format!("{}: {}", e.error_type, e.desc))
                 .collect::<Vec<_>>()
@@ -1382,7 +1382,7 @@ mod ftl {
         Ok(resource
             .messages
             .iter()
-            .map(|message| crate::materialize_message(&resource.text, message))
+            .map(|message| crate::materialize_message(&resource.text, message, &resource.arena))
             .collect())
     }
 
@@ -2791,15 +2791,14 @@ pub fn import_with(xliff: &str, format: &str, translation: &str) -> XResult<Xlif
 pub fn canonical_signature(
     source: &str,
 ) -> Option<Vec<(String, Option<String>, Vec<(String, String)>)>> {
-    let mut sink: Vec<crate::BundleError> = Vec::new();
-    let resource = crate::parse_resource(source, &mut sink);
-    if !sink.is_empty() {
+    let resource = crate::parse_resource(source);
+    if !resource.errors.is_empty() {
         return None;
     }
     let messages: Vec<Message> = resource
         .messages
         .iter()
-        .map(|message| crate::materialize_message(&resource.text, message))
+        .map(|message| crate::materialize_message(&resource.text, message, &resource.arena))
         .collect();
     let orders = ftl::cst_attribute_orders(source);
     let mut order_idx = 0usize;

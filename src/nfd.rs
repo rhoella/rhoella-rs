@@ -11,7 +11,7 @@ use crate::nfd_table as table;
 
 /// The full canonical decomposition of `cp` (Hangul syllables are
 /// algorithmic and not listed). `None` when `cp` decomposes to itself.
-fn decomposition(cp: u32) -> Option<&'static [u32]> {
+pub(crate) fn decomposition(cp: u32) -> Option<&'static [u32]> {
     match table::KEYS.binary_search(&cp) {
         Ok(index) => {
             let start = table::STARTS[index] as usize;
@@ -95,6 +95,15 @@ mod tests {
 
     fn key(text: &str) -> String {
         canonical_key(text)
+    }
+
+    #[test]
+    fn table_lower_bounds_match_the_callers_fast_paths() {
+        // The collation comparer's decomposition pass passes ASCII
+        // through without a lookup and its combining-class pass short-
+        // circuits below U+0300; the baked tables must start there.
+        assert_eq!(table::KEYS[0], 0xC0);
+        assert_eq!(table::CCC_KEYS[0], 0x0300);
     }
 
     #[test]

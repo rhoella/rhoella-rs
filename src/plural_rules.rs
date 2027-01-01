@@ -198,10 +198,20 @@ fn evaluate(rules: &CompiledRules, number: &str) -> String {
 #[inline]
 fn plain_integer_magnitude(text: &str) -> Option<i128> {
     let digits = text.strip_prefix('-').unwrap_or(text);
-    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+    if digits.is_empty() {
         return None;
     }
-    digits.parse::<i128>().ok()
+    // One pass: classify each byte and accumulate with overflow checks
+    // (the same accept/reject set as an all-digits scan + i128 parse,
+    // without the second scan, rhoella-rs#163).
+    let mut value: i128 = 0;
+    for b in digits.bytes() {
+        if !b.is_ascii_digit() {
+            return None;
+        }
+        value = value.checked_mul(10)?.checked_add((b - b'0') as i128)?;
+    }
+    Some(value)
 }
 
 /// The compiled-tree walk over integer operands (see `evaluate`): the

@@ -1,0 +1,428 @@
+{
+  "generator": "tools/workflow_oracle.rb",
+  "cldr_release": "49.1.0",
+  "note": "qa_catalog findings (code, entry, attribute, detail, side) and diff_catalog changes (code, entry, attribute, detail) in their deterministic order; pseudo_localize input and output text",
+  "qa": [
+    {
+      "name": "clean",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "greet = Hello { $name }\n",
+      "target": "greet = Bonjour { $name }\n",
+      "findings": []
+    },
+    {
+      "name": "missing-and-extra-message",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "greet = Hello\ngoodbye = Bye\n",
+      "target": "greet = Bonjour\nhello = Salut\n",
+      "findings": [
+        {
+          "code": "missing-message",
+          "entry": "goodbye",
+          "attribute": null,
+          "detail": "",
+          "side": null
+        },
+        {
+          "code": "extra-message",
+          "entry": "hello",
+          "attribute": null,
+          "detail": "",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "attributes",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "greet = Hello\n    .alt = Hi there\n    .long = A longer greeting\n",
+      "target": "greet = Bonjour\n    .alt = Salut\n    .old = Ancien\n",
+      "findings": [
+        {
+          "code": "missing-attribute",
+          "entry": "greet",
+          "attribute": "long",
+          "detail": "",
+          "side": null
+        },
+        {
+          "code": "extra-attribute",
+          "entry": "greet",
+          "attribute": "old",
+          "detail": "",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "variables",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "greet = Hello { $name }, you have { $count }\n",
+      "target": "greet = Bonjour { $name }, vous avez { $total }\n",
+      "findings": [
+        {
+          "code": "missing-variable",
+          "entry": "greet",
+          "attribute": null,
+          "detail": "count",
+          "side": null
+        },
+        {
+          "code": "extra-variable",
+          "entry": "greet",
+          "attribute": null,
+          "detail": "total",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "terms",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "-brand = Acme\nuse = Welcome to { -brand }\n",
+      "target": "use = Bienvenue chez { -marque }\n",
+      "findings": [
+        {
+          "code": "missing-message",
+          "entry": "-brand",
+          "attribute": null,
+          "detail": "",
+          "side": null
+        },
+        {
+          "code": "missing-term",
+          "entry": "use",
+          "attribute": null,
+          "detail": "-brand",
+          "side": null
+        },
+        {
+          "code": "extra-term",
+          "entry": "use",
+          "attribute": null,
+          "detail": "-marque",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "identical-value-and-attribute",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "brand = Rhoella\nok = OK\n    .short = OK\n",
+      "target": "brand = Rhoella\nok = D'accord\n    .short = OK\n",
+      "findings": [
+        {
+          "code": "identical-to-source",
+          "entry": "brand",
+          "attribute": null,
+          "detail": "",
+          "side": null
+        },
+        {
+          "code": "identical-to-source",
+          "entry": "ok",
+          "attribute": "short",
+          "detail": "",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "plural-arms-en-complete",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "target": "items = { NUMBER($count) ->\n    [one] A single item\n   *[other] { $count } things\n}\n",
+      "findings": []
+    },
+    {
+      "name": "plural-arms-pl",
+      "source_locale": "en",
+      "target_locale": "pl",
+      "source": "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "target": "items = { NUMBER($count) ->\n    [one] Jeden element\n   *[other] { $count } elementów\n}\n",
+      "findings": [
+        {
+          "code": "missing-plural-arm",
+          "entry": "items",
+          "attribute": null,
+          "detail": "few",
+          "side": null
+        },
+        {
+          "code": "missing-plural-arm",
+          "entry": "items",
+          "attribute": null,
+          "detail": "many",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "plural-arms-ar",
+      "source_locale": "en",
+      "target_locale": "ar",
+      "source": "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "target": "items = { NUMBER($count) ->\n    [zero] لا عناصر\n    [one] عنصر واحد\n    [two] عنصران\n   *[many] { $count } عنصرًا\n}\n",
+      "findings": [
+        {
+          "code": "missing-plural-arm",
+          "entry": "items",
+          "attribute": null,
+          "detail": "few",
+          "side": null
+        },
+        {
+          "code": "missing-plural-arm",
+          "entry": "items",
+          "attribute": null,
+          "detail": "other",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "plural-arms-ru",
+      "source_locale": "en",
+      "target_locale": "ru",
+      "source": "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "target": "items = { NUMBER($count) ->\n    [one] один элемент\n    [few] { $count } элемента\n    [many] { $count } элементов\n   *[other] { $count } элемента\n}\n",
+      "findings": []
+    },
+    {
+      "name": "plural-arms-multiple-selects",
+      "source_locale": "en",
+      "target_locale": "pl",
+      "source": "a = { NUMBER($n) ->\n    [one] one\n   *[other] { $n }\n}\nb = Items: { NUMBER($n) ->\n    [one] one item\n   *[other] { $n } items\n}\n",
+      "target": "a = { NUMBER($n) ->\n    [one] jeden\n   *[other] { $n }\n}\nb = Elementy: { NUMBER($n) ->\n   *[other] { $n } elementów\n}\n",
+      "findings": [
+        {
+          "code": "missing-plural-arm",
+          "entry": "a",
+          "attribute": null,
+          "detail": "few",
+          "side": null
+        },
+        {
+          "code": "missing-plural-arm",
+          "entry": "a",
+          "attribute": null,
+          "detail": "many",
+          "side": null
+        },
+        {
+          "code": "missing-plural-arm",
+          "entry": "b",
+          "attribute": null,
+          "detail": "few",
+          "side": null
+        },
+        {
+          "code": "missing-plural-arm",
+          "entry": "b",
+          "attribute": null,
+          "detail": "many",
+          "side": null
+        },
+        {
+          "code": "missing-plural-arm",
+          "entry": "b",
+          "attribute": null,
+          "detail": "one",
+          "side": null
+        }
+      ]
+    },
+    {
+      "name": "plural-arms-unknown-locale",
+      "source_locale": "en",
+      "target_locale": "xx",
+      "source": "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "target": "items = { NUMBER($count) ->\n    [one] one\n   *[other] { $count }\n}\n",
+      "findings": []
+    },
+    {
+      "name": "parse-errors",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "ok = fine\n???\nbroken = { $x -> }\n",
+      "target": "ok = bien\nbad = { }\n",
+      "findings": [
+        {
+          "code": "parse-error",
+          "entry": null,
+          "attribute": null,
+          "detail": "junk line \"???\"",
+          "side": "source"
+        },
+        {
+          "code": "parse-error",
+          "entry": null,
+          "attribute": null,
+          "detail": "broken value on broken",
+          "side": "source"
+        },
+        {
+          "code": "parse-error",
+          "entry": null,
+          "attribute": null,
+          "detail": "broken value on bad",
+          "side": "target"
+        }
+      ]
+    },
+    {
+      "name": "term-entry-and-references",
+      "source_locale": "en",
+      "target_locale": "en",
+      "source": "-brand = Acme\n    .title = Acme Corp\nuse = { -brand.title } and { -brand }\n",
+      "target": "-brand = Acme\n    .title = Acme SARL\nuse = { -brand.title } and { -brand }\n",
+      "findings": [
+        {
+          "code": "identical-to-source",
+          "entry": "use",
+          "attribute": null,
+          "detail": "",
+          "side": null
+        }
+      ]
+    }
+  ],
+  "diff": [
+    {
+      "name": "unchanged",
+      "old": "greet = Hello { $name }\n",
+      "new": "greet = Hello { $name }\n",
+      "changes": []
+    },
+    {
+      "name": "added-and-removed",
+      "old": "greet = Hello\nbye = Bye\n",
+      "new": "greet = Hello\nwelcome = Welcome\n",
+      "changes": [
+        {
+          "code": "removed",
+          "entry": "bye",
+          "attribute": null,
+          "detail": ""
+        },
+        {
+          "code": "added",
+          "entry": "welcome",
+          "attribute": null,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "changed-value-and-attributes",
+      "old": "greet = Hello\n    .alt = Hi\n    .old = Old\n",
+      "new": "greet = Hello there\n    .alt = Hi\n    .newattr = New\n",
+      "changes": [
+        {
+          "code": "changed-value",
+          "entry": "greet",
+          "attribute": null,
+          "detail": ""
+        },
+        {
+          "code": "added-attribute",
+          "entry": "greet",
+          "attribute": "newattr",
+          "detail": ""
+        },
+        {
+          "code": "removed-attribute",
+          "entry": "greet",
+          "attribute": "old",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "variables-and-terms",
+      "old": "greet = Hello { $name } from { -brand }\n",
+      "new": "greet = Hello { $name } { $title } from { -brand } and { -maker }\n",
+      "changes": [
+        {
+          "code": "changed-value",
+          "entry": "greet",
+          "attribute": null,
+          "detail": ""
+        },
+        {
+          "code": "variable-added",
+          "entry": "greet",
+          "attribute": null,
+          "detail": "title"
+        },
+        {
+          "code": "term-added",
+          "entry": "greet",
+          "attribute": null,
+          "detail": "-maker"
+        }
+      ]
+    },
+    {
+      "name": "plural-arms",
+      "old": "items = { NUMBER($count) ->\n    [one] One item\n   *[other] { $count } items\n}\n",
+      "new": "items = { NUMBER($count) ->\n    [one] One item\n    [few] { $count } items\n   *[other] { $count } items\n}\n",
+      "changes": [
+        {
+          "code": "changed-value",
+          "entry": "items",
+          "attribute": null,
+          "detail": ""
+        },
+        {
+          "code": "arm-added",
+          "entry": "items",
+          "attribute": null,
+          "detail": "few"
+        }
+      ]
+    },
+    {
+      "name": "terms-and-messages",
+      "old": "-brand = Acme\nuse = { -brand }\n",
+      "new": "use = { -brand }\n-brand = Acme Corp\n",
+      "changes": [
+        {
+          "code": "changed-value",
+          "entry": "-brand",
+          "attribute": null,
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "pseudo": [
+    {
+      "input": "Hello, world!",
+      "output": "Ĥéļļó, ŵóŕļď!"
+    },
+    {
+      "input": "a=one $name { $count } -term",
+      "output": "á=óñé $ñáḿé { $çóúñť } -ťéŕḿ"
+    },
+    {
+      "input": "ABC xyz 123",
+      "output": "ÁɃÇ ẋýź 123"
+    },
+    {
+      "input": "¡Hola, señor! 日本語 😀",
+      "output": "¡Ĥóļá, śéñóŕ! 日本語 😀"
+    },
+    {
+      "input": "",
+      "output": ""
+    }
+  ]
+}

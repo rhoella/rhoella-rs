@@ -135,6 +135,10 @@ struct Context {
     /// The derived canonical composition table (NFC/NFKC,
     /// rhoella/rhoella#445).
     compose: Option<std::sync::Arc<crate::norm::ComposeTable>>,
+    /// Compiled case-mapping tables (rhoella/rhoella#495, #496), built
+    /// once per Context from the sealed casing.json and
+    /// unicode-properties.json artifacts.
+    case_tables: Option<std::sync::Arc<crate::case_map::Tables>>,
 }
 
 /// The cap on the per-requested-locale Context caches (rhoella-rs#143):
@@ -173,6 +177,7 @@ impl Context {
         self.transforms_index = None;
         self.transforms_compiled.clear();
         self.compose = None;
+        self.case_tables = None;
     }
 }
 
@@ -4908,6 +4913,95 @@ pub fn unit_quantity(unit: &str) -> Result<Option<String>, FluentError> {
         unit_conversion_artifact(&mut guard)?
     };
     crate::unit_conversion::quantity(&artifact, unit)
+}
+
+/// The compiled case-mapping tables in the Context (rhoella/rhoella#495,
+/// #496): built once from the sealed casing.json and
+/// unicode-properties.json artifacts; cleared with the data source.
+pub(crate) fn case_tables() -> Result<std::sync::Arc<crate::case_map::Tables>, FluentError> {
+    let mut state = state();
+    if let Some(tables) = &state.context.case_tables {
+        return Ok(tables.clone());
+    }
+    ensure_artifact(&mut state, "casing.json")?;
+    ensure_artifact(&mut state, "unicode-properties.json")?;
+    let casing = state
+        .data
+        .artifacts
+        .get("casing.json")
+        .expect("loaded above")
+        .clone();
+    let properties = state
+        .data
+        .artifacts
+        .get("unicode-properties.json")
+        .expect("loaded above")
+        .clone();
+    let tables = std::sync::Arc::new(crate::case_map::Tables::new(&casing, &properties)?);
+    state.context.case_tables = Some(tables.clone());
+    Ok(tables)
+}
+
+/// One record lookup in a sealed register artifact (rhoella/rhoella#495,
+/// #498): the `section` object's entry for the exact code — None for an
+/// unknown code (no ladder, no fallback).
+fn register_lookup(section: &str, path: &str, code: &str) -> Result<Option<Value>, FluentError> {
+    let mut state = state();
+    let artifact = ensure_artifact(&mut state, path)?;
+    Ok(artifact
+        .get(section)
+        .and_then(Value::as_object)
+        .and_then(|table| table.get(code))
+        .cloned())
+}
+
+/// The CLDR script metadata record for a script code (`Latn`)
+/// (rhoella/rhoella#495, #498): rank, age, sample_char, id_usage, rtl,
+/// lb_letters, has_case, shaping_req, ime, density, origin_country,
+/// likely_language. None for an unknown code.
+pub fn script_metadata(script: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("scripts", "script-metadata.json", script)
+}
+
+/// The CLDR territory info record for a territory code (`DE`)
+/// (rhoella/rhoella#495, #498): population, gdp, literacy_percent and
+/// the per-language records. None for an unknown code.
+pub fn territory_info(territory: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("territories", "territory-info.json", territory)
+}
+
+/// The primary IANA time zone of a territory (`DE` → "Europe/Berlin")
+/// (rhoella/rhoella#495, #498) — only the territories CLDR names carry
+/// one; None otherwise.
+pub fn primary_zone(territory: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("zones", "primary-zones.json", territory)
+}
+
+/// The CLDR calendar data record for a calendar id (`gregorian`)
+/// (rhoella/rhoella#495, #498): calendar_system, inherit_eras and the
+/// eras array. None for an unknown calendar.
+pub fn calendar_data(calendar: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("calendars", "calendar-data.json", calendar)
+}
+
+/// The CLDR code mappings record for a territory or currency code
+/// (`AD` → { alpha3, numeric, fips10 }, `ALL` → { numeric })
+/// (rhoella/rhoella#495, #498). None for an unknown code.
+pub fn code_mappings(code: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("mappings", "code-mappings.json", code)
+}
+
+/// The member codes of a CLDR language group (`gem` → the member
+/// languages and nested subgroup ids) (rhoella/rhoella#495, #498), or
+/// None for an unknown group.
+pub fn language_group(group: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("groups", "language-groups.json", group)
+}
+
+/// The CLDR language groups a language code belongs to (`en` → ["gmw"])
+/// (rhoella/rhoella#495, #498), or None for a code no group lists.
+pub fn language_groups(language: &str) -> Result<Option<Value>, FluentError> {
+    register_lookup("by_language", "language-groups.json", language)
 }
 
 #[cfg(test)]

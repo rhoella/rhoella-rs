@@ -42,6 +42,14 @@
       "wasm": "bcp47_keywords"
     },
     {
+      "id": "calendar_data",
+      "ruby": "calendar_data",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
       "id": "calendar_preference",
       "ruby": "calendar_preference",
       "rust": "calendar_preference",
@@ -72,6 +80,14 @@
       "ts": "canonicalLocale",
       "python": "canonical_locale",
       "wasm": "canonical_locale"
+    },
+    {
+      "id": "case_map",
+      "ruby": "case_map",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
     },
     {
       "id": "character_fallback",
@@ -127,6 +143,14 @@
       "rust": null,
       "ts": "clearCldrData",
       "python": "clear_cldr_data",
+      "wasm": null
+    },
+    {
+      "id": "code_mappings",
+      "ruby": "code_mappings",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -418,6 +442,14 @@
       "wasm": "delimiters"
     },
     {
+      "id": "diff_catalog",
+      "ruby": "diff_catalog",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
       "id": "display_name",
       "ruby": "display_name",
       "rust": "display_name",
@@ -552,6 +584,22 @@
       "ts": "intervalFormatFallback",
       "python": "interval_format_fallback",
       "wasm": "interval_format_fallback"
+    },
+    {
+      "id": "language_group",
+      "ruby": "language_group",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "language_groups",
+      "ruby": "language_groups",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
     },
     {
       "id": "language_match_distance",
@@ -914,6 +962,22 @@
       "wasm": "plural_rules"
     },
     {
+      "id": "primary_zone",
+      "ruby": "primary_zone",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
+      "id": "pseudo_localize",
+      "ruby": "pseudo_localize",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
+    },
+    {
       "id": "punctuation",
       "ruby": "punctuation",
       "rust": "punctuation",
@@ -983,6 +1047,14 @@
       "rust": "punctuation_data::verify",
       "ts": "punctuationVerify",
       "python": "punctuation_verify",
+      "wasm": null
+    },
+    {
+      "id": "qa_catalog",
+      "ruby": "qa_catalog",
+      "rust": null,
+      "ts": null,
+      "python": null,
       "wasm": null
     },
     {
@@ -1056,6 +1128,14 @@
       "ts": "rgScope",
       "python": "rg_scope",
       "wasm": "rg_scope"
+    },
+    {
+      "id": "script_metadata",
+      "ruby": "script_metadata",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
     },
     {
       "id": "segment",
@@ -1224,6 +1304,14 @@
       "ts": "territoryContains",
       "python": "territory_contains",
       "wasm": "territory_contains"
+    },
+    {
+      "id": "territory_info",
+      "ruby": "territory_info",
+      "rust": null,
+      "ts": null,
+      "python": null,
+      "wasm": null
     },
     {
       "id": "time_data",

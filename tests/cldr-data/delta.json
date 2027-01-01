@@ -1,14 +1,20 @@
 {
   "schema": 1,
-  "from": "v0.2.56",
-  "to": "0.2.57",
+  "from": "v0.2.57",
+  "to": "0.2.58",
   "locales": {
     "added": [],
     "removed": []
   },
   "artifacts": {
     "added": [
-      "normalization.json"
+      "calendar-data.json",
+      "casing.json",
+      "code-mappings.json",
+      "language-groups.json",
+      "primary-zones.json",
+      "script-metadata.json",
+      "territory-info.json"
     ],
     "removed": [],
     "changed": []

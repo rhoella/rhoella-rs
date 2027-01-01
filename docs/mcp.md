@@ -2,9 +2,10 @@
 
 `rhoella-mcp` is the Rhoella Model Context Protocol (MCP) server over the Rust core
 (rhoella/rhoella-rs#144). It exposes the engine's localization tools to agents and MCP-capable
-editors — lint, validate, format and extract Fluent (FTL) resources; segment text (UAX #29 /
-UAX #14); collate strings (UCA with CLDR tailorings); transliterate (CLDR transforms); convert
-units; verify and describe the sealed CLDR data package — over JSON-RPC 2.0 on stdin/stdout,
+editors — lint, validate, format and extract Fluent (FTL) resources; qa a translation catalog
+against its source and diff two catalog versions; segment text (UAX #29 / UAX #14); collate
+strings (UCA with CLDR tailorings); transliterate (CLDR transforms); convert units; verify and
+describe the sealed CLDR data package — over JSON-RPC 2.0 on stdin/stdout,
 with only `std` and `serde_json`: no runtime, no TLS, no network.
 
 ## Installing
@@ -25,7 +26,8 @@ rhoella-mcp --version
 `--cldr PATH` points the CLDR loader at a sealed rhoella-cldr package at startup (otherwise
 `RHOELLA_CLDR_DATA` or the installed package resolves it). The tools that read CLDR data
 (`rhoella_segment`, `rhoella_collate`, `rhoella_transliterate`, `rhoella_convert_unit`,
-`rhoella_validate` with `locale`, `rhoella_conformance`) fail loudly with the `CldrError`
+`rhoella_validate` with `locale`, `rhoella_qa` with `targetLocale`, `rhoella_conformance`)
+fail loudly with the `CldrError`
 message when no package is available.
 
 ## Transport and protocol revisions
@@ -82,6 +84,8 @@ modifies the filesystem: `rhoella_format` returns the formatted text, it does no
 | `rhoella_collate` | `locale?`, `options?`, and one of: `a` + `b` (compare) · `strings` (sort) · `key` (sort key) | `{compare: "less"\|"equal"\|"greater", a, b, locale}` · `{sorted: […], count, locale}` · `{sortKey: "<hex>", key, locale}`. `options`: `{strength: primary\|secondary\|tertiary\|quaternary\|identical, case_first: upper\|lower, case_level, numeric, ignore_punctuation}` (the shared `CollationOptions` shape) |
 | `rhoella_transliterate` | `text`, `transform` (CLDR transform id or alias, e.g. `Cyrillic-Latin`, `Hiragana-Latin`, `Han-Latin`, `Fullwidth-Halfwidth`) | `{result, transform}`; unknown ids raise `UnknownTransformError`, ids outside the compiled scope `UnsupportedTransformError` |
 | `rhoella_convert_unit` | one of: `value` + `from` + `to` (single unit id) · `value` + `from` + `to: [unit ids]` (mixed-unit chain) · `value` + `from` + `locale` (+ `usage`; or `preferred: true`) (the locale's preferred unit) · `unit` alone (its quantity). `value` is decimal text or a JSON number | `{value, from, to}` · `{parts: [{unit, value}], from, to}` · `{unit, parts: [{unit, value}]}` (preferred) · `{unit, quantity}` — exact decimal arithmetic over the sealed unit-conversion factors |
+| `rhoella_qa` | `source`, `target` (FTL text); optional `sourceLocale`, `targetLocale` | `{source, target, findings: [{code, entry, attribute, detail, side}], summary: {findings}}` — mirrors `rhoella qa`: parser diagnostics; missing/extra messages and attributes; variable and term drift; identical-to-source (skipped for `-` terms); missing-plural-arm against the CLDR cardinal categories of `targetLocale` (no package: the plural check is skipped). Finding codes: `parse-error`, `missing-message`, `extra-message`, `missing-attribute`, `extra-attribute`, `identical-to-source`, `missing-variable`, `extra-variable`, `missing-term`, `extra-term`, `missing-plural-arm` |
+| `rhoella_diff` | `old`, `new` (FTL text) | `{old, new, changes: [{code, entry, attribute, detail}], summary: {changes}}` — mirrors `rhoella diff`: `added`, `removed`, `changed-value`, `added-attribute`, `removed-attribute`, `changed-attribute`, `variable-added`, `variable-removed`, `term-added`, `term-removed`, `arm-added`, `arm-removed` |
 | `rhoella_cldr_verify` | `path?` | `{verified: true, path, release, locales: […], localeCount}` — verifies every artifact seal and every baked binary of the sealed package at `path` (which becomes the server's data directory) or of the loaded one; mirrors `rhoella cldr verify` |
 | `rhoella_conformance` | none | `{server: {name, version}, engine: {name, language, core, platform}, formats: ["fluent", "messageformat2"], protocolVersions: {modern: […], classic: […]}, tools: […], cldr: {loaded, release?, localeCount?} \| {loaded: false, error}}` |
 

@@ -203,3 +203,63 @@ jobs:
           unzip -l editors/vscode/dist/rhoella-lang-0.0.0-test-linux-x64.vsix | grep -q 'bin/linux-x64/rhoella-lsp'
           unzip -l editors/vscode/dist/rhoella-lang-0.0.0-test-linux-x64.vsix | grep -q 'extension/LICENSE.txt'
           test ! -d editors/vscode/bin
+
+  # The composite GitHub Action (action.yml, action/run.sh): exercised
+  # through `uses: ./` against the published v0.3.81 release — the
+  # download, sha256 verification and unpack path — for lint, fmt-check,
+  # fmt (in place), validate with the sealed CLDR fixture, and the
+  # exit-code propagation of a failing command.
+  action-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Prepare the fixtures
+        run: |
+          mkdir -p action-smoke
+          cat > action-smoke/hello.ftl <<'FTL'
+          greeting = Hello, { $user }!
+          FTL
+          printf 'canonical = Hello\n' > action-smoke/canonical.ftl
+          printf 'unformatted=Hello\n' > action-smoke/unformatted.ftl
+      - name: Lint through the action
+        uses: ./
+        with:
+          command: lint
+          files: action-smoke/hello.ftl
+          version: "0.3.81"
+      - name: Format check through the action (a canonical file passes)
+        uses: ./
+        with:
+          command: fmt-check
+          files: action-smoke/canonical.ftl
+          version: "0.3.81"
+      - name: Format check through the action (an unformatted file fails)
+        id: fmt-check-fail
+        continue-on-error: true
+        uses: ./
+        with:
+          command: fmt-check
+          files: action-smoke/unformatted.ftl
+          version: "0.3.81"
+      - name: Assert the failing fmt-check propagated its exit code
+        if: steps.fmt-check-fail.outcome != 'failure'
+        run: |
+          echo "::error::the action did not fail on an unformatted file"
+          exit 1
+      - name: Format through the action (rewrites in place)
+        uses: ./
+        with:
+          command: fmt
+          files: action-smoke/unformatted.ftl
+          version: "0.3.81"
+      - name: Assert the formatted file
+        run: |
+          grep -qx 'unformatted = Hello' action-smoke/unformatted.ftl
+      - name: Validate through the action with the sealed CLDR fixture
+        uses: ./
+        with:
+          command: validate
+          files: action-smoke/hello.ftl
+          locale: en
+          cldr-path: tests/cldr-data
+          version: "0.3.81"

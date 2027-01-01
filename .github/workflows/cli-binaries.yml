@@ -9,14 +9,17 @@ name: cli-binaries
 # the VS Code extension (editors/vscode) into a universal .vsix plus six
 # per-platform .vsix bundles that carry rhoella-lsp under bin/<platform>/
 # (rhoella/rhoella-rs#145) and attaches them to the same release; a
-# final job writes the combined SHA256SUMS. Runs when a Release is published (gh release create
+# final job writes the combined SHA256SUMS and attaches the installer
+# scripts (install.sh, install.ps1 — taken from the dispatched ref's
+# commit, so a re-dispatch also attaches them to an existing tag). Runs
+# when a Release is published (gh release create
 # vX.Y.Z ...) and can be re-dispatched for an existing tag — uploads
 # use --clobber, so a re-run replaces the assets idempotently. The
 # build resolves from the committed Cargo.lock (rhoella/rhoella#466:
 # the lock is committed so cargo vet, the reproducible builds and the
 # release archives all see one dependency graph). The checksums job also
-# attests the archives, the VSIX and SHA256SUMS with SLSA build
-# provenance (rhoella/rhoella#466).
+# attests the archives, the VSIX, the installer scripts and SHA256SUMS
+# with SLSA build provenance (rhoella/rhoella#466).
 
 on:
   release:
@@ -213,6 +216,18 @@ jobs:
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
     steps:
+      # The installer scripts come from the dispatched ref's commit
+      # (github.sha) — on a workflow_dispatch against main that is main's
+      # head, so the scripts can be attached to an existing tag; on a
+      # release-published event it is the tagged commit, which carries
+      # them for every release cut after they landed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            install.sh
+            install.ps1
+          sparse-checkout-cone-mode: false
       - name: Combined SHA256SUMS
         shell: bash
         env:
@@ -220,10 +235,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          # No checkout in this job: name the repository explicitly
-          # (gh would otherwise infer it from a git remote).
+          # No git remote reliance in this job: name the repository
+          # explicitly (gh would otherwise infer it from a remote).
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'rhoella-*.tar.gz' --pattern 'rhoella-lang-*.vsix' --dir dist --clobber
-          (cd dist && sha256sum rhoella-*.tar.gz rhoella-lang-*.vsix | sort -k2 > SHA256SUMS)
+          cp install.sh install.ps1 dist/
+          (cd dist && sha256sum rhoella-*.tar.gz rhoella-lang-*.vsix install.sh install.ps1 | sort -k2 > SHA256SUMS)
           cat dist/SHA256SUMS
       - name: Attest the release archives (SLSA build provenance)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -231,11 +247,13 @@ jobs:
           subject-path: |
             dist/rhoella-*.tar.gz
             dist/rhoella-lang-*.vsix
+            dist/install.sh
+            dist/install.ps1
             dist/SHA256SUMS
-      - name: Upload SHA256SUMS to the release
+      - name: Upload SHA256SUMS and the installer scripts to the release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" dist/SHA256SUMS --clobber
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" dist/SHA256SUMS dist/install.sh dist/install.ps1 --clobber

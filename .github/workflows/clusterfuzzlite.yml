@@ -33,7 +33,8 @@ concurrency:
 permissions: read-all
 
 jobs:
-  fuzz:
+  clusterfuzzlite:
+    name: ClusterFuzzLite (code-change)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

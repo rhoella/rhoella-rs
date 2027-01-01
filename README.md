@@ -183,6 +183,65 @@ identical — `tests/cli.rs` pins them against the gem's
 of the standalone binary. The package resolves through `--cldr PATH`
 (then `RHOELLA_CLDR_DATA`), like the library loader.
 
+### GitHub Action
+
+`action.yml` at the repository root is a composite action that runs the
+CLI in a workflow on Linux, macOS and Windows runners:
+
+    - uses: rhoella/rhoella-rs@v0.3.81
+      with:
+        command: lint
+        files: 'locales/**/*.ftl'
+
+    - uses: rhoella/rhoella-rs@v0.3.81
+      with:
+        command: fmt-check
+        files: 'locales/**/*.ftl'
+
+    - uses: rhoella/rhoella-rs@v0.3.81
+      with:
+        command: validate
+        locale: en
+        cldr-path: vendor/rhoella-cldr
+        files: 'locales/**/*.ftl'
+
+The action resolves the release archive for the runner's OS and
+architecture (`rhoella-<version>-<target>.tar.gz` from the GitHub
+Release), verifies its `.sha256` against the published checksum,
+unpacks `rhoella` to `$RUNNER_TEMP/rhoella-bin` and runs the command.
+
+| input | default | meaning |
+|---|---|---|
+| `command` | `lint` | `lint`, `validate`, `fmt`, `fmt-check` (`rhoella fmt --check`), `extract` |
+| `files` | `**/*.ftl` | space-separated paths or glob patterns (`**/` is recursive), expanded from the workspace root |
+| `locale` | — | BCP 47 locale for `validate` |
+| `cldr-path` | — | sealed rhoella-cldr package directory for `validate` (`--cldr PATH`) |
+| `version` | the action's ref tag, else `latest` | release version to download (`rhoella/rhoella-rs@v0.3.81` → `0.3.81`) |
+| `binary` | — | path to an existing `rhoella` binary; skips the download |
+
+The `action-smoke` job in `ci.yml` exercises the action through
+`uses: ./` against the published `v0.3.81` archive: `lint`, `fmt-check`
+(canonical pass and unformatted fail with its exit code propagated),
+`fmt` in place, and `validate` against the sealed CLDR fixture.
+
+### Container image (`ghcr.io/rhoella/rhoella`)
+
+The linux/amd64 release binaries (`rhoella`, `rhoella-lsp`,
+`rhoella-mcp`) are published on `debian:bookworm-slim` with
+`ca-certificates`, `ENTRYPOINT ["rhoella"]`:
+
+    docker run --rm -v "$PWD:/work" ghcr.io/rhoella/rhoella:0.3.81 lint /work/catalog.ftl
+    docker run --rm -v "$PWD:/work" ghcr.io/rhoella/rhoella:0.3.81 validate /work/catalog.ftl --locale en --cldr /work/rhoella-cldr
+    docker run --rm ghcr.io/rhoella/rhoella:0.3.81 version
+
+`rhoella-lsp` and `rhoella-mcp` sit beside `rhoella` in
+`/usr/local/bin` (`docker run --rm --entrypoint rhoella-lsp …`). The
+image is built and pushed by `container.yml` when a Release is
+published — tagged `:<version>` and `:latest` — and can be
+re-dispatched for an existing tag (`gh workflow run container.yml -f
+tag=v0.3.81`); the workflow pulls and smokes the published image. The
+image is `linux/amd64` only.
+
 ### `rhoella fmt`
 
 `rhoella::fmt::format_source` is a semantics-preserving canonicalisation:

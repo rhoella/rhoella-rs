@@ -1,0 +1,72 @@
+name: rhoella
+description: Lint, validate, format and extract Fluent (FTL) resources with the rhoella CLI.
+
+# Composite GitHub Action for the standalone `rhoella` CLI (rhoella/rhoella-rs).
+# https://github.com/rhoella/rhoella-rs
+#
+#   - uses: rhoella/rhoella-rs@v0.3.81
+#     with:
+#       command: lint
+#       files: 'locales/**/*.ftl'
+#
+# The action resolves the release archive for the runner's OS and
+# architecture (`rhoella-<version>-<target>.tar.gz` from the GitHub
+# Release), verifies its `.sha256`, unpacks `rhoella` to
+# `$RUNNER_TEMP/rhoella-bin` and runs the requested command. Run steps
+# use `shell: bash`, which the runner provides on Linux, macOS and
+# Windows runners alike (Git Bash on Windows).
+
+inputs:
+  command:
+    description: >-
+      One of `lint`, `validate`, `fmt`, `fmt-check`, `extract`.
+      `fmt-check` runs `rhoella fmt --check` (lists the files that would
+      change and exits 1); `fmt` rewrites the files in place.
+    required: false
+    default: lint
+  files:
+    description: >-
+      Space-separated file paths or glob patterns to run the command on
+      (default `**/*.ftl`, recursive from the workspace root).
+    required: false
+    default: "**/*.ftl"
+  locale:
+    description: >-
+      BCP 47 locale for `validate`: the plural categories of the sealed
+      CLDR package the `NUMBER(...)` select keys are checked against.
+    required: false
+    default: ""
+  cldr-path:
+    description: >-
+      Path to a sealed rhoella-cldr package directory for `validate`
+      (passed as `--cldr PATH`).
+    required: false
+    default: ""
+  version:
+    description: >-
+      rhoella-rs release version to download (e.g. `0.3.81`), or
+      `latest`. Empty (default): the action's own ref when it is a
+      version tag (`rhoella/rhoella-rs@v0.3.81` → `0.3.81`), else
+      `latest`.
+    required: false
+    default: ""
+  binary:
+    description: >-
+      Path to an existing `rhoella` (or `rhoella.exe`) binary. When set
+      the download is skipped (the `version` input is unused).
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Run rhoella
+      shell: bash
+      env:
+        RHOELLA_COMMAND: ${{ inputs.command }}
+        RHOELLA_FILES: ${{ inputs.files }}
+        RHOELLA_LOCALE: ${{ inputs.locale }}
+        RHOELLA_CLDR_PATH: ${{ inputs.cldr-path }}
+        RHOELLA_VERSION: ${{ inputs.version }}
+        RHOELLA_BINARY: ${{ inputs.binary }}
+      run: bash "${{ github.action_path }}/action/run.sh"

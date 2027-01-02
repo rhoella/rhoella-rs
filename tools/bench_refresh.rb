@@ -14,11 +14,17 @@
 #   ruby tools/bench_refresh.rb --parse-only # no run: print the block from existing target/criterion
 #   ruby tools/bench_refresh.rb --force      # run even when the host is loaded
 #   ruby tools/bench_refresh.rb --max-load 3.0 --host "label" --out fragment.ts
+#   ruby tools/bench_refresh.rb --parse-only --scaling --out scaling-refresh.ts
 #
 # The load gate reads the 1-minute load average and refuses when it is
 # above half the core count (--max-load overrides the threshold).
 # --baseline NAME reads the estimates of a named criterion baseline
 # (`--save-baseline NAME` in bench.yml) instead of the default `new`.
+# --scaling emits the SCALING block instead of BENCHMARKS (rhoella-rs#176):
+# the parse → bundle corpus sizes (8 / 200 / 2,000 / 20,000 messages) and
+# the format-all row from benches/scaling.rs. The corpus sizes are read
+# from criterion's benchmark.json throughput record (the harness's own
+# Throughput::Bytes / Throughput::Elements), not repeated here.
 # The cross-engine gate (rhoella <= fluent-rs on every head-to-head
 # row) is the paired measurement in examples/paired.rs, run by
 # bench.yml — criterion measures the engines in separate runs, which
@@ -32,7 +38,7 @@ require "optparse"
 ROOT = File.expand_path("..", __dir__)
 
 options = { quick: false, parse_only: false, force: false, max_load: nil, host: nil, out: nil,
-            baseline: "new" }
+            baseline: "new", scaling: false }
 OptionParser.new do |opts|
   opts.banner = "Usage: ruby tools/bench_refresh.rb [options]"
   opts.on("--quick", "shortened criterion flags (the CI-gate args)") { options[:quick] = true }
@@ -42,6 +48,7 @@ OptionParser.new do |opts|
   opts.on("--host LABEL", "host label for the block (default: OS + CPU)") { |v| options[:host] = v }
   opts.on("--out FILE", "write the block to FILE as well as stdout") { |v| options[:out] = v }
   opts.on("--baseline NAME", "read the criterion baseline NAME (default: new)") { |v| options[:baseline] = v }
+  opts.on("--scaling", "emit the SCALING block (parse scaling and format-all) instead of BENCHMARKS") { options[:scaling] = true }
 end.parse!
 
 def load_average
@@ -97,6 +104,39 @@ def median_ns(dir, started, baseline)
   JSON.parse(File.read(path)).fetch("median").fetch("point_estimate")
 end
 
+# The harness's own throughput record for a row (criterion's benchmark.json):
+# {"Bytes" => N} for the parse rows, {"Elements" => N} for format-all.
+def throughput(dir, started, baseline)
+  path = File.join(ROOT, "target/criterion", dir, baseline, "benchmark.json")
+  abort "missing #{path} — run the bench without --parse-only first" unless File.file?(path)
+  if started && File.mtime(path) < started - 1
+    abort "#{path} is older than this run — the bench did not write it"
+  end
+  JSON.parse(File.read(path)).fetch("throughput")
+end
+
+# The scaling rows (benches/scaling.rs, rhoella-rs#176): [group, bench,
+# rhoella dir, fluent-rs dir, messages]. The byte size of a parse row and
+# the element count of the format-all row come from the harness's own
+# throughput record (see above); `messages` is the row's label count.
+SCALING_ROWS = [
+  ["parse → bundle", "8 messages (282 B)",
+   "scaling_parse/rhoella_bundle_small-8-messages", "scaling_parse/fluent-rs_bundle_small-8-messages", 8],
+  ["parse → bundle", "200 messages (15.9 KB)",
+   "scaling_parse/rhoella_bundle_large-200-messages", "scaling_parse/fluent-rs_bundle_large-200-messages", 200],
+  ["parse → bundle", "2,000 messages (171 KB)",
+   "scaling_parse/rhoella_bundle_large-2000-messages", "scaling_parse/fluent-rs_bundle_large-2000-messages", 2_000],
+  ["parse → bundle", "20,000 messages (1.83 MB)",
+   "scaling_parse/rhoella_bundle_large-20000-messages", "scaling_parse/fluent-rs_bundle_large-20000-messages", 20_000],
+  ["format all messages", "200-message bundle (400 messages)",
+   "scaling_format-all/rhoella_all-200-messages", "scaling_format-all/fluent-rs_all-200-messages", nil],
+].freeze
+
+# MB/s (10^6 bytes/s) from bytes per iteration and the median in ns.
+def mbps(bytes, ns)
+  (bytes.to_f / ns * 1000.0).round(1)
+end
+
 def fmt_ns(ns)
   if ns >= 1_000_000
     "#{(ns / 1_000_000.0).round(2)} ms"
@@ -108,7 +148,7 @@ def fmt_ns(ns)
   end
 end
 
-cargo = ["cargo", "bench", "--bench", "head2head", "--bench", "cold"]
+cargo = ["cargo", "bench", "--bench", "head2head", "--bench", "cold", "--bench", "scaling"]
 if options[:quick]
   cargo += ["--", "--warm-up-time", "1", "--measurement-time", "3", "--sample-size", "20"]
 end
@@ -131,13 +171,6 @@ unless options[:parse_only]
 end
 load_after = load_average
 
-rows = ROWS.map do |group, bench, rhoella_dir, fluent_dir, note|
-  rhoella_ns = median_ns(rhoella_dir, started, options[:baseline])
-  fluent_ns = median_ns(fluent_dir, started, options[:baseline])
-  ratio = rhoella_ns / fluent_ns
-  [group, bench, rhoella_ns, fluent_ns, ratio, note]
-end
-
 cargo_toml = File.read(File.join(ROOT, "Cargo.toml"))
 rhoella_version = cargo_toml[/^version\s*=\s*"([^"]+)"/, 1]
 cargo_lock = File.read(File.join(ROOT, "Cargo.lock"))
@@ -147,30 +180,94 @@ host = options[:host] || default_host
 measured = Date.today.iso8601
 
 ts_string = ->(s) { "'#{s.gsub("\\", "\\\\\\\\").gsub("'", "\\\\'")}'" }
-lines = []
-lines << "# measured #{measured} — load 1m #{load_before} → #{load_after} (threshold #{threshold}, #{Etc.nprocessors} cores)"
-lines << "# ratios (rhoella / fluent-rs): " + rows.map { |_, _, _, _, ratio, _| "#{ratio.round(2)}×" }.join(", ")
-lines << "export const BENCHMARKS = {"
-lines << "  measured: #{ts_string.call(measured)},"
-lines << "  host: #{ts_string.call(host)},"
-lines << "  rustc: #{ts_string.call(rustc_version)},"
-lines << "  rhoella: #{ts_string.call(rhoella_version)},"
-lines << "  fluentRs: #{ts_string.call(fluent_version)},"
-lines << "  command: #{ts_string.call(command)},"
-lines << "  harness: 'https://github.com/rhoella/rhoella-rs/blob/main/benches/head2head.rs',"
-lines << "  // Median of the criterion estimate; \"parse → bundle\" builds the bundle"
-lines << "  // from the source the way a host does at start-up, \"format\" renders one"
-lines << "  // message from that bundle."
-lines << "  rows: ["
-rows.each do |group, bench, rhoella_ns, fluent_ns, _ratio, note|
-  row = "    { group: #{ts_string.call(group)}, bench: #{ts_string.call(bench)}, " \
-        "rhoella: #{ts_string.call(fmt_ns(rhoella_ns))}, fluent: #{ts_string.call(fmt_ns(fluent_ns))}"
-  row += ", note: #{ts_string.call(note)}" if note
-  lines << "#{row} },"
+
+if options[:scaling]
+  scaling = SCALING_ROWS.map do |group, bench, rhoella_dir, fluent_dir, messages|
+    rhoella_ns = median_ns(rhoella_dir, started, options[:baseline])
+    fluent_ns = median_ns(fluent_dir, started, options[:baseline])
+    tp = throughput(rhoella_dir, started, options[:baseline])
+    fluent_tp = throughput(fluent_dir, started, options[:baseline])
+    unless tp == fluent_tp
+      abort "#{group} #{bench}: the rhoella and fluent-rs rows record different throughput (#{tp} vs #{fluent_tp})"
+    end
+    [group, bench, rhoella_ns, fluent_ns, rhoella_ns / fluent_ns, tp, messages]
+  end
+  lines = []
+  lines << "# measured #{measured} — load 1m #{load_before} → #{load_after} (threshold #{threshold}, #{Etc.nprocessors} cores)"
+  lines << "# ratios (rhoella / fluent-rs): " + scaling.map { |r| "#{r[4].round(2)}×" }.join(", ")
+  lines << "export const SCALING = {"
+  lines << "  measured: #{ts_string.call(measured)},"
+  lines << "  host: #{ts_string.call(host)},"
+  lines << "  rustc: #{ts_string.call(rustc_version)},"
+  lines << "  rhoella: #{ts_string.call(rhoella_version)},"
+  lines << "  fluentRs: #{ts_string.call(fluent_version)},"
+  lines << "  command: #{ts_string.call(command)},"
+  lines << "  harness: 'https://github.com/rhoella/rhoella-rs/blob/main/benches/scaling.rs',"
+  lines << "  // Median of the criterion estimate. The parse rows build the bundle from a"
+  lines << "  // growing corpus (the head2head generator: the large corpus repeats a"
+  lines << "  // two-message unit; bytes is the exact .ftl source size, messages the row's"
+  lines << "  // label count); MBps = bytes per median second (10^6 bytes/s). The"
+  lines << "  // format-all row formats every message of the 200-message corpus per"
+  lines << "  // iteration; per-message = median / messages."
+  lines << "  rows: ["
+  format_all = nil
+  scaling.each do |group, bench, rhoella_ns, fluent_ns, ratio, tp, messages|
+    ratio_s = ts_string.call("#{ratio.round(2)}×")
+    if tp.key?("Bytes")
+      bytes = tp["Bytes"]
+      lines << "    { group: #{ts_string.call(group)}, bench: #{ts_string.call(bench)}, " \
+               "messages: #{messages}, bytes: #{bytes}, " \
+               "rhoella: #{ts_string.call(fmt_ns(rhoella_ns))}, fluent: #{ts_string.call(fmt_ns(fluent_ns))}, " \
+               "ratio: #{ratio_s}, rhoellaMBps: #{mbps(bytes, rhoella_ns)}, fluentMBps: #{mbps(bytes, fluent_ns)} },"
+    elsif tp.key?("Elements")
+      elements = tp["Elements"]
+      format_all = "  formatAll: { group: #{ts_string.call(group)}, bench: #{ts_string.call(bench)}, " \
+                   "messages: #{elements}, " \
+                   "rhoella: #{ts_string.call(fmt_ns(rhoella_ns))}, fluent: #{ts_string.call(fmt_ns(fluent_ns))}, " \
+                   "ratio: #{ratio_s}, " \
+                   "rhoellaPerMessage: #{ts_string.call(fmt_ns(rhoella_ns / elements))}, " \
+                   "fluentPerMessage: #{ts_string.call(fmt_ns(fluent_ns / elements))} } as ScalingFormatAllRow,"
+    else
+      abort "#{group} #{bench}: unknown throughput record #{tp.inspect} (expected Bytes or Elements)"
+    end
+  end
+  lines << "  ] as ScalingRow[],"
+  abort "the scaling rows carry no format-all row (Elements throughput)" unless format_all
+  lines << format_all
+  lines << "}"
+  block = lines.join("\n") + "\n"
+else
+  rows = ROWS.map do |group, bench, rhoella_dir, fluent_dir, note|
+    rhoella_ns = median_ns(rhoella_dir, started, options[:baseline])
+    fluent_ns = median_ns(fluent_dir, started, options[:baseline])
+    ratio = rhoella_ns / fluent_ns
+    [group, bench, rhoella_ns, fluent_ns, ratio, note]
+  end
+  lines = []
+  lines << "# measured #{measured} — load 1m #{load_before} → #{load_after} (threshold #{threshold}, #{Etc.nprocessors} cores)"
+  lines << "# ratios (rhoella / fluent-rs): " + rows.map { |_, _, _, _, ratio, _| "#{ratio.round(2)}×" }.join(", ")
+  lines << "export const BENCHMARKS = {"
+  lines << "  measured: #{ts_string.call(measured)},"
+  lines << "  host: #{ts_string.call(host)},"
+  lines << "  rustc: #{ts_string.call(rustc_version)},"
+  lines << "  rhoella: #{ts_string.call(rhoella_version)},"
+  lines << "  fluentRs: #{ts_string.call(fluent_version)},"
+  lines << "  command: #{ts_string.call(command)},"
+  lines << "  harness: 'https://github.com/rhoella/rhoella-rs/blob/main/benches/head2head.rs',"
+  lines << "  // Median of the criterion estimate; \"parse → bundle\" builds the bundle"
+  lines << "  // from the source the way a host does at start-up, \"format\" renders one"
+  lines << "  // message from that bundle."
+  lines << "  rows: ["
+  rows.each do |group, bench, rhoella_ns, fluent_ns, _ratio, note|
+    row = "    { group: #{ts_string.call(group)}, bench: #{ts_string.call(bench)}, " \
+          "rhoella: #{ts_string.call(fmt_ns(rhoella_ns))}, fluent: #{ts_string.call(fmt_ns(fluent_ns))}"
+    row += ", note: #{ts_string.call(note)}" if note
+    lines << "#{row} },"
+  end
+  lines << "  ] as BenchmarkRow[],"
+  lines << "}"
+  block = lines.join("\n") + "\n"
 end
-lines << "  ] as BenchmarkRow[],"
-lines << "}"
-block = lines.join("\n") + "\n"
 
 if options[:out]
   File.write(options[:out], block)

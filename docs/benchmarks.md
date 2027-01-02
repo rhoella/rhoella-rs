@@ -11,9 +11,11 @@ they are never hand-typed.
 | harness | engines | what it answers | how it runs |
 |---|---|---|---|
 | `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
+| `benches/scaling.rs` (criterion) | rhoella, fluent-rs 0.17 | the scaling series (rhoella-rs#176): parse → bundle at 8 / 200 / 2,000 / 20,000 messages (`Throughput::Bytes`) and formatting every message of the 200-message corpus (`Throughput::Elements`, 400 definitions) | `cargo bench --bench scaling` in the `bench` job (PR and main); refreshed through `ruby tools/bench_refresh.rb --scaling` |
 | `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0, FormatJS Rust (`formatjs_icu_messageformat` 0.4.0, `formatjs_intl` 2.3.0), `messageformat` 4.1.0 (MF2) | the four-way board: the same rows across the Rust and JS ecosystems, the newer rivals (rhoella-rs#146), plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare, case mapping, grapheme/word/sentence boundaries) — the eleven ICU4X rows are gated (`--check-primitives`, see "The primitive gate") | `ruby tools/fourway.rb --check-primitives` in the `fourway` job of `.github/workflows/bench.yml` |
-| `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process**; a borderline row is re-measured with more batches before it can fail (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
+| `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process**; a borderline row is re-measured with more batches before it can fail (see below) | `cargo run --profile bench --example paired -- --check --json paired.json` in the `bench` job (and `bench-arm64`); the JSON report is uploaded as the `paired-<event>.json` artifact |
 | `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
+| `examples/alloc_report.rs` | rhoella, fluent-rs | the allocation / memory board as JSON (`alloc-report.json`, rhoella-rs#176): allocations, reallocations and bytes per bundle build (8 and 200 messages), per cold start and per warm format of one message, plus the rhoella-only phase breakdown | `cargo run --release --example alloc_report -- --out alloc-report.json` in the `bench` job; uploaded as the `alloc-report-<event>.json` artifact |
 | `examples/prims.rs` | rhoella only | a local probe of the primitive-gate calls — plural, number, list, collation, case mapping and the segmentation boundaries (min-of-rounds thread CPU time per call) | `cargo run --release --example prims` |
 | `benches/fluent.rs`, `benches/cldr.rs` (criterion) | rhoella only | the internal hot paths (parse, format, seal verification, per-surface lookups) | the `bench` job |
 
@@ -166,7 +168,11 @@ comparison honestly:
   allocator around the bundle build and the cold start, averaged over
   200 iterations; the test asserts rhoella's allocation count is ≤
   fluent-rs's on the 8-message bundle, the 200-message bundle and the
-  cold start.
+  cold start. `examples/alloc_report.rs` runs the same profile and
+  writes it as JSON (see "The allocation report").
+- **Scaling rows** (`benches/scaling.rs`): criterion defaults (100
+  samples, 3 s warm-up, 5 s measurement) for every row; see "The
+  scaling series" for the corpus sizes and the throughput record.
 
 ## The quiet-host protocol (local refreshes)
 
@@ -177,19 +183,24 @@ quiet host:
 ruby tools/bench_refresh.rb            # load gate + full criterion run (defaults)
 ruby tools/bench_refresh.rb --quick    # shortened flags (--warm-up-time 1 --measurement-time 3 --sample-size 20)
 ruby tools/bench_refresh.rb --parse-only --host "label" --out bench-refresh.ts
+ruby tools/bench_refresh.rb --parse-only --scaling --host "label" --out scaling-refresh.ts
 ```
 
 - The **load gate** reads the 1-minute load average and refuses when it
   is above half the core count (`--max-load` or `--force` overrides).
 - `--baseline NAME` reads a named criterion baseline
   (`--save-baseline NAME` in `bench.yml`); the default is `new`.
-- `--out FILE` writes the finished `BENCHMARKS` block (the same shape as
-  the site file's `export const BENCHMARKS = { … }`).
+- `--out FILE` writes the finished block (the same shape as the site
+  file's `export const BENCHMARKS = { … }` / `export const SCALING = { … }`).
+- `--scaling` emits the `SCALING` block (rhoella-rs#176) instead of
+  `BENCHMARKS`; the run command includes `--bench scaling`, so a full
+  local refresh writes the data for both blocks.
 
 The **cross-engine gate** is the paired measurement, runnable locally
 too: `cargo run --profile bench --example paired -- --check` (exits 1
 when a row is slower than fluent-rs beyond the tolerance; `--tolerance`
-and `--rounds` override the defaults).
+and `--rounds` override the defaults; `--json PATH` writes the report
+described below).
 
 ## The primitive gate (rhoella-rs#143)
 
@@ -311,9 +322,13 @@ the workflow:
 1. **Regression gate** (`critcmp main pull-request`): a benchmark slower
    than the main baseline by more than +25% fails the run; 10–25% is
    reported in the PR comment without failing (runner noise makes
-   tighter gates false-positive).
+   tighter gates false-positive). The `scaling` bench target is part of
+   the same `cargo bench` invocation (`--bench fluent --bench cldr
+   --bench head2head --bench cold --bench scaling`), so its rows ride in
+   the same critcmp comparison automatically.
 2. **Cross-engine gate** (`cargo run --profile bench --example paired --
-   --check`): rhoella must be ≤ fluent-rs on every head-to-head row —
+   --check --json paired.json`): rhoella must be ≤ fluent-rs on every
+   head-to-head row —
    parse → bundle (8 and 200 messages), format variables / plural
    select / term / term with an argument, cold start — measured paired
    and interleaved in one process (thread CPU time, fastest of fifteen
@@ -322,11 +337,17 @@ the workflow:
    tie band (1.02× on the nanosecond rows; 1.05× on the two microsecond
    rows — parse → bundle 8 messages, cold start) fails the run with the
    row, both times, the ratio and the band printed; the
-   identical-output precheck runs before any number.
-3. **BENCHMARKS refresh**: the job writes `bench-refresh.ts` (the block
-   the site publishes, host "GitHub Actions ubuntu-latest runner
-   (x86_64)") and uploads it as the `bench-refresh-<event>` artifact;
-   the main-push run's artifact is the source for updating
+   identical-output precheck runs before any number. The JSON report is
+   written before the gate exits (a failing run still leaves its
+   evidence) and uploaded as the `paired-<event>.json` artifact.
+3. **BENCHMARKS and SCALING refresh**: the job writes `bench-refresh.ts`
+   (host "GitHub Actions ubuntu-latest runner (x86_64)") and uploads it
+   as the `bench-refresh-<event>` artifact, `scaling-refresh.ts` via
+   `bench_refresh.rb --scaling` as the `scaling-refresh-<event>.ts`
+   artifact, the paired-gate report as `paired-<event>.json`, and the
+   allocation report (`examples/alloc_report.rs`, run in the bench
+   profile) as `alloc-report-<event>.json`. The main-push run's
+   artifacts are the source for updating
    `rhoella.github.io/src/lib/benchmarks.ts`.
 4. **Four-way board** (`fourway` job): runs `ruby tools/fourway.rb
    --check-primitives` (Rust runner via `cargo`, Node runner via `node`;
@@ -336,9 +357,123 @@ the workflow:
    against their ratio bars (above), and uploads `fourway-board.json` /
    `fourway-board.md` and writes the board to the job summary. The
    Fluent and MF1/MF2 rows' timings are recorded, never gated on noise.
+5. **arm64 lane** (`bench-arm64` and `fourway-arm64` jobs, push to
+   `main` and `workflow_dispatch` only — the x86_64 lane stays the PR
+   gate): see "The arm64 benchmark lane (rhoella-rs#177)" below.
 
 The test job additionally runs `tests/alloc_profile.rs`, whose
 assertions keep rhoella ≤ fluent-rs on allocation counts.
+
+## The scaling series and the allocation report (rhoella-rs#176)
+
+### `benches/scaling.rs` — the scaling series
+
+The gate measures an 8-message and a 200-message bundle; the scaling
+bench shows how parse → bundle and format-all grow across two and a half
+orders of magnitude, rhoella against fluent-rs on the head2head corpus
+(identical-output precheck on every message before the format-all group
+is measured):
+
+- `scaling/parse` — parse → bundle at four corpus sizes: the 8-entry
+  small corpus (282 B) and the large corpus generator at 200 / 2,000 /
+  20,000 units — 15.9 KB / 171 KB / 1.83 MB. The generator is the
+  head2head one (`large_source(n)`: `n` repetitions of a two-message
+  unit `msg{i}` + `msg{i}a`, 2n message definitions; the row labels keep
+  the head2head naming: "200 messages" is the 15.9 KB corpus). Each row
+  declares `Throughput::Bytes` (criterion reports MB/s), so the
+  linearity of the per-byte cost is visible — rhoella stays flat at
+  ~860–910 MB/s locally across the four sizes; fluent-rs is flat to
+  2,000 units and rises at 20,000.
+- `scaling/format-all` — format every message of the 200-message corpus
+  per iteration: the 400 message definitions of 15.9 KB (`msg{i}` with
+  `{ $arg{i} }` and the `{ msg{i}a }` reference, and the plain-text
+  `msg{i}a`), each with the one argument its pair uses. The row declares
+  `Throughput::Elements(400)` (messages formatted per iteration) — the
+  indexed/materialized path's per-message cost.
+
+Criterion 0.5 carries one throughput quantity per benchmark row, so the
+parse rows declare bytes and the format-all row declares elements; the
+`SCALING` block derives MB/s for every parse row from `bytes / median`
+and the per-message time from `median / messages` for format-all. Run
+time: criterion defaults are kept for every row — at the largest size a
+single iteration is a few milliseconds, so criterion takes at most one
+iteration per sample and the row costs about its warm-up plus
+measurement time; the bench adds about 80 s on the CI runner.
+
+`tools/bench_refresh.rb --scaling` reads the criterion medians and the
+harness's own throughput record (`target/criterion/<row>/<baseline>/
+benchmark.json`) and emits the `SCALING` block
+(`export const SCALING = { … }`, written to `scaling-refresh.ts` in the
+`bench` job and uploaded as the `scaling-refresh-<event>.ts` artifact):
+
+```ts
+rows: [{ group, bench, messages, bytes, rhoella, fluent, ratio, rhoellaMBps, fluentMBps }, …]
+formatAll: { group, bench, messages, rhoella, fluent, ratio, rhoellaPerMessage, fluentPerMessage }
+```
+
+`messages` is the row's label count on the parse rows (8 / 200 / 2,000 /
+20,000) and the formatted-message count on `formatAll` (400); `bytes`
+is the exact `.ftl` source size; `ratio` is `rhoella / fluent-rs`;
+`rhoellaMBps` / `fluentMBps` are 10^6 bytes per second.
+
+### `examples/alloc_report.rs` — the allocation report
+
+The same counting-allocator profile as `tests/alloc_profile.rs`, written
+to `alloc-report.json` for the `alloc-report-<event>.json` artifact:
+
+```json
+{ "iterations": 200,
+  "rows": [ { "label": "bundle (8 messages)",
+              "rhoella": { "allocs": 8.0, "reallocs": 0.0, "bytes": 2578.0 },
+              "fluent":  { "allocs": 28.0, "reallocs": 1.0, "bytes": 7664.0 } }, … ],
+  "breakdown": [ { "label": "new + locale",
+                   "rhoella": { "allocs": 0.0, "reallocs": 0.0, "bytes": 0.0 } }, … ] }
+```
+
+Counts are per call, averaged over 200 iterations. `rows` are the
+comparable head-to-head rows — `bundle (8 messages)`, `bundle (200
+messages)`, `cold start (8 messages)` and `format one message` (a warm
+format of `greeting`); `breakdown` is the rhoella-only phase breakdown
+(`new + locale`, `+ add_resource` at both sizes) the allocation-diet
+work reads. An example run (local aarch64): bundle 8 messages rhoella
+8.0 allocs / 2,578 B vs fluent-rs 28.0 / 7,664; bundle 200 messages 3.0
+/ 90,772 vs 813.0 / 548,156; cold start 9.0 / 2,610 vs 31.0 / 8,576;
+format one message 1.1 allocs / 39 B vs 1.0 / 24 B — the two formats are
+within one allocation of each other, with a small rhoella overhead in
+the format buffer, reported honestly. The `tests/alloc_profile.rs` gate
+stays the assertion (bundle builds and cold start); the report is
+evidence for the site.
+
+## The arm64 benchmark lane (rhoella-rs#177)
+
+The release ships linux aarch64 builds, so the bench workflow has an
+arm64 lane beside the x86_64 one — on GitHub's hosted `ubuntu-24.04-arm`
+runner (the label also used by the fleet's aarch64 CI lanes), push to
+`main` and `workflow_dispatch` only (PR runs skip it, so the x86_64 lane
+remains the PR gate and CI cost is bounded):
+
+- `bench-arm64`: the paired cross-engine gate (`paired -- --check --json
+  paired-arm64.json`), the head-to-head and cold criterion rows
+  (`cargo bench --bench head2head --bench cold -- --save-baseline
+  main`), and `tools/bench_refresh.rb --parse-only --baseline main
+  --host "GitHub Actions ubuntu-24.04-arm runner (aarch64)"`; artifacts
+  `bench-refresh-<event>-arm64` (the `BENCHMARKS` block measured on
+  arm64) and `paired-<event>-arm64.json`.
+- `fourway-arm64`: the four-way board (ICU4X primitive rows + the JS
+  engines) with `--check-primitives` on arm64; artifact
+  `fourway-board-arm64` (`fourway-board-arm64.json` / `.md`). The
+  harness was validated building and passing `--check-primitives` on
+  aarch64 (Apple silicon) before landing.
+
+Ratios are comparable across architectures; absolute times are not.
+The arm64 criterion run is not compared with critcmp (criterion
+baselines are per-architecture; there is no arm64 main baseline in the
+gate) — the arm64 `BENCHMARKS` block is published beside the x86_64
+one, and the paired gate enforces rhoella ≤ fluent-rs on arm64 on its
+own. On the landing aarch64 validation run (macOS arm64, Apple
+silicon, loaded host — ratios only): paired gate 7/7 within band;
+the eight-engine board and all eleven ICU4X primitive rows passed the
+identical-output precheck and the ratio bars.
 
 ## The cold-start allocation diet (rhoella-rs#163)
 

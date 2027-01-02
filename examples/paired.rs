@@ -32,6 +32,15 @@
 //! are the re-measured ones.
 //!
 //!   cargo run --profile bench --example paired -- --check
+//!   cargo run --profile bench --example paired -- --check --json paired.json
+//!
+//! `--json PATH` writes the run as a JSON document (rhoella-rs#176): the
+//! tolerance, the rounds, whether the gate passed, and per row the two
+//! estimates (ns, thread CPU time), the ratio, the tie band, how many
+//! batches were run and whether the row was re-measured. The document is
+//! written before the gate exits, so a failing run still leaves its
+//! evidence; the `bench` job uploads it as the `paired-<event>.json`
+//! artifact.
 //!
 //! The site's published numbers still come from the criterion benches
 //! (benches/head2head.rs, benches/cold.rs, refreshed through
@@ -241,10 +250,54 @@ fn fmt_ns(ns: f64) -> String {
     }
 }
 
+/// Round a float to three decimals for the JSON report (the printed
+/// numbers carry the same precision).
+fn round3(x: f64) -> f64 {
+    (x * 1000.0).round() / 1000.0
+}
+
+/// The paired-gate report (`--json PATH`, rhoella-rs#176).
+fn json_report(
+    rows: &[Row],
+    tolerance: f64,
+    rounds: u32,
+    retry_rounds: u32,
+    check: bool,
+    failed: &[String],
+) -> serde_json::Value {
+    let rows_json: Vec<serde_json::Value> = rows
+        .iter()
+        .map(|row| {
+            let ratio = row.rhoella / row.fluent;
+            let band = row_tolerance(row.fluent, tolerance);
+            serde_json::json!({
+                "label": row.label,
+                "rhoella_ns": round3(row.rhoella),
+                "fluent_ns": round3(row.fluent),
+                "ratio": round3(ratio),
+                "band": round3(band),
+                "batches": row.batches,
+                "re_measured": row.batches != rounds,
+                "passed": ratio <= band,
+            })
+        })
+        .collect();
+    serde_json::json!({
+        "tolerance": tolerance,
+        "micro_row_tolerance": round3(tolerance.max(MICRO_ROW_TOLERANCE)),
+        "rounds": rounds,
+        "retry_rounds": retry_rounds,
+        "check": check,
+        "passed": failed.is_empty(),
+        "rows": rows_json,
+    })
+}
+
 fn main() {
     let mut check = false;
     let mut tolerance = 1.02_f64;
     let mut rounds = 15_u32;
+    let mut json_out: Option<String> = None;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -261,8 +314,13 @@ fn main() {
                     .and_then(|v| v.parse().ok())
                     .expect("--rounds needs an integer");
             }
+            "--json" => {
+                json_out = Some(args.next().expect("--json needs a path"));
+            }
             other => {
-                eprintln!("usage: paired [--check] [--tolerance RATIO] [--rounds N] (unexpected {other:?})");
+                eprintln!(
+                    "usage: paired [--check] [--tolerance RATIO] [--rounds N] [--json PATH] (unexpected {other:?})"
+                );
                 std::process::exit(2);
             }
         }
@@ -423,6 +481,12 @@ fn main() {
         if ratio > band {
             failed.push(format!("{} (ratio {:.2}x)", row.label, ratio));
         }
+    }
+    if let Some(path) = &json_out {
+        let report = json_report(&rows, tolerance, rounds, retry_rounds, check, &failed);
+        let text = serde_json::to_string_pretty(&report).expect("the paired report serializes");
+        std::fs::write(path, text + "\n").expect("the paired report writes");
+        println!("paired report written to {path}");
     }
     if check && !failed.is_empty() {
         eprintln!(

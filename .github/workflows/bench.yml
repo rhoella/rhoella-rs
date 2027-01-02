@@ -43,12 +43,22 @@ jobs:
           # the bench targets named: plain `cargo bench` also runs the
           # lib's test harness, which rejects criterion's options
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            cargo bench --bench fluent --bench cldr --bench head2head --bench cold -- --save-baseline pull-request
+            cargo bench --bench fluent --bench cldr --bench head2head --bench cold --bench scaling -- --save-baseline pull-request
           else
-            cargo bench --bench fluent --bench cldr --bench head2head --bench cold -- --save-baseline main
+            cargo bench --bench fluent --bench cldr --bench head2head --bench cold --bench scaling -- --save-baseline main
           fi
       - name: Cross-engine gate (paired rhoella vs fluent-rs measurement)
-        run: cargo run --profile bench --quiet --example paired -- --check
+        run: cargo run --profile bench --quiet --example paired -- --check --json paired.json
+      - name: Allocation / memory profile (counting allocator, rhoella-rs#176)
+        run: |
+          cargo run --profile bench --quiet --example alloc_report -- --out alloc-report.json \
+            | tee alloc-report.txt
+          {
+            echo '## Allocation profile (rhoella-rs#176)'
+            echo '```'
+            cat alloc-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Refresh the BENCHMARKS block from this run
         env:
           BASELINE: ${{ github.event_name == 'pull_request' && 'pull-request' || 'main' }}
@@ -61,11 +71,38 @@ jobs:
             cat bench-refresh.ts
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Refresh the SCALING block from this run (rhoella-rs#176)
+        env:
+          BASELINE: ${{ github.event_name == 'pull_request' && 'pull-request' || 'main' }}
+        run: |
+          ruby tools/bench_refresh.rb --parse-only --scaling --baseline "$BASELINE" \
+            --host "GitHub Actions ubuntu-latest runner (x86_64)" --out scaling-refresh.ts
+          {
+            echo '## Scaling and throughput (this run, rhoella-rs#176)'
+            echo '```'
+            cat scaling-refresh.ts
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the BENCHMARKS block
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bench-refresh-${{ github.event_name }}
           path: bench-refresh.ts
+      - name: Upload the SCALING block
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: scaling-refresh-${{ github.event_name }}.ts
+          path: scaling-refresh.ts
+      - name: Upload the paired-gate report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: paired-${{ github.event_name }}.json
+          path: paired.json
+      - name: Upload the allocation report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: alloc-report-${{ github.event_name }}.json
+          path: alloc-report.json
       - name: Compare against the main baseline
         if: github.event_name == 'pull_request'
         run: |
@@ -103,6 +140,46 @@ jobs:
           COMMENT_EOF
           gh pr comment "${{ github.event.pull_request.number }}" --body-file bench-comment.md
 
+  # The arm64 benchmark lane (rhoella-rs#177): the release ships linux
+  # aarch64 builds and arm64 servers run them, so the cross-engine gate
+  # and the head-to-head criterion rows are measured on an arm64 runner
+  # as well. Push to main and workflow_dispatch only — the x86_64 lane
+  # stays the PR gate and the critcmp baseline (criterion baselines are
+  # per-architecture; ratios are comparable across architectures, absolute
+  # times are not). Artifacts: bench-refresh-<event>-arm64,
+  # paired-<event>-arm64.json.
+  bench-arm64:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+      - name: Cross-engine gate (paired rhoella vs fluent-rs measurement, arm64)
+        run: cargo run --profile bench --quiet --example paired -- --check --json paired-arm64.json
+      - name: Run the head-to-head and cold benches (arm64)
+        run: cargo bench --bench head2head --bench cold -- --save-baseline main
+      - name: Refresh the BENCHMARKS block from this run (arm64)
+        run: |
+          ruby tools/bench_refresh.rb --parse-only --baseline main \
+            --host "GitHub Actions ubuntu-24.04-arm runner (aarch64)" --out bench-refresh-arm64.ts
+          {
+            echo '## Criterion medians (arm64 run)'
+            echo '```'
+            cat bench-refresh-arm64.ts
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the arm64 BENCHMARKS block
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bench-refresh-${{ github.event_name }}-arm64
+          path: bench-refresh-arm64.ts
+      - name: Upload the arm64 paired-gate report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: paired-${{ github.event_name }}-arm64.json
+          path: paired-arm64.json
+
   # The four-way board (rhoella-rs#124): rhoella, fluent-rs, ICU4X's
   # CLDR formatters and the JS engines (@fluent/bundle, FormatJS
   # intl-messageformat) on the same sources — the identical-output
@@ -134,6 +211,39 @@ jobs:
           path: |
             fourway-board.json
             fourway-board.md
+
+  # The arm64 leg of the four-way board (rhoella-rs#177): the ICU4X
+  # primitive rows and the JS engines on aarch64, the primitive
+  # counterpart of bench-arm64. The harness was validated building and
+  # passing --check-primitives on aarch64 (Apple silicon) before landing;
+  # push to main and workflow_dispatch only, like bench-arm64.
+  fourway-arm64:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+        with:
+          workspaces: benches/fourway -> target
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install the JS engines
+        run: npm ci --prefix benches/fourway/js
+      - name: Run the four-way board (arm64)
+        run: |
+          set -o pipefail
+          ruby tools/fourway.rb --check-primitives --out fourway-board-arm64.json | tee fourway-board-arm64.md
+      - name: Add the arm64 board to the job summary
+        run: cat fourway-board-arm64.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the arm64 board
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fourway-board-arm64
+          path: |
+            fourway-board-arm64.json
+            fourway-board-arm64.md
 
   # The ICU4X differential harness (rhoella-rs#126): rhoella against
   # ICU4X 2.4 on plural categories, collation order, date skeleton

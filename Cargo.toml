@@ -59,3 +59,10 @@ features = ["cargo_bench_support"]
 [[bench]]
 name = "cold"
 harness = false
+
+# Scaling / throughput benches (benches/scaling.rs, rhoella-rs#176):
+# parse → bundle at 8 / 200 / 2,000 / 20,000 messages and format-all of
+# the 200-message corpus, rhoella against fluent-rs.
+[[bench]]
+name = "scaling"
+harness = false

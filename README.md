@@ -501,6 +501,18 @@ fails when rhoella is slower than fluent-rs beyond its tie band —
 uploads the refreshed `BENCHMARKS` block as the `bench-refresh-push`
 artifact.
 
+The scaling bench (`benches/scaling.rs`, rhoella-rs#176) measures parse
+→ bundle at 8 / 200 / 2,000 / 20,000 messages and formatting every
+message of the 200-message corpus; the `bench` job publishes the
+`SCALING` block (`scaling-refresh-<event>.ts`), the paired gate's JSON
+report (`paired-<event>.json`) and the counting-allocator report
+(`examples/alloc_report.rs`, `alloc-report-<event>.json`), all refreshed
+through `tools/bench_refresh.rb`. The `bench-arm64` and `fourway-arm64`
+jobs (rhoella-rs#177, push to main and workflow_dispatch only) run the
+paired gate, the head-to-head rows and the ICU4X primitive gate on
+GitHub's `ubuntu-24.04-arm` runner (`bench-refresh-<event>-arm64`,
+`paired-<event>-arm64.json`, `fourway-board-arm64`).
+
 The ICU4X comparison harness (`benches/icu4x/`, `--check` in the
 `icu4x` job of `bench.yml`, rhoella-rs#126) compares rhoella against
 ICU4X 2.4 (`icu` crate, compiled data) on the four overlapping CLDR

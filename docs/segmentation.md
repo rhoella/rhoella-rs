@@ -129,8 +129,12 @@ corpus, repeated per kind:
 | **aggregate** | | | **7.6×** | | **3.5–3.7×** |
 
 The local CI benchmark (`cargo test`, the debug profile under
-`debug_assertions`) gates on the aggregate ≥ 3× and every kind ≥ 2×;
-the release table is the honest measure of the shipped fast path.
+`debug_assertions`) gates on the aggregate ≥ 2.5× and per kind on
+1.5× (grapheme — its measured debug ratio is ≈ 2×) and 2× (word,
+sentence, line); the floors carry headroom so a loaded runner does not
+fail the gate (the earlier aggregate ≥ 3× / every kind ≥ 2× floors sat
+at the measured grapheme ratio and flaked on the main-push runner).
+The release table is the honest measure of the shipped fast path.
 (Micro-benchmarks on a shared host vary — the gate uses thread CPU
 time and the best of interleaved batches; absolute milliseconds moved
 ±30% between runs, the ratios held.)

@@ -2687,6 +2687,61 @@ struct ListPatterns {
     /// Precomputed at load: every pattern's braces are exactly `{0}` /
     /// `{1}` placeholders (the single-buffer composer's precondition).
     clean: bool,
+    /// The clean patterns compiled at load into literal/placeholder
+    /// steps (rhoella-rs#175): the hot composer walks these instead of
+    /// scanning each pattern for `{` on every call. None when a
+    /// pattern is not clean (the legacy path answers).
+    plans: Option<Box<ListPlans>>,
+}
+
+/// One clean list pattern as an ordered step list: literals and the
+/// `{0}` / `{1}` placeholders (compiled once per locale, cached in the
+/// Context like the patterns themselves).
+struct ListPlan {
+    steps: Vec<ListStep>,
+}
+
+enum ListStep {
+    Literal(String),
+    Zero,
+    One,
+}
+
+struct ListPlans {
+    start: ListPlan,
+    middle_join: ListPlan,
+    middle_pair: ListPlan,
+    end: ListPlan,
+    two: ListPlan,
+}
+
+/// Compiles a clean pattern (only literals and `{0}` / `{1}`) into its
+/// step list.
+fn compile_list_plan(pattern: &str) -> ListPlan {
+    let mut steps: Vec<ListStep> = Vec::new();
+    let bytes = pattern.as_bytes();
+    let mut literal_start = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'{' {
+            if i > literal_start {
+                steps.push(ListStep::Literal(pattern[literal_start..i].to_string()));
+            }
+            if pattern[i..].starts_with("{0}") {
+                steps.push(ListStep::Zero);
+            } else {
+                steps.push(ListStep::One);
+            }
+            i += 3;
+            literal_start = i;
+        } else {
+            i += 1;
+        }
+    }
+    if literal_start < bytes.len() {
+        steps.push(ListStep::Literal(pattern[literal_start..].to_string()));
+    }
+    ListPlan { steps }
 }
 
 impl ListPatterns {
@@ -2720,17 +2775,47 @@ impl ListPatterns {
         let middle_pair = middle.or(start_opt).unwrap_or(FALLBACK);
         let end = end.or(middle).unwrap_or(FALLBACK);
         let two = two.or(start_opt).unwrap_or(FALLBACK);
-        let clean = [start, middle_join, middle_pair, end, two]
+        Some(ListPatterns::new(
+            start.to_string(),
+            middle_join.to_string(),
+            middle_pair.to_string(),
+            end.to_string(),
+            two.to_string(),
+        ))
+    }
+
+    /// Builds the pattern record, compiling the step plans when every
+    /// pattern is clean.
+    fn new(
+        start: String,
+        middle_join: String,
+        middle_pair: String,
+        end: String,
+        two: String,
+    ) -> ListPatterns {
+        let clean = [&start, &middle_join, &middle_pair, &end, &two]
             .iter()
             .all(|pattern| pattern_braces_clean(pattern));
-        Some(ListPatterns {
-            start: start.to_string(),
-            middle_join: middle_join.to_string(),
-            middle_pair: middle_pair.to_string(),
-            end: end.to_string(),
-            two: two.to_string(),
+        let plans = if clean {
+            Some(Box::new(ListPlans {
+                start: compile_list_plan(&start),
+                middle_join: compile_list_plan(&middle_join),
+                middle_pair: compile_list_plan(&middle_pair),
+                end: compile_list_plan(&end),
+                two: compile_list_plan(&two),
+            }))
+        } else {
+            None
+        };
+        ListPatterns {
+            start,
+            middle_join,
+            middle_pair,
+            end,
+            two,
             clean,
-        })
+            plans,
+        }
     }
 
     fn for_level(&self, level: &str) -> &str {
@@ -2857,12 +2942,11 @@ fn compose_list(items: &[&str], patterns: &ListPatterns) -> String {
             }
             if clean_items {
                 let mut out = String::with_capacity(estimate);
-                write_list_level(
-                    &mut out,
-                    items,
-                    patterns,
-                    if items.len() == 2 { "2" } else { "end" },
-                );
+                let level = if items.len() == 2 { "2" } else { "end" };
+                match &patterns.plans {
+                    Some(plans) => write_list_plan(&mut out, items, plans, level),
+                    None => write_list_level(&mut out, items, patterns, level),
+                }
                 out
             } else {
                 build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" })
@@ -2892,6 +2976,44 @@ fn pattern_braces_clean(pattern: &str) -> bool {
         }
     }
     true
+}
+
+/// The step-plan composer (rhoella-rs#175): the same recursive
+/// composition as `write_list_level`, over the patterns compiled at
+/// load — no per-call pattern scan.
+fn write_list_plan(out: &mut String, items: &[&str], plans: &ListPlans, level: &str) {
+    if items.len() == 2 {
+        let plan = match level {
+            "2" => &plans.two,
+            "start" => &plans.start,
+            "middle" => &plans.middle_pair,
+            _ => &plans.end,
+        };
+        let (first, second) = (items[0], items[1]);
+        for step in &plan.steps {
+            match step {
+                ListStep::Literal(text) => out.push_str(text),
+                ListStep::Zero => out.push_str(first),
+                ListStep::One => out.push_str(second),
+            }
+        }
+        return;
+    }
+    let head_level = if items.len() == 3 { "start" } else { "middle" };
+    let plan = match level {
+        "start" => &plans.start,
+        "middle" => &plans.middle_join,
+        _ => &plans.end,
+    };
+    let head = &items[..items.len() - 1];
+    let last = items[items.len() - 1];
+    for step in &plan.steps {
+        match step {
+            ListStep::Literal(text) => out.push_str(text),
+            ListStep::Zero => write_list_plan(out, head, plans, head_level),
+            ListStep::One => out.push_str(last),
+        }
+    }
 }
 
 /// Writes the nested composition of `items` straight into `out` (one
@@ -5373,17 +5495,13 @@ mod list_compose_tests {
         let middle_pair = if middle.is_empty() { start } else { middle };
         let end = if end.is_empty() { middle_pair } else { end };
         let two = if two.is_empty() { start } else { two };
-        let clean = [start, middle_join, middle_pair, end, two]
-            .iter()
-            .all(|p| pattern_braces_clean(p));
-        ListPatterns {
-            start: start.to_string(),
-            middle_join: middle_join.to_string(),
-            middle_pair: middle_pair.to_string(),
-            end: end.to_string(),
-            two: two.to_string(),
-            clean,
-        }
+        ListPatterns::new(
+            start.to_string(),
+            middle_join.to_string(),
+            middle_pair.to_string(),
+            end.to_string(),
+            two.to_string(),
+        )
     }
 
     fn legacy(items: &[&str], patterns: &ListPatterns) -> String {

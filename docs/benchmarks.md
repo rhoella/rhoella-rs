@@ -259,11 +259,18 @@ the before/after pairs were taken within minutes of each other):
   ICU4X 108 ns (0.42×; was 1.71×).
 - **list format** — one scan per table and the cache slot falls out of
   the two indices; `compose_list` computes the size estimate and scans
-  the items for braces in one pass. 41 → 34 ns locally, ICU4X 21 ns
-  (1.62×; was 1.99×). The Context mutex is the floor: ICU4X's formatter
-  borrows compiled data without a lock, while rhoella deliberately
-  keeps every compiled object behind the Context lock (the Context
-  architecture ruling); the list row sits at ~1.4–2.1× across runners.
+  the items for braces in one pass; the clean patterns are compiled at
+  load into literal/placeholder step lists (plan per slot, cached with
+  the patterns), so the hot composer walks steps instead of scanning
+  each pattern for `{` per call. 41 → 30 ns locally, ICU4X 20 ns
+  (1.50×; was 1.99×; the first CI run of the round, before the plan
+  compilation, read 2.17× on a newer runner generation — ICU4X 21.7 ns,
+  rhoella 47.1 ns). The Context mutex plus the owned String
+  return are the floor: ICU4X's formatter borrows compiled data without
+  a lock, while rhoella deliberately keeps every compiled object behind
+  the Context lock (the Context architecture ruling); the list row sits
+  at ~1.5–2.2× across runner generations, which is why its bar is 2.5×
+  rather than 2×.
 - **plural category** stays at its floor — documented honestly, not
   changed: the two locks (the override table read and the Context
   mutex) plus the owned `String` return cost ~26–60 ns, while ICU4X's
@@ -274,8 +281,8 @@ the before/after pairs were taken within minutes of each other):
 |---|---:|---:|---:|---|
 | plural category | 9.9× (0.3.78) | 6.6–8.2× | 13× | unchanged architecture; the floor is the two locks + the owned String return |
 | number format | 7.4× (0.3.78) | 0.42–0.46× | 2× | unchanged since round two (default-decimal fast path) |
-| list format | 80× (0.3.78) | 1.62× | 2× | single scan per table, one-pass compose (rhoella-rs#175) |
-| collation compare | 44× (0.3.78) | 0.42× | 1.6× | uninitialized stack scratches + precomposed-Latin table (rhoella-rs#175) |
+| list format | 80× (0.3.78) | 1.50× | 2.5× | single scan per table, one-pass compose, load-compiled pattern plans (rhoella-rs#175) |
+| collation compare | 44× (0.3.78) | 0.45× | 1.6× | uninitialized stack scratches + precomposed-Latin table (rhoella-rs#175) |
 | case upper / lower | — | 0.05× | 1× | ASCII byte fast path + direct char output (rhoella-rs#174) |
 | case upper (tr) | — | 1.01× | 4× | the Turkic table path stays (i/I entries; no ASCII shortcut) |
 | case fold | — | 0.44× | 2× | direct char output, no code point vector (rhoella-rs#174) |
@@ -284,8 +291,11 @@ the before/after pairs were taken within minutes of each other):
 | sentence boundaries | — | 0.57× | 3× | same |
 
 (old bars: number 2× and plural 13× unchanged from round two; list
-3× → 2×, collation 2.5× → 1.6×; the seven new rows start with bars of
-4–20× headroom over their first measurements.)
+3× → 2.5×, collation 2.5× → 1.6×; the seven new rows start with bars of
+4–20× headroom over their first measurements. The first CI run of this
+round read list 2.17× — a newer ubuntu runner generation where ICU4X's
+list row dropped from 40 to 21.7 ns while rhoella's lock-bound call
+went 56 → 47 ns — so the list bar stayed generous at 2.5×.)
 
 The per-requested-locale Context caches are bounded (at most 512
 locale spellings, keys up to 64 bytes; longer or further spellings

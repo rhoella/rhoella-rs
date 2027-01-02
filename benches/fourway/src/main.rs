@@ -996,10 +996,13 @@ fn icu4x_rows() -> Vec<Value> {
 ///   segmentation rows with bars from their first measurements (case
 ///   upper/lower 0.05x → 1x; Turkic upper 1.0x → 4x; fold 0.44x → 2x;
 ///   grapheme 0.72x → 3x; word 0.38x → 2.5x; sentence 0.57x → 3x), and
-///   tightened list (3x → 2x) and collation (2.5x → 1.6x) after the
-///   unprejudiced stack scratch, the precomposed-Latin table and the
-///   single-scan list entry (measured locally: list 1.62x, collation
-///   0.42x).
+///   tightened list (3x → 2.5x) and collation (2.5x → 1.6x) after the
+///   uninitialized stack scratch, the precomposed-Latin table and the
+///   single-scan list entry with load-compiled pattern plans (measured
+///   locally: list 1.50x on a loaded host, CI ~1.9x against a fast
+///   ICU4X list row; collation 0.45x). The list bar keeps headroom
+///   because the Context mutex and the owned String return are the
+///   floor and ICU4X's list time swings with the runner generation.
 /// The plural bar stays 13x: its floor is architectural — two locks (the
 /// override table read and the Context mutex) plus the owned String
 /// return — and ICU4X's plural lookup itself ranges 3.5–11 ns across
@@ -1010,7 +1013,7 @@ fn icu4x_rows() -> Vec<Value> {
 const PRIMITIVE_BARS: [(&str, &str, f64); 11] = [
     ("icu4x_plural_category", "plural category", 13.0),
     ("icu4x_number_format", "number format", 2.0),
-    ("icu4x_list_format", "list format", 2.0),
+    ("icu4x_list_format", "list format", 2.5),
     ("icu4x_collation_compare", "collation compare", 1.6),
     ("icu4x_case_upper", "case upper", 1.0),
     ("icu4x_case_lower", "case lower", 1.0),

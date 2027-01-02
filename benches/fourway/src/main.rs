@@ -20,7 +20,8 @@
 //!   2.4.0, icu_experimental 0.7.0 checked): the ICU4X leg compares
 //!   the CLDR formatting primitives rhoella exposes against the same
 //!   ICU4X components — plural category, number formatting, list
-//!   formatting, collation order — on the same inputs.
+//!   formatting, collation order, case mapping and the UAX #29
+//!   segmentation boundaries — on the same inputs.
 //! - intl-messageformat implements ICU MessageFormat 1, not Fluent:
 //!   its rows use the ICU MF1 equivalents of the Fluent messages
 //!   (`Hello, {who}!`, `{count, plural, one {...} other {...}}`) and
@@ -36,6 +37,7 @@ use std::time::Instant;
 use fluent::{FluentArgs, FluentBundle, FluentResource, FluentValue};
 use formatjs_icu_messageformat::{IcuMessageFormat, Value as FormatJsValue, Values as FormatJsValues};
 use formatjs_intl::{Intl, IntlCache, MessageCatalog, MessageDescriptorRef};
+use icu::casemap::CaseMapper;
 use icu::collator::options::CollatorOptions;
 use icu::collator::Collator;
 use icu::decimal::input::Decimal;
@@ -45,6 +47,8 @@ use icu::list::options::{ListFormatterOptions, ListLength};
 use icu::list::ListFormatter;
 use icu::locale::locale;
 use icu::plurals::PluralRules;
+use icu::segmenter::options::{SentenceBreakInvariantOptions, WordBreakInvariantOptions};
+use icu::segmenter::{GraphemeClusterSegmenter, SentenceSegmenter, WordSegmenter};
 use serde_json::{json, Map, Value};
 
 /// The shared corpus (kept in sync with js/fourway.mjs and
@@ -334,6 +338,184 @@ fn ordering_name(ordering: std::cmp::Ordering) -> &'static str {
         std::cmp::Ordering::Equal => "equal",
         std::cmp::Ordering::Greater => "greater",
     }
+}
+
+/// rhoella reports boundary offsets in code points; ICU4X reports byte
+/// offsets. The comparable row output is the byte offset of every
+/// boundary (the text-relative position is the same contract).
+fn boundary_bytes(text: &str, code_point_offsets: &[usize]) -> Vec<usize> {
+    let mut byte_at: Vec<usize> = text.char_indices().map(|(index, _)| index).collect();
+    byte_at.push(text.len());
+    code_point_offsets
+        .iter()
+        .map(|&offset| byte_at.get(offset).copied().unwrap_or(text.len()))
+        .collect()
+}
+
+fn join_offsets(offsets: &[usize]) -> String {
+    offsets
+        .iter()
+        .map(|offset| offset.to_string())
+        .collect::<Vec<_>>()
+        .join(",")
+}
+
+/// A fixed ~200-char corpus built by repeating a sentence: the process
+/// lives for one board run, so the leaked `&'static str` is the corpus.
+fn repeated(text: &str, times: usize) -> &'static str {
+    Box::leak(text.repeat(times).into_boxed_str())
+}
+
+/// One ICU4X case-mapping row (rhoella-rs#174).
+fn case_row(
+    row: &'static str,
+    label: &str,
+    text: &'static str,
+    locale_tag: &'static str,
+    kind: &'static str,
+) -> Value {
+    let mapper = CaseMapper::new();
+    let langid: icu::locale::LanguageIdentifier =
+        locale_tag.parse().expect("language tag");
+    let icu_call = || -> String {
+        match kind {
+            "upper" => mapper.uppercase_to_string(text, &langid).into_owned(),
+            "lower" => mapper.lowercase_to_string(text, &langid).into_owned(),
+            _ => mapper.fold_string(text).into_owned(),
+        }
+    };
+    let rhoella_output = rhoella::case_map(text, locale_tag, kind).expect("case_map");
+    let icu_output = icu_call();
+    assert_eq!(
+        rhoella_output, icu_output,
+        "case mapping differs for row {row} ({text:?}, {locale_tag}, {kind})"
+    );
+    let fold_text = text;
+    measure_row(
+        row,
+        label,
+        10_000,
+        15,
+        vec![
+            (
+                "rhoella",
+                rhoella_output,
+                Box::new(move || {
+                    black_box(
+                        rhoella::case_map(black_box(fold_text), black_box(locale_tag), kind)
+                            .expect("case_map"),
+                    );
+                }),
+            ),
+            (
+                "icu4x",
+                icu_output,
+                Box::new(move || match kind {
+                    "upper" => {
+                        black_box(mapper.uppercase_to_string(black_box(fold_text), &langid));
+                    }
+                    "lower" => {
+                        black_box(mapper.lowercase_to_string(black_box(fold_text), &langid));
+                    }
+                    _ => {
+                        black_box(mapper.fold_string(black_box(fold_text)));
+                    }
+                }),
+            ),
+        ],
+    )
+}
+
+/// One ICU4X segmentation row (rhoella-rs#174): the boundary list as
+/// byte offsets, the same text through both engines.
+fn segmentation_row(
+    row: &'static str,
+    label: &str,
+    text: &'static str,
+    kind: &'static str,
+) -> Value {
+    let rhoella_offsets: Vec<usize> = match kind {
+        "grapheme" => rhoella::grapheme_boundaries(text, None).expect("grapheme boundaries"),
+        "word" => rhoella::word_boundaries(text, None).expect("word boundaries"),
+        _ => rhoella::sentence_boundaries(text, None).expect("sentence boundaries"),
+    };
+    let rhoella_output = join_offsets(&boundary_bytes(text, &rhoella_offsets));
+    let segmenter_output = || -> String {
+        match kind {
+            "grapheme" => {
+                let segmenter = GraphemeClusterSegmenter::new();
+                join_offsets(&segmenter.segment_str(text).collect::<Vec<usize>>())
+            }
+            "word" => {
+                let segmenter = WordSegmenter::new_auto(WordBreakInvariantOptions::default());
+                join_offsets(&segmenter.segment_str(text).collect::<Vec<usize>>())
+            }
+            _ => {
+                let segmenter = SentenceSegmenter::new(SentenceBreakInvariantOptions::default());
+                join_offsets(&segmenter.segment_str(text).collect::<Vec<usize>>())
+            }
+        }
+    };
+    let icu_output = segmenter_output();
+    assert_eq!(
+        rhoella_output, icu_output,
+        "boundaries differ for row {row} ({kind})"
+    );
+    measure_row(
+        row,
+        label,
+        10_000,
+        15,
+        vec![
+            (
+                "rhoella",
+                rhoella_output,
+                Box::new(move || match kind {
+                    "grapheme" => {
+                        black_box(rhoella::grapheme_boundaries(black_box(text), None));
+                    }
+                    "word" => {
+                        black_box(rhoella::word_boundaries(black_box(text), None));
+                    }
+                    _ => {
+                        black_box(rhoella::sentence_boundaries(black_box(text), None));
+                    }
+                }),
+            ),
+            (
+                "icu4x",
+                icu_output,
+                Box::new(move || match kind {
+                    "grapheme" => {
+                        let segmenter = GraphemeClusterSegmenter::new();
+                        black_box(
+                            segmenter
+                                .segment_str(black_box(text))
+                                .collect::<Vec<usize>>(),
+                        );
+                    }
+                    "word" => {
+                        let segmenter =
+                            WordSegmenter::new_auto(WordBreakInvariantOptions::default());
+                        black_box(
+                            segmenter
+                                .segment_str(black_box(text))
+                                .collect::<Vec<usize>>(),
+                        );
+                    }
+                    _ => {
+                        let segmenter =
+                            SentenceSegmenter::new(SentenceBreakInvariantOptions::default());
+                        black_box(
+                            segmenter
+                                .segment_str(black_box(text))
+                                .collect::<Vec<usize>>(),
+                        );
+                    }
+                }),
+            ),
+        ],
+    )
 }
 
 fn formatjs_rows() -> Vec<Value> {
@@ -738,38 +920,116 @@ fn icu4x_rows() -> Vec<Value> {
         ],
     ));
 
+    // Case mapping (rhoella-rs#174): ASCII upper and lower over a
+    // full sentence, the Turkic dotted-I upper ("istanbul" in tr),
+    // and full case folding over a text with expansions (ß → ss,
+    // İ → i + U+0307).
+    rows.push(case_row(
+        "icu4x_case_upper",
+        "ICU4X — case upper (85-char ASCII sentence, en)",
+        "The Quick Brown Fox Jumps Over the Lazy Dog; pack my box with five dozen liquor jugs.",
+        "en",
+        "upper",
+    ));
+    rows.push(case_row(
+        "icu4x_case_lower",
+        "ICU4X — case lower (85-char ASCII sentence, en)",
+        "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG; PACK MY BOX WITH FIVE DOZEN LIQUOR JUGS.",
+        "en",
+        "lower",
+    ));
+    rows.push(case_row(
+        "icu4x_case_upper_turkic",
+        "ICU4X — case upper (\"istanbul\", tr — dotted İ)",
+        "istanbul",
+        "tr",
+        "upper",
+    ));
+    rows.push(case_row(
+        "icu4x_case_fold",
+        "ICU4X — case fold (Straße, Fußgänger, İstanbul)",
+        "Straße, Fußgänger, İstanbul",
+        "en",
+        "fold",
+    ));
+
+    // Segmentation (rhoella-rs#174): the UAX #29 boundary offsets
+    // through both engines over fixed ~200-char corpora — grapheme
+    // clusters with combining marks, emoji ZWJ sequences, flags and
+    // Hangul; words over Latin contractions and digits (dictionary-free
+    // for both engines); sentences over the default UAX #29 rules.
+    rows.push(segmentation_row(
+        "icu4x_grapheme_boundaries",
+        "ICU4X — grapheme boundaries (208-char corpus: emoji ZWJ, flags, marks, Hangul)",
+        repeated("a👍🏽b🇺🇸c 👨‍👩‍👧‍👦 é e\u{301} 한글 \r\n", 8),
+        "grapheme",
+    ));
+    rows.push(segmentation_row(
+        "icu4x_word_boundaries",
+        "ICU4X — word boundaries (232-char corpus: contractions, digits, punctuation)",
+        repeated("Hello, world! It's 3,456 items — really? Yes; don't stop. ", 4),
+        "word",
+    ));
+    rows.push(segmentation_row(
+        "icu4x_sentence_boundaries",
+        "ICU4X — sentence boundaries (195-char corpus: periods, questions, exclamations)",
+        repeated("Hello world. This is a test! Is it? Yes it is. Mr. Smith agrees. ", 3),
+        "sentence",
+    ));
+
     rows
 }
 
 /// The primitive gate (rhoella-rs#143): rhoella's CLDR primitives
-/// against ICU4X's formatters on the four primitive rows of the board.
-/// The bars are generous multiples of the measured ratios (see
-/// docs/benchmarks.md: the second round, rhoella-rs#163, tightened the
-/// number, list and collation bars after the default-decimal fast path,
-/// the single-buffer list composer and the stack-scratch collation
-/// comparer) so shared-runner noise cannot fail the job, while a
-/// regression toward the 0.3.78 numbers (plural 9.9-12.5x, number
-/// 5.1-7.4x, list 80-114x, collation 44x) trips them. The plural bar is
-/// widest because ICU4X's plural lookup itself ranges 5.6-11 ns across
+/// against ICU4X's formatters on the primitive rows of the board — the
+/// original four (plural, number, list, collation) plus the case-mapping
+/// and segmentation rows added in rhoella-rs#174.
+///
+/// The bars are generous multiples of the measured ratios so
+/// shared-runner noise cannot fail the job while a regression toward the
+/// old numbers trips them. History (docs/benchmarks.md):
+/// - rhoella-rs#163 (round two) tightened number (7.4x → 2x), list
+///   (80x → 3x) and collation (44x → 2.5x) after the default-decimal
+///   fast path, the single-buffer list composer and the stack-scratch
+///   collation comparer.
+/// - rhoella-rs#174/#175 (round three) added the seven case-mapping and
+///   segmentation rows with bars from their first measurements (case
+///   upper/lower 0.05x → 1x; Turkic upper 1.0x → 4x; fold 0.44x → 2x;
+///   grapheme 0.72x → 3x; word 0.38x → 2.5x; sentence 0.57x → 3x), and
+///   tightened list (3x → 2x) and collation (2.5x → 1.6x) after the
+///   unprejudiced stack scratch, the precomposed-Latin table and the
+///   single-scan list entry (measured locally: list 1.62x, collation
+///   0.42x).
+/// The plural bar stays 13x: its floor is architectural — two locks (the
+/// override table read and the Context mutex) plus the owned String
+/// return — and ICU4X's plural lookup itself ranges 3.5–11 ns across
 /// runner generations while rhoella's String-returning call stays
-/// ~50-60 ns.
+/// ~25–60 ns.
 /// `--check-primitives` fails the run when rhoella / ICU4X exceeds a
 /// bar.
-const PRIMITIVE_BARS: [(&str, &str, f64); 4] = [
+const PRIMITIVE_BARS: [(&str, &str, f64); 11] = [
     ("icu4x_plural_category", "plural category", 13.0),
     ("icu4x_number_format", "number format", 2.0),
-    ("icu4x_list_format", "list format", 3.0),
-    ("icu4x_collation_compare", "collation compare", 2.5),
+    ("icu4x_list_format", "list format", 2.0),
+    ("icu4x_collation_compare", "collation compare", 1.6),
+    ("icu4x_case_upper", "case upper", 1.0),
+    ("icu4x_case_lower", "case lower", 1.0),
+    ("icu4x_case_upper_turkic", "case upper (tr)", 4.0),
+    ("icu4x_case_fold", "case fold", 2.0),
+    ("icu4x_grapheme_boundaries", "grapheme boundaries", 3.0),
+    ("icu4x_word_boundaries", "word boundaries", 2.5),
+    ("icu4x_sentence_boundaries", "sentence boundaries", 3.0),
 ];
 
 fn primitive_gate(rows: &[Value]) -> bool {
     eprintln!(
-        "primitive gate — rhoella / ICU4X ratio on the four primitive rows (fail above the bar):"
+        "primitive gate — rhoella / ICU4X ratio on the {} primitive rows (fail above the bar):",
+        PRIMITIVE_BARS.len()
     );
     let mut ok = true;
     for (row_id, label, bar) in PRIMITIVE_BARS {
         let Some(row) = rows.iter().find(|r| r["row"] == row_id) else {
-            eprintln!("  FAIL {label:<18} row {row_id} missing");
+            eprintln!("  FAIL {label:<20} row {row_id} missing");
             ok = false;
             continue;
         };
@@ -778,7 +1038,7 @@ fn primitive_gate(rows: &[Value]) -> bool {
         let ratio = rhoella / icu4x;
         let state = if ratio <= bar { "ok  " } else { "FAIL" };
         eprintln!(
-            "  {state} {label:<18} rhoella {rhoella:>9.1} ns  icu4x {icu4x:>8.1} ns  ratio {ratio:>6.2}x  bar {bar:.1}x"
+            "  {state} {label:<20} rhoella {rhoella:>9.1} ns  icu4x {icu4x:>8.1} ns  ratio {ratio:>6.2}x  bar {bar:.1}x"
         );
         if ratio > bar {
             ok = false;

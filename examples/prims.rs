@@ -1,6 +1,7 @@
-//! A tiny local probe for the four CLDR primitives the four-way board
+//! A tiny local probe for the CLDR primitives the four-way board
 //! compares with ICU4X (`plural_category`, `number_function`, `list`,
-//! `collation_compare`): min-of-rounds thread-CPU time per call.
+//! `collation_compare`, and the case-mapping and segmentation surfaces
+//! of rhoella-rs#174): min-of-rounds thread-CPU time per call.
 //!
 //!   cargo run --release --example prims
 
@@ -78,5 +79,33 @@ fn main() {
             rhoella::cldr_data::collation_compare(black_box("résumé"), black_box("resume"), Some("en"))
                 .expect("compare"),
         );
+    });
+
+    let case_upper =
+        "The Quick Brown Fox Jumps Over the Lazy Dog; pack my box with five dozen liquor jugs.";
+    measure("case_map upper (85 ASCII)", 20_000, 7, || {
+        black_box(rhoella::case_map(black_box(case_upper), "en", "upper").expect("case"));
+    });
+    measure("case_map upper (istanbul, tr)", 20_000, 7, || {
+        black_box(rhoella::case_map(black_box("istanbul"), "tr", "upper").expect("case"));
+    });
+    measure("case_map fold", 20_000, 7, || {
+        black_box(
+            rhoella::case_map(black_box("Straße, Fußgänger, İstanbul"), "en", "fold")
+                .expect("case"),
+        );
+    });
+
+    let grapheme_text = "a👍🏽b🇺🇸c 👨‍👩‍👧‍👦 é e\u{301} 한글 \r\n".repeat(8);
+    measure("grapheme_boundaries", 5_000, 7, || {
+        black_box(rhoella::grapheme_boundaries(black_box(grapheme_text.as_str()), None).expect("boundaries"));
+    });
+    let word_text = "Hello, world! It's 3,456 items — really? Yes; don't stop. ".repeat(4);
+    measure("word_boundaries", 5_000, 7, || {
+        black_box(rhoella::word_boundaries(black_box(word_text.as_str()), None).expect("boundaries"));
+    });
+    let sentence_text = "Hello world. This is a test! Is it? Yes it is. Mr. Smith agrees. ".repeat(3);
+    measure("sentence_boundaries", 5_000, 7, || {
+        black_box(rhoella::sentence_boundaries(black_box(sentence_text.as_str()), None).expect("boundaries"));
     });
 }

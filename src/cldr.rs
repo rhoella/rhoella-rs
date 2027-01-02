@@ -120,11 +120,14 @@ struct Context {
     /// (break kind, resolved locale override key) — None for the root chain.
     segmentation: HashMap<(String, Option<String>), std::sync::Arc<crate::segmentation::Ruleset>>,
     /// Compiled break-DFA matchers (rhoella/rhoella-cldr#179), keyed by
-    /// (break kind, resolved locale override key): the fast path over
-    /// break-dfa.json; `Some(None)` caches "the rule engine answers"
-    /// (no expressible DFA tailoring — the ja word rules).
-    segmentation_dfa:
-        HashMap<(String, Option<String>), Option<std::sync::Arc<crate::break_dfa::BreakDfa>>>,
+    /// break kind then resolved locale override key (the empty string
+    /// for the root chain): the fast path over break-dfa.json;
+    /// `Some(None)` caches "the rule engine answers" (no expressible
+    /// DFA tailoring — the ja word rules).
+    segmentation_dfa: HashMap<
+        &'static str,
+        crate::FxHashMap<String, Option<std::sync::Arc<crate::break_dfa::BreakDfa>>>,
+    >,
     /// The transform catalogue index (the records and alias maps built
     /// from transforms.json + unicode-properties.json, rhoella/rhoella#445).
     transforms_index: Option<std::sync::Arc<crate::transforms::Index>>,
@@ -1877,19 +1880,37 @@ fn segmentation_dfa(
     locale: Option<&str>,
 ) -> Result<Option<std::sync::Arc<crate::break_dfa::BreakDfa>>, FluentError> {
     let mut state = state();
+    // The cache key is the resolved locale override key ("" = the root
+    // chain): no locale argument skips every artifact read, and the
+    // lookup borrows the key — no per-call String allocation
+    // (rhoella-rs#174).
+    let locale_key: Option<String> = match locale {
+        None => None,
+        Some(_) => {
+            let has_dfa = manifest(&mut state)?
+                .artifacts
+                .contains_key("break-dfa.json");
+            if !has_dfa {
+                return Ok(None);
+            }
+            let artifact = ensure_artifact(&mut state, "segmentation-rules.json")?;
+            crate::segmentation::locale_key(artifact, locale)
+        }
+    };
+    let look_key = locale_key.as_deref().unwrap_or("");
+    if let Some(cached) = state
+        .context
+        .segmentation_dfa
+        .get(kind)
+        .and_then(|by_locale| by_locale.get(look_key))
+    {
+        return Ok(cached.clone());
+    }
     let has_dfa = manifest(&mut state)?
         .artifacts
         .contains_key("break-dfa.json");
     if !has_dfa {
         return Ok(None);
-    }
-    let locale_key = {
-        let artifact = ensure_artifact(&mut state, "segmentation-rules.json")?;
-        crate::segmentation::locale_key(artifact, locale)
-    };
-    let cache_key = (kind.to_string(), locale_key.clone());
-    if let Some(cached) = state.context.segmentation_dfa.get(&cache_key) {
-        return Ok(cached.clone());
     }
     ensure_artifact(&mut state, "break-dfa.json")?;
     ensure_artifact(&mut state, "unicode-properties.json")?;
@@ -1910,7 +1931,9 @@ fn segmentation_dfa(
     state
         .context
         .segmentation_dfa
-        .insert(cache_key, built.clone());
+        .entry(kind)
+        .or_default()
+        .insert(look_key.to_string(), built.clone());
     Ok(built)
 }
 
@@ -2720,20 +2743,6 @@ impl ListPatterns {
     }
 }
 
-/// The index into `Context::list_patterns`' nine slots for a
-/// conjunction and style already validated against the tables.
-fn list_slot(conj: &str, style: &str) -> usize {
-    let conj_index = LIST_TYPES
-        .iter()
-        .position(|(name, _)| *name == conj)
-        .expect("validated conjunction");
-    let style_index = LIST_STYLES
-        .iter()
-        .position(|name| *name == style)
-        .expect("validated style");
-    conj_index * LIST_STYLES.len() + style_index
-}
-
 /// Resolves the locale's list patterns out of the sealed artifact (the
 /// caller holds the state lock; the subtag ladder through `resolve`).
 fn list_patterns_in(
@@ -2778,19 +2787,18 @@ fn list_patterns_in(
 /// lookup and the composition — no artifact read, manifest scan or
 /// locale-key resolution per call.
 pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
-    if !LIST_STYLES.contains(&style) {
+    // One scan per table and the cache slot falls out of the two
+    // indices (rhoella-rs#175); the style is validated first, as before.
+    let Some(style_index) = LIST_STYLES.iter().position(|name| *name == style) else {
         return Err(cldr_error(format!(
             "unknown list style {style:?} (standard, short, narrow)"
         )));
-    }
-    let Some(base_type) = LIST_TYPES
-        .iter()
-        .find(|(name, _)| *name == conj)
-        .map(|(_, kind)| *kind)
-    else {
+    };
+    let Some(conj_index) = LIST_TYPES.iter().position(|(name, _)| *name == conj) else {
         return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
     };
-    let slot = list_slot(conj, style);
+    let base_type = LIST_TYPES[conj_index].1;
+    let slot = conj_index * LIST_STYLES.len() + style_index;
     let mut guard = state();
     match guard
         .context
@@ -2831,21 +2839,34 @@ fn compose_list(items: &[&str], patterns: &ListPatterns) -> String {
     match items.len() {
         0 => String::new(),
         1 => items[0].to_string(),
-        _ if patterns.clean && items.iter().all(|item| {
-            !item.contains('{') && !item.contains('}')
-        }) =>
-        {
-            let estimate = items.iter().map(|item| item.len()).sum::<usize>()
-                + 2 * (patterns.end.len() + patterns.start.len())
-                + 4;
-            let mut out = String::with_capacity(estimate);
-            write_list_level(
-                &mut out,
-                items,
-                patterns,
-                if items.len() == 2 { "2" } else { "end" },
-            );
-            out
+        _ if patterns.clean => {
+            // One pass over the items: the size estimate and the brace
+            // scan (the single-buffer composer's precondition).
+            let mut estimate = 2 * (patterns.end.len() + patterns.start.len()) + 4;
+            let mut clean_items = true;
+            for item in items {
+                estimate += item.len();
+                if clean_items
+                    && item
+                        .as_bytes()
+                        .iter()
+                        .any(|&byte| byte == b'{' || byte == b'}')
+                {
+                    clean_items = false;
+                }
+            }
+            if clean_items {
+                let mut out = String::with_capacity(estimate);
+                write_list_level(
+                    &mut out,
+                    items,
+                    patterns,
+                    if items.len() == 2 { "2" } else { "end" },
+                );
+                out
+            } else {
+                build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" })
+            }
         }
         _ => build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" }),
     }

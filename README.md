@@ -524,12 +524,13 @@ and FormatJS's Rust formatters (`formatjs_icu_messageformat`,
 `formatjs_intl`; rhoella-rs#146) on the same sources; every row passes
 an identical-output precheck across the engines that render it before
 its timings are reported, and the board is uploaded as the
-`fourway-board` artifact. The four ICU4X primitive rows (plural
-category, number format, list format, collation compare) are gated:
-`ruby tools/fourway.rb --check-primitives` fails the job when rhoella's
-ratio to ICU4X exceeds the row's bar (rhoella-rs#143 — the Context
-caches that close the gap are described there and in the methodology
-doc). Methodology, expected differences and the gate list are in
+`fourway-board` artifact. The eleven ICU4X primitive rows (plural
+category, number format, list format, collation compare, case mapping
+upper/lower/Turkic/fold, and grapheme/word/sentence boundaries) are
+gated: `ruby tools/fourway.rb --check-primitives` fails the job when
+rhoella's ratio to ICU4X exceeds the row's bar (rhoella-rs#143, #174,
+#175 — the Context caches and fast paths that close the gap are
+described there and in the methodology doc). Methodology, expected differences and the gate list are in
 [`docs/benchmarks.md`](docs/benchmarks.md).
 
 The cross-engine comparison (same 16.4 KB junk corpus, same catalog,

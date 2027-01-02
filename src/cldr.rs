@@ -120,11 +120,14 @@ struct Context {
     /// (break kind, resolved locale override key) — None for the root chain.
     segmentation: HashMap<(String, Option<String>), std::sync::Arc<crate::segmentation::Ruleset>>,
     /// Compiled break-DFA matchers (rhoella/rhoella-cldr#179), keyed by
-    /// (break kind, resolved locale override key): the fast path over
-    /// break-dfa.json; `Some(None)` caches "the rule engine answers"
-    /// (no expressible DFA tailoring — the ja word rules).
-    segmentation_dfa:
-        HashMap<(String, Option<String>), Option<std::sync::Arc<crate::break_dfa::BreakDfa>>>,
+    /// break kind then resolved locale override key (the empty string
+    /// for the root chain): the fast path over break-dfa.json;
+    /// `Some(None)` caches "the rule engine answers" (no expressible
+    /// DFA tailoring — the ja word rules).
+    segmentation_dfa: HashMap<
+        &'static str,
+        crate::FxHashMap<String, Option<std::sync::Arc<crate::break_dfa::BreakDfa>>>,
+    >,
     /// The transform catalogue index (the records and alias maps built
     /// from transforms.json + unicode-properties.json, rhoella/rhoella#445).
     transforms_index: Option<std::sync::Arc<crate::transforms::Index>>,
@@ -1877,19 +1880,37 @@ fn segmentation_dfa(
     locale: Option<&str>,
 ) -> Result<Option<std::sync::Arc<crate::break_dfa::BreakDfa>>, FluentError> {
     let mut state = state();
+    // The cache key is the resolved locale override key ("" = the root
+    // chain): no locale argument skips every artifact read, and the
+    // lookup borrows the key — no per-call String allocation
+    // (rhoella-rs#174).
+    let locale_key: Option<String> = match locale {
+        None => None,
+        Some(_) => {
+            let has_dfa = manifest(&mut state)?
+                .artifacts
+                .contains_key("break-dfa.json");
+            if !has_dfa {
+                return Ok(None);
+            }
+            let artifact = ensure_artifact(&mut state, "segmentation-rules.json")?;
+            crate::segmentation::locale_key(artifact, locale)
+        }
+    };
+    let look_key = locale_key.as_deref().unwrap_or("");
+    if let Some(cached) = state
+        .context
+        .segmentation_dfa
+        .get(kind)
+        .and_then(|by_locale| by_locale.get(look_key))
+    {
+        return Ok(cached.clone());
+    }
     let has_dfa = manifest(&mut state)?
         .artifacts
         .contains_key("break-dfa.json");
     if !has_dfa {
         return Ok(None);
-    }
-    let locale_key = {
-        let artifact = ensure_artifact(&mut state, "segmentation-rules.json")?;
-        crate::segmentation::locale_key(artifact, locale)
-    };
-    let cache_key = (kind.to_string(), locale_key.clone());
-    if let Some(cached) = state.context.segmentation_dfa.get(&cache_key) {
-        return Ok(cached.clone());
     }
     ensure_artifact(&mut state, "break-dfa.json")?;
     ensure_artifact(&mut state, "unicode-properties.json")?;
@@ -1910,7 +1931,9 @@ fn segmentation_dfa(
     state
         .context
         .segmentation_dfa
-        .insert(cache_key, built.clone());
+        .entry(kind)
+        .or_default()
+        .insert(look_key.to_string(), built.clone());
     Ok(built)
 }
 
@@ -2664,6 +2687,61 @@ struct ListPatterns {
     /// Precomputed at load: every pattern's braces are exactly `{0}` /
     /// `{1}` placeholders (the single-buffer composer's precondition).
     clean: bool,
+    /// The clean patterns compiled at load into literal/placeholder
+    /// steps (rhoella-rs#175): the hot composer walks these instead of
+    /// scanning each pattern for `{` on every call. None when a
+    /// pattern is not clean (the legacy path answers).
+    plans: Option<Box<ListPlans>>,
+}
+
+/// One clean list pattern as an ordered step list: literals and the
+/// `{0}` / `{1}` placeholders (compiled once per locale, cached in the
+/// Context like the patterns themselves).
+struct ListPlan {
+    steps: Vec<ListStep>,
+}
+
+enum ListStep {
+    Literal(String),
+    Zero,
+    One,
+}
+
+struct ListPlans {
+    start: ListPlan,
+    middle_join: ListPlan,
+    middle_pair: ListPlan,
+    end: ListPlan,
+    two: ListPlan,
+}
+
+/// Compiles a clean pattern (only literals and `{0}` / `{1}`) into its
+/// step list.
+fn compile_list_plan(pattern: &str) -> ListPlan {
+    let mut steps: Vec<ListStep> = Vec::new();
+    let bytes = pattern.as_bytes();
+    let mut literal_start = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'{' {
+            if i > literal_start {
+                steps.push(ListStep::Literal(pattern[literal_start..i].to_string()));
+            }
+            if pattern[i..].starts_with("{0}") {
+                steps.push(ListStep::Zero);
+            } else {
+                steps.push(ListStep::One);
+            }
+            i += 3;
+            literal_start = i;
+        } else {
+            i += 1;
+        }
+    }
+    if literal_start < bytes.len() {
+        steps.push(ListStep::Literal(pattern[literal_start..].to_string()));
+    }
+    ListPlan { steps }
 }
 
 impl ListPatterns {
@@ -2697,17 +2775,47 @@ impl ListPatterns {
         let middle_pair = middle.or(start_opt).unwrap_or(FALLBACK);
         let end = end.or(middle).unwrap_or(FALLBACK);
         let two = two.or(start_opt).unwrap_or(FALLBACK);
-        let clean = [start, middle_join, middle_pair, end, two]
+        Some(ListPatterns::new(
+            start.to_string(),
+            middle_join.to_string(),
+            middle_pair.to_string(),
+            end.to_string(),
+            two.to_string(),
+        ))
+    }
+
+    /// Builds the pattern record, compiling the step plans when every
+    /// pattern is clean.
+    fn new(
+        start: String,
+        middle_join: String,
+        middle_pair: String,
+        end: String,
+        two: String,
+    ) -> ListPatterns {
+        let clean = [&start, &middle_join, &middle_pair, &end, &two]
             .iter()
             .all(|pattern| pattern_braces_clean(pattern));
-        Some(ListPatterns {
-            start: start.to_string(),
-            middle_join: middle_join.to_string(),
-            middle_pair: middle_pair.to_string(),
-            end: end.to_string(),
-            two: two.to_string(),
+        let plans = if clean {
+            Some(Box::new(ListPlans {
+                start: compile_list_plan(&start),
+                middle_join: compile_list_plan(&middle_join),
+                middle_pair: compile_list_plan(&middle_pair),
+                end: compile_list_plan(&end),
+                two: compile_list_plan(&two),
+            }))
+        } else {
+            None
+        };
+        ListPatterns {
+            start,
+            middle_join,
+            middle_pair,
+            end,
+            two,
             clean,
-        })
+            plans,
+        }
     }
 
     fn for_level(&self, level: &str) -> &str {
@@ -2718,20 +2826,6 @@ impl ListPatterns {
             _ => &self.end,
         }
     }
-}
-
-/// The index into `Context::list_patterns`' nine slots for a
-/// conjunction and style already validated against the tables.
-fn list_slot(conj: &str, style: &str) -> usize {
-    let conj_index = LIST_TYPES
-        .iter()
-        .position(|(name, _)| *name == conj)
-        .expect("validated conjunction");
-    let style_index = LIST_STYLES
-        .iter()
-        .position(|name| *name == style)
-        .expect("validated style");
-    conj_index * LIST_STYLES.len() + style_index
 }
 
 /// Resolves the locale's list patterns out of the sealed artifact (the
@@ -2778,19 +2872,18 @@ fn list_patterns_in(
 /// lookup and the composition — no artifact read, manifest scan or
 /// locale-key resolution per call.
 pub fn list(items: &[&str], locale: &str, conj: &str, style: &str) -> Result<String, FluentError> {
-    if !LIST_STYLES.contains(&style) {
+    // One scan per table and the cache slot falls out of the two
+    // indices (rhoella-rs#175); the style is validated first, as before.
+    let Some(style_index) = LIST_STYLES.iter().position(|name| *name == style) else {
         return Err(cldr_error(format!(
             "unknown list style {style:?} (standard, short, narrow)"
         )));
-    }
-    let Some(base_type) = LIST_TYPES
-        .iter()
-        .find(|(name, _)| *name == conj)
-        .map(|(_, kind)| *kind)
-    else {
+    };
+    let Some(conj_index) = LIST_TYPES.iter().position(|(name, _)| *name == conj) else {
         return Err(cldr_error(format!("unknown list conjunction {conj:?}")));
     };
-    let slot = list_slot(conj, style);
+    let base_type = LIST_TYPES[conj_index].1;
+    let slot = conj_index * LIST_STYLES.len() + style_index;
     let mut guard = state();
     match guard
         .context
@@ -2831,21 +2924,33 @@ fn compose_list(items: &[&str], patterns: &ListPatterns) -> String {
     match items.len() {
         0 => String::new(),
         1 => items[0].to_string(),
-        _ if patterns.clean && items.iter().all(|item| {
-            !item.contains('{') && !item.contains('}')
-        }) =>
-        {
-            let estimate = items.iter().map(|item| item.len()).sum::<usize>()
-                + 2 * (patterns.end.len() + patterns.start.len())
-                + 4;
-            let mut out = String::with_capacity(estimate);
-            write_list_level(
-                &mut out,
-                items,
-                patterns,
-                if items.len() == 2 { "2" } else { "end" },
-            );
-            out
+        _ if patterns.clean => {
+            // One pass over the items: the size estimate and the brace
+            // scan (the single-buffer composer's precondition).
+            let mut estimate = 2 * (patterns.end.len() + patterns.start.len()) + 4;
+            let mut clean_items = true;
+            for item in items {
+                estimate += item.len();
+                if clean_items
+                    && item
+                        .as_bytes()
+                        .iter()
+                        .any(|&byte| byte == b'{' || byte == b'}')
+                {
+                    clean_items = false;
+                }
+            }
+            if clean_items {
+                let mut out = String::with_capacity(estimate);
+                let level = if items.len() == 2 { "2" } else { "end" };
+                match &patterns.plans {
+                    Some(plans) => write_list_plan(&mut out, items, plans, level),
+                    None => write_list_level(&mut out, items, patterns, level),
+                }
+                out
+            } else {
+                build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" })
+            }
         }
         _ => build_list_level(items, patterns, if items.len() == 2 { "2" } else { "end" }),
     }
@@ -2871,6 +2976,44 @@ fn pattern_braces_clean(pattern: &str) -> bool {
         }
     }
     true
+}
+
+/// The step-plan composer (rhoella-rs#175): the same recursive
+/// composition as `write_list_level`, over the patterns compiled at
+/// load — no per-call pattern scan.
+fn write_list_plan(out: &mut String, items: &[&str], plans: &ListPlans, level: &str) {
+    if items.len() == 2 {
+        let plan = match level {
+            "2" => &plans.two,
+            "start" => &plans.start,
+            "middle" => &plans.middle_pair,
+            _ => &plans.end,
+        };
+        let (first, second) = (items[0], items[1]);
+        for step in &plan.steps {
+            match step {
+                ListStep::Literal(text) => out.push_str(text),
+                ListStep::Zero => out.push_str(first),
+                ListStep::One => out.push_str(second),
+            }
+        }
+        return;
+    }
+    let head_level = if items.len() == 3 { "start" } else { "middle" };
+    let plan = match level {
+        "start" => &plans.start,
+        "middle" => &plans.middle_join,
+        _ => &plans.end,
+    };
+    let head = &items[..items.len() - 1];
+    let last = items[items.len() - 1];
+    for step in &plan.steps {
+        match step {
+            ListStep::Literal(text) => out.push_str(text),
+            ListStep::Zero => write_list_plan(out, head, plans, head_level),
+            ListStep::One => out.push_str(last),
+        }
+    }
 }
 
 /// Writes the nested composition of `items` straight into `out` (one
@@ -5352,17 +5495,13 @@ mod list_compose_tests {
         let middle_pair = if middle.is_empty() { start } else { middle };
         let end = if end.is_empty() { middle_pair } else { end };
         let two = if two.is_empty() { start } else { two };
-        let clean = [start, middle_join, middle_pair, end, two]
-            .iter()
-            .all(|p| pattern_braces_clean(p));
-        ListPatterns {
-            start: start.to_string(),
-            middle_join: middle_join.to_string(),
-            middle_pair: middle_pair.to_string(),
-            end: end.to_string(),
-            two: two.to_string(),
-            clean,
-        }
+        ListPatterns::new(
+            start.to_string(),
+            middle_join.to_string(),
+            middle_pair.to_string(),
+            end.to_string(),
+            two.to_string(),
+        )
     }
 
     fn legacy(items: &[&str], patterns: &ListPatterns) -> String {

@@ -22,6 +22,7 @@
 use serde::Deserialize;
 use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::mem::MaybeUninit;
 
 use crate::{FxHashMap, FxHashSet};
 
@@ -41,9 +42,11 @@ const COMPARE_INLINE_CPS: usize = 64;
 const COMPARE_INLINE_ELEMENTS: usize = 96;
 
 /// A stack-first codepoint buffer (the compare path's decomposition
-/// scratch, rhoella-rs#163).
+/// scratch, rhoella-rs#163). The inline array stays uninitialized
+/// (`MaybeUninit`): only the first `len` slots are ever read, so a
+/// compare no longer zeroes 256 bytes up front (rhoella-rs#175).
 struct CpsScratch {
-    inline: [u32; COMPARE_INLINE_CPS],
+    inline: [MaybeUninit<u32>; COMPARE_INLINE_CPS],
     len: usize,
     heap: Option<Vec<u32>>,
 }
@@ -52,7 +55,7 @@ impl CpsScratch {
     #[inline]
     fn new() -> Self {
         CpsScratch {
-            inline: [0; COMPARE_INLINE_CPS],
+            inline: [MaybeUninit::uninit(); COMPARE_INLINE_CPS],
             len: 0,
             heap: None,
         }
@@ -64,11 +67,16 @@ impl CpsScratch {
             Some(heap) => heap.push(cp),
             None => {
                 if self.len < COMPARE_INLINE_CPS {
-                    self.inline[self.len] = cp;
+                    self.inline[self.len].write(cp);
                     self.len += 1;
                 } else {
                     let mut heap = Vec::with_capacity(COMPARE_INLINE_CPS * 2);
-                    heap.extend_from_slice(&self.inline[..self.len]);
+                    // SAFETY: the first `len` slots were written by `push`.
+                    heap.extend(
+                        self.inline[..self.len]
+                            .iter()
+                            .map(|slot| unsafe { slot.assume_init() }),
+                    );
                     heap.push(cp);
                     self.heap = Some(heap);
                 }
@@ -80,32 +88,34 @@ impl CpsScratch {
         match &mut self.heap {
             Some(heap) => heap.as_mut_slice(),
             None => {
-                let len = self.len;
-                &mut self.inline[..len]
+                // SAFETY: `inline[..len]` was written by `push`;
+                // `self` is borrowed exclusively, and `MaybeUninit<u32>`
+                // has the layout of `u32`.
+                unsafe {
+                    std::slice::from_raw_parts_mut(
+                        self.inline.as_mut_ptr() as *mut u32,
+                        self.len,
+                    )
+                }
             }
         }
     }
 }
 
-/// A stack-first element buffer (the compare path's element streams).
+/// A stack-first element buffer (the compare path's element streams),
+/// with the same uninitialized inline array as `CpsScratch`
+/// (rhoella-rs#175: no 1,536-byte zeroing per stream).
 struct ElsScratch {
-    inline: [Element; COMPARE_INLINE_ELEMENTS],
+    inline: [MaybeUninit<Element>; COMPARE_INLINE_ELEMENTS],
     len: usize,
     heap: Option<Vec<Element>>,
 }
-
-const EMPTY_ELEMENT: Element = Element {
-    p: 0,
-    s: 0,
-    t: 0,
-    v: 0,
-};
 
 impl ElsScratch {
     #[inline]
     fn new() -> Self {
         ElsScratch {
-            inline: [EMPTY_ELEMENT; COMPARE_INLINE_ELEMENTS],
+            inline: [MaybeUninit::uninit(); COMPARE_INLINE_ELEMENTS],
             len: 0,
             heap: None,
         }
@@ -117,11 +127,16 @@ impl ElsScratch {
             Some(heap) => heap.push(el),
             None => {
                 if self.len < COMPARE_INLINE_ELEMENTS {
-                    self.inline[self.len] = el;
+                    self.inline[self.len].write(el);
                     self.len += 1;
                 } else {
                     let mut heap = Vec::with_capacity(COMPARE_INLINE_ELEMENTS * 2);
-                    heap.extend_from_slice(&self.inline[..self.len]);
+                    // SAFETY: the first `len` slots were written by `push`.
+                    heap.extend(
+                        self.inline[..self.len]
+                            .iter()
+                            .map(|slot| unsafe { slot.assume_init() }),
+                    );
                     heap.push(el);
                     self.heap = Some(heap);
                 }
@@ -132,7 +147,16 @@ impl ElsScratch {
     fn as_slice(&self) -> &[Element] {
         match &self.heap {
             Some(heap) => heap.as_slice(),
-            None => &self.inline[..self.len],
+            None => {
+                // SAFETY: `inline[..len]` was written by `push`;
+                // `MaybeUninit<Element>` has the layout of `Element`.
+                unsafe {
+                    std::slice::from_raw_parts(
+                        self.inline.as_ptr() as *const Element,
+                        self.len,
+                    )
+                }
+            }
         }
     }
 }
@@ -330,6 +354,11 @@ struct Tailoring {
     sequences: FxHashMap<u32, Vec<(Vec<u32>, String)>>,
 }
 
+/// The precomposed-Latin fast range (rhoella-rs#175): Latin-1
+/// Supplement, Latin Extended-A and Latin Extended-B.
+const LATIN_FAST_LO: u32 = 0x80;
+const LATIN_FAST_HI: u32 = 0x250;
+
 pub struct Collation {
     uca_version: String,
     root: RootWeights,
@@ -346,6 +375,16 @@ pub struct Collation {
     /// ASCII code points that start a root contraction (bitmap): a
     /// clear bit skips the `sequences` hash lookup.
     ascii_sequences: u128,
+    /// Direct root-weight lookup for the context-free precomposed Latin
+    /// range (U+0080..U+0250), built once at assemble (rhoella-rs#175):
+    /// offsets into `latin_els`, `LATIN_FAST_HI - LATIN_FAST_LO + 1`
+    /// entries. A code point occupies a non-empty span exactly when its
+    /// element stream is context-free — its canonical decomposition (if
+    /// any) is a starter plus marks and no component (or the code point
+    /// itself when it does not decompose) is a contraction head or tail.
+    /// An empty span marks a code point outside the fast table.
+    latin_off: Vec<u32>,
+    latin_els: Vec<Element>,
 }
 
 impl Collation {
@@ -484,7 +523,7 @@ impl Collation {
                 ascii_sequences |= 1u128 << cp;
             }
         }
-        Collation {
+        let mut table = Collation {
             uca_version,
             root,
             sequences,
@@ -494,7 +533,76 @@ impl Collation {
             direct_off,
             direct_els,
             ascii_sequences,
+            latin_off: Vec::new(),
+            latin_els: Vec::new(),
+        };
+        table.build_latin_fast();
+        table
+    }
+
+    /// Builds the context-free precomposed-Latin table (rhoella-rs#175):
+    /// for each code point in `LATIN_FAST_LO..LATIN_FAST_HI` whose
+    /// element stream cannot depend on surrounding text, the elements
+    /// the general path would emit (`emit_own` over the canonically
+    /// ordered decomposition components — identical to
+    /// `elements(&[cp])`). A code point is context-free when it does not
+    /// decompose and is neither a contraction head nor tail, or its
+    /// canonical decomposition is a starter plus marks (no second
+    /// starter) and no component is a contraction head or tail: then
+    /// nearby text can start no contraction that reaches it and no
+    /// combining mark can join its mark run.
+    fn build_latin_fast(&mut self) {
+        let mut tail_cps: FxHashSet<u32> = FxHashSet::default();
+        for bucket in self.sequences.values() {
+            for (seq, _) in bucket {
+                for &cp in &seq[1..] {
+                    tail_cps.insert(cp);
+                }
+            }
         }
+        let count = (LATIN_FAST_HI - LATIN_FAST_LO) as usize;
+        let mut off = vec![0u32; count + 1];
+        let mut els: Vec<Element> = Vec::new();
+        let clean = |cp: u32, table: &Collation| -> bool {
+            table.sequence_bucket(cp).is_none() && !tail_cps.contains(&cp)
+        };
+        for cp in LATIN_FAST_LO..LATIN_FAST_HI {
+            let index = (cp - LATIN_FAST_LO) as usize;
+            off[index] = els.len() as u32;
+            // The NFD table starts at U+00C0: below it nothing decomposes.
+            let expansion = if cp < 0xC0 {
+                None
+            } else {
+                crate::nfd::decomposition(cp)
+            };
+            match expansion {
+                None => {
+                    if clean(cp, self) {
+                        self.emit_own(&mut els, cp);
+                    }
+                }
+                Some(components) if !components.is_empty() => {
+                    let base = components[0];
+                    let marks_ok = components[1..].iter().all(|&c| self.ccc(c) != 0);
+                    if self.ccc(base) == 0
+                        && marks_ok
+                        && clean(base, self)
+                        && components[1..].iter().all(|&c| clean(c, self))
+                    {
+                        self.emit_own(&mut els, base);
+                        let mut marks: Vec<u32> = components[1..].to_vec();
+                        marks.sort_by_key(|&c| self.ccc(c));
+                        for mark in marks {
+                            self.emit_own(&mut els, mark);
+                        }
+                    }
+                }
+                Some(_) => {}
+            }
+        }
+        off[count] = els.len() as u32;
+        self.latin_off = off;
+        self.latin_els = els;
     }
 
     /// The root weight elements for one code point: the direct ASCII
@@ -521,6 +629,47 @@ impl Collation {
             return None;
         }
         self.sequences.get(&cp)
+    }
+
+    /// The element stream of a string whose every code point has a
+    /// context-free direct table entry (ASCII outside the contraction
+    /// heads, plus the precomposed-Latin fast table): no decomposition
+    /// scratch, no reordering walk, no contraction scans (rhoella-rs#175).
+    /// Returns false — leaving the scratch partially written — as soon
+    /// as a code point lies outside the fast tables; the caller then
+    /// runs the general path.
+    fn emit_fast_str(&self, text: &str, els: &mut ElsScratch) -> bool {
+        for ch in text.chars() {
+            let cp = ch as u32;
+            let slice: &[Element] = if cp < 128 {
+                if self.ascii_sequences & (1u128 << cp) != 0 {
+                    return false;
+                }
+                let index = cp as usize;
+                let (start, end) = (
+                    self.direct_off[index] as usize,
+                    self.direct_off[index + 1] as usize,
+                );
+                if start == end {
+                    return false;
+                }
+                &self.direct_els[start..end]
+            } else if (LATIN_FAST_LO..LATIN_FAST_HI).contains(&cp) {
+                let index = (cp - LATIN_FAST_LO) as usize;
+                let (start, end) = (
+                    self.latin_off[index] as usize,
+                    self.latin_off[index + 1] as usize,
+                );
+                if start == end {
+                    return false;
+                }
+                &self.latin_els[start..end]
+            } else {
+                return false;
+            };
+            els.extend_els(slice);
+        }
+        true
     }
 
     pub fn uca_version(&self) -> &str {
@@ -841,7 +990,14 @@ impl Collation {
         }
         // Root comparison on stack buffers (rhoella-rs#163): words and
         // short phrases decompose, reorder and emit their elements
-        // without touching the heap.
+        // without touching the heap. Texts whose code points all carry
+        // context-free direct table entries (ASCII and precomposed
+        // Latin) emit straight from the tables (rhoella-rs#175).
+        let mut fast_a = ElsScratch::new();
+        let mut fast_b = ElsScratch::new();
+        if self.emit_fast_str(a, &mut fast_a) && self.emit_fast_str(b, &mut fast_b) {
+            return self.compare_elements(fast_a.as_slice(), fast_b.as_slice());
+        }
         let mut cps_a = CpsScratch::new();
         Self::decompose_str_into(a, &mut cps_a);
         let mut cps_b = CpsScratch::new();
@@ -1818,6 +1974,57 @@ mod baked_tests {
                     from_baked.compare(&cps(a), &cps(b)),
                     "tailored comparison differs for {a:?} vs {b:?}"
                 );
+            }
+        }
+    }
+
+    #[test]
+    fn the_latin_fast_table_matches_the_general_path() {
+        let json = Collation::from_root(json_root());
+        let baked = Collation::with_baked(std::sync::Arc::new(baked_root()), None);
+        let cps = |s: &str| s.chars().map(|c| c as u32).collect::<Vec<u32>>();
+        for coll in [&json, &baked] {
+            // The fast path is really taken for plain Latin text and
+            // refuses the contraction participant, the combining mark
+            // and everything outside the range.
+            let mut fast = ElsScratch::new();
+            assert!(coll.emit_fast_str("résumé", &mut fast));
+            assert!(coll.emit_fast_str("Straße", &mut ElsScratch::new()));
+            assert!(coll.emit_fast_str("Ångström", &mut ElsScratch::new()));
+            assert!(!coll.emit_fast_str("l\u{b7}", &mut ElsScratch::new()));
+            assert!(!coll.emit_fast_str("L", &mut ElsScratch::new()));
+            assert!(!coll.emit_fast_str("e\u{301}", &mut ElsScratch::new()));
+            assert!(!coll.emit_fast_str("\u{387}", &mut ElsScratch::new()));
+            assert!(!coll.emit_fast_str("a\u{4e00}", &mut ElsScratch::new()));
+            // Every code point of the fast range, alone, with a mark
+            // that reorders across it and beside another Latin letter,
+            // compares identically through the fast path and the
+            // general element path — in both engines.
+            let probes: &[&str] = &[
+                "a", "A", "e", "l", "L", "s", "z", "\u{b7}", "\u{387}", "\u{301}", "é", "e\u{301}",
+                "e\u{327}", "æ", "ø", "ß", "ẞ", "ǆ", "İ", "ı",
+            ];
+            for cp in 0x80u32..0x250 {
+                let Some(ch) = char::from_u32(cp) else {
+                    continue;
+                };
+                let alone = ch.to_string();
+                let marked = format!("{ch}\u{327}");
+                let followed = format!("{ch}e\u{301}");
+                for a in [&alone, &marked, &followed] {
+                    for b in probes {
+                        assert_eq!(
+                            coll.compare_str(a, b),
+                            coll.compare(&cps(a), &cps(b)),
+                            "compare_str differs from compare for {a:?} vs {b:?} ({cp:#x})"
+                        );
+                        assert_eq!(
+                            coll.compare_str(b, a),
+                            coll.compare(&cps(b), &cps(a)),
+                            "compare_str differs from compare for {b:?} vs {a:?} ({cp:#x})"
+                        );
+                    }
+                }
             }
         }
     }

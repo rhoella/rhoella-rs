@@ -93,6 +93,12 @@ pub(crate) struct BreakDfa {
     /// The symbol of each code point: sorted, disjoint, covering
     /// 0..=0x10FFFF.
     ranges: Vec<(u32, u32, u16)>,
+    /// Two-level symbol lookup over the BMP (U+0000..U+10000): the
+    /// symbol of `cp` is `bmp_blocks[bmp_pages[cp >> 8]][cp & 0xFF]`
+    /// (deduplicated 256-code-point blocks), so the common scripts never
+    /// binary-search `ranges` per character (rhoella-rs#174).
+    bmp_pages: Vec<u16>,
+    bmp_blocks: Vec<Box<[u16; 256]>>,
     /// The CLDR LB12a parity guard (line only): a BA symbol (possibly
     /// followed by its attached CM/ZWJ run) immediately before a GL
     /// symbol.
@@ -431,6 +437,33 @@ impl BreakDfa {
             }
         }
 
+        // The BMP page table: every 256-code-point block is built once
+        // and deduplicated against the blocks already emitted.
+        let mut bmp_pages: Vec<u16> = Vec::with_capacity(256);
+        let mut bmp_blocks: Vec<Box<[u16; 256]>> = Vec::new();
+        let mut range_index = 0usize;
+        for page in 0..256u32 {
+            let mut block = Box::new([0u16; 256]);
+            for offset in 0..256u32 {
+                let cp = (page << 8) | offset;
+                while range_index + 1 < ranges.len() && ranges[range_index].1 < cp {
+                    range_index += 1;
+                }
+                block[offset as usize] = ranges[range_index].2;
+            }
+            let existing = bmp_blocks
+                .iter()
+                .position(|known| known.as_ref() == block.as_ref());
+            let id = match existing {
+                Some(id) => id,
+                None => {
+                    bmp_blocks.push(block);
+                    bmp_blocks.len() - 1
+                }
+            };
+            bmp_pages.push(id as u16);
+        }
+
         Ok(Some(BreakDfa {
             kind,
             start,
@@ -442,6 +475,8 @@ impl BreakDfa {
             trans,
             range_lo,
             ranges,
+            bmp_pages,
+            bmp_blocks,
             guard_lb12a,
             ba,
             cm_zwj,
@@ -451,6 +486,10 @@ impl BreakDfa {
 
     #[inline]
     fn symbol(&self, cp: u32) -> u16 {
+        if cp < 0x10000 {
+            let page = self.bmp_pages[(cp >> 8) as usize] as usize;
+            return self.bmp_blocks[page][(cp & 0xFF) as usize];
+        }
         let idx = match self.range_lo.binary_search(&cp) {
             Ok(i) => i,
             Err(i) => i.saturating_sub(1),
@@ -459,7 +498,11 @@ impl BreakDfa {
     }
 
     fn symbol_stream(&self, text: &str) -> Vec<u16> {
-        text.chars().map(|c| self.symbol(c as u32)).collect()
+        let mut syms: Vec<u16> = Vec::with_capacity(text.len());
+        for ch in text.chars() {
+            syms.push(self.symbol(ch as u32));
+        }
+        syms
     }
 
     /// Whether the line text carries the CLDR LB12a divergence: a BA
@@ -504,9 +547,11 @@ impl BreakDfa {
             });
         }
         let mut out: Vec<usize> = if self.kind == "line" {
-            Vec::new()
+            Vec::with_capacity(n)
         } else {
-            vec![0]
+            let mut out = Vec::with_capacity(n + 1);
+            out.push(0);
+            out
         };
         let mut lookahead_pos = [usize::MAX; MAX_LOOKAHEAD];
         let mut last_break = 0usize;

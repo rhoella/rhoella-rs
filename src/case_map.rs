@@ -241,15 +241,84 @@ impl Tables {
     }
 }
 
-/// The language subtag of a locale (lowercased), or None.
-fn language_of(locale: &str) -> Option<String> {
-    let normalized = locale.replace('_', "-");
-    let first = normalized.split('-').next().unwrap_or("");
+/// The language subtag of a locale (the first `-`/`_`-separated
+/// subtag, borrowed from the locale), or None.
+fn language_of(locale: &str) -> Option<&str> {
+    let first = locale.split(['-', '_']).next().unwrap_or("");
     if first.is_empty() {
         None
     } else {
-        Some(first.to_lowercase())
+        Some(first)
     }
+}
+
+/// Whether a locale's language subtag is a SpecialCasing entry's
+/// language. The entry languages are ASCII (`tr`, `az`, `lt`) and no
+/// non-ASCII simple case mapping lowercases to their letters, so the
+/// ASCII case-insensitive comparison is the reference's lowercased
+/// `language_of` match without the allocation (rhoella-rs#174).
+fn matches_language(lang: Option<&str>, entry: &str) -> bool {
+    lang.is_some_and(|language| language.eq_ignore_ascii_case(entry))
+}
+
+/// Whether the language takes the Turkic dotted/dotless I entries
+/// (`tr`, `az`).
+fn is_turkic(lang: Option<&str>) -> bool {
+    matches_language(lang, "tr") || matches_language(lang, "az")
+}
+
+/// Appends the char for a mapped code point (the replacement character
+/// for anything a table cannot spell).
+#[inline]
+fn push_cp(out: &mut String, cp: u32) {
+    out.push(char::from_u32(cp).unwrap_or('\u{FFFD}'));
+}
+
+/// Upper over pure-ASCII text under a non-Turkic language: the only
+/// ASCII SpecialCasing entries are the Turkic i/I pairs (`tr`, `az`) and
+/// the Lithuanian `More_Above` conditionals (they need a following
+/// combining mark — impossible in ASCII), and the ASCII simple mappings
+/// are the ASCII pairs themselves, so the bytes map without the tables.
+fn ascii_upper(text: &str) -> String {
+    let mut bytes = text.as_bytes().to_vec();
+    for byte in &mut bytes {
+        byte.make_ascii_uppercase();
+    }
+    String::from_utf8(bytes).expect("ASCII bytes are valid UTF-8")
+}
+
+/// Lower (and fold — the ASCII case folding is the ASCII lowercase) over
+/// pure-ASCII text under a non-Turkic language.
+fn ascii_lower(text: &str) -> String {
+    let mut bytes = text.as_bytes().to_vec();
+    for byte in &mut bytes {
+        byte.make_ascii_lowercase();
+    }
+    String::from_utf8(bytes).expect("ASCII bytes are valid UTF-8")
+}
+
+/// Titlecasing over pure-ASCII text: the UAX #29 word boundaries arrive
+/// as code point offsets (byte offsets for ASCII) and in each word the
+/// first ASCII letter takes the title mapping (its uppercase) while
+/// every other letter takes the lower mapping.
+fn title_ascii(text: &str, bounds: &[usize]) -> String {
+    let mut bytes = text.as_bytes().to_vec();
+    for pair in bounds.windows(2) {
+        let start = pair[0].min(bytes.len());
+        let stop = pair[1].min(bytes.len());
+        let mut first = true;
+        for byte in &mut bytes[start..stop] {
+            if byte.is_ascii_alphabetic() {
+                if first {
+                    byte.make_ascii_uppercase();
+                    first = false;
+                } else {
+                    byte.make_ascii_lowercase();
+                }
+            }
+        }
+    }
+    String::from_utf8(bytes).expect("ASCII bytes are valid UTF-8")
 }
 
 /// `Rhoella.case_map(text, locale, kind)` — kind `upper`, `lower`,
@@ -259,32 +328,68 @@ fn language_of(locale: &str) -> Option<String> {
 /// engine's UAX #29 word boundaries.
 pub fn case_map(text: &str, locale: &str, kind: &str) -> Result<String, FluentError> {
     let kind = parse_kind(kind)?;
-    let cps: Vec<u32> = text.chars().map(u32::from).collect();
-    if cps.is_empty() {
+    if text.is_empty() {
         return Ok(String::new());
     }
+    // The tables are the data: the sealed package must be loaded even
+    // when the ASCII fast path below never reads them.
     let tables = crate::cldr::case_tables()?;
     let lang = language_of(locale);
-    let out = match kind {
-        Kind::Fold => fold_cps(&tables, &cps, lang.as_deref()),
-        Kind::Title => {
-            let bounds = crate::word_boundaries(text, None)?;
-            title_cps(&tables, &cps, &bounds, lang.as_deref())
+    let turkic = is_turkic(lang);
+    // The ASCII fast path (rhoella-rs#174): pure-ASCII text under a
+    // non-Turkic language is byte-level mapping — no code point vector,
+    // no table lookups.
+    if text.is_ascii() && !turkic {
+        match kind {
+            Kind::Upper => return Ok(ascii_upper(text)),
+            Kind::Lower | Kind::Fold => return Ok(ascii_lower(text)),
+            Kind::Title => {
+                let bounds = crate::word_boundaries(text, None)?;
+                return Ok(title_ascii(text, &bounds));
+            }
         }
-        _ => map_cps(&tables, &cps, kind, lang.as_deref()),
-    };
-    Ok(out
-        .into_iter()
-        .map(|cp| char::from_u32(cp).unwrap_or('\u{FFFD}'))
-        .collect())
-}
-
-fn map_cps(tables: &Tables, cps: &[u32], kind: Kind, lang: Option<&str>) -> Vec<u32> {
-    let mut out = Vec::with_capacity(cps.len());
-    for (index, &cp) in cps.iter().enumerate() {
-        map_cp(tables, cp, kind, index, cps, lang, &mut out);
     }
-    out
+    match kind {
+        Kind::Fold => {
+            let mut out = String::with_capacity(text.len());
+            fold_into(&tables, text, turkic, &mut out);
+            Ok(out)
+        }
+        Kind::Title => {
+            let cps: Vec<u32> = text.chars().map(u32::from).collect();
+            let bounds = crate::word_boundaries(text, None)?;
+            let mut out = String::with_capacity(text.len() + 4);
+            title_into(&tables, &cps, &bounds, lang, &mut out);
+            Ok(out)
+        }
+        Kind::Upper | Kind::Lower => {
+            let mut out = String::with_capacity(text.len() + 4);
+            if text
+                .chars()
+                .any(|ch| tables.special.contains_key(&(ch as u32)))
+            {
+                let cps: Vec<u32> = text.chars().map(u32::from).collect();
+                for (index, &cp) in cps.iter().enumerate() {
+                    map_cp(&tables, cp, kind, index, &cps, lang, &mut out);
+                }
+            } else {
+                // No code point in the text carries a SpecialCasing
+                // entry: the simple per-code-point mapping alone — no
+                // context vector and no lookahead.
+                let simple = match kind {
+                    Kind::Upper => &tables.simple_upper,
+                    _ => &tables.simple_lower,
+                };
+                for ch in text.chars() {
+                    match simple.get(&(ch as u32)) {
+                        Some(&mapped) => push_cp(&mut out, mapped),
+                        None => out.push(ch),
+                    }
+                }
+            }
+            Ok(out)
+        }
+    }
 }
 
 /// The mapping of one code point in context: the applicable SpecialCasing
@@ -298,10 +403,12 @@ fn map_cp(
     index: usize,
     cps: &[u32],
     lang: Option<&str>,
-    out: &mut Vec<u32>,
+    out: &mut String,
 ) {
     if let Some(mapped) = select_special(tables, cp, kind, index, cps, lang) {
-        out.extend_from_slice(mapped);
+        for &mapped_cp in mapped {
+            push_cp(out, mapped_cp);
+        }
         return;
     }
     let mapped = match kind {
@@ -314,7 +421,7 @@ fn map_cp(
             .copied(),
         Kind::Fold => None,
     };
-    out.push(mapped.unwrap_or(cp));
+    push_cp(out, mapped.unwrap_or(cp));
 }
 
 /// The applicable SpecialCasing mapping list for cp at index, or None.
@@ -329,7 +436,7 @@ fn select_special<'a>(
     let list = tables.special.get(&cp)?;
     for entry in list {
         if let Some(language) = &entry.language {
-            if Some(language.as_str()) != lang {
+            if !matches_language(lang, language) {
                 continue;
             }
         }
@@ -421,8 +528,13 @@ fn before_dot(tables: &Tables, index: usize, cps: &[u32]) -> bool {
 /// first cased code point takes its title mapping and every other code
 /// point in the word its lower mapping; context conditions read the
 /// original text.
-fn title_cps(tables: &Tables, cps: &[u32], bounds: &[usize], lang: Option<&str>) -> Vec<u32> {
-    let mut out = Vec::with_capacity(cps.len());
+fn title_into(
+    tables: &Tables,
+    cps: &[u32],
+    bounds: &[usize],
+    lang: Option<&str>,
+    out: &mut String,
+) {
     for pair in bounds.windows(2) {
         let start = pair[0].min(cps.len());
         let stop = pair[1].min(cps.len());
@@ -436,29 +548,150 @@ fn title_cps(tables: &Tables, cps: &[u32], bounds: &[usize], lang: Option<&str>)
             } else {
                 Kind::Lower
             };
-            map_cp(tables, cps[index], kind, index, cps, lang, &mut out);
+            map_cp(tables, cps[index], kind, index, cps, lang, out);
         }
     }
-    out
 }
 
 /// Full case folding (CaseFolding.txt C + F); the Turkic (T) entries
-/// override for tr/az.
-fn fold_cps(tables: &Tables, cps: &[u32], lang: Option<&str>) -> Vec<u32> {
-    let turkic = matches!(lang, Some("tr") | Some("az"));
-    let mut out = Vec::with_capacity(cps.len());
-    for &cp in cps {
+/// override for tr/az. Folding has no context: the text is walked
+/// directly, one char at a time.
+fn fold_into(tables: &Tables, text: &str, turkic: bool, out: &mut String) {
+    for ch in text.chars() {
+        let cp = ch as u32;
         if turkic {
             if let Some(mapped) = tables.fold_turkic.get(&cp) {
-                out.extend_from_slice(mapped);
+                for &mapped_cp in mapped {
+                    push_cp(out, mapped_cp);
+                }
                 continue;
             }
         }
         if let Some(mapped) = tables.fold.get(&cp) {
-            out.extend_from_slice(mapped);
+            for &mapped_cp in mapped {
+                push_cp(out, mapped_cp);
+            }
         } else {
-            out.push(cp);
+            out.push(ch);
         }
     }
-    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fixture_tables() -> Tables {
+        let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/cldr-data");
+        let load = |name: &str| -> Value {
+            let text = std::fs::read_to_string(dir.join(name)).expect("fixture artifact");
+            serde_json::from_str(&text).expect("fixture json")
+        };
+        Tables::new(&load("casing.json"), &load("unicode-properties.json")).expect("tables")
+    }
+
+    /// The table-driven mapping of a text — the reference the ASCII fast
+    /// paths (rhoella-rs#174) must reproduce byte for byte.
+    fn general(tables: &Tables, text: &str, locale: &str, kind: Kind) -> String {
+        let lang = language_of(locale);
+        let cps: Vec<u32> = text.chars().map(u32::from).collect();
+        let mut out = String::new();
+        match kind {
+            Kind::Fold => fold_into(tables, text, is_turkic(lang), &mut out),
+            _ => {
+                for (index, &cp) in cps.iter().enumerate() {
+                    map_cp(tables, cp, kind, index, &cps, lang, &mut out);
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn ascii_fast_paths_match_the_table_mapping() {
+        let tables = fixture_tables();
+        let texts = [
+            "a",
+            "Z",
+            "hello world",
+            "HELLO WORLD",
+            "The Quick Brown Fox Jumps Over the Lazy Dog; 123!",
+            "don't stop_believing, it's O'CLOCK",
+            "mixed CASE with 9 digits & symbols: []{}<>",
+            "\u{7f} ~ del and controls \t\r\n",
+        ];
+        for locale in ["en", "und", "lt", "EN-us", "lt_LT", "", "t", "trx"] {
+            let lang = language_of(locale);
+            assert!(!is_turkic(lang), "{locale} is not Turkic");
+            for text in texts {
+                assert_eq!(
+                    ascii_upper(text),
+                    general(&tables, text, locale, Kind::Upper),
+                    "upper {locale} {text:?}"
+                );
+                assert_eq!(
+                    ascii_lower(text),
+                    general(&tables, text, locale, Kind::Lower),
+                    "lower {locale} {text:?}"
+                );
+                assert_eq!(
+                    ascii_lower(text),
+                    general(&tables, text, locale, Kind::Fold),
+                    "fold {locale} {text:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn ascii_title_fast_path_matches_the_table_mapping() {
+        let tables = fixture_tables();
+        // Both implementations read the same boundary list: one word,
+        // every byte, and word-start splits (the real UAX #29 boundary
+        // lists arrive through `case_map` in the integration oracle).
+        let texts = [
+            "hello world",
+            "HELLO WORLD",
+            "don't STOP",
+            "hello, WORLD! 123",
+            "stop_believing it's 42",
+        ];
+        for locale in ["en", "und", "lt", "lt_LT"] {
+            let lang = language_of(locale);
+            for text in texts {
+                let cps: Vec<u32> = text.chars().map(u32::from).collect();
+                let bytes = text.len();
+                let one_word = [0usize, bytes];
+                let per_char: Vec<usize> = (0..=bytes).collect();
+                let mut word_starts = vec![0usize];
+                let mut offset = 0usize;
+                for word in text.split(' ') {
+                    offset += word.len() + 1;
+                    word_starts.push(offset.min(bytes));
+                }
+                for bounds in [one_word.to_vec(), per_char, word_starts] {
+                    let mut want = String::new();
+                    title_into(&tables, &cps, &bounds, lang, &mut want);
+                    assert_eq!(
+                        title_ascii(text, &bounds),
+                        want,
+                        "title {locale} {text:?} {bounds:?}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn turkic_ascii_takes_the_table_path() {
+        for locale in ["tr", "az", "TR", "tr_TR", "az-AZ", "tr-Latn", "AZ_az"] {
+            assert!(is_turkic(language_of(locale)), "{locale} is Turkic");
+        }
+        for locale in ["en", "und", "lt", "t", "trx", "azb", ""] {
+            assert!(!is_turkic(language_of(locale)), "{locale} is not Turkic");
+        }
+        assert_eq!(language_of("tr_TR"), Some("tr"));
+        assert_eq!(language_of(""), None);
+        assert_eq!(language_of("-x"), None);
+    }
 }

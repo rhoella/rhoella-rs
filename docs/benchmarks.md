@@ -11,10 +11,10 @@ they are never hand-typed.
 | harness | engines | what it answers | how it runs |
 |---|---|---|---|
 | `benches/head2head.rs` (criterion) | rhoella, fluent-rs 0.17 | the seven rows the site publishes: parse → bundle (8 messages, 200 messages), format (variables, plural select, term, term with an argument), cold start | `cargo bench --bench head2head --bench cold` in the `bench` job of `.github/workflows/bench.yml` |
-| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0, FormatJS Rust (`formatjs_icu_messageformat` 0.4.0, `formatjs_intl` 2.3.0), `messageformat` 4.1.0 (MF2) | the four-way board: the same rows across the Rust and JS ecosystems, the newer rivals (rhoella-rs#146), plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare) — the four ICU4X rows are gated (`--check-primitives`, see "The primitive gate") | `ruby tools/fourway.rb --check-primitives` in the `fourway` job of `.github/workflows/bench.yml` |
+| `benches/fourway/` + `benches/fourway/js/` + `tools/fourway.rb` | rhoella, fluent-rs, ICU4X (`icu` 2.4), fluent.js (`@fluent/bundle` 0.19.1), intl-messageformat 13.1.0, FormatJS Rust (`formatjs_icu_messageformat` 0.4.0, `formatjs_intl` 2.3.0), `messageformat` 4.1.0 (MF2) | the four-way board: the same rows across the Rust and JS ecosystems, the newer rivals (rhoella-rs#146), plus the ICU4X CLDR-primitive comparison (plural category, number format, list format, collation compare, case mapping, grapheme/word/sentence boundaries) — the eleven ICU4X rows are gated (`--check-primitives`, see "The primitive gate") | `ruby tools/fourway.rb --check-primitives` in the `fourway` job of `.github/workflows/bench.yml` |
 | `examples/paired.rs` | rhoella, fluent-rs 0.17 | the cross-engine gate: the same seven head-to-head rows, measured **interleaved in one process**; a borderline row is re-measured with more batches before it can fail (see below) | `cargo run --profile bench --example paired -- --check` in the `bench` job |
 | `tests/alloc_profile.rs` | rhoella, fluent-rs | allocation count / bytes per bundle build and per cold start (a counting global allocator) | `cargo test --test alloc_profile` in the `test` job (asserts rhoella ≤ fluent-rs on every row) |
-| `examples/prims.rs` | rhoella only | a local probe of the four primitive-gate calls (min-of-rounds thread CPU time per call) | `cargo run --release --example prims` |
+| `examples/prims.rs` | rhoella only | a local probe of the primitive-gate calls — plural, number, list, collation, case mapping and the segmentation boundaries (min-of-rounds thread CPU time per call) | `cargo run --release --example prims` |
 | `benches/fluent.rs`, `benches/cldr.rs` (criterion) | rhoella only | the internal hot paths (parse, format, seal verification, per-surface lookups) | the `bench` job |
 
 All engines go through their message-level bundle API on the same
@@ -76,6 +76,27 @@ comparison honestly:
     against `icu::collator::Collator::compare` on `résumé` vs `resume`
     (en). Sort-key bytes differ by design between engines; the order
     (`less` / `equal` / `greater`) is the comparable contract.
+  - `icu4x_case_upper` / `icu4x_case_lower` — `rhoella::case_map` against
+    `icu::casemap::CaseMapper::uppercase_to_string` / `lowercase_to_string`
+    on an 85-character ASCII sentence (en).
+  - `icu4x_case_upper_turkic` — `"istanbul"` upper in `tr` (both output
+    `İSTANBUL`, the dotted İ through the Turkic SpecialCasing entries).
+  - `icu4x_case_fold` — `"Straße, Fußgänger, İstanbul"` folded in en
+    (`ß` → `ss`, `İ` → `i` + U+0307) through `CaseMapper::fold_string`.
+  - `icu4x_grapheme_boundaries` — `rhoella::grapheme_boundaries` against
+    `icu::segmenter::GraphemeClusterSegmenter` over a 208-character
+    corpus (combining marks, emoji ZWJ sequences, flags, Hangul, CRLF,
+    repeated eight times).
+  - `icu4x_word_boundaries` — `rhoella::word_boundaries` against
+    `icu::segmenter::WordSegmenter::new_auto` over a 232-character
+    Latin corpus (contractions, digits, punctuation — dictionary-free
+    for both engines).
+  - `icu4x_sentence_boundaries` — `rhoella::sentence_boundaries`
+    against `icu::segmenter::SentenceSegmenter` over a 195-character
+    corpus (periods, questions, exclamations, an abbreviation).
+    rhoella reports boundary offsets in Unicode code points and ICU4X
+    in bytes; the row's recorded output is the byte offset of every
+    boundary for both engines (identical, checked by the precheck).
   The ICU4X data is ICU4X 2.4's compiled CLDR data; rhoella reads the
   sealed CLDR 49.1.0 package (`tests/cldr-data`). Where the two CLDR
   releases disagree on an output, the precheck fails the row rather than
@@ -173,8 +194,9 @@ and `--rounds` override the defaults).
 ## The primitive gate (rhoella-rs#143)
 
 The four-way board's ICU4X rows compare rhoella's CLDR primitives —
-`plural_category`, the Fluent `NUMBER` builtin, `cldr_data::list` and
-`collation_compare` — with ICU4X's formatters on the same inputs. On
+`plural_category`, the Fluent `NUMBER` builtin, `cldr_data::list`,
+`collation_compare`, `case_map` and the UAX #29 segmentation boundaries —
+with ICU4X's formatters on the same inputs. On
 the 0.3.78 main run (artifact 52954844704) the rhoella / ICU4X ratios
 were plural category 9.9× (109 ns vs 11 ns), number format 7.4×
 (480 ns vs 65 ns), list format 80× (3.08 µs vs 38 ns) and collation
@@ -195,16 +217,85 @@ per-level `format_pair` Strings (153 → 116 ns locally), and the root
 collation comparison runs on stack scratch buffers with a direct ASCII
 weight table and an ASCII contraction-starter bitmap (832 → 298 ns
 locally for "résumé" vs "resume", ICU4X 215–251 ns), plus the integer
-plural operand parse in one pass. The number row now runs at or ahead of ICU4X; list and
-collation sit within ~1.2–2.1× (local fourway gate run: number 0.47×,
-list 2.03×, collation 1.67×, plural 7.83× — all within their bars).
+plural operand parse in one pass.
 
-| row | 0.3.78 ratio | bar | what changed |
-|---|---:|---:|---|
-| plural category | 9.9× | 13× | the compiled rule tree is cached per language in the Context layer (one Fx-hashed lookup; no per-call `(String, String)` key allocation); the override table is probed without hashing while empty; the plain-integer operand parses in one pass (rhoella-rs#163) |
-| number format | 7.4× | 2× | optionless fast path (no per-option map hashing — one pass over the options otherwise); the static en-US `NumberData` built once (OnceLock) instead of eleven Strings per call; digits/exponent rounding without the scaled-`Dec` clone or digit-string round trip; grouping and digit mapping in place; pre-sized output buffer; no `value.clone()`; the plain non-negative decimal with ≤3 fraction digits formats in one pass into one String (rhoella-rs#163) |
-| list format | 80× | 3× | the five resolved pattern slots cached per requested locale in the Context layer (one Fx-hashed lookup, no manifest scan or locale-key resolution per call); `format_pair` substitutes in one pass into a pre-sized String (the sequential-replace quirk for a `{1}` inside the first item stays on the slow path); the cached patterns are composed under the guard without an Arc clone and the nested groups write into one buffer without per-level Strings (rhoella-rs#163) |
-| collation compare | 44× | 2.5× | the comparator cached per requested locale (no manifest key scan / subtag ladder per call); one-buffer canonical decomposition (no per-codepoint Vec); combining-class fast path below U+0300; Fx-hashed collation maps; contractions carry their parsed sequence (no hex re-parse per attempt); allocation-free element comparison on both the root and tailored paths; a `compare_str` entry point for the string surfaces; the root comparison decomposes and builds elements on stack scratch buffers, ASCII weights come from a direct table, and an ASCII contraction-starter bitmap skips the `sequences` hash lookup (rhoella-rs#163) |
+Round three (rhoella-rs#174/#175) added the seven case-mapping and
+segmentation rows and took another pass at the four original primitives
+(measurements: this host, the fourway harness, main at 478fd4d against
+the branch, back to back — the host was loaded, so absolute times swing,
+the before/after pairs were taken within minutes of each other):
+
+- **case mapping** — the ASCII fast path maps `upper` / `lower` / `fold`
+  over the bytes when the text is pure ASCII and the locale is not
+  Turkic (the tables' only ASCII SpecialCasing entries are the Turkic
+  i/I pairs and the Lithuanian `More_Above` conditionals, which need a
+  following combining mark); `title` keeps the UAX #29 word-boundary
+  algorithm with an ASCII byte pass; the general path pushes `char`s
+  straight into the output String (no `Vec<u32>` round trip), folds
+  without a code point vector, and skips the context machinery when no
+  code point of the text carries a SpecialCasing entry. ASCII upper
+  512 → 28 ns, lower 527 → 27 ns, fold 235 → 83 ns, Turkic upper
+  112 → 73 ns (ICU4X 72 ns — the Turkic i/I entries stay on the table
+  path).
+- **segmentation** — the break-DFA symbol lookup over the BMP reads a
+  two-level page table (deduplicated 256-code-point blocks) instead of
+  binary-searching the symbol ranges per character, the DFA matcher
+  cache is keyed by kind then locale key so the root-chain lookup
+  borrows its key (no per-call `String` allocation, no artifact read),
+  and the symbol/boundary buffers are pre-sized. Grapheme
+  2189 → 876 ns (ICU4X 1221), word 2568 → 521 ns (ICU4X 1370),
+  sentence 1952 → 391 ns (ICU4X 682).
+- **collation compare** — the inline stack scratches (`CpsScratch`,
+  `ElsScratch`) are uninitialized (`MaybeUninit`): a compare no longer
+  zeroes ~3.5 KB per call. The root comparator additionally builds a
+  precomposed-Latin table (U+0080–U+024F) at assemble: the elements of
+  every context-free code point (the code point does not decompose and
+  is no contraction head or tail, or its decomposition is a starter
+  plus marks none of which is a contraction head or tail) are served by
+  direct offsets, so a string whose code points are all ASCII or
+  precomposed Latin emits straight from the tables — no decomposition,
+  no reorder walk, no contraction scan; the contraction participants
+  (`l`/`L` and `·`) stay on the general path. 182 → 45 ns locally,
+  ICU4X 108 ns (0.42×; was 1.71×).
+- **list format** — one scan per table and the cache slot falls out of
+  the two indices; `compose_list` computes the size estimate and scans
+  the items for braces in one pass; the clean patterns are compiled at
+  load into literal/placeholder step lists (plan per slot, cached with
+  the patterns), so the hot composer walks steps instead of scanning
+  each pattern for `{` per call. 41 → 30 ns locally, ICU4X 20 ns
+  (1.50×; was 1.99×; the first CI run of the round, before the plan
+  compilation, read 2.17× on a newer runner generation — ICU4X 21.7 ns,
+  rhoella 47.1 ns). The Context mutex plus the owned String
+  return are the floor: ICU4X's formatter borrows compiled data without
+  a lock, while rhoella deliberately keeps every compiled object behind
+  the Context lock (the Context architecture ruling); the list row sits
+  at ~1.5–2.2× across runner generations, which is why its bar is 2.5×
+  rather than 2×.
+- **plural category** stays at its floor — documented honestly, not
+  changed: the two locks (the override table read and the Context
+  mutex) plus the owned `String` return cost ~26–60 ns, while ICU4X's
+  plural lookup ranges 3.5–11 ns across runner generations. The bar
+  stays 13×.
+
+| row | before | ratio after | bar | what changed |
+|---|---:|---:|---:|---|
+| plural category | 9.9× (0.3.78) | 6.6–8.2× | 13× | unchanged architecture; the floor is the two locks + the owned String return |
+| number format | 7.4× (0.3.78) | 0.42–0.46× | 2× | unchanged since round two (default-decimal fast path) |
+| list format | 80× (0.3.78) | 1.50× | 2.5× | single scan per table, one-pass compose, load-compiled pattern plans (rhoella-rs#175) |
+| collation compare | 44× (0.3.78) | 0.45× | 1.6× | uninitialized stack scratches + precomposed-Latin table (rhoella-rs#175) |
+| case upper / lower | — | 0.05× | 1× | ASCII byte fast path + direct char output (rhoella-rs#174) |
+| case upper (tr) | — | 1.01× | 4× | the Turkic table path stays (i/I entries; no ASCII shortcut) |
+| case fold | — | 0.44× | 2× | direct char output, no code point vector (rhoella-rs#174) |
+| grapheme boundaries | — | 0.72× | 3× | BMP page table, borrowed cache key, pre-sized buffers (rhoella-rs#174) |
+| word boundaries | — | 0.38× | 2.5× | same |
+| sentence boundaries | — | 0.57× | 3× | same |
+
+(old bars: number 2× and plural 13× unchanged from round two; list
+3× → 2.5×, collation 2.5× → 1.6×; the seven new rows start with bars of
+4–20× headroom over their first measurements. The first CI run of this
+round read list 2.17× — a newer ubuntu runner generation where ICU4X's
+list row dropped from 40 to 21.7 ns while rhoella's lock-bound call
+went 56 → 47 ns — so the list bar stayed generous at 2.5×.)
 
 The per-requested-locale Context caches are bounded (at most 512
 locale spellings, keys up to 64 bytes; longer or further spellings
@@ -241,7 +332,7 @@ the workflow:
    --check-primitives` (Rust runner via `cargo`, Node runner via `node`;
    `npm ci --prefix benches/fourway/js` installs `@fluent/bundle`,
    `intl-messageformat` and `messageformat`), fails on an
-   identical-output mismatch, gates the four ICU4X primitive rows
+   identical-output mismatch, gates the eleven ICU4X primitive rows
    against their ratio bars (above), and uploads `fourway-board.json` /
    `fourway-board.md` and writes the board to the job summary. The
    Fluent and MF1/MF2 rows' timings are recorded, never gated on noise.

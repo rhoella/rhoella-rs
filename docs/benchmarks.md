@@ -381,9 +381,13 @@ is measured):
   unit `msg{i}` + `msg{i}a`, 2n message definitions; the row labels keep
   the head2head naming: "200 messages" is the 15.9 KB corpus). Each row
   declares `Throughput::Bytes` (criterion reports MB/s), so the
-  linearity of the per-byte cost is visible — rhoella stays flat at
-  ~860–910 MB/s locally across the four sizes; fluent-rs is flat to
-  2,000 units and rises at 20,000.
+  linearity of the per-byte cost is visible: on the landing main-push
+  run (ubuntu-latest x86_64) rhoella parsed at 380.9 / 567.9 / 597.0 /
+  315.3 MB/s across the four sizes against fluent-rs 265.3 / 209.2 /
+  222.9 / 134.5 MB/s — the 8-message row is fixed-cost dominated, and
+  the 20,000 row's per-byte drop on the 4-core runner is the
+  cache/allocation cost of a 1.83 MB source (the local aarch64
+  validation run stayed flat at ~860–910 MB/s up to 20,000 units).
 - `scaling/format-all` — format every message of the 200-message corpus
   per iteration: the 400 message definitions of 15.9 KB (`msg{i}` with
   `{ $arg{i} }` and the `{ msg{i}a }` reference, and the plain-text
@@ -398,7 +402,11 @@ and the per-message time from `median / messages` for format-all. Run
 time: criterion defaults are kept for every row — at the largest size a
 single iteration is a few milliseconds, so criterion takes at most one
 iteration per sample and the row costs about its warm-up plus
-measurement time; the bench adds about 80 s on the CI runner.
+measurement time (criterion takes fewer than 100 samples for the 20,000
+row on the CI runner and says so); the bench adds about 100 s on the CI
+runner (1 min 43 s on the PR run). On the landing main-push run the
+format-all row measured 57 ns (rhoella) vs 60 ns (fluent-rs) per
+message (0.97×).
 
 `tools/bench_refresh.rb --scaling` reads the criterion medians and the
 harness's own throughput record (`target/criterion/<row>/<baseline>/

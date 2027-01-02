@@ -27,10 +27,13 @@
 //!
 //! Run time: criterion defaults for every row (100 samples, 3 s
 //! warm-up, 5 s measurement). At the largest size a single iteration is
-//! ~4 ms (rhoella) / ~10 ms (fluent-rs), so criterion takes at most one
-//! iteration per sample and the row costs about the warm-up plus
-//! measurement time (~8 s per engine) — no sample-size tuning is
-//! needed. The whole bench adds about 80 s on the CI runner.
+//! a few milliseconds, so criterion takes at most one iteration per
+//! sample and the row costs about the warm-up plus measurement time
+//! (~8 s per engine) — no sample-size tuning is needed; on the CI
+//! runner criterion takes fewer than 100 samples for the 20,000 row and
+//! says so ("unable to complete 100 samples in 5.0s … reduce sample
+//! count to 70"). The whole bench adds about 100 s on the CI runner
+//! (1 min 43 s on the PR run).
 //!
 //!   cargo bench --bench scaling
 
